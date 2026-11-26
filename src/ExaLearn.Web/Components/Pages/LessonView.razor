@@ -1,0 +1,273 @@
+@page "/lesson/{LessonId:int}"
+@attribute [Authorize]
+@inject FamilySessionService Session
+@inject LearningService Learning
+@inject NavigationManager Nav
+
+@if (_loading)
+{
+    <div class="page-shell"><p class="muted">Loading lesson...</p></div>
+}
+else if (_lesson is null)
+{
+    <div class="page-shell">
+        <div class="card card-pad">
+            <h2 class="card-title">Lesson not found</h2>
+            <a href="/courses" class="btn btn-primary btn-sm" style="margin-top: 12px;">Back to courses</a>
+        </div>
+    </div>
+}
+else
+{
+    var steps = LearningService.ParseSteps(_lesson.ExampleStepsJson);
+
+    <div class="page-shell stack-md">
+        <!-- Breadcrumb & Title -->
+        <div class="page-header" style="margin-bottom: 0;">
+            <div>
+                <div class="row-gap text-xs muted">
+                    <a href="/courses?year=@_lesson.Topic.YearGroup&subject=@_lesson.Topic.Subject.Code">Year @_lesson.Topic.YearGroup · @_lesson.Topic.Subject.Name</a>
+                    <span>/</span>
+                    <span>@_lesson.Topic.Title</span>
+                    <span>/</span>
+                    <span>Lesson @_lesson.Code</span>
+                </div>
+                <h1 class="page-title">@_lesson.Title</h1>
+            </div>
+            <span class="badge badge-success tabular">Reward: +@_lesson.PointsReward pts (@PinHasher.FormatPounds(_lesson.PointsReward))</span>
+        </div>
+
+        <!-- 3-Step Lesson Stepper -->
+        <div class="card card-pad" style="padding: 12px 16px;">
+            <div class="row-between">
+                <div class="row-gap">
+                    <button type="button" class="pill-btn @(_tab == "explain" ? "active" : "")" @onclick='() => _tab = "explain"'>
+                        1. Explanation &amp; Diagram
+                    </button>
+                    <span class="muted">→</span>
+                    <button type="button" class="pill-btn @(_tab == "quiz" ? "active" : "")" @onclick='() => _tab = "quiz"'>
+                        2. Practice Quiz (@_lesson.QuizQuestions.Count Qs)
+                    </button>
+                    <span class="muted">→</span>
+                    <a href="/iq-test?lessonId=@_lesson.Id" class="pill-btn">
+                        3. Take IQ test
+                    </a>
+                </div>
+                <div class="row-gap text-xs">
+                    @if (_progress?.QuizPassed == true)
+                    {
+                        <span class="badge badge-success">Quiz @_progress.BestQuizScorePct% ✓</span>
+                    }
+                    @if (_progress?.IqPassed == true)
+                    {
+                        <span class="badge badge-violet">IQ SAS @_progress.BestIqSas ✓</span>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @if (_tab == "explain")
+        {
+            <div class="grid-12">
+                <!-- Concept + Annotated SVG Diagram -->
+                <div class="col-7 card card-pad stack-md">
+                    <div class="row-between">
+                        <span class="text-xs" style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--primary);">Core Concept &amp; Visual Diagram</span>
+                        <span class="text-xs muted">@_lesson.SpecRef</span>
+                    </div>
+
+                    <p style="margin: 0; font-size: 14.5px; line-height: 1.65;">@_lesson.ConceptSummary</p>
+
+                    <div class="diagram-canvas">
+                        @((MarkupString)_lesson.DiagramSvg)
+                        <div class="text-xs muted" style="margin-top: 10px; text-align: center;">@_lesson.DiagramCaption</div>
+                    </div>
+
+                    <div class="formula-box">
+                        <div>
+                            <div class="text-xs muted" style="font-weight: 700; text-transform: uppercase;">@_lesson.KeyRuleLabel</div>
+                            <div class="font-mono" style="font-weight: 700; font-size: 14.5px; margin-top: 3px;">@_lesson.KeyRuleFormula</div>
+                        </div>
+                        <div class="text-xs muted" style="max-width: 300px;">@_lesson.KeyRuleNote</div>
+                    </div>
+                </div>
+
+                <!-- Step-by-Step Worked Example -->
+                <div class="col-5 card card-pad stack-md">
+                    <div class="row-between">
+                        <span class="text-xs" style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--success);">Worked Example</span>
+                        <span class="badge badge-neutral">Exam Method</span>
+                    </div>
+
+                    <div class="step-box" style="font-weight: 600; font-size: 13.5px;">
+                        @_lesson.ExamplePrompt
+                    </div>
+
+                    <div class="stack-sm">
+                        @foreach (var s in steps)
+                        {
+                            <div class="step-box">
+                                <div class="text-xs" style="font-weight: 700; color: var(--primary);">@s.Label</div>
+                                <div class="font-mono text-sm" style="margin-top: 3px;">@s.Detail</div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <strong>Common exam mistake:</strong> @_lesson.CommonPitfall
+                    </div>
+
+                    <button type="button" class="btn btn-primary" style="width: 100%;" @onclick='() => _tab = "quiz"'>
+                        Start Practice Quiz →
+                    </button>
+                </div>
+            </div>
+        }
+        else
+        {
+            <!-- Interactive Practice Quiz + Working Pad -->
+            <div class="grid-12">
+                <div class="col-8 card card-pad stack-md">
+                    <div class="row-between" style="padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+                        <div>
+                            <div class="text-xs" style="font-weight: 700; text-transform: uppercase; color: var(--primary);">Practice Quiz</div>
+                            <h2 class="card-title">Answer all @_lesson.QuizQuestions.Count questions to earn +@(_lesson.PointsReward / 2) pts (@PinHasher.FormatPounds(_lesson.PointsReward / 2))</h2>
+                        </div>
+                        <span class="badge badge-neutral">Pass mark: 67%</span>
+                    </div>
+
+                    @if (_quizResult is not null)
+                    {
+                        <div class="alert @(_quizResult.Passed ? "alert-success" : "alert-warning")">
+                            <strong>Score: @_quizResult.ScorePct% (@_quizResult.CorrectCount / @_quizResult.TotalCount)</strong> —
+                            @if (_quizResult.Passed)
+                            {
+                                <span>Well done! @(_quizResult.PointsAwarded > 0 ? $"+{_quizResult.PointsAwarded} pts ({PinHasher.FormatPounds(_quizResult.PointsAwarded)}) added to your wallet." : "Mastery recorded.")</span>
+                                @if (_quizResult.WeeklyBonusAwarded)
+                                {
+                                    <span> 🎉 Weekly plan bonus unlocked (+@_quizResult.WeeklyBonusPoints pts / @PinHasher.FormatPounds(_quizResult.WeeklyBonusPoints))!</span>
+                                }
+                            }
+                            else
+                            {
+                                <span>Review the worked explanations below and try again to unlock points.</span>
+                            }
+                        </div>
+                    }
+
+                    @foreach (var (q, qIndex) in _lesson.QuizQuestions.Select((q, i) => (q, i)))
+                    {
+                        var opts = LearningService.ParseOptions(q.OptionsJson);
+                        _selectedAnswers.TryGetValue(q.Id, out int chosen);
+                        bool hasChosen = _selectedAnswers.ContainsKey(q.Id);
+
+                        <div class="step-box stack-sm" style="background: var(--surface);">
+                            <div style="font-weight: 700; font-size: 13.5px;">Q@(qIndex + 1). @q.Prompt</div>
+                            <div class="grid-2" style="gap: 8px;">
+                                @for (int oi = 0; oi < opts.Count; oi++)
+                                {
+                                    var optIdx = oi;
+                                    string cls = "option-card";
+                                    if (_quizResult is not null)
+                                    {
+                                        if (optIdx == q.CorrectIndex) cls += " correct";
+                                        else if (hasChosen && chosen == optIdx) cls += " wrong";
+                                    }
+                                    else if (hasChosen && chosen == optIdx)
+                                    {
+                                        cls += " selected";
+                                    }
+
+                                    <button type="button" class="@cls" @onclick="() => SelectAnswer(q.Id, optIdx)">
+                                        <span class="font-mono muted" style="margin-right: 6px;">@((char)('A' + optIdx)).</span>@opts[optIdx]
+                                    </button>
+                                }
+                            </div>
+                            @if (_quizResult is not null)
+                            {
+                                <div class="text-xs muted" style="padding-top: 4px;">
+                                    <strong>Explanation:</strong> @q.Explanation
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    <div class="row-between" style="padding-top: 6px;">
+                        <button type="button" class="btn btn-secondary" @onclick='() => _tab = "explain"'>← Review Diagram</button>
+                        <div class="row-gap">
+                            <button type="button" class="btn btn-primary" disabled="@(_selectedAnswers.Count < _lesson.QuizQuestions.Count)" @onclick="SubmitQuizAsync">
+                                Submit Quiz
+                            </button>
+                            @if (_quizResult is not null || _progress?.QuizPassed == true)
+                            {
+                                <a href="/iq-test?lessonId=@_lesson.Id" class="btn btn-success">Take IQ test →</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Working Pad -->
+                <div class="col-4 card card-pad stack-sm">
+                    <h3 class="card-title">Working Pad</h3>
+                    <p class="text-xs muted" style="margin: 0;">Jot down formula steps and checks before selecting your answer.</p>
+                    <textarea class="textarea font-mono" rows="8" @bind="_workingNotes"
+                              placeholder="Step 1: Write formula...&#10;Step 2: Substitute numbers...&#10;Step 3: Check units..."></textarea>
+                    <div class="row-between text-xs muted" style="padding-top: 6px; border-top: 1px solid var(--border);">
+                        <span>Quiz reward</span>
+                        <strong style="color: var(--success);">+@(_lesson.PointsReward / 2) pts (@PinHasher.FormatPounds(_lesson.PointsReward / 2))</strong>
+                    </div>
+                    <div class="row-between text-xs muted">
+                        <span>IQ test reward</span>
+                        <strong style="color: var(--success);">+@(_lesson.PointsReward - (_lesson.PointsReward / 2)) pts (@PinHasher.FormatPounds(_lesson.PointsReward - (_lesson.PointsReward / 2)))</strong>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    [Parameter] public int LessonId { get; set; }
+
+    private ChildProfile? _child;
+    private Lesson? _lesson;
+    private LessonProgress? _progress;
+    private bool _loading = true;
+    private string _tab = "explain";
+    private readonly Dictionary<int, int> _selectedAnswers = [];
+    private string? _workingNotes;
+    private QuizSubmissionResult? _quizResult;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _loading = true;
+        _child = await Session.GetActiveChildAsync();
+        if (_child is null)
+        {
+            Nav.NavigateTo("/register-child");
+            return;
+        }
+
+        var (lesson, progress) = await Learning.GetLessonAsync(_child.Id, LessonId);
+        _lesson = lesson;
+        _progress = progress;
+        _workingNotes = progress?.LastWorkingNotes;
+        _selectedAnswers.Clear();
+        _quizResult = null;
+        _loading = false;
+    }
+
+    private void SelectAnswer(int questionId, int optionIndex)
+    {
+        _selectedAnswers[questionId] = optionIndex;
+    }
+
+    private async Task SubmitQuizAsync()
+    {
+        if (_child is null || _lesson is null) return;
+        _quizResult = await Learning.SubmitQuizAsync(_child.Id, _lesson.Id, _selectedAnswers, _workingNotes);
+        var (_, updated) = await Learning.GetLessonAsync(_child.Id, _lesson.Id);
+        _progress = updated;
+        Session.NotifyStateChanged();
+    }
+}

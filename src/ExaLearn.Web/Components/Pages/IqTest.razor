@@ -1,0 +1,197 @@
+@page "/iq-test"
+@attribute [Authorize]
+@inject FamilySessionService Session
+@inject LearningService Learning
+@inject NavigationManager Nav
+
+<div class="page-shell stack-md">
+    <div class="page-header" style="margin-bottom: 0;">
+        <div>
+            <div class="row-gap">
+                <span class="badge badge-violet">CAT4-Style Cognitive Test</span>
+                @if (_child is not null)
+                {
+                    <span class="text-xs muted">Year @_child.RegisteredYear (@_child.KeyStageLabel)</span>
+                }
+            </div>
+            <h1 class="page-title">IQ Test &amp; Exam Score Prediction</h1>
+            <p class="page-subtitle">Measures Verbal, Quantitative, Non-Verbal, and Spatial reasoning to estimate your UK exam score.</p>
+        </div>
+        <span class="badge badge-success tabular">+40 pts (£0.40) on completion</span>
+    </div>
+
+    @if (_loading)
+    {
+        <p class="muted">Preparing questions...</p>
+    }
+    else
+    {
+        <div class="grid-12">
+            <!-- Questions Column -->
+            <div class="col-7 stack-md">
+                @if (_result is not null)
+                {
+                    <div class="alert alert-success">
+                        <strong>IQ Test Complete!</strong> Score: @_result.Attempt.RawCorrect / @_result.Attempt.TotalQuestions (@_result.Attempt.ScorePct%) ·
+                        <strong>SAS @_result.Attempt.SasScore</strong> · Predicted Exam Score: <strong>@_result.Attempt.PredictedExamPct%</strong>.
+                        @if (_result.PointsAwarded > 0)
+                        {
+                            <span> +@_result.PointsAwarded pts (@PinHasher.FormatPounds(_result.PointsAwarded)) added to wallet!</span>
+                        }
+                        @if (_result.WeeklyBonusAwarded)
+                        {
+                            <span> 🎉 This week's plan bonus unlocked (+@_result.WeeklyBonusPoints pts / @PinHasher.FormatPounds(_result.WeeklyBonusPoints))!</span>
+                        }
+                    </div>
+                }
+
+                @foreach (var (q, idx) in _questions.Select((q, i) => (q, i)))
+                {
+                    var opts = LearningService.ParseOptions(q.OptionsJson);
+                    _answers.TryGetValue(q.Id, out int chosen);
+                    bool hasChosen = _answers.ContainsKey(q.Id);
+
+                    <div class="card card-pad stack-sm">
+                        <div class="row-between">
+                            <span class="badge badge-violet">Q@(idx + 1) · @q.Battery Reasoning</span>
+                            <span class="text-xs muted">@q.KeyStage</span>
+                        </div>
+                        <div style="font-weight: 600; font-size: 14px;">@q.Prompt</div>
+
+                        @if (!string.IsNullOrWhiteSpace(q.DiagramSvg))
+                        {
+                            <div class="diagram-canvas">
+                                @((MarkupString)q.DiagramSvg)
+                            </div>
+                        }
+
+                        <div class="grid-2" style="gap: 8px;">
+                            @for (int oi = 0; oi < opts.Count; oi++)
+                            {
+                                var optIdx = oi;
+                                string cls = "option-card";
+                                if (_result is not null)
+                                {
+                                    if (optIdx == q.CorrectIndex) cls += " correct";
+                                    else if (hasChosen && chosen == optIdx) cls += " wrong";
+                                }
+                                else if (hasChosen && chosen == optIdx)
+                                {
+                                    cls += " selected";
+                                }
+
+                                <button type="button" class="@cls" @onclick="() => _answers[q.Id] = optIdx">
+                                    <span class="font-mono muted" style="margin-right: 6px;">@((char)('A' + optIdx)).</span>@opts[optIdx]
+                                </button>
+                            }
+                        </div>
+
+                        @if (_result is not null)
+                        {
+                            <div class="text-xs muted"><strong>Reasoning rule:</strong> @q.Explanation</div>
+                        }
+                    </div>
+                }
+
+                <div class="row-between">
+                    <a href="/" class="btn btn-secondary">← Back to Home</a>
+                    <button type="button" class="btn btn-primary" disabled="@(_answers.Count < _questions.Count)" @onclick="SubmitAsync">
+                        Submit IQ Test &amp; Calculate Exam Score
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live IQ & Exam Score Report -->
+            <div class="col-5">
+                <div class="card card-pad stack-md" style="position: sticky; top: 76px;">
+                    <div class="row-between">
+                        <h2 class="card-title">IQ &amp; Exam Relation Report</h2>
+                        <span class="badge badge-primary">CAT4 Scale</span>
+                    </div>
+
+                    @if (_displayAttempt is not null)
+                    {
+                        var a = _displayAttempt;
+                        <div class="grid-2" style="gap: 10px;">
+                            <div class="step-box">
+                                <div class="text-xs muted">IQ Score (SAS)</div>
+                                <div class="kpi-val tabular" style="margin-top: 4px;">@a.SasScore</div>
+                                <div class="text-xs" style="color: var(--success); font-weight: 600; margin-top: 2px;">Mean = 100</div>
+                            </div>
+                            <div class="step-box">
+                                <div class="text-xs muted">Predicted Exam Score</div>
+                                <div class="kpi-val tabular" style="margin-top: 4px; color: var(--primary);">@a.PredictedExamPct%</div>
+                                <div class="text-xs muted" style="margin-top: 2px;">UK Year @a.YearGroup Track</div>
+                            </div>
+                        </div>
+
+                        <div class="stack-sm">
+                            @RenderBatteryBar("Quantitative (Maths / Physics)", a.QuantitativeSas, "#2563EB")
+                            @RenderBatteryBar("Spatial (Geometry / Geography)", a.SpatialSas, "#0D9488")
+                            @RenderBatteryBar("Non-Verbal (Logic / Science)", a.NonVerbalSas, "#7C3AED")
+                            @RenderBatteryBar("Verbal (English / History)", a.VerbalSas, "#D97706")
+                        </div>
+
+                        <div class="alert alert-info">
+                            <strong>Exam Correlation:</strong> Your combined reasoning SAS (@a.SasScore) and lesson quiz attainment align with a projected <strong>@a.PredictedExamPct%</strong> UK exam outcome.
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-sm muted" style="margin: 0;">
+                            Answer all @_questions.Count reasoning questions on the left to generate your Standardised Age Score (SAS) across all 4 batteries and calculate your projected UK exam score.
+                        </p>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [SupplyParameterFromQuery] public int? LessonId { get; set; }
+
+    private ChildProfile? _child;
+    private List<IqQuestion> _questions = [];
+    private readonly Dictionary<int, int> _answers = [];
+    private IqSubmissionResult? _result;
+    private IqTestAttempt? _displayAttempt;
+    private bool _loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _child = await Session.GetActiveChildAsync();
+        if (_child is null)
+        {
+            Nav.NavigateTo("/register-child");
+            return;
+        }
+
+        _questions = await Learning.GetIqQuestionsForYearAsync(_child.RegisteredYear);
+        var snap = await Learning.GetDashboardAsync(_child.Id);
+        _displayAttempt = snap.LatestIqAttempt;
+        _loading = false;
+    }
+
+    private async Task SubmitAsync()
+    {
+        if (_child is null) return;
+        _result = await Learning.SubmitIqTestAsync(_child.Id, _child.RegisteredYear, LessonId, _answers);
+        _displayAttempt = _result.Attempt;
+        Session.NotifyStateChanged();
+    }
+
+    private RenderFragment RenderBatteryBar(string label, int sas, string color) => __builder =>
+    {
+        int pct = Math.Clamp((int)Math.Round((sas - 60) / 80.0 * 100.0), 10, 100);
+        <div>
+            <div class="row-between text-xs" style="margin-bottom: 4px;">
+                <span>@label</span>
+                <strong class="tabular">@sas SAS</strong>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: @(pct)%; background: @color;"></div>
+            </div>
+        </div>
+    };
+}

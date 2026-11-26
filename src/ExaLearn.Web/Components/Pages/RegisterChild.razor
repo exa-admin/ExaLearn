@@ -1,0 +1,125 @@
+@page "/register-child"
+@attribute [Authorize]
+@inject FamilySessionService Session
+@inject ParentService ParentSvc
+@inject NavigationManager Nav
+
+<div class="center-wrap">
+    <div class="auth-card" style="max-width: 540px;">
+        <span class="badge badge-primary" style="margin-bottom: 10px;">Student Registration</span>
+        <h1 style="margin: 0 0 6px; font-size: 21px; font-weight: 700;">Register your child’s school year</h1>
+        <p class="text-sm muted" style="margin: 0 0 20px;">
+            Home and weekly lessons will automatically default to the UK school year you choose here.
+        </p>
+
+        @if (!string.IsNullOrEmpty(_error))
+        {
+            <div class="alert alert-danger" style="margin-bottom: 14px;">@_error</div>
+        }
+
+        <div class="stack-md">
+            <div>
+                <label class="label" for="childName">Child’s First Name</label>
+                <input id="childName" class="input" @bind="_childName" placeholder="e.g. Oliver" />
+            </div>
+
+            <div>
+                <label class="label">Select UK School Year (Years 3–11)</label>
+                <div class="grid-3" style="gap: 8px;">
+                    @for (int yr = 3; yr <= 11; yr++)
+                    {
+                        var yearVal = yr;
+                        string stage = yearVal <= 6 ? "KS2" : (yearVal <= 9 ? "KS3" : "GCSE");
+                        bool active = _selectedYear == yearVal;
+                        <button type="button"
+                                class="option-card @(active ? "selected" : "")"
+                                style="padding: 10px 12px; text-align: center;"
+                                @onclick="() => _selectedYear = yearVal">
+                            <div style="font-weight: 700;">Year @yearVal</div>
+                            <div class="text-xs muted">@stage</div>
+                        </button>
+                    }
+                </div>
+            </div>
+
+            @if (_isFirstChild)
+            {
+                <div>
+                    <label class="label" for="parentPin">Set Parent PIN (4 digits, default: 1234)</label>
+                    <input id="parentPin" class="input" type="password" maxlength="6" @bind="_parentPin" placeholder="4-digit PIN to protect Parent Portal" />
+                    <div class="text-xs muted" style="margin-top: 4px;">Used to approve payouts, set weekly targets, and reset progress.</div>
+                </div>
+            }
+
+            <div class="row-between" style="margin-top: 6px;">
+                @if (!_isFirstChild)
+                {
+                    <a href="/parent" class="btn btn-secondary">Cancel</a>
+                }
+                else
+                {
+                    <span></span>
+                }
+                <button type="button" class="btn btn-primary" disabled="@_saving" @onclick="SubmitAsync">
+                    @(_saving ? "Setting up workspace..." : $"Start Year {_selectedYear} Workspace →")
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private FamilyAccount? _family;
+    private bool _isFirstChild = true;
+    private string _childName = "";
+    private int _selectedYear = 6;
+    private string _parentPin = "1234";
+    private string? _error;
+    private bool _saving;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _family = await Session.GetCurrentFamilyAsync();
+        if (_family is not null)
+        {
+            _isFirstChild = _family.Children.Count == 0;
+        }
+    }
+
+    private async Task SubmitAsync()
+    {
+        _error = null;
+        if (string.IsNullOrWhiteSpace(_childName))
+        {
+            _error = "Please enter your child's name.";
+            return;
+        }
+
+        if (_family is null)
+        {
+            Nav.NavigateTo("/login", forceLoad: true);
+            return;
+        }
+
+        _saving = true;
+        try
+        {
+            var child = await ParentSvc.RegisterChildAsync(
+                _family.Id,
+                _childName,
+                _selectedYear,
+                _isFirstChild ? _parentPin : null);
+
+            await Session.SelectChildAsync(child.Id);
+            Nav.NavigateTo("/", forceLoad: true);
+        }
+        catch (Exception ex)
+        {
+            _error = ex.Message;
+        }
+        finally
+        {
+            _saving = false;
+        }
+    }
+}

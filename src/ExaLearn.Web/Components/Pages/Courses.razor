@@ -1,0 +1,150 @@
+@page "/courses"
+@attribute [Authorize]
+@inject FamilySessionService Session
+@inject LearningService Learning
+@inject NavigationManager Nav
+
+<div class="page-shell stack-md">
+    <div class="page-header" style="margin-bottom: 0;">
+        <div>
+            <h1 class="page-title">Courses — Year @_selectedYear</h1>
+            <p class="page-subtitle">Browse UK National Curriculum topics from Year 3 to Year 11. Defaulted to your registered year.</p>
+        </div>
+        @if (_child is not null)
+        {
+            <span class="badge badge-primary">Registered: Year @_child.RegisteredYear (@_child.KeyStageLabel)</span>
+        }
+    </div>
+
+    <!-- Year 3–11 Selector Strip -->
+    <div class="pill-bar">
+        @for (int y = 3; y <= 11; y++)
+        {
+            var yr = y;
+            <button type="button" class="pill-btn @(yr == _selectedYear ? "active" : "")" @onclick="() => SelectYearAsync(yr)">
+                Year @yr
+            </button>
+        }
+    </div>
+
+    <!-- Subject Filter Tabs -->
+    <div class="pill-bar">
+        @foreach (var s in _subjects)
+        {
+            var code = s.Code;
+            <button type="button" class="pill-btn @(code == _selectedSubject ? "active" : "")" @onclick="() => SelectSubjectAsync(code)">
+                @s.Name
+            </button>
+        }
+    </div>
+
+    <!-- Topics & Lessons Table -->
+    <div class="card">
+        <div class="card-header" style="background: var(--surface-subtle);">
+            <div>
+                <h2 class="card-title">Year @_selectedYear · @(_subjects.FirstOrDefault(s => s.Code == _selectedSubject)?.Name ?? _selectedSubject)</h2>
+                <p class="card-sub">@_topics.Count topic(s) · @_topics.Sum(t => t.Lessons.Count) structured lesson(s)</p>
+            </div>
+            <div class="row-gap text-xs muted">
+                <span>Explain → Quiz → IQ Test → Points (1 pt = 1p)</span>
+            </div>
+        </div>
+
+        @foreach (var topic in _topics)
+        {
+            <div style="padding: 10px 20px; background: var(--bg); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">
+                @topic.Code · @topic.Title
+            </div>
+
+            @foreach (var lesson in topic.Lessons)
+            {
+                _progressMap.TryGetValue(lesson.Id, out var prog);
+                int quizPct = prog?.BestQuizScorePct ?? 0;
+                string statusColor = prog?.IsFullyMastered == true
+                    ? "var(--success)"
+                    : (quizPct > 0 ? "var(--warning)" : "var(--border-strong)");
+
+                <div class="list-row">
+                    <div class="row-gap" style="gap: 12px;">
+                        <span style="width: 10px; height: 10px; border-radius: 50%; background: @statusColor; flex-shrink: 0;"></span>
+                        <span class="font-mono text-xs muted">@lesson.Code</span>
+                        <div>
+                            <div style="font-weight: 600; font-size: 13.5px;">@lesson.Title</div>
+                            <div class="text-xs muted">@lesson.SpecRef</div>
+                        </div>
+                    </div>
+
+                    <div class="row-gap" style="gap: 16px;">
+                        <div style="width: 105px;">
+                            <div class="row-between text-xs muted tabular" style="margin-bottom: 3px;">
+                                <span>Quiz</span>
+                                <strong style="color: var(--text);">@(prog?.BestQuizScorePct.HasValue == true ? $"{prog.BestQuizScorePct}%" : "—")</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: @(quizPct)%; background: @statusColor;"></div>
+                            </div>
+                        </div>
+
+                        <div class="text-xs muted tabular" style="min-width: 68px;">
+                            IQ: <strong style="color: var(--text);">@(prog?.BestIqSas?.ToString() ?? "—")</strong>
+                        </div>
+
+                        <div class="text-xs tabular" style="min-width: 96px; font-weight: 700; color: var(--success);">
+                            +@lesson.PointsReward pts (@PinHasher.FormatPounds(lesson.PointsReward))
+                        </div>
+
+                        <a href="/lesson/@lesson.Id" class="btn btn-secondary btn-sm">Open →</a>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromQuery] public int? Year { get; set; }
+    [SupplyParameterFromQuery] public string? Subject { get; set; }
+
+    private ChildProfile? _child;
+    private List<Subject> _subjects = [];
+    private List<Topic> _topics = [];
+    private Dictionary<int, LessonProgress> _progressMap = [];
+    private int _selectedYear = 8;
+    private string _selectedSubject = "MATHS";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _child = await Session.GetActiveChildAsync();
+        if (_child is null)
+        {
+            Nav.NavigateTo("/register-child");
+            return;
+        }
+
+        _subjects = await Learning.GetSubjectsAsync();
+        _selectedYear = Year is >= 3 and <= 11 ? Year.Value : _child.RegisteredYear;
+        _selectedSubject = !string.IsNullOrWhiteSpace(Subject) ? Subject.ToUpperInvariant() : "MATHS";
+
+        await LoadTopicsAsync();
+    }
+
+    private async Task SelectYearAsync(int yr)
+    {
+        _selectedYear = yr;
+        await LoadTopicsAsync();
+    }
+
+    private async Task SelectSubjectAsync(string code)
+    {
+        _selectedSubject = code;
+        await LoadTopicsAsync();
+    }
+
+    private async Task LoadTopicsAsync()
+    {
+        if (_child is null) return;
+        var (topics, prog) = await Learning.GetCoursesForYearAndSubjectAsync(_child.Id, _selectedYear, _selectedSubject);
+        _topics = topics;
+        _progressMap = prog;
+    }
+}

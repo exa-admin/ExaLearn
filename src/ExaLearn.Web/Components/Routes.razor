@@ -1,0 +1,24 @@
+<CascadingAuthenticationState>
+    <Router AppAssembly="typeof(Program).Assembly">
+        <Found Context="routeData">
+            <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)">
+                <NotAuthorized>
+                    <RedirectToLogin />
+                </NotAuthorized>
+            </AuthorizeRouteView>
+        </Found>
+        <NotFound>
+            <LayoutView Layout="typeof(MainLayout)">
+                <div class="page-shell">
+                    <div class="card card-pad">
+                        <h2 class="card-title">Page not found</h2>
+                        <p class="page-subtitle">The page you requested does not exist.</p>
+                        <div style="margin-top: 14px;">
+                            <a href="/" class="btn btn-primary btn-sm">Back to Home</a>
+                        </div>
+                    </div>
+                </div>
+            </LayoutView>
+        </NotFound>
+    </Router>
+</CascadingAuthenticationState>

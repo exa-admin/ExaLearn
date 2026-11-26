@@ -1,0 +1,86 @@
+@page "/login"
+@attribute [AllowAnonymous]
+@inject IConfiguration Config
+@inject NavigationManager Nav
+
+<div class="center-wrap">
+    <div class="auth-card">
+        <div class="row-gap" style="margin-bottom: 14px;">
+            <div class="brand-mark">EL</div>
+            <div>
+                <div class="brand-name" style="font-size: 18px;">ExaLearn</div>
+                <div class="text-xs muted">UK Curriculum Mastery · Years 3–11</div>
+            </div>
+        </div>
+
+        <h1 style="margin: 0 0 6px; font-size: 20px; font-weight: 700;">@(_isSignUp ? "Create your ExaLearn family account" : "Sign in to ExaLearn")</h1>
+        <p class="text-sm muted" style="margin: 0 0 20px;">
+            @(_isSignUp
+                ? "Continue with Google Gmail to register your child's UK school year (Years 3–11) and unlock weekly study plans."
+                : "Sign in with Google Gmail to open your child's study workspace, track progress, and manage rewards.")
+        </p>
+
+        @if (!string.IsNullOrEmpty(_notice))
+        {
+            <div class="alert alert-info" style="margin-bottom: 16px;">
+                <strong>Google OAuth not configured yet.</strong> Add <code>Authentication__Google__ClientId</code> and
+                <code>Authentication__Google__ClientSecret</code> in Azure App Service Environment Variables, with callback URL
+                <code>@_callbackUrl</code>. You can use Family Email Sign-In below right now.
+            </div>
+        }
+
+        <a href="/auth/google-login" class="google-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10 0 12s.4 3.8 1.2 5.4l4-3.1z"/>
+                <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.6l4 3.1c.9-2.9 3.6-4.9 6.8-4.9z"/>
+            </svg>
+            <span>Continue with Google (Gmail)</span>
+        </a>
+
+        @if (!_googleConfigured)
+        {
+            <div class="divider-text">or sign in with email while setting up Google OAuth</div>
+
+            <form method="post" action="/auth/email-login" class="stack-sm">
+                <div>
+                    <label class="label" for="email">Parent Gmail / Email</label>
+                    <input class="input" id="email" name="email" type="email" required placeholder="parent@gmail.com" />
+                </div>
+                <div>
+                    <label class="label" for="name">Parent Name</label>
+                    <input class="input" id="name" name="name" type="text" placeholder="e.g. Sarah Patel" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+                    Continue to ExaLearn →
+                </button>
+            </form>
+        }
+
+        <div class="text-xs muted" style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border);">
+            Google Redirect URI: <code class="font-mono">@_callbackUrl</code>
+        </div>
+    </div>
+</div>
+
+@code {
+    private bool _googleConfigured;
+    private bool _isSignUp;
+    private string _callbackUrl = "";
+    private string? _notice;
+
+    protected override void OnInitialized()
+    {
+        var clientId = Config["Authentication:Google:ClientId"];
+        var secret = Config["Authentication:Google:ClientSecret"];
+        _googleConfigured = !string.IsNullOrWhiteSpace(clientId) && !string.IsNullOrWhiteSpace(secret);
+
+        var uri = new Uri(Nav.BaseUri);
+        _callbackUrl = $"{uri.Scheme}://{uri.Authority}/signin-google";
+
+        _isSignUp = Nav.Uri.Contains("mode=signup", StringComparison.OrdinalIgnoreCase);
+        var query = Nav.Uri.Contains("notice=google-not-configured", StringComparison.OrdinalIgnoreCase);
+        if (query) _notice = "google-not-configured";
+    }
+}

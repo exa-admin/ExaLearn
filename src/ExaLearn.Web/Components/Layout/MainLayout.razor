@@ -1,0 +1,100 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject FamilySessionService Session
+@inject NavigationManager Nav
+
+<div class="topbar">
+    <div class="topbar-inner">
+        <a href="/" class="brand">
+            <div class="brand-mark">EL</div>
+            <div>
+                <div class="row-gap">
+                    <span class="brand-name">ExaLearn</span>
+                    <span class="brand-pill">UK Years 3–11</span>
+                </div>
+            </div>
+        </a>
+
+        <AuthorizeView>
+            <Authorized>
+                <nav class="nav-pills">
+                    <NavLink href="/" Match="NavLinkMatch.All" class="nav-link">Home</NavLink>
+                    <NavLink href="/courses" class="nav-link">Courses</NavLink>
+                    <NavLink href="/iq-test" class="nav-link">IQ Test</NavLink>
+                    <NavLink href="/parent" class="nav-link">Parent</NavLink>
+                </nav>
+
+                <div class="topbar-right">
+                    @if (_family?.Children.Count > 0 && _activeChild is not null)
+                    {
+                        <select class="child-select" value="@_activeChild.Id" @onchange="OnChildChanged" aria-label="Active child">
+                            @foreach (var c in _family.Children)
+                            {
+                                <option value="@c.Id">@c.Name · Year @c.RegisteredYear</option>
+                            }
+                        </select>
+
+                        <a href="/parent" class="wallet-chip" title="1 point = 1 pence">
+                            <span class="dot-green"></span>
+                            <span class="tabular">@_unpaidPoints.ToString("N0") pts</span>
+                            <span class="muted">·</span>
+                            <span class="tabular" style="color: var(--success);">@PinHasher.FormatPounds(_unpaidPoints)</span>
+                        </a>
+                    }
+                    <a href="/auth/logout" class="btn btn-secondary btn-sm">Sign out</a>
+                </div>
+            </Authorized>
+            <NotAuthorized>
+                <div class="row-gap">
+                    <a href="/login" class="btn btn-secondary btn-sm">Sign in</a>
+                    <a href="/login?mode=signup" class="btn btn-primary btn-sm">Sign up</a>
+                </div>
+            </NotAuthorized>
+        </AuthorizeView>
+    </div>
+</div>
+
+<main>
+    @Body
+</main>
+
+@code {
+    private FamilyAccount? _family;
+    private ChildProfile? _activeChild;
+    private int _unpaidPoints;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Session.OnStateChanged += HandleStateChanged;
+        await RefreshHeaderAsync();
+    }
+
+    private async void HandleStateChanged()
+    {
+        await RefreshHeaderAsync();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task RefreshHeaderAsync()
+    {
+        _family = await Session.GetCurrentFamilyAsync();
+        _activeChild = await Session.GetActiveChildAsync();
+        _unpaidPoints = _activeChild is not null
+            ? await Session.GetUnpaidPointsAsync(_activeChild.Id)
+            : 0;
+    }
+
+    private async Task OnChildChanged(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out int childId))
+        {
+            await Session.SelectChildAsync(childId);
+            Nav.NavigateTo("/", forceLoad: true);
+        }
+    }
+
+    public void Dispose()
+    {
+        Session.OnStateChanged -= HandleStateChanged;
+    }
+}
