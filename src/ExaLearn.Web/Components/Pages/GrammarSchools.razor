@@ -21,7 +21,7 @@
         <header class="page-banner studio-banner">
             <div><p class="studio-eyebrow">@GrammarCatalogue.SchoolName(_school) · Year @_year</p>
                 <h1 class="page-title">Grammar School Prep</h1>
-                <p class="page-subtitle">@(started is null ? $"First lesson: {next.Lessons[nextStage-1].Title}." : $"Pick up where you left off in {next.Title}.")</p>
+                <p class="page-subtitle">@(started is null ? $"Your next lesson is “{next.Lessons[nextStage-1].Title}”." : $"Pick up where you left off in {next.Title}.")</p>
                 <a class="btn btn-primary" href="/project/@next.Id/@nextStage?school=@_school">@(started is null ? "Start a lesson" : "Continue lesson") →</a>
             </div>
             <div class="studio-stats"><div><strong>@courses.Length</strong><span>topics</span></div><div><strong>@quizzes.Length</strong><span>quizzes</span></div><div><strong>@tests.Length</strong><span>tests</span></div></div>
@@ -61,7 +61,7 @@
                                 var id=GrammarStudio.QuizId(_school,_year,topic.Key,set);
                                 var result=_history.FirstOrDefault(a=>a.PaperId==id);
                                 <a class="btn btn-secondary btn-sm" href="/grammar-schools/paper/@id">@(result is {FinishedUtc:null}?"Resume ":"")Set @(set==1?"A":"B") @(result?.FinishedUtc is not null?$"· {result.Correct}/10":"→")</a>
-                            }</div>
+                            }<button class="studio-mix" type="button" disabled="@_mixing" @onclick="()=>MixAsync(topic.Key)">Mix a new quiz</button></div>
                         }
                     </article>
                 }
@@ -84,13 +84,13 @@
         }
         else if (_view=="family")
         {
-            <div class="studio-section"><h2>Family quizzes</h2><p>Quizzes created from your family’s past papers for this school and year.</p></div>
+            <div class="studio-section"><h2>Family quizzes</h2><p>Your family’s fresh topic quizzes and past-paper practice for this school and year.</p></div>
             @if(!_personal.Any(p=>p.Year==_year && p.School==_school))
             { <div class="card card-pad"><h3>Add your first past paper</h3><p>Open the Parent tab, unlock it and upload a PDF in the Past paper library.</p><a class="prep-text-link" href="/parent">Go to Parent →</a></div> }
             <div class="studio-grid">@foreach(var p in _personal.Where(p=>p.Year==_year && p.School==_school))
             {
                 var result=_history.FirstOrDefault(a=>a.PaperId==p.Id);
-                <article class="studio-tile" data-strand="PREP-TEST"><span class="studio-subject">Past paper practice · 10 questions</span><h3>@p.Title</h3><div class="studio-actions"><a class="btn btn-primary btn-sm" href="/grammar-schools/paper/@p.Id">@(result is {FinishedUtc:null}?"Resume quiz":"Open quiz") →</a>
+                <article class="studio-tile" data-strand="PREP-TEST"><span class="studio-subject">@(p.SourceId.HasValue?"Past paper practice":"Fresh topic quiz") · 10 questions</span><h3>@p.Title</h3><div class="studio-actions"><a class="btn btn-primary btn-sm" href="/grammar-schools/paper/@p.Id">@(result is {FinishedUtc:null}?"Resume quiz":"Open quiz") →</a>
                 @if(result?.FinishedUtc is not null){<a href="/grammar-schools/attempt/@result.Id">Review @result.Correct/10</a>}</div></article>
             }</div>
         }
@@ -121,6 +121,14 @@
     [SupplyParameterFromQuery] public string? Year {get;set;}
     [SupplyParameterFromQuery] public string? View {get;set;}
     private static readonly Dictionary<string,string> Tabs = new() { ["lessons"]="Lessons", ["quizzes"]="Quizzes", ["tests"]="Tests", ["family"]="Family quizzes", ["guide"]="School guide" };
+    private bool _mixing;
+    private async Task MixAsync(string key)
+    {
+        if(_mixing || _child is null) return;
+        _mixing=true;
+        try { var id=await Library.MixTopicAsync(_child.FamilyAccountId,_school,_year,key); Nav.NavigateTo("/grammar-schools/paper/"+id); }
+        finally { _mixing=false; }
+    }
     private ChildProfile? _child;
     private int _year;
     private string _school="reading", _view="lessons", _strand="";

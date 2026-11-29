@@ -1,0 +1,40 @@
+@inject BrainQuestService Quests
+
+<section aria-labelledby="records-heading">
+    <header class="parent-section-heading">
+        <h2 id="records-heading">Learning records</h2>
+        <p>Review @Child.Name’s saved work and practice results.</p>
+    </header>
+    <div class="parent-stack">
+        <ParentProjectProgress Child="Child" />
+        <ParentGrammarPapers Child="Child" />
+        <section class="card card-pad" aria-label="Brain Quest progress">
+            <h3 class="card-title">Brain Quest</h3>
+            @if (_quest is null)
+            {
+                <p class="card-sub">Results appear when @Child.Name starts a Year @Child.RegisteredYear quest.</p>
+            }
+            else
+            {
+                <p class="card-sub">Year @_quest.SchoolYear · @_quest.Completed completed</p>
+                <div class="parent-record-stats">
+                    @if (_quest.Completed > 0)
+                    {
+                        <span>Last score <strong>@_quest.LastScore / 10</strong></span>
+                        <span>Best score <strong>@_quest.BestScore / 10</strong></span>
+                    }
+                    @if (!_quest.Finished)
+                    {
+                        <span>Current quest <strong>@_quest.Answers.Length / 10 answered</strong></span>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public ChildProfile Child { get; set; } = default!;
+    private ExaLearn.Web.Data.BrainQuest.QuestProgress? _quest;
+    protected override async Task OnInitializedAsync() => _quest = await Quests.ReadAsync(Child);
+}

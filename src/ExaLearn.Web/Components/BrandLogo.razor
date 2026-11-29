@@ -1,0 +1,10 @@
+<span class="brand-lockup">
+    <svg class="brand-wordmark" width="140" height="28" viewBox="0 0 280 56" role="img" aria-label="ExaLearn">
+        <use href="brand/exalearn-wordmark.svg#wordmark"></use>
+    </svg>
+    <span class="brand-caption">@Caption</span>
+</span>
+
+@code {
+    [Parameter, EditorRequired] public string Caption { get; set; } = "";
+}

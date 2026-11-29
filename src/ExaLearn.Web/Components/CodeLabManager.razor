@@ -2,7 +2,7 @@
 @inject ILogger<CodeLabManager> Logger
 
 <details class="card card-pad">
-    <summary class="card-title">Code Lab lesson uploads</summary>
+    <summary class="parent-resource-heading"><span><strong>Code Lab lessons</strong><small>Upload Python lessons and choose their position in the course.</small></span></summary>
     <fieldset class="stack-md practice-editor" disabled="@_busy" aria-label="Code Lab lesson upload">
         <label>Python lesson JSON
             <InputFile @key="_fileKey" class="input" accept=".json,application/json" OnChange="ReadFile" />

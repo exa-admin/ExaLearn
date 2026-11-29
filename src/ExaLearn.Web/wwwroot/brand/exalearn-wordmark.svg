@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" role="img" aria-labelledby="title">
+  <title id="title">ExaLearn</title>
+  <g id="wordmark" fill="var(--wordmark-ink, #202548)">
+    <!-- The E and L share the same angled terminals. -->
+    <path d="M2 6h31.8l-2.1 7.4H10.5v10.8h19.2l-2 7.2H10.5v11.2h23.7L32.1 50H2z"/>
+    <!-- The crossing stroke of the x rises above the lowercase letters. -->
+    <g transform="translate(34)">
+      <path d="M1 17h9.4l22 33h-9.6z"/>
+      <path fill="var(--wordmark-accent, #008578)" d="M0 50c4.6-7.6 9.8-15.5 15.1-22.3C24.8 15.3 32.9 8.8 45 6c-8.1 5.1-14.2 11.5-20.1 19.4C18.6 33.8 13.2 42.5 9 50z"/>
+    </g>
+    <path id="letter-a" transform="translate(70)" fill-rule="evenodd" d="M26.5 17h7.9v33h-7.9v-3.9c-2.5 3-6.2 4.7-10.8 4.7C6.6 50.8 0 43.5 0 33.5s6.6-17.3 15.7-17.3c4.6 0 8.3 1.7 10.8 4.7zM8.1 33.5c0 5.9 3.8 10.3 9.3 10.3s9.4-4.4 9.4-10.3-3.9-10.3-9.4-10.3-9.3 4.4-9.3 10.3z"/>
+    <path d="M111 6h8.5v36.5h22.1l-2.1 7.5H111z"/>
+    <path transform="translate(142)" fill-rule="evenodd" d="M33.4 36.3H8.2c.8 5.2 4.2 8.1 9.5 8.1 4.1 0 7.1-1.6 9.5-4.4l5.1 4.5c-3.4 4.1-8.4 6.3-14.9 6.3C7.1 50.8 0 43.8 0 33.8c0-10.3 7.2-17.6 17-17.6 9.9 0 16.4 7 16.4 17.1zM8.2 30.3h17.2c-.7-4.8-3.6-7.7-8.4-7.7-4.7 0-7.9 2.9-8.8 7.7z"/>
+    <use href="#letter-a" x="109"/>
+    <path transform="translate(220)" d="M0 17h7.9v5.7c2.7-4.3 6.9-6.6 13.3-6.4l-1.5 8.1c-7.2-.5-11.6 3.1-11.6 10.9V50H0z"/>
+    <path transform="translate(244)" d="M0 17h7.9v4.2c2.6-3.2 6.1-5 10.9-5 8.2 0 13 5.4 13 14.2V50h-8.1V32c0-5.5-2.3-8.5-7-8.5-5.3 0-8.6 3.6-8.6 9.5v17H0z"/>
+  </g>
+</svg>

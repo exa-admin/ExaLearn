@@ -1,0 +1,133 @@
+@inject ParentService ParentSvc
+@inject FamilySessionService Session
+
+<section aria-labelledby="plan-heading">
+    <header class="parent-section-heading">
+        <h2 id="plan-heading">Weekly plan</h2>
+        <p>Choose Year @Snapshot.Child.RegisteredYear lessons for @Snapshot.Child.Name and set a reward for finishing the plan.</p>
+    </header>
+    <div class="parent-plan-layout">
+        <section class="card parent-catalogue" aria-labelledby="lesson-heading">
+            <div class="parent-panel-heading">
+                <h3 id="lesson-heading">Lesson catalogue</h3>
+                <input class="input" type="search" aria-label="Search lessons" placeholder="Search by lesson, topic or subject" @bind="_search" @bind:event="oninput" />
+            </div>
+            @{ var groups = _lessons.Where(MatchesSearch).GroupBy(l => l.Topic.SubjectId).ToList(); }
+            @if (groups.Count == 0)
+            {
+                <p class="parent-inset muted">@(_loadedSnapshot is null ? "Loading lessons…" : _lessons.Count == 0 ? "No lessons are available for this year." : "No lessons match your search.")</p>
+            }
+            @foreach (var group in groups)
+            {
+                var subject = group.First().Topic.Subject;
+                <details class="parent-lesson-group" @key="group.Key" open="@(!string.IsNullOrWhiteSpace(_search))">
+                    <summary>
+                        <span class="parent-group-name"><i style="--subject-colour: @subject.AccentHex" aria-hidden="true"></i>@subject.Name</span>
+                        <span class="parent-group-count">@group.Count() @(group.Count() == 1 ? "lesson" : "lessons")</span>
+                    </summary>
+                    @foreach (var lesson in group)
+                    {
+                        <label class="parent-lesson" @key="lesson.Id">
+                            <input type="checkbox" checked="@_selected.Contains(lesson.Id)" disabled="@_saving" @onchange="() => Toggle(lesson.Id)" />
+                            <span><strong>@lesson.Title</strong><small>@lesson.Topic.Title</small></span>
+                            <span class="parent-points">@lesson.PointsReward pts</span>
+                        </label>
+                    }
+                </details>
+            }
+        </section>
+        <aside class="card parent-plan-summary" aria-labelledby="selection-heading">
+            <div class="parent-panel-heading"><div><h3 id="selection-heading">Selected lessons</h3>
+                <p>@_selected.Count @(_selected.Count == 1 ? "lesson" : "lessons") · @SelectedPoints pts (@PinHasher.FormatPounds(SelectedPoints))</p></div></div>
+            @if (_selected.Count == 0)
+            {
+                <p class="parent-inset muted">Select a lesson to add it to the plan.</p>
+            }
+            else
+            {
+                <ul class="parent-selection">
+                    @foreach (var lesson in SelectedLessons)
+                    {
+                        <li @key="lesson.Id">
+                            <div><small>@lesson.Topic.Subject.Name · Year @lesson.Topic.YearGroup</small><strong>@lesson.Title</strong></div>
+                            <button type="button" class="parent-remove" aria-label="@($"Remove {lesson.Title}")" disabled="@_saving" @onclick="() => Toggle(lesson.Id)">×</button>
+                        </li>
+                    }
+                </ul>
+            }
+            <div class="parent-plan-footer">
+                <label for="plan-bonus" class="label">Completion bonus</label>
+                <select class="select" id="plan-bonus" @bind="_bonus" @bind:after="ClearMessage" disabled="@_saving">
+                    @foreach (var points in new[] { 100, 150, 250, 500 }.Append(Snapshot.ActivePlan?.CompletionBonusPoints ?? 150).Distinct().Order())
+                    {
+                        <option value="@points">@points pts (@PinHasher.FormatPounds(points))</option>
+                    }
+                </select>
+                <button class="btn btn-primary" type="button" disabled="@(_saving || _loadedSnapshot is null)" @onclick="SaveAsync">@(_saving ? "Saving…" : "Save weekly plan")</button>
+                <div role="status">@_message</div>
+            </div>
+        </aside>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public DashboardSnapshot Snapshot { get; set; } = default!;
+    [Parameter] public EventCallback OnSaved { get; set; }
+
+    private List<int> _selected = [];
+    private Dictionary<int, Lesson> _byId = [];
+    private List<Lesson> _lessons = [];
+    private DashboardSnapshot? _loadedSnapshot;
+    private int? _planId;
+    private bool _initialised, _saving;
+    private int _bonus;
+    private string _search = "";
+    private string? _message;
+    private IEnumerable<Lesson> SelectedLessons => _selected.Select(id => _byId[id]);
+    private int SelectedPoints => SelectedLessons.Sum(l => l.PointsReward);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        var snapshot = Snapshot;
+        if (ReferenceEquals(_loadedSnapshot, snapshot)) return;
+        var lessons = await ParentSvc.GetAvailableLessonsForYearAsync(snapshot.Child.RegisteredYear, snapshot.Child.FamilyAccountId);
+        if (!ReferenceEquals(snapshot, Snapshot)) return;
+        _loadedSnapshot = snapshot;
+        _lessons = lessons;
+        _byId = lessons.Concat(Snapshot.PlanItems.Select(p => p.Item.Lesson)).DistinctBy(l => l.Id).ToDictionary(l => l.Id);
+        if (_initialised && _planId == Snapshot.ActivePlan?.Id) return;
+        _initialised = true;
+        _planId = Snapshot.ActivePlan?.Id;
+        _selected = Snapshot.PlanItems.OrderBy(p => p.Item.OrderIndex).Select(p => p.Item.LessonId).ToList();
+        _bonus = Snapshot.ActivePlan?.CompletionBonusPoints ?? 150;
+    }
+
+    private bool MatchesSearch(Lesson lesson)
+    {
+        var term = _search.Trim();
+        return lesson.Title.Contains(term, StringComparison.OrdinalIgnoreCase)
+            || lesson.Topic.Title.Contains(term, StringComparison.OrdinalIgnoreCase)
+            || lesson.Topic.Subject.Name.Contains(term, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void ClearMessage() => _message = null;
+    private void Toggle(int id)
+    {
+        ClearMessage();
+        if (!_selected.Remove(id)) _selected.Add(id);
+    }
+
+    private async Task SaveAsync()
+    {
+        if (_saving) return;
+        _saving = true;
+        try
+        {
+            await ParentSvc.SaveWeeklyPlanAsync(Snapshot.Child.Id, _selected.ToList(), _bonus);
+            await OnSaved.InvokeAsync();
+            _message = "Weekly plan saved.";
+            Session.NotifyStateChanged();
+        }
+        finally { _saving = false; }
+    }
+}

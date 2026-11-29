@@ -1,0 +1,160 @@
+{
+  "formatVersion": 1,
+  "source": {
+    "file": "year-3-a-morning-on-the-railway.pdf",
+    "lessonPage": 1,
+    "diagramPage": 1,
+    "questionPages": [
+      1,
+      2
+    ],
+    "answerKeyPage": 3,
+    "generatedQuestions": []
+  },
+  "lesson": {
+    "title": "A morning on the railway",
+    "specRef": "Year 3 Maths · Grammar School Prep · Time, money and number",
+    "conceptSummary": "A timetable shows when each train leaves or arrives. Choose a train at the top and follow its column down to the station you need. To find how long a journey lasts, count the minutes to the next whole hour and then count on to the arrival time.\n\nA train that leaves at 08:45 takes 15 minutes to reach 09:00 on the clock. From 09:00 to 09:05 is another 5 minutes. The two jumps together make 20 minutes.",
+    "keyRule": {
+      "label": "Elapsed time across an hour",
+      "formula": "Minutes to the hour + minutes after the hour = journey time",
+      "note": "Use this when the journey crosses just one hour mark. There are 60 minutes in an hour."
+    },
+    "workedExample": {
+      "prompt": "A train leaves at 08:45 and arrives at 09:05. How long is the journey?",
+      "steps": [
+        {
+          "label": "Start at departure",
+          "detail": "From 08:45 to 09:00 is 15 minutes."
+        },
+        {
+          "label": "Count on to arrival",
+          "detail": "From 09:00 to 09:05 is 5 minutes."
+        },
+        {
+          "label": "Join the two jumps",
+          "detail": "15 minutes plus 5 minutes makes a 20-minute journey."
+        }
+      ]
+    },
+    "diagram": {
+      "kind": "svg",
+      "svg": "<svg viewBox=\"0 0 400 174\" role=\"img\" aria-label=\"Journey from 08:45 to 09:05 with a stop on the number line at 09:00\"><rect x=\"10\" y=\"10\" width=\"380\" height=\"154\" rx=\"9\" fill=\"#ECFDF5\"/><text x=\"24\" y=\"39\" font-size=\"14\" fill=\"#0F172A\">Count on across the hour</text><line x1=\"45\" y1=\"91\" x2=\"349\" y2=\"91\" stroke=\"#0F766E\" stroke-width=\"3\"/><circle cx=\"45\" cy=\"91\" r=\"4\" fill=\"#0F766E\"/><text x=\"45\" y=\"117\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F172A\">08:45</text><circle cx=\"273\" cy=\"91\" r=\"4\" fill=\"#0F766E\"/><text x=\"273\" y=\"117\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F172A\">09:00</text><circle cx=\"349\" cy=\"91\" r=\"4\" fill=\"#0F766E\"/><text x=\"349\" y=\"117\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0F172A\">09:05</text><text x=\"159\" y=\"75\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0F766E\">15 minutes</text><text x=\"311\" y=\"75\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0F766E\">5 minutes</text></svg>",
+      "caption": "The longer jump lasts 15 minutes and the shorter one lasts 5 minutes.",
+      "altText": "Time line showing 08:45, 09:00 and 09:05. The jumps of 15 minutes and 5 minutes add to 20 minutes."
+    },
+    "commonPitfall": "Switching columns changes the train. Keep your finger in one column as you read its departure and arrival times.",
+    "questions": [
+      {
+        "prompt": "Calculate 24 + 18. How many tickets is that altogether?",
+        "options": [
+          "32",
+          "42",
+          "44",
+          "52"
+        ],
+        "correctIndex": 1,
+        "explanation": "Add 10 to 24 to reach 34, then add the remaining 8 to reach 42 tickets."
+      },
+      {
+        "prompt": "The station has 48 flags to share equally between 6 carriages. Calculate 48 ÷ 6.",
+        "options": [
+          "6",
+          "7",
+          "9",
+          "8"
+        ],
+        "correctIndex": 3,
+        "explanation": "Six groups of eight make 48. Each carriage gets eight flags."
+      },
+      {
+        "prompt": "One quarter of the 20 seats in a carriage are empty. How many seats are empty?",
+        "options": [
+          "5",
+          "4",
+          "10",
+          "15"
+        ],
+        "correctIndex": 0,
+        "explanation": "Split 20 into four equal groups of five. One quarter is one of those groups."
+      },
+      {
+        "prompt": "A postcard costs 35p. You pay with £1. How much change should you get?",
+        "options": [
+          "35p",
+          "55p",
+          "65p",
+          "75p"
+        ],
+        "correctIndex": 2,
+        "explanation": "There are 100 pence in £1. Count on 5p to 40p, then 60p to £1. The change is 65p."
+      },
+      {
+        "prompt": "Platform lamps are lit in a number pattern. Find the next number in 3, 7, 11, 15, __.",
+        "options": [
+          "17",
+          "18",
+          "19",
+          "20"
+        ],
+        "correctIndex": 2,
+        "explanation": "Each number is four more than the one before it. Four more than 15 is 19."
+      },
+      {
+        "prompt": "A group buys two child tickets at 45p each and pays with £2. How much change is due?",
+        "options": [
+          "£1.10",
+          "£1.55",
+          "90p",
+          "10p"
+        ],
+        "correctIndex": 0,
+        "explanation": "Two tickets cost 90p. From 90p, add 10p to reach £1 and another £1 to reach £2."
+      },
+      {
+        "prompt": "Willow leaves Fern Halt at 09:35 and reaches Mill End at 10:10. How long does the Willow train take from Fern Halt to Mill End?",
+        "options": [
+          "15 min",
+          "20 min",
+          "25 min",
+          "35 min"
+        ],
+        "correctIndex": 3,
+        "explanation": "From 09:35 to 10:00 is 25 minutes. Another 10 minutes takes you to 10:10, so the journey lasts 35 minutes."
+      },
+      {
+        "prompt": "Trains leave Oak Lane at 09:35, 09:50 and 10:15. You reach Oak Lane at 09:53. How long must you wait for the next train shown?",
+        "options": [
+          "7 min",
+          "22 min",
+          "30 min",
+          "37 min"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Willow train has left at 09:50. The next is the Heron at 10:15. Count 7 minutes to 10:00, then 15 more."
+      },
+      {
+        "prompt": "Wren leaves Fern Halt at 09:20 and reaches Mill End at 09:55. Willow leaves at 09:35 and arrives at 10:10. Heron leaves at 10:00 and arrives at 10:32. You want to reach Mill End by 10:15. Which is the latest train you can take from Fern Halt?",
+        "options": [
+          "Wren",
+          "Heron",
+          "Willow",
+          "All three arrive in time"
+        ],
+        "correctIndex": 2,
+        "explanation": "Wren arrives at 09:55 and Willow at 10:10, both in time. Heron arrives at 10:32. Willow leaves Fern Halt later than Wren."
+      },
+      {
+        "prompt": "Heron leaves Fern Halt at 10:00 and reaches Mill End at 10:32. You take Heron from Fern Halt, then walk for 12 minutes from Mill End to the museum. When do you reach the museum?",
+        "options": [
+          "10:32",
+          "10:40",
+          "10:42",
+          "10:44"
+        ],
+        "correctIndex": 3,
+        "explanation": "Heron reaches Mill End at 10:32. Add 8 minutes to reach 10:40, then 4 more to reach 10:44."
+      }
+    ]
+  }
+}

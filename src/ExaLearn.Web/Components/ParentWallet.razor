@@ -1,0 +1,57 @@
+@inject ParentService ParentSvc
+@inject FamilySessionService Session
+
+<section aria-labelledby="wallet-heading">
+    <header class="parent-section-heading"><h2 id="wallet-heading">Wallet</h2>
+        <p>Review @Snapshot.Child.Name’s points and approve a payout. Each point is worth one penny.</p></header>
+    <div class="parent-wallet-layout">
+        <section class="parent-highlight parent-wallet-highlight">
+            <div class="parent-highlight-body">
+                <h3>Available to pay out</h3>
+                <p class="parent-figure">@PinHasher.FormatPounds(Snapshot.UnpaidPoints)</p>
+                <p class="parent-caption">@Snapshot.UnpaidPoints.ToString("N0") unpaid points</p>
+                <button type="button" class="btn btn-primary" disabled="@(_paying || Snapshot.UnpaidPoints == 0)" @onclick="ApproveAsync">Approve payout</button>
+                <div class="parent-feedback" role="status">@_message</div>
+            </div>
+        </section>
+        <section class="card parent-ledger">
+            <div class="parent-panel-heading"><h3>Points history</h3></div>
+            @if (_entries.Count == 0)
+            {
+                <p class="parent-inset muted">Points from quizzes, IQ tests and weekly bonuses will appear here as they are earned.</p>
+            }
+            @foreach (var entry in _entries)
+            {
+                <div class="parent-ledger-row">
+                    <div><strong>@entry.Description</strong><small>@entry.CreatedAtUtc.ToString("d MMM yyyy, HH:mm") UTC · @(entry.IsPaidOut ? "Paid out" : "Awaiting payout")</small></div>
+                    <div><strong>+@entry.Points pts</strong><small>@PinHasher.FormatPounds(entry.Points)</small></div>
+                </div>
+            }
+        </section>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public DashboardSnapshot Snapshot { get; set; } = default!;
+    [Parameter] public EventCallback OnPaid { get; set; }
+    private List<PointLedgerEntry> _entries = [];
+    private string? _message;
+    private bool _paying;
+
+    protected override async Task OnInitializedAsync() => _entries = await ParentSvc.GetLedgerAsync(Snapshot.Child.Id);
+
+    private async Task ApproveAsync()
+    {
+        if (_paying || Snapshot.UnpaidPoints == 0) return;
+        _paying = true;
+        try
+        {
+            var paid = await ParentSvc.ApprovePayoutAsync(Snapshot.Child.Id);
+            _entries = await ParentSvc.GetLedgerAsync(Snapshot.Child.Id);
+            await OnPaid.InvokeAsync();
+            _message = $"Payout approved · {PinHasher.FormatPounds(paid)} ({paid} pts).";
+            Session.NotifyStateChanged();
+        }
+        finally { _paying = false; }
+    }
+}

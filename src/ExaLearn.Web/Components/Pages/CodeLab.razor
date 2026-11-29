@@ -8,93 +8,103 @@
 
 <PageTitle>Code Lab · ExaLearn</PageTitle>
 
+<HeadContent><link rel="stylesheet" href="css/code-lab.css" /></HeadContent>
+
 @if (_child is not null)
 {
-    <div class="page-shell code-lab" @ref="_root" data-child-id="@_child.Id" data-year="@_child.RegisteredYear">
-        <header class="page-banner page-header lab-header">
-            <div>
-                <h1 class="page-title">Python Code Lab</h1>
-                <p class="page-subtitle">Choose a lesson, try the worked example and test your own program.</p>
-            </div>
-            <div class="lab-progress">
-                <span data-progress-text>Loading your exercises…</span>
-                <progress data-progress aria-label="Exercises completed" value="0" max="1"></progress>
+    <div class="code-lab cl-shell" @ref="_root" data-child-id="@_child.Id" data-year="@_child.RegisteredYear" data-mobile-view="challenge">
+        <header class="cl-mast">
+            <div class="cl-brand"><span class="cl-mark" aria-hidden="true">&gt;<i>_</i></span><h1>Python Code Lab</h1></div>
+            <div class="cl-progress">
+                <span data-progress-text>Loading exercises…</span>
+                <progress data-progress aria-label="Exercises completed in this year" value="0" max="1"></progress>
             </div>
         </header>
-        @if (_loadError)
-        {
-            <p role="alert">Code Lab could not load. Refresh the page to try again.</p>
-        }
-        <div class="lab-layout" data-workspace hidden>
-            <aside class="card lab-path">
-                <label class="label" for="lab-year">Learning year</label>
-                <select id="lab-year" class="select" data-year-picker></select>
-                <h2 class="lab-path-title">Lesson path</h2>
-                <nav aria-label="Python lessons" data-lessons></nav>
-                <div class="lab-mobile-lessons">
-                    <label class="label" for="lab-lesson">Lesson</label>
-                    <select id="lab-lesson" class="select" data-lesson-picker></select>
-                </div>
-                <a class="lab-course-link" data-computing-link>Computing course</a>
+        @if (_loadError) { <p role="alert">Code Lab could not load. Refresh the page to try again.</p> }
+        <div class="cl-layout" data-workspace hidden>
+            <aside class="cl-path" aria-label="Course outline">
+                <div class="cl-path-head"><h2>Lesson path</h2><label><span class="cl-sr">Learning year</span><select data-year-picker></select></label></div>
+                <nav class="cl-lessons" aria-label="Python lessons" data-lessons></nav>
+                <label class="cl-mobile-picker"><span class="cl-sr">Lesson</span><select data-lesson-picker></select></label>
+                <a class="cl-course" data-computing-link><span aria-hidden="true">←</span> Computing course</a>
             </aside>
-            <div class="lab-main">
-                <section class="card lab-card lab-intro">
-                    <div class="lab-kicker" data-lesson-number></div>
-                    <h2 data-lesson-title></h2>
-                    <p data-concept></p>
-                    <details data-example>
-                        <summary>Worked example</summary>
-                        <div class="lab-example-grid">
-                            <div><h3>Python</h3><pre data-example-code></pre></div>
-                            <div>
-                                <div data-example-input-group><h3>Input</h3><pre data-example-input></pre></div>
-                                <h3>Expected output</h3><pre data-example-output></pre>
-                            </div>
-                        </div>
-                        <button type="button" class="btn btn-secondary btn-sm" data-run-example>Run example</button>
-                        <div class="lab-result" data-example-result hidden>
-                            <h3>Example output</h3>
-                            <span role="status" data-example-status></span>
-                            <pre data-example-actual hidden></pre>
-                        </div>
-                    </details>
+            <div class="cl-main">
+                <section class="cl-lesson" aria-labelledby="lab-lesson-title">
+                    <div class="cl-lesson-copy">
+                        <div class="cl-lesson-meta" data-lesson-number></div>
+                        <h2 id="lab-lesson-title" data-lesson-title></h2>
+                        <p data-concept></p>
+                    </div>
+                    <button class="cl-example-tile" type="button" data-open-example aria-haspopup="dialog" aria-label="View worked example">
+                        <span>Worked example <b aria-hidden="true">↗</b></span>
+                        <code aria-hidden="true" data-example-snippet></code>
+                    </button>
                 </section>
-                <div class="lab-practice">
-                    <section class="card lab-card lab-brief">
-                        <div class="lab-exercises" role="group" aria-label="Exercises" data-exercises></div>
-                        <h2 data-exercise-title></h2>
+                <div class="cl-mobile-switch" role="group" aria-label="Workspace view">
+                    <button type="button" data-show-challenge aria-controls="lab-challenge" aria-pressed="true">Challenge</button>
+                    <button type="button" data-show-editor aria-controls="lab-studio" aria-pressed="false">Python editor</button>
+                </div>
+                <div class="cl-desk">
+                    <section id="lab-challenge" class="cl-brief" aria-labelledby="lab-task-title">
+                        <div class="cl-brief-head"><h3>Challenge</h3><div class="cl-exercises" role="group" aria-label="Exercises" data-exercises></div></div>
+                        <h4 id="lab-task-title" data-exercise-title></h4>
                         <p data-task></p>
-                        <div class="lab-sample">
-                            <div><h3>Sample input</h3><pre data-sample-input></pre></div>
-                            <div><h3>Expected output</h3><pre data-sample-output></pre></div>
+                        <div class="cl-sample">
+                            <div data-sample-input-group><h5>Sample input</h5><pre data-sample-input></pre></div>
+                            <div><h5>Expected output</h5><pre data-sample-output></pre></div>
                         </div>
-                        <details data-hint><summary>Show a hint</summary><p data-hint-text></p></details>
+                        <details class="cl-hint" data-hint><summary>Show a hint</summary><p data-hint-text></p></details>
+                        <button class="cl-start" type="button" data-start-coding>Open editor <span aria-hidden="true">→</span></button>
                     </section>
-                    <section class="card lab-studio" aria-label="Python editor and output">
-                        <label class="lab-editor-heading" for="lab-code">Python editor</label>
-                        <textarea id="lab-code" class="lab-editor" data-code rows="9" maxlength="16000" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
-                        <div class="lab-console">
-                            <label class="lab-field" for="lab-input">Program input</label>
-                            <textarea id="lab-input" class="lab-input" data-input rows="2" maxlength="4000" aria-describedby="lab-input-help" spellcheck="false"></textarea>
-                            <span id="lab-input-help" class="text-xs muted">One line per input() call.</span>
-                            <div class="lab-actions">
-                                <button type="button" class="btn btn-primary" data-run>Run code</button>
-                                <button type="button" class="btn btn-secondary" data-check>Check answer</button>
-                                <button type="button" class="btn btn-secondary" data-stop hidden>Stop</button>
+                    <section id="lab-studio" class="cl-studio" aria-label="Python editor and output">
+                        <details class="cl-pocket-task" data-pocket-task>
+                            <summary data-pocket-title></summary><p data-pocket-description></p>
+                        </details>
+                        <div class="cl-tools">
+                            <label for="lab-code"><span class="cl-code-icon" aria-hidden="true">&lt;/&gt;</span> Python editor</label>
+                            <div class="cl-actions">
+                                <button type="button" class="cl-stop" data-stop hidden>Stop</button>
+                                <button type="button" class="cl-run" data-run title="Run code (Ctrl or Command + Enter)"><span aria-hidden="true">▶</span> Run code</button>
+                                <button type="button" class="cl-check-code" data-check>Check answer</button>
                             </div>
-                            <div class="lab-result" data-result hidden>
-                                <h3 data-result-title>Output</h3>
-                                <span role="status" aria-live="polite" data-status></span>
-                                <pre data-output hidden></pre>
-                                <div data-compare hidden><h3>Expected output</h3><pre data-expected></pre></div>
-                                <button type="button" class="btn btn-primary btn-sm" data-next hidden>Next exercise</button>
-                            </div>
-                            <p class="text-xs muted lab-save" data-save>Drafts and completed exercises are saved in this browser for @_child.Name.</p>
                         </div>
+                        <div class="cl-edit-frame">
+                            <div class="cl-gutter" aria-hidden="true"><pre data-line-numbers></pre></div>
+                            <div class="cl-edit-area">
+                                <div class="cl-mirror" aria-hidden="true"><pre data-highlight></pre></div>
+                                <textarea id="lab-code" class="cl-editor" data-code rows="8" wrap="off" maxlength="16000" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+                            </div>
+                        </div>
+                        <div class="cl-statusbar"><span data-save>Drafts saved on this device</span><span aria-hidden="true" data-cursor></span></div>
+                        <details class="cl-input-box" data-input-panel>
+                            <summary>Program input</summary>
+                            <label for="lab-input">One line for each input() call</label>
+                            <textarea id="lab-input" data-input rows="2" maxlength="4000" spellcheck="false"></textarea>
+                        </details>
+                        <div class="cl-output" data-result aria-label="Program output">
+                            <h3 data-result-title>Output</h3>
+                            <span role="status" aria-live="polite" data-status>Run your code to see its output.</span>
+                            <pre data-output hidden></pre>
+                            <div data-compare hidden><h4>Expected output</h4><pre data-expected></pre></div>
+                        </div>
+                        <button type="button" class="cl-next" data-next hidden>Next exercise <span aria-hidden="true">→</span></button>
                     </section>
                 </div>
             </div>
         </div>
+        <dialog class="cl-example" data-example aria-labelledby="lab-example-title">
+            <div class="cl-dialog-head"><h2 id="lab-example-title">Worked example</h2><button type="button" data-close-example aria-label="Close worked example">×</button></div>
+            <p data-example-lesson></p>
+            <pre class="cl-example-code" data-example-code></pre>
+            <div class="cl-sample">
+                <div data-example-input-group><h5>Input</h5><pre data-example-input></pre></div>
+                <div><h5>Expected output</h5><pre data-example-output></pre></div>
+            </div>
+            <button type="button" class="cl-check" data-run-example>Run example</button>
+            <div class="cl-output" data-example-result hidden>
+                <h3>Example output</h3><span role="status" data-example-status></span><pre data-example-actual hidden></pre>
+            </div>
+        </dialog>
     </div>
 }
 

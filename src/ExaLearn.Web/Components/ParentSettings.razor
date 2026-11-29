@@ -1,0 +1,178 @@
+@inject ParentService ParentSvc
+@inject FamilySessionService Session
+
+<section aria-labelledby="settings-heading">
+    <header class="parent-section-heading"><h2 id="settings-heading">Settings</h2>
+        <p>Manage @Child.Name’s school year, your family PIN and progress resets.</p></header>
+    <div class="parent-settings-grid">
+        <section class="card card-pad">
+            <h3 class="card-title">Child profile</h3>
+            <form class="parent-setting-form" @onsubmit="UpdateYearAsync" @onsubmit:preventDefault>
+                <label class="label" for="parent-year">School year for @Child.Name</label>
+                <select class="select" id="parent-year" @bind="_editYear" disabled="@_busy">
+                    @foreach (int year in Enumerable.Range(3, 9)) { <option value="@year">Year @year</option> }
+                </select>
+                <div class="parent-form-actions">
+                    <button class="btn btn-primary" type="submit" disabled="@(_busy || _editYear == Child.RegisteredYear)">Save year</button>
+                    <a class="parent-text-link" href="/register-child">Register another child</a>
+                </div>
+                <div role="status">@_yearMessage</div>
+            </form>
+        </section>
+        <section class="card card-pad">
+            <h3 class="card-title">Parent access</h3>
+            <form class="parent-setting-form" @onsubmit="UpdatePinAsync" @onsubmit:preventDefault>
+                <label class="label" for="new-parent-pin">New parent PIN</label>
+                <input class="input" type="password" id="new-parent-pin" minlength="4" maxlength="6" required
+                       autocomplete="new-password" @bind="_newPin" @bind:event="oninput" disabled="@_busy" />
+                <div class="parent-form-actions"><button class="btn btn-primary" type="submit" disabled="@_busy">Update PIN</button></div>
+                <div role="status">@_pinMessage</div>
+            </form>
+        </section>
+    </div>
+
+    <section class="card card-pad parent-reset" aria-labelledby="reset-heading">
+        <h3 class="card-title" id="reset-heading">Reset learning progress</h3>
+        <p class="card-sub">Choose a subject or the full school year. You can review the details before confirming.</p>
+        @if (!_review)
+        {
+            <label class="label" for="reset-scope">Progress to reset</label>
+            <div class="parent-form-actions">
+                <select class="select" id="reset-scope" @ref="_resetFocus" @bind="_scope">
+                    <option value="">Choose a subject or year</option>
+                    @foreach (var s in Subjects) { <option value="@s.Subject.Id">@s.Subject.Name · Year @Child.RegisteredYear</option> }
+                    <option value="all">All subjects · Year @Child.RegisteredYear</option>
+                </select>
+                <button class="btn btn-danger-outline" type="button" disabled="@(_busy || _scope.Length == 0)" @onclick="ReviewReset">Review reset</button>
+            </div>
+        }
+        else
+        {
+            <div class="parent-reset-review">
+                <h4 tabindex="-1" @ref="_resetFocus">Reset @ScopeLabel for @Child.Name?</h4>
+                <p>This clears lesson completions and practice scores in this selection. Saved project notes and answers are kept.</p>
+                @if (_scope == "all")
+                {
+                    <p>This also clears Year @Child.RegisteredYear IQ tests and Brain Quest progress.</p>
+                }
+                <label><input type="checkbox" @bind="_clearPoints" disabled="@_busy" /> Also clear all unpaid points in @Child.Name’s wallet</label>
+                <div class="parent-form-actions">
+                    <button class="btn btn-secondary" type="button" disabled="@_busy" @onclick="CancelReset">Cancel</button>
+                    <button class="btn btn-danger" type="button" disabled="@_busy" @onclick="ConfirmResetAsync">Confirm reset</button>
+                </div>
+            </div>
+        }
+        <div role="status" class="parent-feedback">@_resetMessage</div>
+        @if (_logs.Count > 0)
+        {
+            <details class="parent-reset-log"><summary>Recent resets</summary>
+                @foreach (var log in _logs)
+                {
+                    <p><strong>@log.Scope</strong> · @log.Details <small>@log.ResetAtUtc.ToString("d MMM yyyy, HH:mm") UTC</small></p>
+                }
+            </details>
+        }
+    </section>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public ChildProfile Child { get; set; } = default!;
+    [Parameter, EditorRequired] public int FamilyId { get; set; }
+    [Parameter, EditorRequired] public List<SubjectProgressSummary> Subjects { get; set; } = [];
+    [Parameter] public EventCallback OnChanged { get; set; }
+
+    private int _editYear;
+    private string _newPin = "", _scope = "";
+    private bool _busy, _review, _clearPoints, _focusReset;
+    private ElementReference _resetFocus;
+    private string? _yearMessage, _pinMessage, _resetMessage;
+    private List<ProgressResetLog> _logs = [];
+    private int? SubjectId => int.TryParse(_scope, out var id) ? id : null;
+    private string ScopeLabel => _scope == "all" ? $"all Year {Child.RegisteredYear} subjects"
+        : $"{Subjects.First(s => s.Subject.Id == SubjectId).Subject.Name} (Year {Child.RegisteredYear})";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _editYear = Child.RegisteredYear;
+        _logs = await ParentSvc.GetResetLogsAsync(Child.Id);
+    }
+
+    private async Task UpdateYearAsync()
+    {
+        if (_busy || _editYear == Child.RegisteredYear) return;
+        _busy = true;
+        try
+        {
+            await ParentSvc.UpdateChildYearAsync(Child.Id, _editYear);
+            _scope = "";
+            CancelReset();
+            _resetMessage = null;
+            await OnChanged.InvokeAsync();
+            _yearMessage = $"School year updated to Year {_editYear}.";
+            Session.NotifyStateChanged();
+        }
+        finally { _busy = false; }
+    }
+
+    private async Task UpdatePinAsync()
+    {
+        if (_busy) return;
+        if (_newPin.Trim().Length < 4)
+        {
+            _pinMessage = "Enter a PIN with at least four characters.";
+            return;
+        }
+        _busy = true;
+        try
+        {
+            await ParentSvc.UpdatePinAsync(FamilyId, _newPin.Trim());
+            _newPin = "";
+            _pinMessage = "Parent PIN updated.";
+        }
+        finally { _busy = false; }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_focusReset) return;
+        _focusReset = false;
+        await _resetFocus.FocusAsync(preventScroll: true);
+    }
+
+    private void ReviewReset()
+    {
+        _clearPoints = false;
+        _resetMessage = null;
+        _review = true;
+        _focusReset = true;
+    }
+
+    private void CancelReset()
+    {
+        _focusReset = _review;
+        _review = false;
+        _clearPoints = false;
+    }
+
+    private async Task ConfirmResetAsync()
+    {
+        if (!_review || _busy) return;
+        _busy = true;
+        try
+        {
+            await ParentSvc.ResetSubjectProgressAsync(Child.Id, Child.RegisteredYear, SubjectId, _clearPoints);
+            _resetMessage = $"Progress reset for {ScopeLabel}.";
+            _scope = "";
+            CancelReset();
+            _logs = await ParentSvc.GetResetLogsAsync(Child.Id);
+            await OnChanged.InvokeAsync();
+            Session.NotifyStateChanged();
+        }
+        catch (Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException)
+        {
+            CancelReset();
+            _resetMessage = "A notebook changed during the reset. Review the latest progress and try again.";
+        }
+        finally { _busy = false; }
+    }
+}

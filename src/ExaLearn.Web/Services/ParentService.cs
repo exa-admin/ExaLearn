@@ -221,6 +221,8 @@ public class ParentService(IDbContextFactory<ExaLearnDbContext> dbFactory)
 
         if (!subjectId.HasValue)
         {
+            var quest = await db.BrainQuests.FindAsync(childId, yearGroup);
+            if (quest is not null) db.BrainQuests.Remove(quest);
             var iqAttempts = await db.IqTestAttempts
                 .Where(a => a.ChildProfileId == childId && a.YearGroup == yearGroup)
                 .ToListAsync();

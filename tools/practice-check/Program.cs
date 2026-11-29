@@ -89,6 +89,7 @@ try
     var concurrent = await Task.WhenAll(new[] { raceOne, raceTwo }.Select(session =>
         Task.Run(() => learning.SubmitQuizAsync(1, session, Answers(session), null))));
     Check(concurrent.Sum(r => r.PointsAwarded) == 30, "two simultaneous submissions earn one lesson reward");
+    await BrainQuestChecks.RunAsync(factory);
     await CheckProjectNotebooks(factory);
     Console.WriteLine("Passed: populated SQLite upgrade, full lesson, combined upload, append, overwrite, exact export, in-flight marking, replay, family isolation, mastery and paid ledger.");
 }

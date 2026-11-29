@@ -15,6 +15,7 @@ public class ExaLearnDbContext(DbContextOptions<ExaLearnDbContext> options) : Db
     public DbSet<LessonProgress> LessonProgresses => Set<LessonProgress>();
     public DbSet<GrammarSource> GrammarSources => Set<GrammarSource>();
     public DbSet<FamilyGrammarPaper> FamilyGrammarPapers => Set<FamilyGrammarPaper>();
+    public DbSet<BrainQuest.QuestProgress> BrainQuests => Set<BrainQuest.QuestProgress>();
     public DbSet<GrammarAttempt> GrammarAttempts => Set<GrammarAttempt>();
     public DbSet<ProjectNotebook> ProjectNotebooks => Set<ProjectNotebook>();
     public DbSet<IqTestAttempt> IqTestAttempts => Set<IqTestAttempt>();

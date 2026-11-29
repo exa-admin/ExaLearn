@@ -2,8 +2,9 @@
 @inject GrammarLibraryService Library
 @inject ILogger<GrammarPdfManager> Log
 
-<section class="card card-pad stack-sm prep-import" aria-labelledby="pdf-heading">
-    <h2 class="card-title" id="pdf-heading">Past paper library</h2>
+<details class="card card-pad prep-import">
+    <summary class="parent-resource-heading"><span><strong>Past paper library</strong><small>Upload grammar school PDFs and generate practice quizzes.</small></span></summary>
+    <div class="stack-sm practice-editor">
     <p>Upload a previous grammar school test as a PDF. Review its topics, then create ten-question quizzes for your family. Finishing a quiz makes the next set available automatically.</p>
     <div class="studio-controls">
         <label>Target school<select class="input" @bind="_school" @bind:after="ResetDraft" disabled="@_busy"><option value="reading">Reading School</option><option value="salisbury">Bishop Wordsworth’s School</option></select></label>
@@ -42,7 +43,8 @@
                 <button class="btn btn-secondary btn-sm" disabled="@_busy" @onclick="() => NextAsync(source.Id)">Create another quiz</button></div>
         </div>
     }
-</section>
+    </div>
+</details>
 
 @code {
     [Parameter, EditorRequired] public ChildProfile Child { get; set; } = default!;

@@ -1,0 +1,50 @@
+<div class="parent-highlights">
+    <section class="parent-highlight parent-plan-highlight" aria-labelledby="weekly-heading">
+        <div class="parent-highlight-body">
+            <h2 id="weekly-heading">This week’s plan</h2>
+            @if (Snapshot.PlanItems.Count > 0)
+            {
+                <p class="parent-figure">@Snapshot.PlanItems.Count(i => i.IsCompleted)<span> of </span>@Snapshot.PlanItems.Count</p>
+                <p class="parent-caption">lessons completed</p>
+            }
+            else
+            {
+                <p class="parent-empty-plan">No lessons planned yet</p>
+                <p class="parent-caption">Choose lessons for @Snapshot.Child.Name.</p>
+            }
+            <a class="btn btn-primary" href="/parent?section=plan">@(Snapshot.PlanItems.Count > 0 ? "Edit weekly plan" : "Build weekly plan") <span aria-hidden="true">→</span></a>
+        </div>
+        <img class="parent-plan-art" src="images/parent-planner.webp" alt="" />
+    </section>
+    <section class="parent-highlight parent-wallet-highlight" aria-labelledby="balance-heading">
+        <div class="parent-highlight-body">
+            <h2 id="balance-heading">Wallet balance</h2>
+            <p class="parent-figure">@PinHasher.FormatPounds(Snapshot.UnpaidPoints)</p>
+            <p class="parent-caption">@Snapshot.UnpaidPoints.ToString("N0") points awaiting payout</p>
+            <a class="parent-text-link" href="/parent?section=wallet">View wallet <span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+</div>
+
+<section class="parent-subjects" aria-labelledby="subjects-heading">
+    <div class="parent-panel-heading">
+        <div><h2 id="subjects-heading">Subject progress</h2>
+            <p>@Snapshot.Subjects.Sum(s => s.MasteredLessons) of @Snapshot.Subjects.Sum(s => s.TotalLessons) lessons mastered in Year @Snapshot.Child.RegisteredYear</p></div>
+        <a class="parent-text-link" href="/parent?section=records">Learning records <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="parent-subject-grid">
+        @foreach (var subject in Snapshot.Subjects)
+        {
+            <div class="parent-subject" style="--subject-colour: @subject.Subject.AccentHex">
+                <div class="parent-subject-title"><h3><i aria-hidden="true"></i>@subject.Subject.Name</h3><strong>@subject.MasteryPct%</strong></div>
+                <progress aria-label="@($"{subject.Subject.Name} mastery")" max="100" value="@subject.MasteryPct">@subject.MasteryPct%</progress>
+                <div class="parent-subject-meta"><span>@subject.MasteredLessons/@subject.TotalLessons mastered</span>
+                    <span>@(subject.AvgQuizPct is { } score ? $"Quiz average {score}%" : "No quiz scores yet")</span></div>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public DashboardSnapshot Snapshot { get; set; } = default!;
+}

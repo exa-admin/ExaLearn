@@ -1,0 +1,171 @@
+@page "/brain-quest"
+@attribute [Authorize]
+@using ExaLearn.Web.Data.BrainQuest
+@inject FamilySessionService Session
+@inject BrainQuestService Quests
+@inject NavigationManager Nav
+@inject ILogger<BrainQuest> Log
+
+<PageTitle>Brain Quest · ExaLearn</PageTitle>
+<div class="page-shell quest-page">
+    @if (_child == null)
+    {
+        <p role="status">Loading Brain Quest…</p>
+    }
+    else
+    {
+        @if (_error != null) { <p role="alert" class="alert alert-danger">@_error</p> }
+        @if (_screen == Screen.Intro)
+        {
+            <section class="quest-cover">
+                <div class="quest-orbit" aria-hidden="true"><i></i><b></b><em></em></div>
+                <p class="quest-kicker">Puzzle challenge · Year @_child.RegisteredYear · Ages @(_child.RegisteredYear + 4)–@(_child.RegisteredYear + 5)</p>
+                <h1>Brain <span>Quest</span></h1>
+                <p class="quest-lede">Try ten untimed puzzles. Each new quest mixes different puzzle types and adjusts the challenge in each category as you improve.</p>
+                <ul class="quest-chips" aria-label="Puzzle categories">
+                    @foreach (var category in QuestPuzzles.Categories) { <li>@category</li> }
+                </ul>
+                <div class="quest-launch">
+                    <div><small>Playing as</small><strong>@_child.Name</strong></div>
+                    <button class="quest-button" disabled="@_busy" @onclick="StartAsync">@StartLabel <span aria-hidden="true">→</span></button>
+                </div>
+                @if (_row?.Finished == true)
+                {
+                    <button class="quest-link" @onclick="() => _screen = Screen.Result">View last result · @_row.LastScore / 10</button>
+                }
+            </section>
+        }
+        else if (_screen == Screen.Puzzle && _row != null)
+        {
+            var index = _index;
+            var puzzle = _puzzles[index];
+            bool marked = _row.Answers.Length > index;
+            <section class="quest-panel" aria-labelledby="quest-heading">
+                <div class="quest-strip"><strong>Brain <span>Quest</span></strong><span>@_child.Name · Year @_row.SchoolYear</span></div>
+                <div class="quest-inner">
+                    <div class="quest-meta"><span class="quest-tag">@puzzle.Category · Level @puzzle.Level</span><span>Puzzle @(index + 1) of @QuestPuzzles.Count</span></div>
+                    <progress value="@(index + 1)" max="@QuestPuzzles.Count" aria-label="Puzzle number"></progress>
+                    <h1 id="quest-heading" tabindex="-1" @ref="_heading">@puzzle.Prompt</h1>
+                    @if (puzzle.Display != null) { <div class="quest-display">@puzzle.Display</div> }
+                    <div class="quest-options" @key="(_row.RoundId, index)">
+                        @for (int i = 0; i < puzzle.Options.Length; i++)
+                        {
+                            var option = i;
+                            bool chosen = marked && _row.Answers[index] - '0' == option;
+                            bool correct = marked && option == puzzle.CorrectIndex;
+                            <button disabled="@(marked || _busy)" class="quest-option @(correct ? "right" : chosen ? "miss" : "")"
+                                    @onclick="() => AnswerAsync(index, option)">
+                                <span>@((char)('A' + option))</span> @puzzle.Options[option]
+                                @if (correct) { <small>Correct answer</small> }
+                                else if (chosen) { <small>Your answer</small> }
+                            </button>
+                        }
+                    </div>
+                    @if (marked)
+                    {
+                        <div class="quest-feedback" role="status"><strong>@(_row.Answers[index] - '0' == puzzle.CorrectIndex ? "You got it!" : "Here's how it works")</strong>
+                            <p>@puzzle.Explanation</p>
+                        </div>
+                        <button class="quest-button" @onclick="Advance">@(index + 1 == QuestPuzzles.Count ? "See my result" : "Next puzzle") →</button>
+                    }
+                </div>
+            </section>
+        }
+        else if (_row != null)
+        {
+            <section class="quest-panel">
+                <div class="quest-strip"><strong>Brain <span>Quest</span></strong><span>Year @_row.SchoolYear</span></div>
+                <div class="quest-inner">
+                    <h1 tabindex="-1" @ref="_heading">Quest complete, @_child.Name!</h1>
+                    <p class="quest-total"><strong>@_row.LastScore</strong> / @QuestPuzzles.Count correct</p>
+                    <p>Get both puzzles in a category right in two quests in a row to move up a level, up to level 3.</p>
+                    <ul class="quest-scores">
+                        @foreach (var category in QuestPuzzles.Categories)
+                        {
+                            var group = _puzzles.Select((p, i) => (p, i)).Where(q => q.p.Category == category).ToArray();
+                            var next = QuestPuzzles.NextChallenge(category, _puzzles, _row.Answers);
+                            <li><span>@category · Next level @next.Level</span><strong>@group.Count(q => q.p.CorrectIndex == _row.Answers[q.i] - '0') / @group.Length</strong></li>
+                        }
+                    </ul>
+                    <button class="quest-button" disabled="@_busy" @onclick="StartAsync">Start a new quest →</button>
+                </div>
+            </section>
+        }
+    }
+</div>
+
+@code {
+    private enum Screen { Intro, Puzzle, Result }
+    private Screen _screen;
+    private ChildProfile? _child;
+    private QuestProgress? _row;
+    private QuestPuzzle[] _puzzles = [];
+    private int _index;
+    private bool _busy, _focus;
+    private string? _error;
+    private ElementReference _heading;
+    private string StartLabel => _row == null ? "Start the quest" : _row.Finished ? "Start a new quest" : "Continue quest";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _child = await Session.GetActiveChildAsync();
+        if (_child == null) { Nav.NavigateTo("/register-child"); return; }
+        SetRow(await Quests.ReadAsync(_child));
+    }
+
+    private void SetRow(QuestProgress? row)
+    {
+        _row = row;
+        _puzzles = row?.ReadPuzzles() ?? [];
+    }
+
+    private async Task StartAsync()
+    {
+        if (_child == null || _busy) return;
+        _busy = true;
+        _error = null;
+        try
+        {
+            SetRow(await Quests.StartAsync(_child, _row?.RoundId));
+            _index = Math.Min(_row!.Answers.Length, _puzzles.Length - 1);
+            _screen = _row.Finished ? Screen.Result : Screen.Puzzle;
+            _focus = true;
+        }
+        catch (Exception ex) { ShowSaveError(ex); }
+        finally { _busy = false; }
+    }
+
+    private async Task AnswerAsync(int index, int option)
+    {
+        if (_child == null || _row == null || _busy || _row.Answers.Length != index) return;
+        _busy = true;
+        _error = null;
+        try
+        {
+            var round = _row.RoundId;
+            SetRow(await Quests.AnswerAsync(_child, round, index, option));
+            if (_row == null || _row.RoundId != round) _screen = Screen.Intro;
+        }
+        catch (Exception ex) { ShowSaveError(ex); }
+        finally { _busy = false; }
+    }
+
+    private void ShowSaveError(Exception ex)
+    {
+        Log.LogError(ex, "Could not save Brain Quest progress");
+        _error = "We couldn't save your progress. Please try again.";
+    }
+
+    private void Advance()
+    {
+        if (_row == null || _row.Answers.Length <= _index) return;
+        if (_index + 1 == _puzzles.Length) _screen = Screen.Result;
+        else _index++;
+        _focus = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focus) { _focus = false; await _heading.FocusAsync(); }
+    }
+}

@@ -5,408 +5,175 @@
 @inject ParentService ParentSvc
 @inject NavigationManager Nav
 
-<div class="page-shell stack-md">
+<PageTitle>Parent portal · ExaLearn</PageTitle>
+
+<div class="page-shell parent-portal">
     @if (_loading)
     {
-        <p class="muted">Loading Parent Portal...</p>
+        <p role="status" class="muted">Loading parent portal…</p>
     }
     else if (!_unlocked)
     {
-        <div class="center-wrap" style="min-height: 60vh;">
-            <div class="auth-card" style="max-width: 400px;">
-                <header class="page-banner auth-heading">
-                    <span class="badge badge-warning">Parent Access</span>
-                    <h1 class="page-title">Enter Parent PIN</h1>
-                    <p class="page-subtitle">
-                        Protects weekly targets, payout approvals, and progress reset controls.
+        <section class="parent-gate" aria-labelledby="portal-title">
+            <div class="parent-gate-art" aria-hidden="true"><img src="images/parent-planner.webp" alt="" /></div>
+            <div class="parent-gate-form">
+                <h1 id="portal-title">Parent portal</h1>
+                <p>Enter your parent PIN to manage weekly lessons, review progress and approve payouts.</p>
+                <form @onsubmit="UnlockAsync" @onsubmit:preventDefault>
+                    <label class="label" for="parent-pin">Parent PIN</label>
+                    <input id="parent-pin" class="input" type="password" maxlength="6" required disabled="@(!RendererInfo.IsInteractive || _unlocking)"
+                           autocomplete="current-password" placeholder="Enter PIN" @bind="_pinInput" @bind:event="oninput"
+                           aria-invalid="@(_pinError is not null ? "true" : "false")" aria-describedby="pin-help" />
+                    <div id="pin-help">
+                        @if (_pinError is not null)
+                        {
+                            <p class="parent-error" role="alert">@_pinError</p>
+                        }
                         @if (_family?.IsDefaultPin == true)
                         {
-                            <span> (Default PIN: <strong>1234</strong>)</span>
+                            <p class="parent-help">Your family’s default PIN is <strong>1234</strong>.</p>
                         }
-                    </p>
-                </header>
-
-                @if (!string.IsNullOrEmpty(_pinError))
-                {
-                    <div class="alert alert-danger" style="margin-bottom: 12px;">@_pinError</div>
-                }
-
-                <div class="stack-sm">
-                    <input class="input font-mono" type="password" maxlength="6" @bind="_pinInput" placeholder="Enter PIN" />
-                    <button type="button" class="btn btn-primary" style="width: 100%;" @onclick="UnlockAsync">
-                        Unlock Parent Portal →
-                    </button>
-                </div>
+                    </div>
+                    <button class="btn btn-primary" type="submit" disabled="@(!RendererInfo.IsInteractive || _unlocking)">@(_unlocking ? "Opening portal…" : "Unlock parent portal")</button>
+                </form>
             </div>
-        </div>
+        </section>
     }
-    else if (_child is not null && _snap is not null)
+    else if (_snap is not null && _family is not null)
     {
-        <!-- Header -->
-        <div class="page-banner page-header">
-            <div>
-                <div class="row-gap">
-                    <span class="badge badge-warning">Parent Control Centre</span>
-                    <span class="text-xs muted">@_child.Name · Year @_child.RegisteredYear (@_child.KeyStageLabel)</span>
+        var child = _snap.Child;
+        <header class="parent-masthead">
+            <h1 tabindex="-1" @ref="_portalHeading">Parent portal</h1>
+            <div class="parent-profile-actions">
+                <div class="parent-profile">
+                    <span class="parent-initial" aria-hidden="true">@System.Globalization.StringInfo.GetNextTextElement(child.Name)</span>
+                    <div><strong>@child.Name</strong><small>Year @child.RegisteredYear · @child.KeyStageLabel</small></div>
                 </div>
-                <h1 class="page-title">Manage targets, progress &amp; payouts</h1>
-                <p class="page-subtitle">Select lessons across subjects for this week's plan, approve 1 pt = 1p payouts, or reset progress.</p>
+                <button type="button" class="btn btn-secondary" @onclick="LockPortal">Lock portal</button>
             </div>
-            <div class="row-gap">
-                <a href="/register-child" class="btn btn-secondary btn-sm">+ Register child</a>
-                <button type="button" class="btn btn-danger-outline btn-sm" @onclick='() => OpenResetModal(null, $"All Year {_child.RegisteredYear} Progress")'>
-                    Reset Year @_child.RegisteredYear…
-                </button>
-                <button type="button" class="btn btn-success btn-sm" disabled="@(_snap.UnpaidPoints == 0)" @onclick="ApprovePayoutAsync">
-                    Approve Payout (@PinHasher.FormatPounds(_snap.UnpaidPoints))
-                </button>
-            </div>
-        </div>
-
-        @if (!string.IsNullOrEmpty(_statusMsg))
-        {
-            <div class="alert alert-success">@_statusMsg</div>
-        }
-
-        <ParentProjectProgress @key="(_child.Id, _projectRefresh)" Child="_child" />
-
-        <GrammarPdfManager @key="(_child.Id, 1)" Child="_child" />
-        <ParentGrammarPapers @key="(_child.Id, _projectRefresh, true)" Child="_child" />
-
-        <PracticeManager @key="_child.Id" Child="_child" OnSaved="LoadPortalDataAsync" />
-        <CodeLabManager FamilyId="_child.FamilyAccountId" />
-
-        <div class="grid-12">
-            <!-- Left 7 cols: Cross-Subject Weekly Plan Builder -->
-            <div class="col-7 stack-md">
-                <div class="card">
-                    <div class="card-header">
-                        <div>
-                            <h2 class="card-title">This week's plan — Lesson selector (Year @_child.RegisteredYear)</h2>
-                            <p class="card-sub">Pick lessons from Maths, English, Science, Geography, History &amp; Computing. 1 point = 1 pence.</p>
-                        </div>
-                        <div style="text-align: right;">
-                            <div class="text-xs muted">Selected plan value</div>
-                            <div class="tabular" style="font-weight: 800; color: var(--success);">
-                                @SelectedTotalPoints pts = @PinHasher.FormatPounds(SelectedTotalPoints) (+@PinHasher.FormatPounds(_bonusPoints) bonus)
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        @foreach (var lesson in _yearLessons)
-                        {
-                            bool isChecked = _selectedLessonIds.Contains(lesson.Id);
-                            <label class="list-row" style="cursor: pointer;">
-                                <div class="row-gap" style="gap: 11px;">
-                                    <input type="checkbox" checked="@isChecked" @onchange="() => ToggleLesson(lesson.Id)" />
-                                    <span style="width: 9px; height: 9px; border-radius: 50%; background: @lesson.Topic.Subject.AccentHex;"></span>
-                                    <div>
-                                        <div class="text-sm">
-                                            <strong>@lesson.Topic.Subject.Name</strong> <span class="muted">·</span> @lesson.Title
-                                        </div>
-                                        <div class="text-xs muted">@lesson.Topic.Title · Explain, Quiz &amp; IQ test</div>
-                                    </div>
-                                </div>
-                                <span class="text-xs tabular" style="font-weight: 700; color: var(--success);">
-                                    +@lesson.PointsReward pts (@PinHasher.FormatPounds(lesson.PointsReward))
-                                </span>
-                            </label>
-                        }
-                    </div>
-
-                    <div class="card-header" style="background: var(--surface-subtle); border-top: 1px solid var(--border); border-bottom: none;">
-                        <div class="row-gap text-xs">
-                            <span class="muted" style="font-weight: 600;">Completion bonus:</span>
-                            <select class="select" style="width: auto; padding: 5px 10px; font-size: 12.5px;" @bind="_bonusPoints">
-                                <option value="100">100 pts (£1.00)</option>
-                                <option value="150">150 pts (£1.50)</option>
-                                <option value="250">250 pts (£2.50)</option>
-                                <option value="500">500 pts (£5.00)</option>
-                            </select>
-                        </div>
-                        <button type="button" class="btn btn-primary btn-sm" @onclick="SavePlanAsync">
-                            Save This week's plan
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Child Year Setting & Parent PIN -->
-                <div class="card card-pad">
-                    <h2 class="card-title" style="margin-bottom: 12px;">Child Year &amp; Account Settings</h2>
-                    <div class="grid-2">
-                        <div class="stack-sm">
-                            <label class="label">Default Year for @_child.Name</label>
-                            <div class="row-gap">
-                                <select class="select" style="flex: 1;" @bind="_editYear">
-                                    @for (int y = 3; y <= 11; y++)
-                                    {
-                                        <option value="@y">Year @y</option>
-                                    }
-                                </select>
-                                <button type="button" class="btn btn-secondary btn-sm" @onclick="UpdateChildYearAsync">Update Year</button>
-                            </div>
-                        </div>
-
-                        <div class="stack-sm">
-                            <label class="label">Change Parent PIN</label>
-                            <div class="row-gap">
-                                <input class="input font-mono" style="flex: 1;" type="password" maxlength="6" @bind="_newPin" placeholder="New 4-digit PIN" />
-                                <button type="button" class="btn btn-secondary btn-sm" @onclick="UpdatePinAsync">Update PIN</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right 5 cols: Subject Mastery + Granular Reset + Ledger -->
-            <div class="col-5 stack-md">
-                <!-- Subject Progress & Granular Reset -->
-                <div class="card">
-                    <div class="card-header">
-                        <div>
-                            <h2 class="card-title">Subject Progress &amp; Reset</h2>
-                            <p class="card-sub">Reset any subject so @_child.Name can retake lessons &amp; quizzes cleanly.</p>
-                        </div>
-                    </div>
-                    @foreach (var s in _snap.Subjects)
-                    {
-                        <div class="list-row">
-                            <div>
-                                <div style="font-weight: 700; font-size: 13px;">@s.Subject.Name</div>
-                                <div class="text-xs muted tabular">
-                                    @s.MasteryPct% mastery · @s.MasteredLessons/@s.TotalLessons lessons · Quiz @(s.AvgQuizPct.HasValue ? $"{s.AvgQuizPct}%" : "—")
-                                </div>
-                            </div>
-                            <button type="button" class="btn btn-danger-outline btn-sm"
-                                    @onclick='() => OpenResetModal(s.Subject.Id, $"{s.Subject.Name} (Year {_child.RegisteredYear})")'>
-                                Reset
-                            </button>
-                        </div>
-                    }
-                </div>
-
-                <!-- Points -> Pence Audit Ledger -->
-                <div class="card card-pad stack-sm">
-                    <div class="row-between">
-                        <h2 class="card-title">Points → Pence Ledger</h2>
-                        <span class="badge badge-success tabular">Unpaid: @PinHasher.FormatPounds(_snap.UnpaidPoints)</span>
-                    </div>
-
-                    @if (_ledger.Count == 0)
-                    {
-                        <p class="text-xs muted" style="margin: 0;">No points earned yet. Completed quizzes, IQ tests, and weekly bonuses appear here.</p>
-                    }
-                    else
-                    {
-                        <div class="stack-sm">
-                            @foreach (var e in _ledger)
-                            {
-                                <div class="row-between" style="padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12.5px;">
-                                    <div>
-                                        <div style="font-weight: 600;">@e.Description</div>
-                                        <div class="text-xs muted">
-                                            @e.CreatedAtUtc.ToString("dd MMM HH:mm") · @(e.IsPaidOut ? "Paid out" : "Pending payout")
-                                        </div>
-                                    </div>
-                                    <span class="tabular" style="font-weight: 700; color: @(e.IsPaidOut ? "var(--text-muted)" : "var(--success)");">
-                                        +@e.Points pts (@PinHasher.FormatPounds(e.Points))
-                                    </span>
-                                </div>
-                            }
-                        </div>
-                    }
-                </div>
-
-                @if (_resetLogs.Count > 0)
+        </header>
+        <nav class="parent-nav" aria-label="Parent portal sections">
+            @foreach (var section in Sections)
+            {
+                <a href="@SectionUrl(section.Key)" aria-current="@(ActiveSection == section.Key ? "page" : null)">@section.Label</a>
+            }
+        </nav>
+        <div class="parent-mobile-nav">
+            <label for="parent-section">Portal section</label>
+            <select id="parent-section" class="select" value="@ActiveSection" @onchange="SelectSection">
+                @foreach (var section in Sections)
                 {
-                    <div class="card card-pad stack-sm">
-                        <h3 class="card-title">Recent Reset Audit</h3>
-                        @foreach (var r in _resetLogs)
-                        {
-                            <div class="text-xs muted">
-                                <strong style="color: var(--text);">@r.Scope</strong> · @r.Details (@r.ResetAtUtc.ToString("dd MMM HH:mm"))
-                            </div>
-                        }
-                    </div>
+                    <option value="@section.Key">@section.Label</option>
                 }
-            </div>
+            </select>
         </div>
+
+        @switch (ActiveSection)
+        {
+            case "overview":
+                <ParentOverview Snapshot="_snap" />
+                break;
+            case "records":
+                <ParentLearningRecords Child="child" />
+                break;
+            case "wallet":
+                <ParentWallet Snapshot="_snap" OnPaid="RefreshAsync" />
+                break;
+            case "settings":
+                <ParentSettings Child="child" FamilyId="_family.Id" Subjects="_snap.Subjects" OnChanged="RefreshAsync" />
+                break;
+        }
+        @* Keep drafts mounted when parents check another section. *@
+        @if (_planVisited)
+        {
+            <div hidden="@(ActiveSection != "plan")">
+                <ParentPlanEditor @key="(child.Id, child.RegisteredYear)" Snapshot="_snap" OnSaved="RefreshAsync" />
+            </div>
+        }
+        @if (_libraryVisited)
+        {
+            <section hidden="@(ActiveSection != "library")" aria-labelledby="library-title">
+                <header class="parent-section-heading">
+                    <h2 id="library-title">Resource library</h2>
+                    <p>Manage the lessons, practice sets and past papers available to your family.</p>
+                </header>
+                <div class="parent-library">
+                    <PracticeManager @key="child.Id" Child="child" OnSaved="RefreshAsync" />
+                    <CodeLabManager FamilyId="_family.Id" />
+                    <GrammarPdfManager @key="(child.Id, child.RegisteredYear)" Child="child" />
+                </div>
+            </section>
+        }
     }
 </div>
 
-<!-- Reset Confirmation Modal -->
-@if (_showResetModal)
-{
-    <div class="modal-overlay">
-        <div class="modal-card stack-md">
-            <div class="row-between">
-                <div>
-                    <div class="text-xs" style="color: var(--danger); font-weight: 700; text-transform: uppercase;">Confirm Progress Reset</div>
-                    <h3 style="margin: 2px 0 0; font-size: 16px;">Reset @_resetScopeLabel</h3>
-                </div>
-                <button type="button" class="btn btn-secondary btn-sm" @onclick="() => _showResetModal = false">✕</button>
-            </div>
-
-            <p class="text-sm muted" style="margin: 0;">
-                This clears lesson completions and quiz scores for <strong>@_resetScopeLabel</strong> so your child can retry. Saved project notes and answers are kept.
-            </p>
-
-            <label class="step-box row-gap" style="cursor: pointer;">
-                <input type="checkbox" @bind="_resetClearPoints" />
-                <span class="text-xs">Also clear unpaid points in the wallet</span>
-            </label>
-
-            <div class="row-between" style="justify-content: flex-end;">
-                <button type="button" class="btn btn-secondary btn-sm" @onclick="() => _showResetModal = false">Cancel</button>
-                <button type="button" class="btn btn-danger btn-sm" @onclick="ConfirmResetAsync">Confirm Reset</button>
-            </div>
-        </div>
-    </div>
-}
-
 @code {
+    [SupplyParameterFromQuery(Name = "section")] public string? Section { get; set; }
+
+    private static readonly (string Key, string Label)[] Sections =
+    [
+        ("overview", "Overview"), ("plan", "Weekly plan"), ("records", "Learning records"),
+        ("library", "Resource library"), ("wallet", "Wallet"), ("settings", "Settings")
+    ];
+
+    private string ActiveSection => Sections.Any(item => item.Key == Section) ? Section! : "overview";
+    private static string SectionUrl(string key) => key == "overview" ? "/parent" : $"/parent?section={key}";
+    private void LockPortal() => Nav.NavigateTo("/parent", forceLoad: true);
+    private void SelectSection(ChangeEventArgs e) => Nav.NavigateTo(SectionUrl(e.Value?.ToString() ?? "overview"));
+
     private FamilyAccount? _family;
     private ChildProfile? _child;
     private DashboardSnapshot? _snap;
-    private List<Lesson> _yearLessons = [];
-    private HashSet<int> _selectedLessonIds = [];
-    private List<PointLedgerEntry> _ledger = [];
-    private List<ProgressResetLog> _resetLogs = [];
-
-    private bool _loading = true;
-    private bool _unlocked;
-    private int _projectRefresh;
+    private ElementReference _portalHeading;
+    private bool _focusHeading;
+    private bool _loading = true, _unlocked, _unlocking, _planVisited, _libraryVisited;
     private string _pinInput = "";
     private string? _pinError;
-    private string? _statusMsg;
 
-    private int _bonusPoints = 150;
-    private int _editYear = 8;
-    private string _newPin = "";
-
-    private bool _showResetModal;
-    private int? _resetSubjectId;
-    private string _resetScopeLabel = "";
-    private bool _resetClearPoints;
-
-    private int SelectedTotalPoints => _yearLessons.Where(l => _selectedLessonIds.Contains(l.Id)).Sum(l => l.PointsReward);
+    protected override void OnParametersSet()
+    {
+        _planVisited |= ActiveSection == "plan";
+        _libraryVisited |= ActiveSection == "library";
+    }
 
     protected override async Task OnInitializedAsync()
     {
         _family = await Session.GetCurrentFamilyAsync();
         _child = await Session.GetActiveChildAsync();
-        if (_child is null)
-        {
-            Nav.NavigateTo("/register-child");
-            return;
-        }
-        _editYear = _child.RegisteredYear;
+        if (_child is null) { Nav.NavigateTo("/register-child"); return; }
         _loading = false;
     }
 
     private async Task UnlockAsync()
     {
+        if (_family is null || _unlocking) return;
+        _unlocking = true;
         _pinError = null;
-        if (_family is null) return;
-
-        bool ok = await ParentSvc.VerifyPinAsync(_family.Id, _pinInput);
-        if (!ok)
+        try
         {
-            _pinError = "Incorrect PIN. Try again.";
-            return;
+            if (!await ParentSvc.VerifyPinAsync(_family.Id, _pinInput))
+            {
+                _pinError = "Incorrect PIN. Try again.";
+                return;
+            }
+            await RefreshAsync();
+            _pinInput = "";
+            _unlocked = true;
+            _focusHeading = true;
         }
-
-        _unlocked = true;
-        await LoadPortalDataAsync();
+        finally { _unlocking = false; }
     }
 
-    private async Task LoadPortalDataAsync()
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_focusHeading) return;
+        _focusHeading = false;
+        await _portalHeading.FocusAsync();
+    }
+
+    private async Task RefreshAsync()
     {
         if (_child is null) return;
         _snap = await Learning.GetDashboardAsync(_child.Id);
-        _yearLessons = await ParentSvc.GetAvailableLessonsForYearAsync(_child.RegisteredYear, _child.FamilyAccountId);
-        _selectedLessonIds = _snap.ActivePlan?.Items.Select(i => i.LessonId).ToHashSet() ?? [];
-        _bonusPoints = _snap.ActivePlan?.CompletionBonusPoints ?? 150;
-        _ledger = await ParentSvc.GetLedgerAsync(_child.Id);
-        _resetLogs = await ParentSvc.GetResetLogsAsync(_child.Id);
-        _editYear = _child.RegisteredYear;
-    }
-
-    private void ToggleLesson(int lessonId)
-    {
-        if (!_selectedLessonIds.Add(lessonId))
-        {
-            _selectedLessonIds.Remove(lessonId);
-        }
-    }
-
-    private async Task SavePlanAsync()
-    {
-        if (_child is null) return;
-        await ParentSvc.SaveWeeklyPlanAsync(_child.Id, _selectedLessonIds.ToList(), _bonusPoints);
-        await LoadPortalDataAsync();
-        _statusMsg = $"Saved This week's plan ({_selectedLessonIds.Count} lessons, +{PinHasher.FormatPounds(_bonusPoints)} bonus).";
-        Session.NotifyStateChanged();
-    }
-
-    private async Task ApprovePayoutAsync()
-    {
-        if (_child is null) return;
-        int paid = await ParentSvc.ApprovePayoutAsync(_child.Id);
-        await LoadPortalDataAsync();
-        _statusMsg = $"Approved payout of {PinHasher.FormatPounds(paid)} ({paid} pts). Wallet reset to £0.00.";
-        Session.NotifyStateChanged();
-    }
-
-    private void OpenResetModal(int? subjectId, string label)
-    {
-        _resetSubjectId = subjectId;
-        _resetScopeLabel = label;
-        _resetClearPoints = false;
-        _showResetModal = true;
-    }
-
-    private async Task ConfirmResetAsync()
-    {
-        if (_child is null) return;
-        try
-        {
-            await ParentSvc.ResetSubjectProgressAsync(_child.Id, _child.RegisteredYear, _resetSubjectId, _resetClearPoints);
-        }
-        catch (Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException)
-        {
-            _showResetModal = false;
-            _projectRefresh++;
-            _statusMsg = "A notebook changed during the reset. Review the latest progress and try again.";
-            return;
-        }
-        _showResetModal = false;
-        _projectRefresh++;
-        await LoadPortalDataAsync();
-        _statusMsg = $"Progress reset completed for {_resetScopeLabel}.";
-        Session.NotifyStateChanged();
-    }
-
-    private async Task UpdateChildYearAsync()
-    {
-        if (_child is null) return;
-        await ParentSvc.UpdateChildYearAsync(_child.Id, _editYear);
-        _child = await Session.GetActiveChildAsync();
-        await LoadPortalDataAsync();
-        _statusMsg = $"Updated {_child?.Name}'s default Home year to Year {_editYear}.";
-        Session.NotifyStateChanged();
-    }
-
-    private async Task UpdatePinAsync()
-    {
-        if (_family is null || string.IsNullOrWhiteSpace(_newPin) || _newPin.Trim().Length < 4)
-        {
-            _statusMsg = "PIN must be at least 4 digits.";
-            return;
-        }
-        await ParentSvc.UpdatePinAsync(_family.Id, _newPin.Trim());
-        _newPin = "";
-        _statusMsg = "Parent PIN updated successfully.";
     }
 }

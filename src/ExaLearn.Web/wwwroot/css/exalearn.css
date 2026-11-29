@@ -67,39 +67,27 @@ a { color: inherit; text-decoration: none; }
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display: inline-flex;
+  border-radius: 3px;
 }
 
-.brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, #2947AE, #6949BA);
-  color: #FFFFFF;
-  font-weight: 800;
-  font-size: 13px;
-  letter-spacing: -0.02em;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.brand-lockup {
+  display: inline-grid;
+  justify-items: start;
+  gap: 2px;
 }
 
-.brand-name {
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: -0.02em;
-  color: var(--text);
+.brand-wordmark {
+  display: block;
+  width: 125px;
+  height: auto;
 }
 
-.brand-pill {
+.brand-caption {
+  padding-left: 1px;
   font-size: 11px;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
+  font-weight: 500;
+  line-height: 1.2;
   color: var(--text-muted);
 }
 
@@ -416,7 +404,12 @@ a { color: inherit; text-decoration: none; }
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 .auth-heading .page-title { font-size: 22px; }
-.auth-heading .brand-name { color: white; }
+.auth-heading .brand-wordmark {
+  --wordmark-ink: white;
+  --wordmark-accent: #65E3C1;
+  width: 152px;
+}
+.auth-heading .brand-caption { color: var(--banner-muted); }
 
 :where(a, button):focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 .page-banner :where(a, button):focus-visible { outline-color: var(--mint); }
@@ -993,3 +986,5 @@ a { color: inherit; text-decoration: none; }
 .studio-exit { margin:.8rem 0; }
 .studio-exit p,.prep-example-text { margin:.25rem 0 .6rem; white-space:pre-wrap; }
 .studio-hint summary { cursor:pointer; font-weight:650; color:var(--primary); }
+.studio-mix { border:0; background:transparent; color:var(--primary); padding:.35rem 0; text-decoration:underline; text-underline-offset:.16rem; font:inherit; font-weight:650; cursor:pointer; }
+.studio-coaching { padding:.75rem; background:#e5f3ee; color:#174f46; border-radius:.5rem; }

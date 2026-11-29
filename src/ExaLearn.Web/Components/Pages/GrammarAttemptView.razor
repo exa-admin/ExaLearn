@@ -90,6 +90,11 @@
                     }
                     @if(attempt.DeadlineUtc is null && GrammarStudio.Find(item.Topic) is { } topic)
                     { <details class="studio-hint"><summary>Show a method hint</summary><p>@topic.Method</p></details> }
+                    @if(attempt.DeadlineUtc is null && !item.IsWriting && (paper.Id.StartsWith("quiz-") || paper.Id.StartsWith("family-")))
+                    {
+                        <button class="btn btn-secondary btn-sm" disabled="@(_busy || _conflict || string.IsNullOrWhiteSpace(_draft))" @onclick="CheckPracticeAsync">Check my answer</button>
+                        @if(_practiceFeedback is not null){<p class="studio-coaching" role="status">@_practiceFeedback</p>}
+                    }
                     <p role="status" class="text-xs muted">@_status</p>
                     @if (_conflict)
                     {
@@ -125,7 +130,7 @@
     private ChildProfile? _child;
     private GrammarAttempt? _attempt;
     private GrammarPaper? _paper;
-    private string? _followUp;
+    private string? _followUp, _practiceFeedback;
     private string _draft = "", _original = "", _status = "";
     private int _index;
     private bool _loaded, _busy, _confirm, _conflict;
@@ -185,15 +190,18 @@
         _draft = _original = _attempt!.Answers.GetValueOrDefault(_index, "");
         _status = _draft == "" ? "Your answer saves automatically." : "Saved to your profile.";
         _conflict = _confirm = false;
+        _practiceFeedback = null;
     }
     private void CancelTyping() { _delay?.Cancel(); }
     private async Task ChooseAsync(string option)
     {
+        _practiceFeedback=null;
         _draft = option; _confirm = false;
         if (!_conflict) await PersistAsync();
     }
     private async Task TypeAnswer(ChangeEventArgs e)
     {
+        _practiceFeedback=null;
         _draft = e.Value?.ToString() ?? "";
         _confirm = false;
         if (_conflict) return;
@@ -232,6 +240,21 @@
         catch (Microsoft.EntityFrameworkCore.DbUpdateException)
         { _status = "Could not save yet. Keep this paper open and try again."; return false; }
         finally { _gate.Release(); }
+    }
+    private async Task CheckPracticeAsync()
+    {
+        if (_busy || _conflict || _paper is null) return;
+        _busy=true;
+        try
+        {
+            if (await PersistAsync())
+            {
+                var q=_paper.Items[_index];
+                _practiceFeedback=q.IsCorrect(_original) ? "Correct. "+q.Explanation
+                    : "Try again. "+(GrammarStudio.Find(q.Topic)?.Method ?? "Use the inverse operation to check your calculation.");
+            }
+        }
+        finally { _busy=false; }
     }
     private async Task MoveAsync(int by)
     {

@@ -1,3 +1,4 @@
+import { attachEditor, paintCode } from "./editor-view.js";
 import { execute } from "./run-python.js";
 
 const clean = output => output.replace(/\r\n?/g, "\n").replace(/\n$/, "");
@@ -36,16 +37,21 @@ export async function mount(root, lessons) {
     let running;
     const editor = get("code");
     const input = get("input");
-    const buttons = (region, entries) => {
-        region.replaceChildren(...entries.map(({ title, active, select }) => {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = title;
-            button.setAttribute("aria-current", active ? "step" : "false");
-            button.addEventListener("click", select);
-            return button;
-        }));
-    };
+    const refreshEditor = attachEditor(root, editor);
+    function mobileView(editorVisible) {
+        root.dataset.mobileView = editorVisible ? "editor" : "challenge";
+        get("show-editor").setAttribute("aria-pressed", String(editorVisible));
+        get("show-challenge").setAttribute("aria-pressed", String(!editorVisible));
+    }
+    function browseLesson(lesson) {
+        if (sequence[index]?.lesson === lesson) return;
+        const exercise = lesson.exercises.find(e => !passed.has(e.id)) ?? lesson.exercises[0];
+        mobileView(false);
+        select(sequence.findIndex(item => item.exercise === exercise));
+    }
+    function idleOutput() {
+        result("Output", "Run your code to see its output.");
+    }
 
     function store(key, value) {
         try { localStorage.setItem(storageKey + "." + key, value); }
@@ -60,23 +66,36 @@ export async function mount(root, lessons) {
     function navigation() {
         const { lesson, exercise } = sequence[index];
         get("lesson-picker").value = lesson.id;
-        const lessonButtons = path.map((item, n) => ({
-            title: `${n + 1}. ${item.title}${item.exercises.every(e => passed.has(e.id)) ? " ✓" : ""}`,
-            active: item === lesson,
-            select: () => {
-                if (item === lesson) return;
-                const next = item.exercises.find(e => !passed.has(e.id)) || item.exercises[0];
-                select(sequence.findIndex(s => s.exercise === next));
-            }
-        }));
         for (const group of groups) {
-            buttons(group.menu, lessonButtons.slice(group.start, group.end));
+            for (const [n, button] of Array.from(group.menu.children).entries()) {
+                const item = path[group.start + n];
+                const complete = item.exercises.every(e => passed.has(e.id));
+                button.setAttribute("aria-current", item === lesson ? "step" : "false");
+                button.firstElementChild.textContent = complete ? "✓" : String(group.start + n + 1);
+                button.setAttribute("aria-label", `${group.start + n + 1}. ${item.title}${complete ? ", complete" : ""}`);
+                if (item === lesson) group.section.open = true;
+            }
         }
-        buttons(get("exercises"), lesson.exercises.map((item, n) => ({
-            title: `Exercise ${n + 1}${passed.has(item.id) ? " ✓" : ""}`,
-            active: item === exercise,
-            select: () => { if (item !== exercise) select(sequence.findIndex(s => s.exercise === item)); }
-        })));
+        const exerciseMenu = get("exercises");
+        if (exerciseMenu.dataset.lesson !== lesson.id) {
+            exerciseMenu.dataset.lesson = lesson.id;
+            exerciseMenu.replaceChildren(...lesson.exercises.map((item, n) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = n + 1;
+                button.onclick = () => {
+                    if (sequence[index].exercise !== item) select(sequence.findIndex(s => s.exercise === item));
+                };
+                return button;
+            }));
+        }
+        for (const [n, button] of Array.from(exerciseMenu.children).entries()) {
+            const item = lesson.exercises[n];
+            button.setAttribute("aria-current", item === exercise ? "step" : "false");
+            button.setAttribute("aria-label", `Exercise ${n + 1}: ${item.title}${passed.has(item.id) ? ", complete" : ""}`);
+            button.title = item.title;
+            button.dataset.complete = passed.has(item.id);
+        }
         get("progress").max = sequence.length;
         const completed = sequence.filter(({ exercise }) => passed.has(exercise.id)).length;
         get("progress").value = completed;
@@ -85,6 +104,7 @@ export async function mount(root, lessons) {
     function controls(busy) {
         for (const name of ["run", "check", "run-example"]) get(name).disabled = busy;
         get("stop").hidden = !busy;
+        get("run").hidden = busy;
     }
     function stop() {
         running?.abort();
@@ -98,20 +118,28 @@ export async function mount(root, lessons) {
         put("lesson-number", [`Year ${activeYear}`, lesson.project, `Lesson ${path.indexOf(lesson) + 1} of ${path.length}`].filter(Boolean).join(" · "));
         put("lesson-title", lesson.title);
         put("concept", lesson.concept);
-        put("example-code", lesson.example);
+        paintCode(get("example-code"), lesson.example);
+        paintCode(get("example-snippet"), lesson.example.split("\n").slice(0, 3).join("\n"));
+        put("example-lesson", lesson.title);
         put("example-input", lesson.exampleInput || "");
         get("example-input-group").hidden = !lesson.exampleInput;
         put("example-output", lesson.exampleOutput);
-        get("example").open = false;
+        if (get("example").open) get("example").close();
         get("hint").open = false;
         put("exercise-title", exercise.title);
         put("task", exercise.task);
+        put("pocket-title", exercise.title);
+        put("pocket-description", exercise.task);
+        get("pocket-task").open = false;
         put("hint-text", exercise.hint);
-        put("sample-input", exercise.cases[0].input || "(no input)");
+        get("sample-input-group").hidden = !exercise.cases[0].input;
+        put("sample-input", exercise.cases[0].input);
         put("sample-output", format(exercise.cases[0].output));
         editor.value = drafts[exercise.id]?.code ?? exercise.starter;
         input.value = drafts[exercise.id]?.input ?? exercise.cases[0].input;
-        get("result").hidden = true;
+        get("input-panel").open = Boolean(input.value || /\binput\s*\(/.test(editor.value));
+        refreshEditor();
+        idleOutput();
         get("example-result").hidden = true;
         navigation();
         store("current", exercise.id);
@@ -122,9 +150,9 @@ export async function mount(root, lessons) {
             history.replaceState(history.state, "", url);
         }
     }
-    function result(title, status, output, expected) {
+    function result(title, status, output, expected, state = "") {
         get("result").hidden = false;
-        get("result").dataset.state = title === "Exercise complete" ? "passed" : expected !== undefined ? "retry" : "";
+        get("result").dataset.state = title === "Exercise complete" ? "passed" : expected !== undefined ? "retry" : state;
         put("result-title", title);
         put("status", status);
         get("output").hidden = output === undefined;
@@ -145,6 +173,11 @@ export async function mount(root, lessons) {
             get("example-actual").hidden = output === undefined;
             put("example-actual", output === undefined ? "" : format(output));
         } : result;
+        const cancelExample = () => {
+            controller.abort();
+            get("example-result").hidden = true;
+        };
+        if (mode === "example") get("example").addEventListener("close", cancelExample);
         const code = mode === "example" ? lesson.example : editor.value;
         const cases = mode === "check" ? exercise.cases : [{ input: mode === "example" ? lesson.exampleInput || "" : input.value }];
         try {
@@ -155,7 +188,7 @@ export async function mount(root, lessons) {
                 if (controller.signal.aborted) return;
                 const actual = clean(reply.output);
                 if (reply.error) {
-                    report(label, reply.error, actual || undefined);
+                    report(label, reply.error, actual || undefined, undefined, "error");
                     return;
                 }
                 if (mode !== "check") {
@@ -178,6 +211,7 @@ export async function mount(root, lessons) {
         } catch (error) {
             if (!controller.signal.aborted) report("Run interrupted", error.message || "Please try again.");
         } finally {
+            if (mode === "example") get("example").removeEventListener("close", cancelExample);
             if (running === controller) {
                 running = undefined;
                 controls(false);
@@ -189,13 +223,19 @@ export async function mount(root, lessons) {
             stop();
             get("example-result").hidden = true;
         }
-        get("result").hidden = true;
+        refreshEditor();
+        idleOutput();
         save();
     }
     editor.addEventListener("input", onEdit);
     input.addEventListener("input", onEdit);
     // Keep Tab available for keyboard navigation. Carry forward Python indentation on Enter.
     editor.addEventListener("keydown", event => {
+        if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !event.isComposing) {
+            event.preventDefault();
+            run("run");
+            return;
+        }
         if (event.key !== "Enter" || event.isComposing || event.shiftKey || event.ctrlKey || event.metaKey) return;
         const line = editor.value.slice(0, editor.selectionStart).split("\n").pop();
         const indent = line.match(/^ */)[0] + (line.trimEnd().endsWith(":") ? "    " : "");
@@ -203,6 +243,17 @@ export async function mount(root, lessons) {
         event.preventDefault();
         editor.setRangeText("\n" + indent, editor.selectionStart, editor.selectionEnd, "end");
         onEdit();
+    });
+    get("show-editor").onclick = () => mobileView(true);
+    get("show-challenge").onclick = () => mobileView(false);
+    get("start-coding").onclick = () => { mobileView(true); editor.focus(); };
+    const exampleDialog = get("example");
+    get("open-example").onclick = () => exampleDialog.showModal();
+    get("close-example").onclick = () => exampleDialog.close();
+    exampleDialog.addEventListener("click", event => {
+        if (event.target !== exampleDialog) return;
+        const bounds = exampleDialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) exampleDialog.close();
     });
     get("run").onclick = () => run("run");
     get("check").onclick = () => run("check");
@@ -215,8 +266,10 @@ export async function mount(root, lessons) {
     get("next").onclick = () => {
         const remaining = sequence.findIndex((item, n) => n > index && !passed.has(item.exercise.id));
         select(remaining >= 0 ? remaining : sequence.findIndex(item => !passed.has(item.exercise.id)));
-        get("exercise-title").scrollIntoView({ block: "center" });
-        editor.focus({ preventScroll: true });
+        mobileView(false);
+        get("exercise-title").tabIndex = -1;
+        get("exercise-title").focus({ preventScroll: true });
+        get("exercise-title").scrollIntoView({ block: "nearest" });
     };
     const observer = new MutationObserver(() => {
         if (!root.isConnected) {
@@ -229,11 +282,11 @@ export async function mount(root, lessons) {
     const lessonPicker = get("lesson-picker");
     lessonPicker.onchange = () => {
         const lesson = path.find(item => item.id === lessonPicker.value);
-        const exercise = lesson.exercises.find(item => !passed.has(item.id)) ?? lesson.exercises[0];
-        select(sequence.findIndex(item => item.exercise === exercise));
+        browseLesson(lesson);
     };
     picker.replaceChildren(...years.map(value => new Option("Year " + value, value)));
     function showYear(value, savedExercise, requestedLesson) {
+        mobileView(false);
         activeYear = value;
         path = paths.get(value);
         groups = [];
@@ -243,20 +296,31 @@ export async function mount(root, lessons) {
             const label = lesson.project || "Core lessons";
             let group = groups.at(-1);
             if (!group || group.label !== label) {
-                const heading = document.createElement("h3");
+                const section = document.createElement("details");
+                const heading = document.createElement("summary");
                 heading.textContent = label;
                 const menu = document.createElement("div");
-                menu.className = "lab-project-lessons";
+                menu.className = "cl-project-lessons";
                 menu.setAttribute("role", "group");
                 menu.setAttribute("aria-label", label);
-                get("lessons").append(heading, menu);
+                section.append(heading, menu);
+                get("lessons").append(section);
                 const options = document.createElement("optgroup");
                 options.label = label;
                 lessonPicker.append(options);
-                group = { label, menu, options, start: n, end: n };
+                group = { label, menu, section, options, start: n };
                 groups.push(group);
             }
-            group.end = n + 1;
+            const button = document.createElement("button");
+            button.type = "button";
+            const number = document.createElement("span");
+            number.className = "cl-step";
+            number.setAttribute("aria-hidden", "true");
+            const title = document.createElement("span");
+            title.textContent = lesson.title;
+            button.append(number, title);
+            button.onclick = () => browseLesson(lesson);
+            group.menu.append(button);
             group.options.append(new Option(`${n + 1}. ${lesson.title}`, lesson.id));
         }
         sequence = path.flatMap(lesson => lesson.exercises.map(exercise => ({lesson, exercise})));

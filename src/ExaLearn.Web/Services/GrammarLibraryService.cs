@@ -48,6 +48,27 @@ public sealed class GrammarLibraryService(IDbContextFactory<ExaLearnDbContext> f
         await db.SaveChangesAsync();
         return paper.Id;
     }
+    public async Task<string> MixTopicAsync(int family,string school,int year,string key)
+    {
+        var topic=GrammarStudio.Find(key);
+        if (topic is null || school is not ("reading" or "salisbury") || year is <3 or >6 || !topic.Available(school))
+            throw new InvalidDataException("Choose an available topic for this school and year.");
+        await using var db=await factory.CreateDbContextAsync();
+        var prefix=$"family-{school}-{year}-{topic.Key}-";
+        var last=await db.FamilyGrammarPapers.AsNoTracking().Where(p=>p.FamilyAccountId==family && p.Id.StartsWith(prefix))
+            .OrderByDescending(p=>p.CreatedUtc).Select(p=>p.PaperJson).FirstOrDefaultAsync();
+        var used=last is null ? [] : JsonSerializer.Deserialize<GrammarPaper>(last)!.Items.Select(q=>(q.Prompt,q.Figure)).ToHashSet();
+        var bank=topic.Bank(year).ToArray();
+        Random.Shared.Shuffle(bank);
+        var items=bank.OrderBy(q=>used.Contains((q.Prompt,q.Figure))).Take(10).ToArray();
+        var now=DateTime.UtcNow;
+        var id=prefix+Guid.NewGuid().ToString("N");
+        var paper=new GrammarPaper(id,school,year,$"{topic.Title} · {now:d MMM, HH:mm} UTC",10,topic.Method,items);
+        db.FamilyGrammarPapers.Add(new() { Id=id,FamilyAccountId=family,School=school,Year=year,Title=paper.Title,
+            PaperJson=JsonSerializer.Serialize(paper),CreatedUtc=now });
+        await db.SaveChangesAsync();
+        return id;
+    }
     public async Task<(string Name, byte[] Pdf)> DocumentAsync(int family,Guid id)
     {
         await using var db=await factory.CreateDbContextAsync();
@@ -70,11 +91,14 @@ public sealed class GrammarLibraryService(IDbContextFactory<ExaLearnDbContext> f
         for (int retry=0;;retry++)
         {
             await using var db=await factory.CreateDbContextAsync();
-            var source=await db.GrammarSources.SingleAsync(s=>s.Id==id && s.FamilyAccountId==family);
+            var source=await db.GrammarSources.AsNoTracking().Where(s=>s.Id==id && s.FamilyAccountId==family)
+                .Select(s=>new GrammarSource { Id=s.Id,FamilyAccountId=s.FamilyAccountId,Title=s.Title,School=s.School,
+                    Year=s.Year,MapJson=s.MapJson,Edition=s.Edition }).SingleAsync();
             var last=await db.FamilyGrammarPapers.AsNoTracking().Where(p=>p.SourceId==id && p.FamilyAccountId==family)
                 .OrderByDescending(p=>p.CreatedUtc).ThenByDescending(p=>p.Id).Select(p=>new {p.Id,p.PaperJson}).FirstOrDefaultAsync();
             if(completedPaper is not null && last is not null && last.Id!=completedPaper) return last.Id;
             var previous=last is null ? [] : JsonSerializer.Deserialize<GrammarPaper>(last.PaperJson)!.Items;
+            db.Attach(source);
             source.Edition++;
             var paper=CreateEdition(source,JsonSerializer.Deserialize<SavedPaperMap>(source.MapJson)!,previous);
             db.FamilyGrammarPapers.Add(paper);

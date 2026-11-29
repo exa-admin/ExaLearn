@@ -124,6 +124,7 @@ builder.Services.AddScoped<LearningService>();
 builder.Services.AddScoped<ParentService>();
 builder.Services.AddScoped<ProjectNotebookService>();
 builder.Services.AddScoped<GrammarExamService>();
+builder.Services.AddScoped<BrainQuestService>();
 builder.Services.AddScoped<GrammarLibraryService>();
 builder.Services.AddScoped<PracticeService>();
 builder.Services.AddScoped<CodeLabService>();
@@ -193,6 +194,7 @@ _ = Task.Run(async () =>
             }
 
             await ProjectNotebookSchema.EnsureAsync(db);
+            await ExaLearn.Web.Data.BrainQuest.QuestProgress.EnsureSchemaAsync(db);
             await ExaLearn.Web.Data.Grammar.GrammarSchema.EnsureAsync(db);
             await PracticeSchema.EnsureAsync(db);
             await PracticeSchema.EnsureCodeLabAsync(db);
