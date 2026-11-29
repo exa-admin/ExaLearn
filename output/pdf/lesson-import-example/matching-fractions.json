@@ -1,0 +1,168 @@
+{
+  "formatVersion": 1,
+  "source": {
+    "file": "matching-fractions.pdf",
+    "lessonPage": 1,
+    "diagramPage": 1,
+    "questionPage": 2,
+    "answerKeyPage": 3
+  },
+  "lesson": {
+    "title": "Matching fractions with equal strips",
+    "specRef": "National Curriculum KS2 · Year 4 · Equivalent fractions",
+    "conceptSummary": "A fraction tells you how many equal parts of a whole you have. You can give the same amount a different fraction name by cutting each part into smaller, equal pieces.\n\nLay two strips of the same length one above the other. Shade one half of the first strip and two quarters of the second. The shading ends in the same place on both strips, so the fractions are equivalent.",
+    "diagram": {
+      "kind": "fractionBars",
+      "equalWholeLengths": true,
+      "bars": [
+        {
+          "label": "1/2",
+          "equalParts": 2,
+          "shadedParts": 1
+        },
+        {
+          "label": "2/4",
+          "equalParts": 4,
+          "shadedParts": 2
+        }
+      ],
+      "caption": "The shading ends at the same point. One half covers the same length as two quarters.",
+      "altText": "Two equally long strips share a left edge. One of two equal parts is shaded on the top strip and two of four on the bottom strip. Both shaded lengths end halfway across."
+    },
+    "keyRule": {
+      "label": "Equivalent fractions",
+      "formula": "1/2 = 2/4",
+      "note": "Multiply the numerator and denominator by the same positive whole number to keep the fraction's value."
+    },
+    "workedExample": {
+      "prompt": "A paper strip is folded in half and one half is shaded. Fold each half into two equal pieces. What fraction of the strip is shaded now?",
+      "steps": [
+        {
+          "label": "Start with halves",
+          "detail": "One of two equal parts is shaded."
+        },
+        {
+          "label": "Split every part in two",
+          "detail": "The strip now has four equal parts. Two are shaded."
+        },
+        {
+          "label": "Name the same length",
+          "detail": "Two of four parts are shaded, so 1/2 = 2/4."
+        }
+      ]
+    },
+    "commonPitfall": "Splitting only the shaded part makes unequal pieces. Split every part of the whole in the same way before counting.",
+    "questions": [
+      {
+        "prompt": "Which fraction names one of two equal parts?",
+        "options": [
+          "1/3",
+          "2/2",
+          "1/2",
+          "2/1"
+        ],
+        "correctIndex": 2,
+        "explanation": "The whole is split into two equal parts and you have one of them, so the fraction is 1/2."
+      },
+      {
+        "prompt": "A strip has six equal parts and three are blue. Which fraction records those counts before simplifying?",
+        "options": [
+          "3/6",
+          "6/3",
+          "3/3",
+          "1/6"
+        ],
+        "correctIndex": 0,
+        "explanation": "Three blue parts out of six equal parts gives 3/6. The total number of parts goes on the bottom."
+      },
+      {
+        "prompt": "You line up the left edges of two fraction strips. What lets you compare their fractions by looking at the shaded lengths?",
+        "options": [
+          "Both strips are blue.",
+          "Both strips have four parts.",
+          "The top strip is wider.",
+          "The whole strips are equally long."
+        ],
+        "correctIndex": 3,
+        "explanation": "Equal whole lengths give each fraction the same starting unit. A half of a longer strip would reach farther."
+      },
+      {
+        "prompt": "Which fraction is equivalent to 2/3?",
+        "options": [
+          "2/6",
+          "4/6",
+          "3/4",
+          "4/3"
+        ],
+        "correctIndex": 1,
+        "explanation": "Split each third in two. Two shaded thirds become four shaded sixths out of six equal parts."
+      },
+      {
+        "prompt": "Six of eight equal squares are shaded. What fraction of the whole is shaded when counted in quarters?",
+        "options": [
+          "1/4",
+          "2/4",
+          "3/4",
+          "4/4"
+        ],
+        "correctIndex": 2,
+        "explanation": "Group the squares in pairs. Six shaded squares make three shaded pairs out of four pairs, giving 3/4."
+      },
+      {
+        "prompt": "Three fifths of a ribbon are blue. Cut each fifth into two equal pieces. What fraction of the ribbon is blue in tenths?",
+        "options": [
+          "3/10",
+          "5/10",
+          "8/10",
+          "6/10"
+        ],
+        "correctIndex": 3,
+        "explanation": "Each of the three blue fifths makes two blue tenths. There are six blue tenths out of ten."
+      },
+      {
+        "prompt": "One third of a strip is shaded. How many twelfths must you shade on an equally long strip to match it?",
+        "options": [
+          "3",
+          "4",
+          "6",
+          "9"
+        ],
+        "correctIndex": 1,
+        "explanation": "Each third contains four twelfths because three groups of four make twelve. Shade four twelfths."
+      },
+      {
+        "prompt": "Nia walks 2/5 of a path. Ben walks 5/10 of the same path. Who walks farther?",
+        "options": [
+          "Nia",
+          "They walk equally far.",
+          "Ben",
+          "There is too little information."
+        ],
+        "correctIndex": 2,
+        "explanation": "Nia walks 4/10 of the path because 2/5 equals 4/10. Ben walks 5/10, which is one tenth farther."
+      },
+      {
+        "prompt": "Nine of twelve equal squares on a tray are iced. A second tray of the same size has eight equal squares. How many must be iced to cover the same area?",
+        "options": [
+          "6",
+          "5",
+          "7",
+          "4"
+        ],
+        "correctIndex": 0,
+        "explanation": "Nine twelfths equals three quarters. Each quarter of the second tray has two squares, so ice six squares."
+      },
+      {
+        "prompt": "Leo says 2/3 equals 3/4 because he added one to both numbers. Which pair of twelfths lets you check his claim?",
+        "options": [
+          "2/12 and 3/12",
+          "6/12 and 8/12",
+          "8/12 and 8/12",
+          "8/12 and 9/12"
+        ],
+        "correctIndex": 3,
+        "explanation": "Two thirds equals eight twelfths and three quarters equals nine twelfths. They cover different amounts."
+      }
+    ]
+  }
+}

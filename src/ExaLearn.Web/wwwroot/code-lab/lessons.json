@@ -1,0 +1,4198 @@
+[
+  {
+    "id": "first-program",
+    "title": "Your first program",
+    "concept": "Python reads your program from top to bottom. print() puts a message on the screen. Wrap words in matching quotation marks. A second print() starts a new line.",
+    "example": "print(\"Hello, Moon!\")\nprint(\"From Earth\")",
+    "exampleOutput": "Hello, Moon!\nFrom Earth",
+    "exercises": [
+      {
+        "id": "lift-off",
+        "title": "Launch message",
+        "task": "Print the message Lift off! Include the capital L and the exclamation mark.",
+        "starter": "print(\"Ready\")",
+        "hint": "Change the words inside the quotation marks.",
+        "cases": [
+          {
+            "input": "",
+            "output": "Lift off!"
+          }
+        ]
+      },
+      {
+        "id": "two-signs",
+        "title": "Two signs",
+        "task": "Print Stop on the first line and Go on the second line.",
+        "starter": "# Write two print statements.\n",
+        "hint": "Give each sign its own print() statement and put the words in quotes.",
+        "cases": [
+          {
+            "input": "",
+            "output": "Stop\nGo"
+          }
+        ]
+      }
+    ],
+    "year": 3
+  },
+  {
+    "id": "variables",
+    "title": "Variables",
+    "concept": "Give a value a name with =. Python remembers it so you can use it later. print(pet) shows the value stored in pet. print(\"pet\") shows the word pet.",
+    "example": "pet = \"rabbit\"\nprint(pet)",
+    "exampleOutput": "rabbit",
+    "exercises": [
+      {
+        "id": "rocket-name",
+        "title": "Name your rocket",
+        "task": "Store Comet in the variable rocket. Print the value of rocket.",
+        "starter": "rocket = \"Star\"\nprint(rocket)",
+        "hint": "Change the value assigned to rocket and keep the variable name in print().",
+        "cases": [
+          {
+            "input": "",
+            "output": "Comet"
+          }
+        ]
+      },
+      {
+        "id": "new-captain",
+        "title": "Change the captain",
+        "task": "The first captain is Ada. Print her name, change captain to Ben, then print the new captain.",
+        "starter": "captain = \"Ada\"\nprint(captain)\n# Change captain here.\n",
+        "hint": "You can give the same variable a new value using = again.",
+        "cases": [
+          {
+            "input": "",
+            "output": "Ada\nBen"
+          }
+        ]
+      }
+    ],
+    "year": 3
+  },
+  {
+    "id": "input",
+    "title": "Keyboard input",
+    "concept": "input() reads one line from the program input box. Store the answer in a variable. A + between two pieces of text joins them. Spaces inside the quotes count.",
+    "example": "animal = input()\nprint(\"I saw a \" + animal)",
+    "exampleInput": "fox",
+    "exampleOutput": "I saw a fox",
+    "exercises": [
+      {
+        "id": "hello-name",
+        "title": "Greet a visitor",
+        "task": "Read a name. Print Hello, followed by a space and that name. Try typing your own name in Program input.",
+        "starter": "name = input()\n# Print a greeting.\n",
+        "hint": "Join \"Hello, \" and the variable name with +.",
+        "cases": [
+          {
+            "input": "Maya",
+            "output": "Hello, Maya"
+          },
+          {
+            "input": "Sam",
+            "output": "Hello, Sam"
+          },
+          {
+            "input": "Jo",
+            "output": "Hello, Jo"
+          }
+        ]
+      },
+      {
+        "id": "two-inputs",
+        "title": "Pack a picnic",
+        "task": "Read a food on the first line and a drink on the second. Print them on one line with the word and between them.",
+        "starter": "food = input()\ndrink = input()\n",
+        "hint": "Join food, \" and \" and drink. Put each input on its own line in the box.",
+        "cases": [
+          {
+            "input": "toast\nmilk",
+            "output": "toast and milk"
+          },
+          {
+            "input": "pear\nwater",
+            "output": "pear and water"
+          },
+          {
+            "input": "rice\njuice",
+            "output": "rice and juice"
+          }
+        ]
+      }
+    ],
+    "year": 3
+  },
+  {
+    "id": "story-labels",
+    "year": 3,
+    "title": "Make a story label",
+    "concept": "Strings can hold names, places and punctuation. Joining two strings with + puts their characters next to one another. Add the space or punctuation you want the reader to see.",
+    "example": "pet = input()\nprint(\"Meet \" + pet + \"!\")",
+    "exampleInput": "Pip",
+    "exampleOutput": "Meet Pip!",
+    "exercises": [
+      {
+        "id": "story-labels-tag",
+        "title": "Museum label",
+        "task": "Read the name of an object. Print Museum: followed by one space and that name.",
+        "starter": "item = input()\n",
+        "hint": "Put the space inside the first quoted string.",
+        "cases": [
+          {
+            "input": "Moon rock",
+            "output": "Museum: Moon rock"
+          },
+          {
+            "input": "Shell",
+            "output": "Museum: Shell"
+          }
+        ]
+      },
+      {
+        "id": "story-labels-speech",
+        "title": "Give a puppet a line",
+        "task": "Read a speaker on the first line and their words on the second. Print them on one line as Speaker: words",
+        "starter": "speaker = input()\nwords = input()\n",
+        "hint": "Join three pieces: the name, a colon with a space, and the words.",
+        "cases": [
+          {
+            "input": "Fox\nHello",
+            "output": "Fox: Hello"
+          },
+          {
+            "input": "Owl\nWho is there?",
+            "output": "Owl: Who is there?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "puppet-bill",
+    "year": 3,
+    "project": "Puppet theatre",
+    "title": "Announce a performer",
+    "concept": "An input can replace one part of a printed line. Keep the fixed words in quotes and store the part that changes in a variable. Your first theatre program prints the name on a playbill.",
+    "example": "act = input()\nprint(\"Today:\", act)",
+    "exampleInput": "Juggler",
+    "exampleOutput": "Today: Juggler",
+    "exercises": [
+      {
+        "id": "puppet-bill-build",
+        "title": "Print the playbill",
+        "task": "Read a puppet name. Print On stage: followed by a space and the name.",
+        "starter": "name = input()",
+        "hint": "A comma in print puts a space between its two parts.",
+        "cases": [
+          {
+            "input": "Pip",
+            "output": "On stage: Pip"
+          },
+          {
+            "input": "Blue Bird",
+            "output": "On stage: Blue Bird"
+          },
+          {
+            "input": "Jo",
+            "output": "On stage: Jo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "puppet-line",
+    "year": 3,
+    "project": "Puppet theatre",
+    "title": "Give the puppet a voice",
+    "concept": "A line of dialogue has a speaker and some words. Read them separately. Joining the colon directly to the name keeps the punctuation in the right place.",
+    "example": "speaker = input()\nprint(speaker + \": Welcome!\")",
+    "exampleInput": "Fox",
+    "exampleOutput": "Fox: Welcome!",
+    "exercises": [
+      {
+        "id": "puppet-line-build",
+        "title": "Write a line of dialogue",
+        "task": "Read the speaker and then their words on separate lines. Print Name: words with one space after the colon.",
+        "starter": "speaker = input()\nwords = input()",
+        "hint": "Join the two values with the text \": \".",
+        "cases": [
+          {
+            "input": "Fox\nGood morning",
+            "output": "Fox: Good morning"
+          },
+          {
+            "input": "Bo\nGo!",
+            "output": "Bo: Go!"
+          },
+          {
+            "input": "Little Owl\nWho?",
+            "output": "Little Owl: Who?"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "puppet-directions",
+    "year": 3,
+    "project": "Puppet theatre",
+    "title": "Add stage directions",
+    "concept": "A stage direction tells the puppeteer what happens rather than what is spoken. Brackets mark it on the script. Use a separate print call for each line the reader should see.",
+    "example": "move = input()\nprint(\"[\" + move + \"]\")\nprint(\"Ready!\")",
+    "exampleInput": "Curtain rises",
+    "exampleOutput": "[Curtain rises]\nReady!",
+    "exercises": [
+      {
+        "id": "puppet-directions-build",
+        "title": "Cue the entrance",
+        "task": "Read an action and a name. Print the action inside square brackets, then on a new line print Enter followed by a space and the name.",
+        "starter": "action = input()\nname = input()",
+        "hint": "Print the closing bracket before starting the next line.",
+        "cases": [
+          {
+            "input": "Music\nAda",
+            "output": "[Music]\nEnter Ada"
+          },
+          {
+            "input": "Knock twice\nBear",
+            "output": "[Knock twice]\nEnter Bear"
+          },
+          {
+            "input": "Hush\nJay",
+            "output": "[Hush]\nEnter Jay"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "puppet-scene",
+    "year": 3,
+    "project": "Puppet theatre",
+    "title": "Perform a two-voice scene",
+    "concept": "A script can use the same two names in several places. Read the cast once, then reuse the saved names in dialogue. Plan the order on paper before typing the lines.",
+    "example": "a = input()\nb = input()\nprint(a, \"meets\", b)\nprint(b, \"waves\")",
+    "exampleInput": "Bee\nOwl",
+    "exampleOutput": "Bee meets Owl\nOwl waves",
+    "exercises": [
+      {
+        "id": "puppet-scene-build",
+        "title": "Print the opening scene",
+        "task": "Read two names, A then B. Print three lines exactly as in the sample: [Curtain up], A: Hello, B! and B: Hello, A! Replace A and B with the two names.",
+        "starter": "first = input()\nsecond = input()",
+        "hint": "The second speaker greets the first. Keep the comma and exclamation mark.",
+        "cases": [
+          {
+            "input": "Owl\nPip",
+            "output": "[Curtain up]\nOwl: Hello, Pip!\nPip: Hello, Owl!"
+          },
+          {
+            "input": "A\nB",
+            "output": "[Curtain up]\nA: Hello, B!\nB: Hello, A!"
+          },
+          {
+            "input": "Red Fox\nJay",
+            "output": "[Curtain up]\nRed Fox: Hello, Jay!\nJay: Hello, Red Fox!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "postcard-strip",
+    "year": 3,
+    "project": "Pattern postcard",
+    "title": "Print a pattern strip",
+    "concept": "Multiplying a string by a whole number repeats it. A two-character pattern repeats as a pair. Try changing the characters and the count separately so you can see which part each input controls.",
+    "example": "tile = input()\nprint(tile * 3)",
+    "exampleInput": "xo",
+    "exampleOutput": "xoxoxo",
+    "exercises": [
+      {
+        "id": "postcard-strip-build",
+        "title": "Make a border strip",
+        "task": "Read a pattern, then a whole number from 0 to 8. Print that many copies of the entire pattern on one line.",
+        "starter": "pattern = input()\ncopies = int(input())",
+        "hint": "Multiply the whole string by copies. Zero copies produce an empty line.",
+        "cases": [
+          {
+            "input": "xo\n3",
+            "output": "xoxoxo"
+          },
+          {
+            "input": "*\n1",
+            "output": "*"
+          },
+          {
+            "input": "ab\n0",
+            "output": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "postcard-border",
+    "year": 3,
+    "project": "Pattern postcard",
+    "title": "Measure a message",
+    "concept": "A border can fit a message automatically. len counts characters including spaces. Save the message before measuring it so you can also print it unchanged.",
+    "example": "word = input()\nprint(word)\nprint(\"-\" * len(word))",
+    "exampleInput": "Map",
+    "exampleOutput": "Map\n---",
+    "exercises": [
+      {
+        "id": "postcard-border-build",
+        "title": "Underline a greeting",
+        "task": "Read one non-empty greeting. Print it unchanged and then print one = character per character in the greeting on a second line.",
+        "starter": "greeting = input()",
+        "hint": "Spaces count too, so use the length of the complete greeting.",
+        "cases": [
+          {
+            "input": "Hi Jo",
+            "output": "Hi Jo\n====="
+          },
+          {
+            "input": "A",
+            "output": "A\n="
+          },
+          {
+            "input": "Good day",
+            "output": "Good day\n========"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "postcard-frame",
+    "year": 3,
+    "project": "Pattern postcard",
+    "title": "Frame the greeting",
+    "concept": "Side borders add two characters to a line. Build the middle line first and measure that finished line. You can reuse the same edge above and below, so both edges stay the same length.",
+    "example": "line = \"|\" + input() + \"|\"\nprint(line)\nprint(len(line))",
+    "exampleInput": "Tea",
+    "exampleOutput": "|Tea|\n5",
+    "exercises": [
+      {
+        "id": "postcard-frame-build",
+        "title": "Build a three-line frame",
+        "task": "Read one non-empty word or message. Print a row of # characters, then |message|, then the same row of #. Each line must have the same width.",
+        "starter": "message = input()\nmiddle = \"|\" + message + \"|\"",
+        "hint": "Measure middle after adding both bars.",
+        "cases": [
+          {
+            "input": "Hi",
+            "output": "####\n|Hi|\n####"
+          },
+          {
+            "input": "I",
+            "output": "###\n|I|\n###"
+          },
+          {
+            "input": "A B",
+            "output": "#####\n|A B|\n#####"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "postcard-send",
+    "year": 3,
+    "project": "Pattern postcard",
+    "title": "Personalise a finished postcard",
+    "concept": "A reusable design can change its greeting and decoration together. Build the full personalised line first. Its length sets the width of the decorative edge for any recipient.",
+    "example": "name = input()\nline = \"Dear \" + name\nprint(\"*\" * len(line))\nprint(line)",
+    "exampleInput": "Bo",
+    "exampleOutput": "*******\nDear Bo",
+    "exercises": [
+      {
+        "id": "postcard-send-build",
+        "title": "Print the postcard",
+        "task": "Read a recipient, a sender and one decoration character on separate lines. Print a border, then Hi RECIPIENT!, the same border again, and From SENDER. Make the borders as wide as the greeting.",
+        "starter": "recipient = input()\nsender = input()\nmark = input()",
+        "hint": "Measure the finished greeting, including the space and exclamation mark.",
+        "cases": [
+          {
+            "input": "Jo\nMay\n*",
+            "output": "******\nHi Jo!\n******\nFrom May"
+          },
+          {
+            "input": "A\nB\n+",
+            "output": "+++++\nHi A!\n+++++\nFrom B"
+          },
+          {
+            "input": "Sam Lee\nKit\n=",
+            "output": "===========\nHi Sam Lee!\n===========\nFrom Kit"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "numbers",
+    "title": "Numbers and units",
+    "concept": "input() gives you text, even when you type a digit. int(input()) turns it into a whole number. Use * to multiply. print(3, \"bags\") puts a space between the number and the label.",
+    "example": "bags = int(input())\napples = bags * 4\nprint(apples, \"apples\")",
+    "exampleInput": "3",
+    "exampleOutput": "12 apples",
+    "exercises": [
+      {
+        "id": "weeks-days",
+        "title": "Weeks into days",
+        "task": "Read a whole number of weeks. Multiply by 7 and print the answer followed by days.",
+        "starter": "weeks = int(input())\n# Work out the number of days.\n",
+        "hint": "One week has 7 days. Print the result and the word \"days\" with a comma between them.",
+        "cases": [
+          {
+            "input": "3",
+            "output": "21 days"
+          },
+          {
+            "input": "5",
+            "output": "35 days"
+          },
+          {
+            "input": "0",
+            "output": "0 days"
+          }
+        ]
+      },
+      {
+        "id": "hours",
+        "title": "Hours into minutes and seconds",
+        "task": "Read a whole number of hours. Print the total minutes on the first line and the total seconds on the next. Include the labels minutes and seconds.",
+        "starter": "hours = int(input())\n# How many minutes are in these hours?\n# How many seconds are in those minutes?\n",
+        "hint": "One hour has 60 minutes. Each of those minutes has 60 seconds. Use two print() statements.",
+        "cases": [
+          {
+            "input": "2",
+            "output": "120 minutes\n7200 seconds"
+          },
+          {
+            "input": "1",
+            "output": "60 minutes\n3600 seconds"
+          },
+          {
+            "input": "0",
+            "output": "0 minutes\n0 seconds"
+          },
+          {
+            "input": "3",
+            "output": "180 minutes\n10800 seconds"
+          }
+        ]
+      }
+    ],
+    "year": 4
+  },
+  {
+    "id": "decisions",
+    "title": "Decisions with if and else",
+    "concept": "An if statement asks a yes-or-no question. Python runs the indented lines when the answer is yes. It runs the else lines when the answer is no. End each heading with a colon and indent its instructions by four spaces.",
+    "example": "score = int(input())\nif score >= 5:\n    print(\"Badge earned\")\nelse:\n    print(\"Keep trying\")",
+    "exampleInput": "5",
+    "exampleOutput": "Badge earned",
+    "exercises": [
+      {
+        "id": "coat",
+        "title": "Coat weather",
+        "task": "Read the temperature as a whole number. Below 10, print Coat. At 10 or above, print Jumper.",
+        "starter": "temperature = int(input())\n# Choose a message for the temperature.\n",
+        "hint": "Use temperature < 10 as your if condition. Try 9 and 10 to check the boundary.",
+        "cases": [
+          {
+            "input": "8",
+            "output": "Coat"
+          },
+          {
+            "input": "10",
+            "output": "Jumper"
+          },
+          {
+            "input": "17",
+            "output": "Jumper"
+          },
+          {
+            "input": "9",
+            "output": "Coat"
+          }
+        ]
+      },
+      {
+        "id": "exact-ticket",
+        "title": "Ticket machine",
+        "task": "A ticket costs exactly 4 coins. Read the number of coins. Print Ticket if it equals 4, otherwise print Try again.",
+        "starter": "coins = int(input())\n",
+        "hint": "Use == to test whether two values are equal. Use = when giving a variable a value.",
+        "cases": [
+          {
+            "input": "4",
+            "output": "Ticket"
+          },
+          {
+            "input": "3",
+            "output": "Try again"
+          },
+          {
+            "input": "5",
+            "output": "Try again"
+          }
+        ]
+      }
+    ],
+    "year": 4
+  },
+  {
+    "id": "loops",
+    "title": "Repeating with loops",
+    "concept": "A for loop repeats the indented lines. range(3) gives 0, 1 and 2. To count from 1 to 3, use range(1, 4). The last number in range() tells Python where to stop.",
+    "example": "for turn in range(1, 4):\n    print(\"Turn\", turn)",
+    "exampleOutput": "Turn 1\nTurn 2\nTurn 3",
+    "exercises": [
+      {
+        "id": "signal",
+        "title": "Repeat a signal",
+        "task": "Read a whole number. Print Beep that many times, once on each line. Zero means silence.",
+        "starter": "count = int(input())\n# Repeat the signal.\n",
+        "hint": "Use for turn in range(count): and indent the print statement underneath.",
+        "cases": [
+          {
+            "input": "3",
+            "output": "Beep\nBeep\nBeep"
+          },
+          {
+            "input": "1",
+            "output": "Beep"
+          },
+          {
+            "input": "0",
+            "output": ""
+          }
+        ]
+      },
+      {
+        "id": "times-table",
+        "title": "Build a times table",
+        "task": "Read a number. Print its first four positive multiples, each on its own line.",
+        "starter": "number = int(input())\n",
+        "hint": "Loop over range(1, 5) and multiply number by each value.",
+        "cases": [
+          {
+            "input": "3",
+            "output": "3\n6\n9\n12"
+          },
+          {
+            "input": "5",
+            "output": "5\n10\n15\n20"
+          },
+          {
+            "input": "8",
+            "output": "8\n16\n24\n32"
+          }
+        ]
+      }
+    ],
+    "year": 4
+  },
+  {
+    "id": "packing",
+    "year": 4,
+    "title": "Groups and leftovers",
+    "concept": "Whole-number division (//) counts complete groups. The remainder (%) counts the items left over. Try grouping 17 counters in fives: three full groups use 15 counters and two remain.",
+    "example": "n = int(input())\nprint(n // 5, n % 5)",
+    "exampleInput": "17",
+    "exampleOutput": "3 2",
+    "exercises": [
+      {
+        "id": "packing-teams",
+        "title": "Teams of four",
+        "task": "Read a non-negative number of players. Print the number of full teams of four.",
+        "starter": "players = int(input())\n",
+        "hint": "A partial team does not count.",
+        "cases": [
+          {
+            "input": "14",
+            "output": "3"
+          },
+          {
+            "input": "4",
+            "output": "1"
+          },
+          {
+            "input": "0",
+            "output": "0"
+          }
+        ]
+      },
+      {
+        "id": "packing-stamps",
+        "title": "Fill a stamp album",
+        "task": "A page holds six stamps. Read a stamp count and print full pages and loose stamps on one line, separated by a space.",
+        "starter": "stamps = int(input())\n",
+        "hint": "Use the same divisor for both calculations.",
+        "cases": [
+          {
+            "input": "20",
+            "output": "3 2"
+          },
+          {
+            "input": "12",
+            "output": "2 0"
+          },
+          {
+            "input": "4",
+            "output": "0 4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "timer-laps",
+    "year": 4,
+    "project": "Sports timer",
+    "title": "Time equal laps",
+    "concept": "When each lap takes the same number of seconds you can multiply once to get the finish time. Keep a unit in the printed result so a reader knows what the number means.",
+    "example": "laps = int(input())\nprint(laps * 4, \"s\")",
+    "exampleInput": "3",
+    "exampleOutput": "12 s",
+    "exercises": [
+      {
+        "id": "timer-laps-build",
+        "title": "Display a finish time",
+        "task": "Read the number of laps and seconds per lap on separate lines. Print total seconds followed by a space and s. Both inputs are non-negative whole numbers.",
+        "starter": "laps = int(input())\nseconds = int(input())",
+        "hint": "Zero completed laps take zero seconds.",
+        "cases": [
+          {
+            "input": "3\n7",
+            "output": "21 s"
+          },
+          {
+            "input": "0\n8",
+            "output": "0 s"
+          },
+          {
+            "input": "1\n15",
+            "output": "15 s"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "timer-clock",
+    "year": 4,
+    "project": "Sports timer",
+    "title": "Show minutes and seconds",
+    "concept": "Whole division gives the complete minutes and remainder gives the seconds left. Test the display just before a full minute and exactly on the minute.",
+    "example": "seconds = int(input())\nprint(seconds // 60, seconds % 60)",
+    "exampleInput": "65",
+    "exampleOutput": "1 5",
+    "exercises": [
+      {
+        "id": "timer-clock-build",
+        "title": "Format the timer",
+        "task": "Read non-negative elapsed seconds. Print M min S sec, using whole numbers without leading zeros.",
+        "starter": "elapsed = int(input())",
+        "hint": "Use // 60 for full minutes and % 60 for seconds left.",
+        "cases": [
+          {
+            "input": "75",
+            "output": "1 min 15 sec"
+          },
+          {
+            "input": "60",
+            "output": "1 min 0 sec"
+          },
+          {
+            "input": "9",
+            "output": "0 min 9 sec"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "timer-splits",
+    "year": 4,
+    "project": "Sports timer",
+    "title": "Show every lap split",
+    "concept": "A loop can number the completed laps. Multiply each lap number by the constant lap time to display the time since the start. The finishing lap must appear in the output too.",
+    "example": "for lap in range(1, 4):\n    print(lap, lap * 5)",
+    "exampleInput": "",
+    "exampleOutput": "1 5\n2 10\n3 15",
+    "exercises": [
+      {
+        "id": "timer-splits-build",
+        "title": "Produce a split list",
+        "task": "Read lap count then seconds per lap. For each completed lap print its number and the cumulative seconds separated by a space. Print nothing if there are zero laps.",
+        "starter": "laps = int(input())\npace = int(input())",
+        "hint": "range(1, laps + 1) includes the final lap number.",
+        "cases": [
+          {
+            "input": "3\n4",
+            "output": "1 4\n2 8\n3 12"
+          },
+          {
+            "input": "0\n6",
+            "output": ""
+          },
+          {
+            "input": "1\n9",
+            "output": "1 9"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "timer-target",
+    "year": 4,
+    "project": "Sports timer",
+    "title": "Compare a race with a target",
+    "concept": "A finish report can combine the time calculation with a decision. Decide separately what to show for early, equal and late times. Using a difference shows the size of the margin.",
+    "example": "actual = int(input())\nif actual == 20:\n    print(\"Level\")\nelse:\n    print(abs(actual - 20))",
+    "exampleInput": "16",
+    "exampleOutput": "4",
+    "exercises": [
+      {
+        "id": "timer-target-build",
+        "title": "Report the finish margin",
+        "task": "Read laps, seconds per lap and a target in seconds on three lines. Print Early N or Late N with the positive difference, or On time when equal.",
+        "starter": "laps = int(input())\npace = int(input())\ntarget = int(input())",
+        "hint": "Compare laps × pace with the target before choosing which number to subtract.",
+        "cases": [
+          {
+            "input": "3\n4\n15",
+            "output": "Early 3"
+          },
+          {
+            "input": "2\n8\n16",
+            "output": "On time"
+          },
+          {
+            "input": "4\n6\n20",
+            "output": "Late 4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fairground-basket",
+    "year": 4,
+    "project": "Fairground till",
+    "title": "Price a ticket basket",
+    "concept": "Different ticket types can have different prices. Work out each line cost then add them. Keeping all amounts in tokens avoids mixing money units in a calculation.",
+    "example": "rides = int(input())\nprint(\"Tokens:\", rides * 3)",
+    "exampleInput": "4",
+    "exampleOutput": "Tokens: 12",
+    "exercises": [
+      {
+        "id": "fairground-basket-build",
+        "title": "Price the tickets",
+        "task": "Read counts of ride and game tickets on two lines. A ride costs 3 tokens and a game costs 2. Print the total as one integer.",
+        "starter": "rides = int(input())\ngames = int(input())",
+        "hint": "Multiply each count by its own price.",
+        "cases": [
+          {
+            "input": "2\n3",
+            "output": "12"
+          },
+          {
+            "input": "0\n4",
+            "output": "8"
+          },
+          {
+            "input": "0\n0",
+            "output": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fairground-offer",
+    "year": 4,
+    "project": "Fairground till",
+    "title": "Apply the group offer",
+    "concept": "An offer can depend on quantity rather than price. Read the rule carefully at its boundary. Here a single reward applies once to a qualifying basket, however many tickets are bought.",
+    "example": "count = int(input())\nif count >= 4:\n    print(\"Offer\")\nelse:\n    print(\"Standard\")",
+    "exampleInput": "4",
+    "exampleOutput": "Offer",
+    "exercises": [
+      {
+        "id": "fairground-offer-build",
+        "title": "Give one group discount",
+        "task": "Read ride and game counts. Keep prices at 3 and 2 tokens. If there are at least 5 tickets in total, subtract exactly 2 tokens once. Print the final price.",
+        "starter": "rides = int(input())\ngames = int(input())",
+        "hint": "Test the combined ticket count, not the price.",
+        "cases": [
+          {
+            "input": "3\n2",
+            "output": "11"
+          },
+          {
+            "input": "2\n2",
+            "output": "10"
+          },
+          {
+            "input": "0\n10",
+            "output": "18"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fairground-payment",
+    "year": 4,
+    "project": "Fairground till",
+    "title": "Check what the customer paid",
+    "concept": "The same subtraction can represent change or a shortage, depending on which value is larger. Compare the payment with the discounted price. An exact payment is a success with zero change.",
+    "example": "due = 8\npaid = int(input())\nif paid >= due:\n    print(\"Change\", paid - due)\nelse:\n    print(\"Short\", due - paid)",
+    "exampleInput": "6",
+    "exampleOutput": "Short 2",
+    "exercises": [
+      {
+        "id": "fairground-payment-build",
+        "title": "Take payment",
+        "task": "Read ride count, game count and tokens paid. Rides cost 3, games 2. Subtract 2 once for at least 5 tickets. Print Change N if paid in full or Short N if more is needed.",
+        "starter": "rides = int(input())\ngames = int(input())\npaid = int(input())",
+        "hint": "Calculate one discounted amount due before comparing payment.",
+        "cases": [
+          {
+            "input": "3\n2\n12",
+            "output": "Change 1"
+          },
+          {
+            "input": "0\n2\n4",
+            "output": "Change 0"
+          },
+          {
+            "input": "1\n0\n1",
+            "output": "Short 2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fairground-close",
+    "year": 4,
+    "project": "Fairground till",
+    "title": "Close the till for the day",
+    "concept": "A running total can track several separate baskets. Recalculate the offer for each customer before adding their price. Reset the basket variables each time, while keeping the daily total outside the loop.",
+    "example": "total = 0\nfor sale in range(2):\n    total += int(input())\nprint(\"Total\", total)",
+    "exampleInput": "5\n7",
+    "exampleOutput": "Total 12",
+    "exercises": [
+      {
+        "id": "fairground-close-build",
+        "title": "Print the day’s total",
+        "task": "Read a basket count. For each basket read ride count and game count on separate lines. Price each basket at 3 per ride and 2 per game, less 2 once if it has at least 5 tickets. Print Total N for the day.",
+        "starter": "baskets = int(input())\ntotal = 0\n",
+        "hint": "Apply the offer inside the basket loop. A day with no baskets totals zero.",
+        "cases": [
+          {
+            "input": "2\n3\n2\n1\n1",
+            "output": "Total 16"
+          },
+          {
+            "input": "0",
+            "output": "Total 0"
+          },
+          {
+            "input": "2\n2\n1\n1\n1",
+            "output": "Total 13"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "functions",
+    "title": "Reusable functions",
+    "concept": "A function is a named set of instructions. Define one with def. The name in brackets holds its input. return sends an answer back to the line that called the function.",
+    "example": "def double(number):\n    return number * 2\n\nprint(double(6))",
+    "exampleOutput": "12",
+    "exercises": [
+      {
+        "id": "triple",
+        "title": "Triple machine",
+        "task": "Complete triple so it returns three times its input. The last line reads a number and prints the returned value.",
+        "starter": "def triple(number):\n    return number\n\nprint(triple(int(input())))",
+        "hint": "Change the value after return. The last line already handles input and printing.",
+        "cases": [
+          {
+            "input": "4",
+            "output": "12"
+          },
+          {
+            "input": "7",
+            "output": "21"
+          },
+          {
+            "input": "0",
+            "output": "0"
+          }
+        ]
+      },
+      {
+        "id": "journey",
+        "title": "Journey timer",
+        "task": "A journey lasts some hours plus some extra minutes. Complete total_minutes, then use the two input lines to print the total number of minutes.",
+        "starter": "def total_minutes(hours, extra):\n    return extra\n\nhours = int(input())\nextra = int(input())\nprint(total_minutes(hours, extra))",
+        "hint": "Convert the hours to minutes first, then add the extra minutes.",
+        "cases": [
+          {
+            "input": "1\n15",
+            "output": "75"
+          },
+          {
+            "input": "2\n5",
+            "output": "125"
+          },
+          {
+            "input": "0\n35",
+            "output": "35"
+          },
+          {
+            "input": "3\n0",
+            "output": "180"
+          }
+        ]
+      }
+    ],
+    "year": 5
+  },
+  {
+    "id": "word-tools",
+    "year": 5,
+    "title": "Measure and reshape words",
+    "concept": "A string is a sequence of characters. len counts characters, including spaces. Methods such as upper() return a new string, so use the returned value when you print.",
+    "example": "word = input()\nprint(word.upper(), len(word))",
+    "exampleInput": "Finch",
+    "exampleOutput": "FINCH 5",
+    "exercises": [
+      {
+        "id": "word-tools-length",
+        "title": "Badge width",
+        "task": "Read a label and print how many characters it occupies, including any spaces.",
+        "starter": "label = input()\n",
+        "hint": "len works on the entire string.",
+        "cases": [
+          {
+            "input": "Sea bird",
+            "output": "8"
+          },
+          {
+            "input": "A",
+            "output": "1"
+          }
+        ]
+      },
+      {
+        "id": "word-tools-banner",
+        "title": "Cheer banner",
+        "task": "Read a team name. Print it in capital letters followed immediately by an exclamation mark.",
+        "starter": "team = input()\n",
+        "hint": "Call upper() before joining the punctuation.",
+        "cases": [
+          {
+            "input": "Owls",
+            "output": "OWLS!"
+          },
+          {
+            "input": "Red kites",
+            "output": "RED KITES!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "running-total",
+    "year": 5,
+    "title": "Keep a running total",
+    "concept": "An accumulator starts at zero. Each new value is added to what is already stored. If you reset the total inside the loop you will only remember the latest value.",
+    "example": "total = 0\nfor day in range(3):\n    total += int(input())\nprint(total)",
+    "exampleInput": "3\n2\n4",
+    "exampleOutput": "9",
+    "exercises": [
+      {
+        "id": "running-total-laps",
+        "title": "Four days of laps",
+        "task": "Read four lap counts on separate lines. Print the combined total.",
+        "starter": "total = 0\nfor day in range(4):\n    laps = int(input())\n",
+        "hint": "Add inside the loop, print after it.",
+        "cases": [
+          {
+            "input": "2\n5\n0\n3",
+            "output": "10"
+          },
+          {
+            "input": "0\n0\n0\n0",
+            "output": "0"
+          }
+        ]
+      },
+      {
+        "id": "running-total-balance",
+        "title": "Bus seats",
+        "task": "Read an initial passenger count and then three signed changes, one per line. Print the final count.",
+        "starter": "passengers = int(input())\n",
+        "hint": "Start from the first number, not zero.",
+        "cases": [
+          {
+            "input": "8\n2\n-3\n1",
+            "output": "8"
+          },
+          {
+            "input": "5\n-5\n4\n0",
+            "output": "4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "three-branches",
+    "year": 5,
+    "title": "Choose between three outcomes",
+    "concept": "Python tests if and elif in order. Only the first true branch runs. Put the tightest lower boundary first when deciding between high, medium and low scores.",
+    "example": "n = int(input())\nif n >= 8:\n    print(\"Gold\")\nelif n >= 5:\n    print(\"Silver\")\nelse:\n    print(\"Bronze\")",
+    "exampleInput": "5",
+    "exampleOutput": "Silver",
+    "exercises": [
+      {
+        "id": "three-branches-parcel",
+        "title": "Parcel desk",
+        "task": "Read a whole weight in grams. Print Letter up to 100, Small from 101 to 500, or Large above 500.",
+        "starter": "grams = int(input())\n",
+        "hint": "Check the 100 boundary before the 500 boundary.",
+        "cases": [
+          {
+            "input": "100",
+            "output": "Letter"
+          },
+          {
+            "input": "101",
+            "output": "Small"
+          },
+          {
+            "input": "500",
+            "output": "Small"
+          },
+          {
+            "input": "501",
+            "output": "Large"
+          }
+        ]
+      },
+      {
+        "id": "three-branches-sign",
+        "title": "Number sign",
+        "task": "Read a whole number. Print Negative, Zero or Positive.",
+        "starter": "number = int(input())\n",
+        "hint": "Zero needs its own branch.",
+        "cases": [
+          {
+            "input": "-3",
+            "output": "Negative"
+          },
+          {
+            "input": "0",
+            "output": "Zero"
+          },
+          {
+            "input": "9",
+            "output": "Positive"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rain-diary-measure",
+    "year": 5,
+    "project": "Rain diary",
+    "title": "Convert a daily reading",
+    "concept": "One centimetre contains ten millimetres. Use a small function to convert a reading so that the same rule can later be used on every diary entry.",
+    "example": "def to_mm(cm):\n    return cm * 10\nprint(to_mm(2))",
+    "exampleInput": "",
+    "exampleOutput": "20",
+    "exercises": [
+      {
+        "id": "rain-diary-measure-build",
+        "title": "Combine two gauges",
+        "task": "Read whole centimetres and extra millimetres on separate lines. Print the combined reading in millimetres, followed by mm.",
+        "starter": "cm = int(input())\nextra = int(input())",
+        "hint": "Convert the centimetres before adding the spare millimetres.",
+        "cases": [
+          {
+            "input": "2\n4",
+            "output": "24 mm"
+          },
+          {
+            "input": "0\n7",
+            "output": "7 mm"
+          },
+          {
+            "input": "5\n0",
+            "output": "50 mm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rain-diary-wet",
+    "year": 5,
+    "project": "Rain diary",
+    "title": "Count wet days",
+    "concept": "A counter can rise by one even when readings have different sizes. In this diary a wet day means at least 1 mm. Update the count only when a reading qualifies.",
+    "example": "wet = 0\nfor reading in [0, 4, 1]:\n    if reading >= 1:\n        wet += 1\nprint(wet)",
+    "exampleInput": "",
+    "exampleOutput": "2",
+    "exercises": [
+      {
+        "id": "rain-diary-wet-build",
+        "title": "Count qualifying days",
+        "task": "Read a positive number of days, then one non-negative whole reading per day. Print the number of days with at least 1 mm.",
+        "starter": "days = int(input())\nwet = 0",
+        "hint": "Count qualifying readings; adding the readings would measure the total rain.",
+        "cases": [
+          {
+            "input": "3\n0\n4\n1",
+            "output": "2"
+          },
+          {
+            "input": "1\n0",
+            "output": "0"
+          },
+          {
+            "input": "2\n5\n6",
+            "output": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rain-diary-mean",
+    "year": 5,
+    "project": "Rain diary",
+    "title": "Calculate the rounded-down mean",
+    "concept": "A mean needs a total and a count. Keeping all readings, including zero, gives a daily mean for the entire observation period. Whole division rounds a non-negative result down.",
+    "example": "readings = [3, 0, 5]\nprint(sum(readings) // len(readings))",
+    "exampleInput": "",
+    "exampleOutput": "2",
+    "exercises": [
+      {
+        "id": "rain-diary-mean-build",
+        "title": "Find the daily mean",
+        "task": "Read a positive day count and then one whole mm reading per day. Print the mean for all days, rounded down to a whole number.",
+        "starter": "days = int(input())\ntotal = 0",
+        "hint": "Divide only after adding every reading.",
+        "cases": [
+          {
+            "input": "3\n2\n0\n5",
+            "output": "2"
+          },
+          {
+            "input": "1\n8",
+            "output": "8"
+          },
+          {
+            "input": "2\n0\n1",
+            "output": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rain-diary-report",
+    "year": 5,
+    "project": "Rain diary",
+    "title": "Publish a rain summary",
+    "concept": "Several measurements can be updated in a single pass through the diary. Maintain a count of wet days, a total for the mean and the greatest value. Each answers a different question about the same observations.",
+    "example": "total = peak = 0\nfor value in [2, 7, 1]:\n    total += value\n    peak = max(peak, value)\nprint(total, peak)",
+    "exampleInput": "",
+    "exampleOutput": "10 7",
+    "exercises": [
+      {
+        "id": "rain-diary-report-build",
+        "title": "Write the weather report",
+        "task": "Read a positive day count followed by daily non-negative whole readings. Print three integers separated by spaces: wet days (at least 1 mm), rounded-down daily mean and highest reading.",
+        "starter": "days = int(input())\nwet = total = peak = 0",
+        "hint": "Update each measure from the same value before reading the next one.",
+        "cases": [
+          {
+            "input": "3\n0\n7\n2",
+            "output": "2 3 7"
+          },
+          {
+            "input": "1\n0",
+            "output": "0 0 0"
+          },
+          {
+            "input": "2\n5\n5",
+            "output": "2 5 5"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quiz-host-tidy",
+    "year": 5,
+    "project": "Quiz host",
+    "title": "Prepare an answer for marking",
+    "concept": "People sometimes type spaces or use different capital letters. A marking rule can ignore those differences. Strip only the ends, then use lowercase so internal spaces in a place name are preserved.",
+    "example": "answer = input()\nprint(answer.strip().lower())",
+    "exampleInput": "  BLUE ",
+    "exampleOutput": "blue",
+    "exercises": [
+      {
+        "id": "quiz-host-tidy-build",
+        "title": "Clean an answer",
+        "task": "Read one line and print it in lowercase with leading and trailing spaces removed. Keep internal spaces.",
+        "starter": "answer = input()",
+        "hint": "Chain strip() and lower(); neither command changes the original text in place.",
+        "cases": [
+          {
+            "input": "  PuFfin ",
+            "output": "puffin"
+          },
+          {
+            "input": "NEW TOWN",
+            "output": "new town"
+          },
+          {
+            "input": "  X  Y ",
+            "output": "x  y"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quiz-host-mark",
+    "year": 5,
+    "project": "Quiz host",
+    "title": "Mark one response",
+    "concept": "A marking function can normalise both strings before comparing them. Returning a result keeps the comparison separate from the printed message, so another part of the program can reuse it.",
+    "example": "def same(a, b):\n    return a.strip().lower() == b.strip().lower()\nprint(same(\" Fox\", \"FOX\"))",
+    "exampleInput": "",
+    "exampleOutput": "True",
+    "exercises": [
+      {
+        "id": "quiz-host-mark-build",
+        "title": "Award one mark",
+        "task": "Read an answer key then a response, on separate lines. Ignore case and outer spaces in both. Print Correct when they match, otherwise Retry. Internal spaces count.",
+        "starter": "key = input()\nresponse = input()",
+        "hint": "Compare the cleaned strings, not their lengths.",
+        "cases": [
+          {
+            "input": " Sky \nsKY",
+            "output": "Correct"
+          },
+          {
+            "input": "bear\nboar",
+            "output": "Retry"
+          },
+          {
+            "input": "New Town\nNew  Town",
+            "output": "Retry"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quiz-host-score",
+    "year": 5,
+    "project": "Quiz host",
+    "title": "Score a round of questions",
+    "concept": "Repeat the marking rule for several questions. Add a mark only for an exact match after cleaning. Comparing pairs as they arrive means the program does not have to save everyone’s answers.",
+    "example": "score = 0\nfor answer in [\"owl\", \"Fox\"]:\n    if answer.lower() == \"owl\":\n        score += 1\nprint(score)",
+    "exampleInput": "",
+    "exampleOutput": "1",
+    "exercises": [
+      {
+        "id": "quiz-host-score-build",
+        "title": "Count the correct responses",
+        "task": "Read a question count, then one key line and one response line per question. Ignore case and outer spaces. Print the score as S/N with no spaces. A zero-question round prints 0/0.",
+        "starter": "count = int(input())\nscore = 0",
+        "hint": "Use str(score) and str(count) to join numbers with a slash.",
+        "cases": [
+          {
+            "input": "2\nFox\nfox\nBee\nFly",
+            "output": "1/2"
+          },
+          {
+            "input": "0",
+            "output": "0/0"
+          },
+          {
+            "input": "1\n Red \nRED",
+            "output": "1/1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quiz-host-feedback",
+    "year": 5,
+    "project": "Quiz host",
+    "title": "Give feedback for a full round",
+    "concept": "A quiz report should tell the player what to revisit. Track each missed question by its one-based number as you score the round. Produce a different message when there are no mistakes to review.",
+    "example": "missed = []\nfor number in [2, 4]:\n    missed.append(str(number))\nprint(\"Review\", \" \".join(missed))",
+    "exampleInput": "",
+    "exampleOutput": "Review 2 4",
+    "exercises": [
+      {
+        "id": "quiz-host-feedback-build",
+        "title": "Build the quiz host",
+        "task": "Read a positive question count then a key and a response per question. Ignore case and outer spaces. Print S/N on line one. On line two print Perfect or Review followed by the missed question numbers in order, separated by spaces.",
+        "starter": "count = int(input())\nmissed = []\nscore = 0",
+        "hint": "Loop from question 1. Append each missed number as text so join can print it.",
+        "cases": [
+          {
+            "input": "3\na\nb\nc\nC\nd\ne",
+            "output": "1/3\nReview 1 3"
+          },
+          {
+            "input": "1\n X\nx ",
+            "output": "1/1\nPerfect"
+          },
+          {
+            "input": "2\na\na\nb\nc",
+            "output": "1/2\nReview 2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "list-positions",
+    "year": 6,
+    "title": "Read a list by position",
+    "concept": "A list keeps items in order. split() turns a line of space-separated words into a list. The first position is 0, while -1 refers to the last item even when the list grows.",
+    "example": "colours = input().split()\nprint(colours[0], colours[-1])",
+    "exampleInput": "red gold blue",
+    "exampleOutput": "red blue",
+    "exercises": [
+      {
+        "id": "list-positions-podium",
+        "title": "Silver medallist",
+        "task": "Read three names in finishing order on a single line. Print the second name.",
+        "starter": "names = input().split()\n",
+        "hint": "Count indices 0, 1, 2.",
+        "cases": [
+          {
+            "input": "Ada Bo Cal",
+            "output": "Bo"
+          },
+          {
+            "input": "Fin Sol May",
+            "output": "Sol"
+          }
+        ]
+      },
+      {
+        "id": "list-positions-station",
+        "title": "Choose a stop",
+        "task": "Read a space-separated route, then a stop number starting at 1. Print the stop name. The number is always valid.",
+        "starter": "route = input().split()\nstop = int(input())\n",
+        "hint": "Subtract one from the stop number to get its index.",
+        "cases": [
+          {
+            "input": "Oak Elm Ash\n3",
+            "output": "Ash"
+          },
+          {
+            "input": "Pine Yew\n1",
+            "output": "Pine"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tally",
+    "year": 6,
+    "title": "Tally matching items",
+    "concept": "A counter increases only when an item meets a condition. Read a list once and keep one tally. Start it at zero so a list with no matches has the right answer.",
+    "example": "hits = 0\nfor word in input().split():\n    if word == \"sun\":\n        hits += 1\nprint(hits)",
+    "exampleInput": "sun rain sun",
+    "exampleOutput": "2",
+    "exercises": [
+      {
+        "id": "tally-vote",
+        "title": "Count Yes votes",
+        "task": "Read a line containing Yes and No votes separated by spaces. Print the number of Yes votes.",
+        "starter": "votes = input().split()\ncount = 0\n",
+        "hint": "Only increase the count inside the matching branch.",
+        "cases": [
+          {
+            "input": "Yes No Yes Yes",
+            "output": "3"
+          },
+          {
+            "input": "No No",
+            "output": "0"
+          }
+        ]
+      },
+      {
+        "id": "tally-warm",
+        "title": "Warm days",
+        "task": "Read whole temperatures separated by spaces. Print the number at or above 20.",
+        "starter": "count = 0\nfor value in input().split():\n    temperature = int(value)\n",
+        "hint": "Include exactly 20.",
+        "cases": [
+          {
+            "input": "19 20 24 16",
+            "output": "2"
+          },
+          {
+            "input": "-2 3",
+            "output": "0"
+          },
+          {
+            "input": "20",
+            "output": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "countdown",
+    "year": 6,
+    "title": "Repeat until a condition changes",
+    "concept": "A while loop checks its condition before every turn. Change the control variable inside the loop so the condition eventually becomes false. Starting outside the range can mean zero turns.",
+    "example": "n = int(input())\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Go\")",
+    "exampleInput": "2",
+    "exampleOutput": "2\n1\nGo",
+    "exercises": [
+      {
+        "id": "countdown-evens",
+        "title": "Even countdown",
+        "task": "Read a non-negative even number. Print it and every even number down to zero, each on a separate line.",
+        "starter": "n = int(input())\n",
+        "hint": "Zero must still pass your loop test.",
+        "cases": [
+          {
+            "input": "4",
+            "output": "4\n2\n0"
+          },
+          {
+            "input": "0",
+            "output": "0"
+          }
+        ]
+      },
+      {
+        "id": "countdown-double",
+        "title": "Reach the target",
+        "task": "Read a positive target. Start with one counter and double each round. Print how many rounds it takes to reach or pass the target.",
+        "starter": "target = int(input())\nvalue = 1\nrounds = 0\n",
+        "hint": "Double the value and count a round while it is below target.",
+        "cases": [
+          {
+            "input": "9",
+            "output": "4"
+          },
+          {
+            "input": "1",
+            "output": "0"
+          },
+          {
+            "input": "8",
+            "output": "3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "extremes",
+    "year": 6,
+    "title": "Find an extreme value",
+    "concept": "Start a best-so-far value with the first observation. Comparing each subsequent value with it works even if every measurement is negative. Compare the final maximum with the minimum to find a range.",
+    "example": "values = [int(v) for v in input().split()]\nbest = values[0]\nfor value in values:\n    if value > best:\n        best = value\nprint(best)",
+    "exampleInput": "-7 -2 -5",
+    "exampleOutput": "-2",
+    "exercises": [
+      {
+        "id": "extremes-minimum",
+        "title": "Coldest night",
+        "task": "Read one or more whole temperatures on one line. Print the smallest temperature.",
+        "starter": "values = [int(v) for v in input().split()]\n",
+        "hint": "Initialise from the data, or use min().",
+        "cases": [
+          {
+            "input": "7 4 6",
+            "output": "4"
+          },
+          {
+            "input": "-4 -9 -2",
+            "output": "-9"
+          },
+          {
+            "input": "8",
+            "output": "8"
+          }
+        ]
+      },
+      {
+        "id": "extremes-spread",
+        "title": "Measurement range",
+        "task": "Read one or more whole measurements on one line. Print the largest minus the smallest.",
+        "starter": "values = [int(v) for v in input().split()]\n",
+        "hint": "The range of one item is zero.",
+        "cases": [
+          {
+            "input": "2 9 6",
+            "output": "7"
+          },
+          {
+            "input": "-8 -3",
+            "output": "5"
+          },
+          {
+            "input": "4",
+            "output": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grid-walk-position",
+    "year": 6,
+    "project": "Grid explorer",
+    "title": "Track a coordinate",
+    "concept": "An explorer has a row and a column. In this grid rows increase downwards and columns increase to the right. A single move changes exactly one coordinate.",
+    "example": "row, col = 2, 1\ncol += 1\nprint(row, col)",
+    "exampleInput": "",
+    "exampleOutput": "2 2",
+    "exercises": [
+      {
+        "id": "grid-walk-position-build",
+        "title": "Move the marker",
+        "task": "Read row, column and one direction on separate lines. For U decrease the row, for D increase it, for L decrease the column, for R increase it. Print the two new coordinates. Ignore grid edges in this task.",
+        "starter": "row = int(input())\ncol = int(input())\nmove = input()",
+        "hint": "Left and right only affect the column.",
+        "cases": [
+          {
+            "input": "2\n3\nU",
+            "output": "1 3"
+          },
+          {
+            "input": "0\n0\nL",
+            "output": "0 -1"
+          },
+          {
+            "input": "1\n2\nR",
+            "output": "1 3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grid-walk-edge",
+    "year": 6,
+    "project": "Grid explorer",
+    "title": "Keep the explorer on the board",
+    "concept": "Compute a proposed position before accepting it. For a board of side length n the last valid index is n minus one. A move that goes outside leaves the explorer where it started.",
+    "example": "size = 3\nnext_col = int(input())\nprint(0 <= next_col < size)",
+    "exampleInput": "3",
+    "exampleOutput": "False",
+    "exercises": [
+      {
+        "id": "grid-walk-edge-build",
+        "title": "Check the edge",
+        "task": "Read size, row, column and one U/D/L/R move on four lines. For a square grid, rows and columns start at zero. Print the new row and column if inside, otherwise print the unchanged position.",
+        "starter": "size = int(input())\nrow = int(input())\ncol = int(input())\nmove = input()",
+        "hint": "Make candidate coordinates before changing the saved ones.",
+        "cases": [
+          {
+            "input": "3\n2\n2\nR",
+            "output": "2 2"
+          },
+          {
+            "input": "2\n0\n0\nD",
+            "output": "1 0"
+          },
+          {
+            "input": "1\n0\n0\nU",
+            "output": "0 0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grid-walk-walls",
+    "year": 6,
+    "project": "Grid explorer",
+    "title": "Read walls on a grid map",
+    "concept": "Each row of a map can be a string. Index the list by row, then the string by column. A dot represents clear ground and a hash represents a wall. Check the bounds before indexing a candidate.",
+    "example": "board = [\".#\", \"..\"]\nprint(board[0][1])",
+    "exampleInput": "",
+    "exampleOutput": "#",
+    "exercises": [
+      {
+        "id": "grid-walk-walls-build",
+        "title": "Inspect a square",
+        "task": "Read a positive square size, then that many map rows containing . or #. Read a row and a column on separate lines. Print Outside for an invalid position, Wall for # or Clear for a dot.",
+        "starter": "size = int(input())\nboard = [input() for row in range(size)]",
+        "hint": "Negative list indices select from the end in Python, so check them first.",
+        "cases": [
+          {
+            "input": "2\n.#\n..\n0\n1",
+            "output": "Wall"
+          },
+          {
+            "input": "1\n.\n-1\n0",
+            "output": "Outside"
+          },
+          {
+            "input": "2\n##\n..\n1\n0",
+            "output": "Clear"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grid-walk-route",
+    "year": 6,
+    "project": "Grid explorer",
+    "title": "Replay a route with obstacles",
+    "concept": "A route is a sequence of proposed moves. Apply each to the last accepted position. A rejected move does not prevent later moves, so the program must keep the position and the rejection count separately.",
+    "example": "position = 0\nfor move in \"RRL\":\n    position += 1 if move == \"R\" else -1\nprint(position)",
+    "exampleInput": "",
+    "exampleOutput": "1",
+    "exercises": [
+      {
+        "id": "grid-walk-route-build",
+        "title": "Run the explorer",
+        "task": "Read a positive square size, that many map rows of . and #, then one non-empty string of U/D/L/R moves. Start at clear (0,0). Ignore moves into a wall or outside. Print final row, column and number of ignored moves.",
+        "starter": "size = int(input())\nboard = [input() for row in range(size)]\nmoves = input()\nrow = col = blocked = 0",
+        "hint": "Test bounds before reading the map, then accept or count the blocked move.",
+        "cases": [
+          {
+            "input": "2\n.#\n..\nRDR",
+            "output": "1 1 1"
+          },
+          {
+            "input": "1\n.\nUL",
+            "output": "0 0 2"
+          },
+          {
+            "input": "2\n..\n..\nRDUL",
+            "output": "0 0 0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shelf-find",
+    "year": 6,
+    "project": "Library shelf",
+    "title": "Find a book on the shelf",
+    "concept": "A shelf has numbered positions. Store book labels in order and translate Python’s zero-based index into the one-based position on the shelf. A missing title needs its own result.",
+    "example": "shelf = [\"Oak\", \"Elm\"]\nprint(shelf.index(\"Elm\") + 1)",
+    "exampleInput": "",
+    "exampleOutput": "2",
+    "exercises": [
+      {
+        "id": "shelf-find-build",
+        "title": "Locate a label",
+        "task": "Read a space-separated shelf of unique one-word book labels, then a target label on the next line. Print its one-based position or Missing. Matching is case-sensitive.",
+        "starter": "shelf = input().split()\ntarget = input()",
+        "hint": "Check whether the label is present before using index.",
+        "cases": [
+          {
+            "input": "Oak Elm Bay\nElm",
+            "output": "2"
+          },
+          {
+            "input": "Oak\noak",
+            "output": "Missing"
+          },
+          {
+            "input": "Bee Box\nBee",
+            "output": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shelf-fill",
+    "year": 6,
+    "project": "Library shelf",
+    "title": "Shelve a returned book",
+    "concept": "A dot can mark an unused position in a fixed-size shelf. Find the first dot from the left and replace just that position. Joining the labels recreates the shelf display.",
+    "example": "slots = [\"A\", \".\", \".\"]\nslots[slots.index(\".\")] = \"B\"\nprint(\" \".join(slots))",
+    "exampleInput": "",
+    "exampleOutput": "A B .",
+    "exercises": [
+      {
+        "id": "shelf-fill-build",
+        "title": "Place a return",
+        "task": "Read shelf slots separated by spaces, then a new one-word book label absent from the shelf. Replace the first dot with the label. If there is no free slot leave the shelf unchanged. Print the slots separated by spaces.",
+        "starter": "slots = input().split()\nbook = input()",
+        "hint": "Only the first free position changes.",
+        "cases": [
+          {
+            "input": "A . .\nB",
+            "output": "A B ."
+          },
+          {
+            "input": "A C\nB",
+            "output": "A C"
+          },
+          {
+            "input": ". A\nBox",
+            "output": "Box A"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shelf-lend",
+    "year": 6,
+    "project": "Library shelf",
+    "title": "Record a loan without shifting slots",
+    "concept": "An item that leaves a numbered shelf creates a gap. Replace its label with a dot rather than removing the list item, because the positions of the other books must stay the same.",
+    "example": "items = [\"Fox\", \"Bee\", \"Jay\"]\nitems[1] = \".\"\nprint(\" \".join(items))",
+    "exampleInput": "",
+    "exampleOutput": "Fox . Jay",
+    "exercises": [
+      {
+        "id": "shelf-lend-build",
+        "title": "Lend a requested book",
+        "task": "Read shelf slots then a requested book label. If present, replace it with a dot and print Lent. Otherwise print Missing. On a second line always print the resulting shelf. Labels are unique and requests are never dots.",
+        "starter": "slots = input().split()\nbook = input()",
+        "hint": "Leave the shelf alone when the requested label is absent.",
+        "cases": [
+          {
+            "input": "A B C\nB",
+            "output": "Lent\nA . C"
+          },
+          {
+            "input": "A .\nC",
+            "output": "Missing\nA ."
+          },
+          {
+            "input": "X\nX",
+            "output": "Lent\n."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shelf-shift",
+    "year": 6,
+    "project": "Library shelf",
+    "title": "Run a library shift",
+    "concept": "A sequence of loans and returns shares one shelf. Validate each request against the current state. Reject duplicate returns, returns to a full shelf and loans of missing books without changing the shelf.",
+    "example": "slots = [\".\", \"A\"]\nbook = \"A\"\nif book in slots:\n    print(\"Already here\")",
+    "exampleInput": "",
+    "exampleOutput": "Already here",
+    "exercises": [
+      {
+        "id": "shelf-shift-build",
+        "title": "Process the desk log",
+        "task": "Read shelf slots, a command count, then that many lines of L label (lend) or R label (return). L leaves a dot. R uses the first dot only if the label is absent. Count rejected requests. Print the final shelf, then the rejection count on a new line.",
+        "starter": "slots = input().split()\ncount = int(input())\nrejected = 0",
+        "hint": "Run the same validity checks after each successful edit; an earlier loan can create room for a return.",
+        "cases": [
+          {
+            "input": "A .\n4\nR B\nR C\nL A\nR C",
+            "output": "C B\n1"
+          },
+          {
+            "input": "A\n2\nR A\nL B",
+            "output": "A\n2"
+          },
+          {
+            "input": ". B\n0",
+            "output": ". B\n0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boolean-rules",
+    "year": 7,
+    "title": "Combine conditions",
+    "concept": "Use and when both tests must pass, or when either is sufficient. Trace each comparison separately before combining them. The endpoints in a range can be included or excluded independently.",
+    "example": "age = int(input())\nmember = input()\nprint(age >= 12 and member == \"yes\")",
+    "exampleInput": "12\nyes",
+    "exampleOutput": "True",
+    "exercises": [
+      {
+        "id": "boolean-rules-range",
+        "title": "Sensor window",
+        "task": "Read a whole reading. Print True when it lies from 10 to 20 inclusive, otherwise False.",
+        "starter": "reading = int(input())\n",
+        "hint": "Both the lower and upper tests must pass.",
+        "cases": [
+          {
+            "input": "10",
+            "output": "True"
+          },
+          {
+            "input": "20",
+            "output": "True"
+          },
+          {
+            "input": "9",
+            "output": "False"
+          },
+          {
+            "input": "21",
+            "output": "False"
+          }
+        ]
+      },
+      {
+        "id": "boolean-rules-travel",
+        "title": "Travel pass",
+        "task": "Read age then pass type. Print Free if age is under 5 or the pass is Staff. Otherwise print Pay.",
+        "starter": "age = int(input())\ncard = input()\n",
+        "hint": "A single qualifying condition is enough.",
+        "cases": [
+          {
+            "input": "4\nVisitor",
+            "output": "Free"
+          },
+          {
+            "input": "5\nVisitor",
+            "output": "Pay"
+          },
+          {
+            "input": "40\nStaff",
+            "output": "Free"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "slices",
+    "year": 7,
+    "title": "Slice a text record",
+    "concept": "A slice takes a stretch of text. The starting index is included and the stopping index is excluded. Omitting an endpoint takes the text right up to that end.",
+    "example": "ticket = input()\nprint(ticket[:3], ticket[3:])",
+    "exampleInput": "BUS042",
+    "exampleOutput": "BUS 042",
+    "exercises": [
+      {
+        "id": "slices-prefix",
+        "title": "Read the region",
+        "task": "Read a code made of two letters followed by digits. Print its first two letters.",
+        "starter": "code = input()\n",
+        "hint": "A stop index of two includes positions zero and one.",
+        "cases": [
+          {
+            "input": "UK144",
+            "output": "UK"
+          },
+          {
+            "input": "FR0",
+            "output": "FR"
+          }
+        ]
+      },
+      {
+        "id": "slices-inside",
+        "title": "Remove brackets",
+        "task": "Read a string enclosed in square brackets. Print only the contents, which can be empty.",
+        "starter": "label = input()\n",
+        "hint": "Use 1 as the start and -1 as the stop.",
+        "cases": [
+          {
+            "input": "[red fox]",
+            "output": "red fox"
+          },
+          {
+            "input": "[]",
+            "output": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "list-transform",
+    "year": 7,
+    "title": "Transform a batch of readings",
+    "concept": "Use a loop to transform each entry in a list in its original order. append saves a result for later, while print inside the loop produces one result per line immediately.",
+    "example": "doubled = []\nfor s in input().split():\n    doubled.append(int(s) * 2)\nprint(*doubled)",
+    "exampleInput": "3 0 4",
+    "exampleOutput": "6 0 8",
+    "exercises": [
+      {
+        "id": "list-transform-offset",
+        "title": "Calibrate a sensor",
+        "task": "Read a line of whole readings. Add 3 to each and print all adjusted values on one line separated by spaces.",
+        "starter": "readings = input().split()\nadjusted = []\n",
+        "hint": "Convert each word to int before adding.",
+        "cases": [
+          {
+            "input": "2 -3 5",
+            "output": "5 0 8"
+          },
+          {
+            "input": "0",
+            "output": "3"
+          }
+        ]
+      },
+      {
+        "id": "list-transform-initials",
+        "title": "Make a team code",
+        "task": "Read names separated by spaces. Print their first letters in uppercase as one string.",
+        "starter": "names = input().split()\ncode = \"\"\n",
+        "hint": "Take position zero of each name and append its capital letter.",
+        "cases": [
+          {
+            "input": "ada ben cara",
+            "output": "ABC"
+          },
+          {
+            "input": "sam",
+            "output": "S"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "validation",
+    "year": 7,
+    "title": "Validate text before converting it",
+    "concept": "Inputs arrive as text. Check their shape before treating them as numbers. Combining a length check with a digit check can preserve leading zeroes in identifiers. These examples use ASCII letters and digits.",
+    "example": "code = input()\nprint(len(code) == 3 and code.isdigit())",
+    "exampleInput": "005",
+    "exampleOutput": "True",
+    "exercises": [
+      {
+        "id": "validation-pin",
+        "title": "Four-digit label",
+        "task": "Read a label. Print Valid only for exactly four ASCII digits, otherwise Invalid. Inputs contain only ASCII characters.",
+        "starter": "label = input()\n",
+        "hint": "Keep the label as text and check both length and isdigit().",
+        "cases": [
+          {
+            "input": "0072",
+            "output": "Valid"
+          },
+          {
+            "input": "7A12",
+            "output": "Invalid"
+          },
+          {
+            "input": "123",
+            "output": "Invalid"
+          }
+        ]
+      },
+      {
+        "id": "validation-range",
+        "title": "Score entry",
+        "task": "Read ASCII text. Print OK if it contains only digits and its numeric value is from 0 to 100. Otherwise print Retry.",
+        "starter": "text = input()\n",
+        "hint": "Test isdigit() first so and can skip the conversion if needed.",
+        "cases": [
+          {
+            "input": "100",
+            "output": "OK"
+          },
+          {
+            "input": "101",
+            "output": "Retry"
+          },
+          {
+            "input": "none",
+            "output": "Retry"
+          },
+          {
+            "input": "0",
+            "output": "OK"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "station-decode",
+    "year": 7,
+    "project": "Weather station",
+    "title": "Decode a weather reading",
+    "concept": "A record contains a site and a reading separated by a comma. Split at the delimiter before converting the numeric field. Keep the site as text so the output can still identify the instrument.",
+    "example": "site, value = input().split(\",\")\nprint(site, int(value) + 1)",
+    "exampleInput": "Hill,8",
+    "exampleOutput": "Hill 9",
+    "exercises": [
+      {
+        "id": "station-decode-build",
+        "title": "Calibrate a reading",
+        "task": "Read one site,reading line. The reading is a signed whole number. Add 2 for calibration and print the site and corrected value separated by a space.",
+        "starter": "site, value = input().split(\",\")",
+        "hint": "Convert the second field to an integer before adding.",
+        "cases": [
+          {
+            "input": "Hill,8",
+            "output": "Hill 10"
+          },
+          {
+            "input": "Bay,-3",
+            "output": "Bay -1"
+          },
+          {
+            "input": "X,0",
+            "output": "X 2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "station-quality",
+    "year": 7,
+    "project": "Weather station",
+    "title": "Filter missing observations",
+    "concept": "Missing is a different state from zero. Filter the missing marker before converting tokens to numbers. Preserve the order of accepted values so the result still describes a time series.",
+    "example": "valid = []\nfor text in \"4 NA 0\".split():\n    if text != \"NA\":\n        valid.append(text)\nprint(\" \".join(valid))",
+    "exampleInput": "",
+    "exampleOutput": "4 0",
+    "exercises": [
+      {
+        "id": "station-quality-build",
+        "title": "Clean the observations",
+        "task": "Read one line of signed integers and NA markers separated by spaces. Print the observed integer tokens in order separated by spaces, or Empty if none are observed.",
+        "starter": "tokens = input().split()\nvalid = []",
+        "hint": "The token 0 is a measurement and must survive the filter.",
+        "cases": [
+          {
+            "input": "NA 0 -2 NA",
+            "output": "0 -2"
+          },
+          {
+            "input": "NA NA",
+            "output": "Empty"
+          },
+          {
+            "input": "7",
+            "output": "7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "station-windows",
+    "year": 7,
+    "project": "Weather station",
+    "title": "Compare adjacent observations",
+    "concept": "Two neighbours in a series describe change over a single interval. A missing reading breaks the pair, so never bridge across a gap when measuring the largest rise between consecutive time slots.",
+    "example": "readings = [2, 7, 4]\nprint(readings[1] - readings[0])",
+    "exampleInput": "",
+    "exampleOutput": "5",
+    "exercises": [
+      {
+        "id": "station-windows-build",
+        "title": "Measure the largest rise",
+        "task": "Read integer tokens or NA in time order. Among adjacent valid readings print the largest positive increase. Print 0 if none rises or no valid pair exists.",
+        "starter": "series = input().split()\nlargest = 0",
+        "hint": "Compare positions i and i−1 only if both are observed.",
+        "cases": [
+          {
+            "input": "2 7 NA 20 22",
+            "output": "5"
+          },
+          {
+            "input": "8 NA 14",
+            "output": "0"
+          },
+          {
+            "input": "-5 -2 -6",
+            "output": "3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "station-alarm",
+    "year": 7,
+    "project": "Weather station",
+    "title": "Issue a sustained heat alert",
+    "concept": "A streak counter remembers consecutive qualifying observations. A missing or cooler sample resets it. A notification is emitted when the streak first reaches its required length, even if it later continues.",
+    "example": "streak = 0\nfor value in [19, 20, 21]:\n    streak = streak + 1 if value >= 20 else 0\nprint(streak)",
+    "exampleInput": "",
+    "exampleOutput": "2",
+    "exercises": [
+      {
+        "id": "station-alarm-build",
+        "title": "Log the alert times",
+        "task": "Read a threshold, then a line of signed integer readings or NA. Print the one-based positions where a streak of readings at or above threshold first reaches length three. Print None if there are no alerts.",
+        "starter": "threshold = int(input())\nseries = input().split()\nstreak = 0\nalerts = []",
+        "hint": "Emit only at exactly three. NA resets the streak before the next reading.",
+        "cases": [
+          {
+            "input": "5\n5 6 7 8 NA 5 5 5",
+            "output": "3 8"
+          },
+          {
+            "input": "0\n0 NA 0 0",
+            "output": "None"
+          },
+          {
+            "input": "-2\n-2 -1 0",
+            "output": "3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scoreboard-parse",
+    "year": 7,
+    "project": "Team scoreboard",
+    "title": "Read a score event",
+    "concept": "A scoreboard event pairs a team name with a signed change. Parse the two fields separately and convert the points to an integer. A minus sign represents a penalty.",
+    "example": "team, points = input().split()\nprint(team, int(points) * 2)",
+    "exampleInput": "Owls -2",
+    "exampleOutput": "Owls -4",
+    "exercises": [
+      {
+        "id": "scoreboard-parse-build",
+        "title": "Apply a score event",
+        "task": "Read the current score, then a line containing a team name and a signed integer change. Print the team name and its updated score, separated by a space. Scores may become negative.",
+        "starter": "score = int(input())\nteam, change = input().split()",
+        "hint": "Add the signed change, including its minus sign.",
+        "cases": [
+          {
+            "input": "5\nOwl -2",
+            "output": "Owl 3"
+          },
+          {
+            "input": "0\nBee -1",
+            "output": "Bee -1"
+          },
+          {
+            "input": "7\nJay 0",
+            "output": "Jay 7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scoreboard-table",
+    "year": 7,
+    "project": "Team scoreboard",
+    "title": "Maintain per-team totals",
+    "concept": "A dictionary stores each team’s own total. A team’s first event starts from zero. Later events must add to its previous score without clearing the scores of other teams.",
+    "example": "scores = {\"Oak\": 4}\nscores[\"Oak\"] += 2\nprint(scores.get(\"Elm\", 0), scores[\"Oak\"])",
+    "exampleInput": "",
+    "exampleOutput": "0 6",
+    "exercises": [
+      {
+        "id": "scoreboard-table-build",
+        "title": "Look up a team total",
+        "task": "Read an event count, that many team signed-change lines and then a requested team. Print its net score or 0 if it has no events.",
+        "starter": "count = int(input())\nscores = {}",
+        "hint": "Use scores.get(team, 0) for the previous total.",
+        "cases": [
+          {
+            "input": "3\nA 5\nB 4\nA -2\nA",
+            "output": "3"
+          },
+          {
+            "input": "0\nX",
+            "output": "0"
+          },
+          {
+            "input": "2\nZ -3\nZ -2\nZ",
+            "output": "-5"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scoreboard-leaders",
+    "year": 7,
+    "project": "Team scoreboard",
+    "title": "Resolve a tied lead",
+    "concept": "The largest score can be shared by several teams. First find its value, then collect every matching name. Alphabetical order makes a tie display independent of the event order.",
+    "example": "scores = {\"Bee\": 4, \"Ant\": 4, \"Cat\": 2}\nprint(sorted(scores)[0])",
+    "exampleInput": "",
+    "exampleOutput": "Ant",
+    "exercises": [
+      {
+        "id": "scoreboard-leaders-build",
+        "title": "Name all leaders",
+        "task": "Read a positive number of distinct team-score rows, then the rows. Team names are uppercase single words. Print all names tied on the highest signed score alphabetically, separated by spaces.",
+        "starter": "count = int(input())\nscores = {}",
+        "hint": "Use the maximum actual score even when every team has a negative score.",
+        "cases": [
+          {
+            "input": "3\nZ 5\nA 5\nB 4",
+            "output": "A Z"
+          },
+          {
+            "input": "2\nX -2\nY -4",
+            "output": "X"
+          },
+          {
+            "input": "1\nQ 0",
+            "output": "Q"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scoreboard-final",
+    "year": 7,
+    "project": "Team scoreboard",
+    "title": "Publish the final scoreboard",
+    "concept": "A complete scoreboard combines event accumulation with a reproducible ranking. Rank by decreasing score, then increasing name for teams sharing a score. A tie-break changes display order without changing either score.",
+    "example": "rows = [(\"Z\", 5), (\"A\", 5), (\"B\", 7)]\nrows.sort(key=lambda row: (-row[1], row[0]))\nprint(rows[0][0])",
+    "exampleInput": "",
+    "exampleOutput": "B",
+    "exercises": [
+      {
+        "id": "scoreboard-final-build",
+        "title": "Build the results board",
+        "task": "Read an event count and that many TEAM signed-change lines. Add changes per team. Print one TEAM total line per team, highest score first and then alphabetical name on ties. Print Empty for no events.",
+        "starter": "count = int(input())\nscores = {}",
+        "hint": "Use a two-part sort key such as (negative score, name). Keep teams whose total is zero.",
+        "cases": [
+          {
+            "input": "4\nZ 7\nA 5\nZ -2\nB 8",
+            "output": "B 8\nA 5\nZ 5"
+          },
+          {
+            "input": "0",
+            "output": "Empty"
+          },
+          {
+            "input": "3\nT -1\nA 1\nA -1",
+            "output": "A 0\nT -1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "filtered-lists",
+    "year": 8,
+    "title": "Filter a collection",
+    "concept": "Filtering keeps selected items and preserves their order. Decide whether each item belongs before appending it. A filter may keep all items, a subset, or none.",
+    "example": "kept = []\nfor n in input().split():\n    if int(n) % 2 == 0:\n        kept.append(n)\nprint(\" \".join(kept))",
+    "exampleInput": "3 8 6 1",
+    "exampleOutput": "8 6",
+    "exercises": [
+      {
+        "id": "filtered-lists-words",
+        "title": "Long words",
+        "task": "Read a line of words. Print those with at least five letters in their original order, separated by spaces. Print a blank line if none qualify.",
+        "starter": "words = input().split()\n",
+        "hint": "Use len on each individual word.",
+        "cases": [
+          {
+            "input": "a small green owl",
+            "output": "small green"
+          },
+          {
+            "input": "to go",
+            "output": ""
+          }
+        ]
+      },
+      {
+        "id": "filtered-lists-distinct",
+        "title": "First sightings",
+        "task": "Read bird names on one line. Print each distinct name once in order of its first sighting, separated by spaces.",
+        "starter": "seen = []\n",
+        "hint": "Append a bird only if it is absent from seen.",
+        "cases": [
+          {
+            "input": "owl jay owl wren jay",
+            "output": "owl jay wren"
+          },
+          {
+            "input": "auk auk",
+            "output": "auk"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lookup",
+    "year": 8,
+    "title": "Look up a value by key",
+    "concept": "A dictionary stores values under named keys. Lookup uses the key rather than a numerical position. get(key, default) supplies an answer when a key is absent without inserting a new entry.",
+    "example": "fares = {\"walk\": 0, \"bus\": 2, \"rail\": 5}\nprint(fares.get(input(), -1))",
+    "exampleInput": "bus",
+    "exampleOutput": "2",
+    "exercises": [
+      {
+        "id": "lookup-menu",
+        "title": "Café prices",
+        "task": "Tea costs 2, juice 3, and soup 5. Read one lowercase item name. Print its price or 0 for an unknown item.",
+        "starter": "prices = {\"tea\": 2, \"juice\": 3, \"soup\": 5}\n",
+        "hint": "Pass zero as the fallback to get.",
+        "cases": [
+          {
+            "input": "soup",
+            "output": "5"
+          },
+          {
+            "input": "milk",
+            "output": "0"
+          },
+          {
+            "input": "tea",
+            "output": "2"
+          }
+        ]
+      },
+      {
+        "id": "lookup-tally",
+        "title": "Vote lookup",
+        "task": "Read names on one line, then a candidate name on the next. Build a count for each name and print the candidate’s vote count, including zero.",
+        "starter": "counts = {}\nvotes = input().split()\n",
+        "hint": "Set counts[name] to its previous count plus one.",
+        "cases": [
+          {
+            "input": "Jo Li Jo Max\nJo",
+            "output": "2"
+          },
+          {
+            "input": "Li Li\nJo",
+            "output": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "grid-rows",
+    "year": 8,
+    "title": "Read a two-dimensional grid",
+    "concept": "A grid is a list of rows. Access grid[row][column] by choosing a row first and then a position within it. Keep the coordinate convention explicit when a user counts from one.",
+    "example": "grid = [[2, 4, 6], [3, 5, 7]]\nrow = int(input())\ncolumn = int(input())\nprint(grid[row][column])",
+    "exampleInput": "1\n0",
+    "exampleOutput": "3",
+    "exercises": [
+      {
+        "id": "grid-rows-seat",
+        "title": "Seat map",
+        "task": "Read two rows of three space-separated seat labels, then a row number and column number on separate lines, both counting from 1. Print the chosen label.",
+        "starter": "grid = [input().split(), input().split()]\n",
+        "hint": "Subtract one from each coordinate.",
+        "cases": [
+          {
+            "input": "A B C\nD E F\n2\n1",
+            "output": "D"
+          },
+          {
+            "input": "U V W\nX Y Z\n1\n3",
+            "output": "W"
+          }
+        ]
+      },
+      {
+        "id": "grid-rows-columns",
+        "title": "Column totals",
+        "task": "Read two rows, each containing three space-separated integers. Print their three column totals on one line.",
+        "starter": "top = [int(x) for x in input().split()]\nbottom = [int(x) for x in input().split()]\n",
+        "hint": "Use the same column index in both rows.",
+        "cases": [
+          {
+            "input": "1 2 3\n4 5 6",
+            "output": "5 7 9"
+          },
+          {
+            "input": "0 -1 2\n0 3 -5",
+            "output": "0 2 -3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "function-contracts",
+    "year": 8,
+    "title": "Design a function contract",
+    "concept": "A function contract states which inputs are allowed and what value is returned. Returning a number allows another part of the program to combine results without parsing printed text.",
+    "example": "def perimeter(w, h):\n    return 2 * (w + h)\nprint(perimeter(4, 3))",
+    "exampleInput": "",
+    "exampleOutput": "14",
+    "exercises": [
+      {
+        "id": "function-contracts-clamp",
+        "title": "Limit a reading",
+        "task": "Write clamp(n) to return 0 below zero, 10 above ten, or n inside the range. Read one integer and print its clamped value.",
+        "starter": "def clamp(n):\n    pass\n\nprint(clamp(int(input())))",
+        "hint": "Use min and max or three branches.",
+        "cases": [
+          {
+            "input": "-3",
+            "output": "0"
+          },
+          {
+            "input": "7",
+            "output": "7"
+          },
+          {
+            "input": "18",
+            "output": "10"
+          }
+        ]
+      },
+      {
+        "id": "function-contracts-fee",
+        "title": "Combine two fares",
+        "task": "A trip costs 2 plus 3 per kilometre. Write fare(km), read two non-negative distances on separate lines and print the combined cost of two trips.",
+        "starter": "def fare(km):\n    pass\n",
+        "hint": "Each trip incurs its own base fare.",
+        "cases": [
+          {
+            "input": "2\n4",
+            "output": "22"
+          },
+          {
+            "input": "0\n0",
+            "output": "4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cinema-addresses",
+    "year": 8,
+    "project": "Cinema seats",
+    "title": "Decode a numbered seat",
+    "concept": "The booking desk numbers seats from one. Floor-plan rows and columns can be found using division and remainder after converting the seat number to a zero-based offset. Convert back for the public display.",
+    "example": "offset = 6 - 1\nprint(offset // 4 + 1, offset % 4 + 1)",
+    "exampleInput": "",
+    "exampleOutput": "2 2",
+    "exercises": [
+      {
+        "id": "cinema-addresses-build",
+        "title": "Locate the seat",
+        "task": "Read a positive number of seats per row and then a valid positive seat number. Print its one-based row and column separated by a space.",
+        "starter": "width = int(input())\nseat = int(input())",
+        "hint": "Subtract one before division so the last seat in row one stays in row one.",
+        "cases": [
+          {
+            "input": "4\n4",
+            "output": "1 4"
+          },
+          {
+            "input": "4\n5",
+            "output": "2 1"
+          },
+          {
+            "input": "1\n3",
+            "output": "3 1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cinema-vacancies",
+    "year": 8,
+    "project": "Cinema seats",
+    "title": "Count available seats by row",
+    "concept": "A seat map can be a list of strings. Inspect each row separately to keep its vacancy count distinct. In this notation a dot means available and X means taken.",
+    "example": "row = \".XX.\"\nprint(row.count(\".\"))",
+    "exampleInput": "",
+    "exampleOutput": "2",
+    "exercises": [
+      {
+        "id": "cinema-vacancies-build",
+        "title": "Print row availability",
+        "task": "Read a positive row count and that many rows of . and X. Print each row’s number of free seats on its own line, in order.",
+        "starter": "rows = int(input())",
+        "hint": "Apply count to one row at a time, including a full row.",
+        "cases": [
+          {
+            "input": "2\n.X.\nXXX",
+            "output": "2\n0"
+          },
+          {
+            "input": "1\n.",
+            "output": "1"
+          },
+          {
+            "input": "2\n..\nX.",
+            "output": "2\n1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cinema-block",
+    "year": 8,
+    "project": "Cinema seats",
+    "title": "Find seats together",
+    "concept": "A group needs consecutive free seats in a single row. Scan left to right and reset the run length at every occupied seat. When the run first becomes long enough, its beginning is the leftmost valid choice.",
+    "example": "row = \"X...X\"\nprint(row.find(\"..\") + 1)",
+    "exampleInput": "",
+    "exampleOutput": "2",
+    "exercises": [
+      {
+        "id": "cinema-block-build",
+        "title": "Find a group space",
+        "task": "Read a row string then a positive group size. Print the one-based position of the leftmost block of that many dots. Print 0 if none exists.",
+        "starter": "row = input()\nsize = int(input())",
+        "hint": "Look for a string made of size dots. find returns −1 for no match.",
+        "cases": [
+          {
+            "input": "X...X\n2",
+            "output": "2"
+          },
+          {
+            "input": ".X.\n2",
+            "output": "0"
+          },
+          {
+            "input": "...\n3",
+            "output": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cinema-allocate",
+    "year": 8,
+    "project": "Cinema seats",
+    "title": "Allocate successive groups",
+    "concept": "Each booking changes the map for later groups. Choose the first row with space and the leftmost block within it. Only update the map after finding a whole block, so a failed booking never reserves part of a row.",
+    "example": "row = \"....\"\nstart = 1\nrow = row[:start] + \"XX\" + row[start + 2:]\nprint(row)",
+    "exampleInput": "",
+    "exampleOutput": ".XX.",
+    "exercises": [
+      {
+        "id": "cinema-allocate-build",
+        "title": "Run group bookings",
+        "task": "Read a positive row count, that many equal-width seat rows, then one line of positive group sizes. Allocate each group in order to the first row and leftmost block that fits. Print final rows and then the number of rejected groups.",
+        "starter": "rows = int(input())\nboard = [input() for row in range(rows)]\ngroups = list(map(int, input().split()))",
+        "hint": "Replace the chosen slice with X marks and immediately stop searching for that group.",
+        "cases": [
+          {
+            "input": "2\n..X\n...\n2 3 1",
+            "output": "XXX\nXXX\n1"
+          },
+          {
+            "input": "1\n.X.\n2 1",
+            "output": "XX.\n1"
+          },
+          {
+            "input": "1\n...\n3",
+            "output": "XXX\n0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parcels-labels",
+    "year": 8,
+    "project": "Parcel sorter",
+    "title": "Decode a parcel label",
+    "concept": "A structured label can be split into fields at a delimiter that does not occur in either field. Keep the reference as text because leading zeros may be meaningful. The mass field can be converted to a number.",
+    "example": "ref, mass = \"007:450\".split(\":\")\nprint(ref, int(mass))",
+    "exampleInput": "",
+    "exampleOutput": "007 450",
+    "exercises": [
+      {
+        "id": "parcels-labels-build",
+        "title": "Read the label",
+        "task": "Read one reference:grams string. The reference has no colon and grams is a positive integer, possibly with leading zeros. Print reference and integer grams separated by a space, preserving the reference exactly.",
+        "starter": "reference, grams = input().split(\":\")",
+        "hint": "Convert only the mass field to an integer.",
+        "cases": [
+          {
+            "input": "007:0045",
+            "output": "007 45"
+          },
+          {
+            "input": "BX:500",
+            "output": "BX 500"
+          },
+          {
+            "input": "00:1",
+            "output": "00 1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parcels-lanes",
+    "year": 8,
+    "project": "Parcel sorter",
+    "title": "Route parcels by mass",
+    "concept": "A routing table turns mass intervals into named lanes. Check the intervals in order so that each parcel gets exactly one lane. Test both sides of each boundary.",
+    "example": "mass = int(input())\nprint(\"Light\" if mass <= 100 else \"Heavy\")",
+    "exampleInput": "100",
+    "exampleOutput": "Light",
+    "exercises": [
+      {
+        "id": "parcels-lanes-build",
+        "title": "Choose the lane",
+        "task": "Read a positive whole mass in grams. Print S for up to 500, M for 501–2000 and L for more than 2000.",
+        "starter": "grams = int(input())",
+        "hint": "Once the first interval fails, only the upper limit of the next interval is needed.",
+        "cases": [
+          {
+            "input": "500",
+            "output": "S"
+          },
+          {
+            "input": "501",
+            "output": "M"
+          },
+          {
+            "input": "2000",
+            "output": "M"
+          },
+          {
+            "input": "2001",
+            "output": "L"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parcels-bins",
+    "year": 8,
+    "project": "Parcel sorter",
+    "title": "Build a lane manifest",
+    "concept": "A lane can hold several references in arrival order. Append each reference to its own lane list. Empty lanes still need an entry on the report so staff know they were checked.",
+    "example": "bins = {\"S\": [], \"M\": []}\nbins[\"S\"].append(\"07\")\nprint(\" \".join(bins[\"S\"]))",
+    "exampleInput": "",
+    "exampleOutput": "07",
+    "exercises": [
+      {
+        "id": "parcels-bins-build",
+        "title": "List one lane",
+        "task": "Read a count, then that many lane reference lines (lane is S, M or L), then a requested lane. Print its references in arrival order separated by spaces, or Empty.",
+        "starter": "count = int(input())\nbins = {\"S\": [], \"M\": [], \"L\": []}",
+        "hint": "Append; sorting would change the arrival order.",
+        "cases": [
+          {
+            "input": "3\nS 07\nL AX\nS 01\nS",
+            "output": "07 01"
+          },
+          {
+            "input": "0\nM",
+            "output": "Empty"
+          },
+          {
+            "input": "1\nM B\nL",
+            "output": "Empty"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parcels-dispatch",
+    "year": 8,
+    "project": "Parcel sorter",
+    "title": "Reject duplicates and dispatch",
+    "concept": "Duplicate scans must not put the same parcel into two lanes. The first accepted appearance owns its reference. Route by mass and keep a separate count of repeated scans while preserving arrival order within each lane.",
+    "example": "seen = set()\nfor ref in [\"01\", \"01\", \"1\"]:\n    seen.add(ref)\nprint(len(seen))",
+    "exampleInput": "",
+    "exampleOutput": "2",
+    "exercises": [
+      {
+        "id": "parcels-dispatch-build",
+        "title": "Produce the dispatch manifest",
+        "task": "Read a count then that many reference:grams labels with positive masses. Keep the first occurrence of each reference. Use S ≤500, M ≤2000 otherwise L. Print four lines: the S, M and L references in arrival order (a dash for an empty lane), then the number of duplicate scans.",
+        "starter": "count = int(input())\nseen = set()\nbins = {\"S\": [], \"M\": [], \"L\": []}",
+        "hint": "Test the text reference before routing; changing the mass does not make a repeat scan a new parcel.",
+        "cases": [
+          {
+            "input": "4\n07:500\nA:501\n07:3000\nB:2500",
+            "output": "07\nA\nB\n1"
+          },
+          {
+            "input": "0",
+            "output": "-\n-\n-\n0"
+          },
+          {
+            "input": "3\n01:1\n1:20\n01:1",
+            "output": "01 1\n-\n-\n1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "scan",
+    "year": 9,
+    "title": "Search in an unsorted list",
+    "concept": "A linear search inspects items from the start and can stop on the first match. Record a sentinel such as -1 for a missing result. Distinguish the position of a match from the number of comparisons made.",
+    "example": "items = input().split()\ntarget = input()\nfound = -1\nfor i in range(len(items)):\n    if items[i] == target:\n        found = i\n        break\nprint(found)",
+    "exampleInput": "owl fox owl\nfox",
+    "exampleOutput": "1",
+    "exercises": [
+      {
+        "id": "scan-first",
+        "title": "First match",
+        "task": "Read a list of words and a target on the next line. Print the zero-based first matching index or -1 if absent.",
+        "starter": "items = input().split()\ntarget = input()\n",
+        "hint": "Stop when you see the target for the first time.",
+        "cases": [
+          {
+            "input": "x y x\nx",
+            "output": "0"
+          },
+          {
+            "input": "a b\nz",
+            "output": "-1"
+          },
+          {
+            "input": "a b c\nc",
+            "output": "2"
+          }
+        ]
+      },
+      {
+        "id": "scan-checks",
+        "title": "Count the comparisons",
+        "task": "Read a nonempty list of words and then a target. Scan left to right. Print the number of items inspected up to and including the first match, or all items if absent.",
+        "starter": "items = input().split()\ntarget = input()\nchecks = 0\n",
+        "hint": "Count the comparison before testing for a match.",
+        "cases": [
+          {
+            "input": "a b c b\nb",
+            "output": "2"
+          },
+          {
+            "input": "x y z\nz",
+            "output": "3"
+          },
+          {
+            "input": "a b\nx",
+            "output": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "binary-place",
+    "year": 9,
+    "title": "Decode positional numbers",
+    "concept": "Reading a binary number left to right, each new column doubles the value so far and adds the new bit. This works even with leading zeroes and mirrors multiplying a decimal prefix by ten before adding its next digit.",
+    "example": "value = 0\nfor bit in input():\n    value = value * 2 + int(bit)\nprint(value)",
+    "exampleInput": "1011",
+    "exampleOutput": "11",
+    "exercises": [
+      {
+        "id": "binary-place-bits",
+        "title": "Bits to a number",
+        "task": "Read a nonempty string of 0s and 1s. Print its decimal value. Implement the left-to-right doubling rule.",
+        "starter": "total = 0\nfor bit in input():\n    pass\n",
+        "hint": "Update the total once per bit.",
+        "cases": [
+          {
+            "input": "1010",
+            "output": "10"
+          },
+          {
+            "input": "000",
+            "output": "0"
+          },
+          {
+            "input": "11111",
+            "output": "31"
+          }
+        ]
+      },
+      {
+        "id": "binary-place-base",
+        "title": "A different base",
+        "task": "Read a base from 2 to 9, then a valid digit string in that base. Convert it to decimal using the same positional rule.",
+        "starter": "base = int(input())\nnumber = input()\n",
+        "hint": "Use the supplied base in place of two.",
+        "cases": [
+          {
+            "input": "3\n102",
+            "output": "11"
+          },
+          {
+            "input": "8\n17",
+            "output": "15"
+          },
+          {
+            "input": "2\n0001",
+            "output": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "runs",
+    "year": 9,
+    "title": "Compress repeated symbols",
+    "concept": "Run-length encoding groups adjacent identical symbols. AAABB has two runs, A3 and B2. A symbol may occur in several separate runs. The final run has to be emitted even though no new symbol arrives to close it.",
+    "example": "text = input()\nruns = 0\nprevious = \"\"\nfor symbol in text:\n    if symbol != previous:\n        runs += 1\n    previous = symbol\nprint(runs)",
+    "exampleInput": "AABBA",
+    "exampleOutput": "3",
+    "exercises": [
+      {
+        "id": "runs-count",
+        "title": "Count colour bands",
+        "task": "Read a nonempty string of letters. Print the number of consecutive runs.",
+        "starter": "text = input()\nruns = 1\n",
+        "hint": "A change from the previous character starts a new run.",
+        "cases": [
+          {
+            "input": "RRBBR",
+            "output": "3"
+          },
+          {
+            "input": "Z",
+            "output": "1"
+          },
+          {
+            "input": "ABAB",
+            "output": "4"
+          }
+        ]
+      },
+      {
+        "id": "runs-encode",
+        "title": "Encode a row",
+        "task": "Read a nonempty uppercase row. Print each run as its letter immediately followed by its count, with a single space between runs.",
+        "starter": "text = input()\ncount = 1\nparts = []\n",
+        "hint": "On a change, record the old symbol and count. Remember the last group.",
+        "cases": [
+          {
+            "input": "AAABBA",
+            "output": "A3 B2 A1"
+          },
+          {
+            "input": "ZZ",
+            "output": "Z2"
+          },
+          {
+            "input": "Q",
+            "output": "Q1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "testing",
+    "year": 9,
+    "title": "Test the boundary",
+    "concept": "A useful test has an input and an expected answer that you can work out before running the program. Test values on both sides of a boundary and at the boundary itself. One successful example alone can miss an incorrect comparison.",
+    "example": "def free(age):\n    return age < 5\nfor age in [4, 5, 6]:\n    print(age, free(age))",
+    "exampleInput": "",
+    "exampleOutput": "4 True\n5 False\n6 False",
+    "exercises": [
+      {
+        "id": "testing-inclusive",
+        "title": "Repair a boundary",
+        "task": "A case passes when its score is at least 50. Fix the starter and print Pass or Retry.",
+        "starter": "score = int(input())\nprint(\"Pass\" if score > 50 else \"Retry\")",
+        "hint": "Check 49, 50 and 51 by hand.",
+        "cases": [
+          {
+            "input": "49",
+            "output": "Retry"
+          },
+          {
+            "input": "50",
+            "output": "Pass"
+          },
+          {
+            "input": "51",
+            "output": "Pass"
+          }
+        ]
+      },
+      {
+        "id": "testing-suite",
+        "title": "Find a failing test",
+        "task": "Read whole test scores on one line. The rule is score >= 50 but a faulty function uses score > 50. Print how many supplied tests would expose the fault.",
+        "starter": "scores = [int(s) for s in input().split()]\n",
+        "hint": "Compare the two Boolean results for every case.",
+        "cases": [
+          {
+            "input": "49 50 51 50",
+            "output": "2"
+          },
+          {
+            "input": "0 100",
+            "output": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pixel-studio-negative",
+    "year": 9,
+    "project": "Pixel studio",
+    "title": "Invert greyscale pixels",
+    "concept": "An eight-bit greyscale pixel ranges from 0 (black) to 255 (white). Subtract a value from 255 to reverse its brightness. Treat each pixel independently and keep the original order.",
+    "example": "pixels = [0, 100, 255]\nprint(*[255 - p for p in pixels])",
+    "exampleInput": "",
+    "exampleOutput": "255 155 0",
+    "exercises": [
+      {
+        "id": "pixel-studio-negative-build",
+        "title": "Make a negative",
+        "task": "Read one non-empty line of pixel integers in 0–255. Print the inverted row as space-separated integers.",
+        "starter": "pixels = list(map(int, input().split()))",
+        "hint": "Both endpoints must swap places.",
+        "cases": [
+          {
+            "input": "10 20 255",
+            "output": "245 235 0"
+          },
+          {
+            "input": "0",
+            "output": "255"
+          },
+          {
+            "input": "128 127",
+            "output": "127 128"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pixel-studio-threshold",
+    "year": 9,
+    "project": "Pixel studio",
+    "title": "Create high-contrast artwork",
+    "concept": "A threshold transforms many shades into two colours. Specify which class contains the threshold itself, as changing that choice affects pixels on the boundary. A binary row can be displayed as printed symbols.",
+    "example": "limit = 100\nprint(\"\".join(\"#\" if p < limit else \".\" for p in [99, 100]))",
+    "exampleInput": "",
+    "exampleOutput": "#.",
+    "exercises": [
+      {
+        "id": "pixel-studio-threshold-build",
+        "title": "Print a stencil",
+        "task": "Read an integer threshold and then a non-empty line of pixel values. Print # for each pixel strictly below the threshold and . for each other pixel, without spaces.",
+        "starter": "threshold = int(input())\npixels = list(map(int, input().split()))",
+        "hint": "At the threshold itself print a dot.",
+        "cases": [
+          {
+            "input": "128\n0 127 128 255",
+            "output": "##.."
+          },
+          {
+            "input": "0\n0 4",
+            "output": ".."
+          },
+          {
+            "input": "255\n254 255",
+            "output": "#."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pixel-studio-mirror",
+    "year": 9,
+    "project": "Pixel studio",
+    "title": "Mirror a rectangular image",
+    "concept": "Horizontal mirroring reverses the columns inside each row and keeps the row order. Flipping top to bottom would instead reverse the list of rows. A rectangular test image makes the difference visible.",
+    "example": "row = \"#...\"\nprint(row[::-1])",
+    "exampleInput": "",
+    "exampleOutput": "...#",
+    "exercises": [
+      {
+        "id": "pixel-studio-mirror-build",
+        "title": "Mirror the stencil",
+        "task": "Read a positive row count then that many equal-length rows of # and . characters. Print the horizontal mirror, one row per line.",
+        "starter": "rows = int(input())",
+        "hint": "Reverse each string separately while reading it.",
+        "cases": [
+          {
+            "input": "2\n#..\n##.",
+            "output": "..#\n.##"
+          },
+          {
+            "input": "1\n.#",
+            "output": "#."
+          },
+          {
+            "input": "2\n#\n.",
+            "output": "#\n."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pixel-studio-pipeline",
+    "year": 9,
+    "project": "Pixel studio",
+    "title": "Apply an ordered filter pipeline",
+    "concept": "A pipeline gives the output of one operation to the next. Some operations depend on their position. Keeping an explicit current row makes it possible to trace and test a chain of edits.",
+    "example": "values = [20, 180]\nvalues = [255 - v for v in values]\nprint(*[0 if v < 100 else 255 for v in values])",
+    "exampleInput": "",
+    "exampleOutput": "255 0",
+    "exercises": [
+      {
+        "id": "pixel-studio-pipeline-build",
+        "title": "Run the pixel pipeline",
+        "task": "Read a non-empty row of pixels, then a space-separated sequence of operations: INV replaces v with 255−v, MIR reverses the row, CUT replaces v below 100 with 0 and all others with 255. Apply in order and print the final row.",
+        "starter": "pixels = list(map(int, input().split()))\noperations = input().split()",
+        "hint": "Assign each transformed list back to pixels before starting the next operation.",
+        "cases": [
+          {
+            "input": "110 200 20\nINV CUT MIR",
+            "output": "255 0 255"
+          },
+          {
+            "input": "110\nCUT INV",
+            "output": "0"
+          },
+          {
+            "input": "0 255\nINV INV",
+            "output": "0 255"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "word-index-tokens",
+    "year": 9,
+    "project": "Search index",
+    "title": "Normalise document tokens",
+    "concept": "A search index needs the same normalisation rules for documents and queries. In this project, words are separated by whitespace and only case is ignored. Specify the treatment of punctuation whenever it is allowed.",
+    "example": "text = \"Bee  BEE Fox\"\nprint(text.lower().split())",
+    "exampleInput": "",
+    "exampleOutput": "['bee', 'bee', 'fox']",
+    "exercises": [
+      {
+        "id": "word-index-tokens-build",
+        "title": "List distinct words",
+        "task": "Read one line containing letters and whitespace. Print the distinct lowercase words in alphabetical order separated by spaces, or Empty for no words.",
+        "starter": "words = input().lower().split()",
+        "hint": "A set removes duplicate words; sorting makes the output reproducible.",
+        "cases": [
+          {
+            "input": "Fox BEE fox",
+            "output": "bee fox"
+          },
+          {
+            "input": "Zip",
+            "output": "zip"
+          },
+          {
+            "input": "   ",
+            "output": "Empty"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "word-index-postings",
+    "year": 9,
+    "project": "Search index",
+    "title": "Build a posting list",
+    "concept": "A posting list contains the document numbers in which a term occurs. Count each document once even if the term is repeated within it. Numbering documents in input order naturally keeps postings ordered.",
+    "example": "docs = [\"red red\", \"blue\", \"red fox\"]\nfor i, doc in enumerate(docs):\n    if \"red\" in doc.split():\n        print(i + 1)",
+    "exampleInput": "",
+    "exampleOutput": "1\n3",
+    "exercises": [
+      {
+        "id": "word-index-postings-build",
+        "title": "Index a search term",
+        "task": "Read a document count, one line of words per document, then one query word. Ignore case. Print the one-based numbers of documents containing that whole word separated by spaces, or None.",
+        "starter": "count = int(input())\ndocuments = [input().lower().split() for i in range(count)]",
+        "hint": "Whole-word membership prevents red from matching redwood.",
+        "cases": [
+          {
+            "input": "3\nRed red\nredwood\nFox RED\nred",
+            "output": "1 3"
+          },
+          {
+            "input": "0\nfox",
+            "output": "None"
+          },
+          {
+            "input": "2\nA\nB\nb",
+            "output": "2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "word-index-combine",
+    "year": 9,
+    "project": "Search index",
+    "title": "Intersect two posting lists",
+    "concept": "For an AND query, a document qualifies only if both terms occur in it. Intersecting two posting lists expresses that rule directly. Sort numeric document IDs as numbers before converting to display text.",
+    "example": "left = {2, 5, 10}\nright = {1, 5, 10}\nprint(*sorted(left & right))",
+    "exampleInput": "",
+    "exampleOutput": "5 10",
+    "exercises": [
+      {
+        "id": "word-index-combine-build",
+        "title": "Find shared documents",
+        "task": "Read two lines of positive document IDs separated by spaces (either can be empty). Print their distinct intersection in numeric ascending order, or None.",
+        "starter": "left = set(map(int, input().split()))\nright = set(map(int, input().split()))",
+        "hint": "The & operator on two sets keeps common members.",
+        "cases": [
+          {
+            "input": "10 2 5\n2 10 1",
+            "output": "2 10"
+          },
+          {
+            "input": "1 2\n3",
+            "output": "None"
+          },
+          {
+            "input": "\n2",
+            "output": "None"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "word-index-engine",
+    "year": 9,
+    "project": "Search index",
+    "title": "Answer repeated AND queries",
+    "concept": "Build a dictionary of posting sets once, then answer different queries by looking up their terms. A missing term has an empty posting set. Reuse the index without removing entries while answering.",
+    "example": "index = {\"owl\": {1, 3}, \"red\": {2, 3}}\nprint(*sorted(index[\"owl\"] & index[\"red\"]))",
+    "exampleInput": "",
+    "exampleOutput": "3",
+    "exercises": [
+      {
+        "id": "word-index-engine-build",
+        "title": "Build the search engine",
+        "task": "Read document count, the documents (one line each), a positive query count, then two words per query. Ignore case. For each query print one-based document numbers containing both whole words in increasing order, or None. Documents contain only words and spaces.",
+        "starter": "count = int(input())\nindex = {}\n",
+        "hint": "Use an empty set when a queried word is absent; repeated queries must leave the postings intact.",
+        "cases": [
+          {
+            "input": "3\nred owl\nred fox\nOWL red red\n3\nred owl\nFOX fox\nowl blue",
+            "output": "1 3\n2\nNone"
+          },
+          {
+            "input": "0\n1\na a",
+            "output": "None"
+          },
+          {
+            "input": "2\na a\na b\n2\na a\na b",
+            "output": "1 2\n2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "binary-search",
+    "year": 10,
+    "title": "Halve a sorted search interval",
+    "concept": "On a sorted list, comparing the middle value to the target rules out one entire side. With inclusive endpoints use low <= high and always move a boundary past the tested midpoint.",
+    "example": "numbers = [2, 5, 8, 11, 14]\ntarget = int(input())\nlow, high = 0, len(numbers) - 1\nfound = -1\nwhile low <= high:\n    middle = (low + high) // 2\n    if numbers[middle] == target:\n        found = middle\n        break\n    if numbers[middle] < target:\n        low = middle + 1\n    else:\n        high = middle - 1\nprint(found)",
+    "exampleInput": "11",
+    "exampleOutput": "3",
+    "exercises": [
+      {
+        "id": "binary-search-locate",
+        "title": "Search the catalogue",
+        "task": "Read a nonempty ascending list of distinct integers, then the target. Use binary search and print its zero-based index or -1.",
+        "starter": "items = [int(s) for s in input().split()]\ntarget = int(input())\nlo, hi = 0, len(items)-1\n",
+        "hint": "Discard the midpoint after testing it.",
+        "cases": [
+          {
+            "input": "2 4 9 15\n15",
+            "output": "3"
+          },
+          {
+            "input": "3\n2",
+            "output": "-1"
+          },
+          {
+            "input": "1 7 8\n1",
+            "output": "0"
+          }
+        ]
+      },
+      {
+        "id": "binary-search-probes",
+        "title": "Count midpoint probes",
+        "task": "Read a sorted list of distinct integers then a target. Count midpoint inspections using inclusive endpoints and midpoint (low+high)//2. Stop on a match or an empty interval.",
+        "starter": "items = list(map(int, input().split()))\ntarget = int(input())\nlo, hi = 0, len(items)-1\nprobes = 0\n",
+        "hint": "A single remaining candidate still costs one probe.",
+        "cases": [
+          {
+            "input": "1 3 5 7 9\n5",
+            "output": "1"
+          },
+          {
+            "input": "1 3 5 7 9\n9",
+            "output": "3"
+          },
+          {
+            "input": "6\n4",
+            "output": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "insertion",
+    "year": 10,
+    "title": "Build a sorted prefix",
+    "concept": "Insertion sort grows a sorted prefix one item at a time. Hold the incoming item separately, shift larger values one position right and then fill the gap. Equal keys can stay in their original order.",
+    "example": "numbers = [2, 6, 8]\nnew_value = 5\nposition = len(numbers)\nnumbers.append(new_value)\nwhile position > 0 and numbers[position - 1] > new_value:\n    numbers[position] = numbers[position - 1]\n    position -= 1\nnumbers[position] = new_value\nprint(*numbers)",
+    "exampleInput": "",
+    "exampleOutput": "2 5 6 8",
+    "exercises": [
+      {
+        "id": "insertion-insert",
+        "title": "Insert one reading",
+        "task": "Read a sorted nonempty list, then a new integer. Insert the integer in order and print the resulting list separated by spaces.",
+        "starter": "values = list(map(int, input().split()))\nx = int(input())\n",
+        "hint": "Move left while the preceding value is larger.",
+        "cases": [
+          {
+            "input": "2 6 8\n5",
+            "output": "2 5 6 8"
+          },
+          {
+            "input": "3 3\n1",
+            "output": "1 3 3"
+          },
+          {
+            "input": "1\n5",
+            "output": "1 5"
+          }
+        ]
+      },
+      {
+        "id": "insertion-moves",
+        "title": "Count shifted values",
+        "task": "Read a sorted list followed by one integer. Print how many existing values shift right if it is inserted after equal values.",
+        "starter": "values = list(map(int, input().split()))\nx = int(input())\n",
+        "hint": "Only strictly greater items shift.",
+        "cases": [
+          {
+            "input": "1 3 3 6\n3",
+            "output": "1"
+          },
+          {
+            "input": "1 3 3 6\n0",
+            "output": "4"
+          },
+          {
+            "input": "2\n3",
+            "output": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "records",
+    "year": 10,
+    "title": "Group labelled records",
+    "concept": "Records keep related fields together. Separate the identifier from its numeric value and convert only the numeric field. A dictionary can group several records under the same key as they arrive.",
+    "example": "totals = {}\nfor i in range(3):\n    team, score = input().split()\n    totals[team] = totals.get(team, 0) + int(score)\nprint(totals.get(\"Oak\", 0))",
+    "exampleInput": "Oak 3\nElm 6\nOak 4",
+    "exampleOutput": "7",
+    "exercises": [
+      {
+        "id": "records-sales",
+        "title": "Sales for a stall",
+        "task": "Read the record count, that many lines of name and integer sales, then one stall name. Print its total sales, or 0 if absent.",
+        "starter": "n = int(input())\ntotals = {}\n",
+        "hint": "Multiple records may share the same name.",
+        "cases": [
+          {
+            "input": "3\nA 2\nB 1\nA 5\nA",
+            "output": "7"
+          },
+          {
+            "input": "0\nB",
+            "output": "0"
+          }
+        ]
+      },
+      {
+        "id": "records-winner",
+        "title": "First highest scorer",
+        "task": "Read a positive count and that many name-score lines. Print the name of the first person with the highest integer score.",
+        "starter": "n = int(input())\n",
+        "hint": "Use the first record as your starting best, then replace it only on a strictly higher value.",
+        "cases": [
+          {
+            "input": "3\nAda 4\nBo 7\nCal 7",
+            "output": "Bo"
+          },
+          {
+            "input": "2\nMax -5\nPip -9",
+            "output": "Max"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "merge",
+    "year": 10,
+    "title": "Merge ordered streams",
+    "concept": "Two ordered lists can be merged by comparing only their front items. Move the index on the side you took from. Once either list runs out, the remaining tail is already sorted.",
+    "example": "left, right = [1, 7], [2, 8]\ni = j = 0\nmerged = []\nwhile i < len(left) and j < len(right):\n    if left[i] <= right[j]:\n        merged.append(left[i])\n        i += 1\n    else:\n        merged.append(right[j])\n        j += 1\nprint(*(merged + left[i:] + right[j:]))",
+    "exampleInput": "",
+    "exampleOutput": "1 2 7 8",
+    "exercises": [
+      {
+        "id": "merge-combine",
+        "title": "Combine two ordered lists",
+        "task": "Read two lines of sorted integers. Either line may be blank. Merge them in order, keeping duplicates, and print the result on one line.",
+        "starter": "a = list(map(int, input().split()))\nb = list(map(int, input().split()))\n",
+        "hint": "Keep two indices and copy any unused tail after the comparison loop.",
+        "cases": [
+          {
+            "input": "1 4 4\n2 4 5",
+            "output": "1 2 4 4 4 5"
+          },
+          {
+            "input": "\n7 9",
+            "output": "7 9"
+          },
+          {
+            "input": "3\n",
+            "output": "3"
+          }
+        ]
+      },
+      {
+        "id": "merge-fronts",
+        "title": "Count merge comparisons",
+        "task": "Read two nonempty ascending integer lists. Print the number of front-to-front comparisons until one list is exhausted. On ties take from the first list.",
+        "starter": "a = list(map(int, input().split()))\nb = list(map(int, input().split()))\n",
+        "hint": "Copying the tail does not compare any fronts.",
+        "cases": [
+          {
+            "input": "1 3\n2 4",
+            "output": "3"
+          },
+          {
+            "input": "1 1\n1",
+            "output": "2"
+          },
+          {
+            "input": "8 9\n1",
+            "output": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "intervals-overlap",
+    "year": 10,
+    "project": "Interval planner",
+    "title": "Test two time intervals",
+    "concept": "Half-open bookings include the start and exclude the finish. Two sessions that meet at one endpoint can share a room. Compare the later start with the earlier finish to find the length of the clash.",
+    "example": "start = max(2, 5)\nend = min(8, 10)\nprint(max(0, end - start))",
+    "exampleInput": "",
+    "exampleOutput": "3",
+    "exercises": [
+      {
+        "id": "intervals-overlap-build",
+        "title": "Measure a clash",
+        "task": "Read two lines, each containing start and finish integers for a half-open interval with start < finish. Print the number of time units in their intersection.",
+        "starter": "a, b = map(int, input().split())\nc, d = map(int, input().split())",
+        "hint": "A negative gap between the overlap endpoints means there is no overlap.",
+        "cases": [
+          {
+            "input": "2 8\n5 10",
+            "output": "3"
+          },
+          {
+            "input": "1 3\n3 4",
+            "output": "0"
+          },
+          {
+            "input": "2 8\n4 5",
+            "output": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "intervals-union",
+    "year": 10,
+    "project": "Interval planner",
+    "title": "Merge occupied time",
+    "concept": "Double-counting overlapping bookings exaggerates busy time. After sorting intervals by start, carry forward the furthest occupied end. Merge touching intervals since there is no free time between them.",
+    "example": "intervals = [(4, 8), (2, 5)]\nintervals.sort()\nprint(intervals[0][0], max(end for start, end in intervals))",
+    "exampleInput": "",
+    "exampleOutput": "2 8",
+    "exercises": [
+      {
+        "id": "intervals-union-build",
+        "title": "Merge the timetable",
+        "task": "Read a non-negative interval count and that many start finish pairs with start < finish. Print merged intervals, one per line in time order; merge overlaps and touching intervals. Print Empty if none.",
+        "starter": "count = int(input())\nintervals = sorted(tuple(map(int, input().split())) for i in range(count))",
+        "hint": "An interval entirely inside the current one must not shorten its end.",
+        "cases": [
+          {
+            "input": "3\n5 8\n1 3\n3 5",
+            "output": "1 8"
+          },
+          {
+            "input": "0",
+            "output": "Empty"
+          },
+          {
+            "input": "3\n1 6\n2 3\n8 9",
+            "output": "1 6\n8 9"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "intervals-gaps",
+    "year": 10,
+    "project": "Interval planner",
+    "title": "Find a free slot",
+    "concept": "A gap before the first booking or after the last booking can be just as useful as one in the middle. Track a cursor that marks the end of all busy time seen so far and check each gap against the requested duration.",
+    "example": "cursor = 3\nnext_start = 9\nprint(next_start - cursor)",
+    "exampleInput": "",
+    "exampleOutput": "6",
+    "exercises": [
+      {
+        "id": "intervals-gaps-build",
+        "title": "Find the earliest appointment",
+        "task": "Read day length, requested positive duration, and booking count on three lines, then sorted non-overlapping start finish pairs within [0, day]. Print the earliest integer start that fits, or −1 if none. Endpoints may touch.",
+        "starter": "day = int(input())\nduration = int(input())\ncount = int(input())",
+        "hint": "Check the final gap up to day as well as the gaps before bookings.",
+        "cases": [
+          {
+            "input": "10\n3\n2\n0 2\n6 8",
+            "output": "2"
+          },
+          {
+            "input": "5\n2\n1\n0 5",
+            "output": "-1"
+          },
+          {
+            "input": "5\n5\n0",
+            "output": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "intervals-programme",
+    "year": 10,
+    "project": "Interval planner",
+    "title": "Select the largest programme",
+    "concept": "For a single room with equal-value sessions, accepting the available session that finishes earliest leaves as much time as possible for the remainder. Sorting by start or by shortest duration alone can make a different choice.",
+    "example": "sessions = [(0, 7), (2, 4), (4, 6)]\nprint(sorted(sessions, key=lambda item: item[1])[0])",
+    "exampleInput": "",
+    "exampleOutput": "(2, 4)",
+    "exercises": [
+      {
+        "id": "intervals-programme-build",
+        "title": "Schedule the most talks",
+        "task": "Read a count and then that many start finish pairs with 0 ≤ start < finish. Print the maximum number that fit in one room. A talk can start when the previous one ends.",
+        "starter": "count = int(input())\nsessions = [tuple(map(int, input().split())) for i in range(count)]",
+        "hint": "Visit talks in ascending finish order and accept when the start is at least the chosen finish.",
+        "cases": [
+          {
+            "input": "4\n0 8\n1 3\n3 5\n5 7",
+            "output": "3"
+          },
+          {
+            "input": "0",
+            "output": "0"
+          },
+          {
+            "input": "3\n0 3\n1 3\n2 3",
+            "output": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "journeys-edges",
+    "year": 10,
+    "project": "Journey planner",
+    "title": "Represent directed routes",
+    "concept": "A timetable connection goes from a particular start to a particular destination. Do not assume the reverse journey exists. Several services may connect the same two stops at different costs.",
+    "example": "connections = [(\"A\", \"B\", 7), (\"B\", \"A\", 4)]\nprint([cost for a, b, cost in connections if a == \"A\"])",
+    "exampleInput": "",
+    "exampleOutput": "[7]",
+    "exercises": [
+      {
+        "id": "journeys-edges-build",
+        "title": "Find the cheapest direct service",
+        "task": "Read a connection count, then origin destination positive-cost lines, then one origin destination query. Print the minimum direct cost or -1 if there is no such directed service.",
+        "starter": "count = int(input())\nconnections = [input().split() for i in range(count)]",
+        "hint": "Filter using both stops in order before taking a minimum.",
+        "cases": [
+          {
+            "input": "3\nA B 8\nB A 2\nA B 5\nA B",
+            "output": "5"
+          },
+          {
+            "input": "1\nA B 4\nB A",
+            "output": "-1"
+          },
+          {
+            "input": "0\nX Y",
+            "output": "-1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "journeys-itinerary",
+    "year": 10,
+    "project": "Journey planner",
+    "title": "Validate a proposed itinerary",
+    "concept": "A proposed trip is valid only when every successive pair of stops has a service. Sum the cheapest direct cost for each leg. A one-stop itinerary needs no service and has cost zero.",
+    "example": "stops = [\"A\", \"C\", \"B\"]\nfor i in range(1, len(stops)):\n    print(stops[i-1], stops[i])",
+    "exampleInput": "",
+    "exampleOutput": "A C\nC B",
+    "exercises": [
+      {
+        "id": "journeys-itinerary-build",
+        "title": "Price an itinerary",
+        "task": "Read a count and directed origin destination positive-cost lines, then one line of one or more stops in travel order. Print the total cheapest direct cost along those legs, or -1 if any leg is missing.",
+        "starter": "count = int(input())\ncosts = {}",
+        "hint": "For repeated connections keep the lowest cost for the same ordered pair.",
+        "cases": [
+          {
+            "input": "3\nA B 7\nA B 3\nB C 4\nA B C",
+            "output": "7"
+          },
+          {
+            "input": "1\nA B 5\nA B A",
+            "output": "-1"
+          },
+          {
+            "input": "0\nHome",
+            "output": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "journeys-transfer",
+    "year": 10,
+    "project": "Journey planner",
+    "title": "Compare direct and one-change trips",
+    "concept": "An indirect journey can beat a direct service. To test one change, match the destination of a first leg to the origin of the second. Limit the number of legs explicitly so that the answer matches the advertised service.",
+    "example": "routes = {(\"A\",\"B\"): 8, (\"A\",\"C\"): 2, (\"C\",\"B\"): 3}\nprint(min(routes[\"A\",\"B\"], routes[\"A\",\"C\"] + routes[\"C\",\"B\"]))",
+    "exampleInput": "",
+    "exampleOutput": "5",
+    "exercises": [
+      {
+        "id": "journeys-transfer-build",
+        "title": "Find the best one-change fare",
+        "task": "Read a count and directed origin destination positive-cost lines, then two distinct stops. Print the cheapest cost using one or two legs, or -1 if neither works. Multiple services per connection are allowed.",
+        "starter": "count = int(input())\nservices = [input().split() for i in range(count)]",
+        "hint": "Try direct services as well as pairs with the same transfer stop.",
+        "cases": [
+          {
+            "input": "3\nA B 9\nA C 2\nC B 3\nA B",
+            "output": "5"
+          },
+          {
+            "input": "3\nA B 1\nB C 1\nC D 1\nA D",
+            "output": "-1"
+          },
+          {
+            "input": "1\nA B 6\nA B",
+            "output": "6"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "journeys-cheapest",
+    "year": 10,
+    "project": "Journey planner",
+    "title": "Find the cheapest connected journey",
+    "concept": "With positive fares, the unsettled stop with the lowest current cost can be settled next. Relax its outgoing connections by replacing a recorded cost only when a cheaper route is found. A settled stop need not be expanded again.",
+    "example": "best = {\"A\": 0, \"B\": 9}\ncandidate = 2 + 3\nif candidate < best[\"B\"]:\n    best[\"B\"] = candidate\nprint(best[\"B\"])",
+    "exampleInput": "",
+    "exampleOutput": "5",
+    "exercises": [
+      {
+        "id": "journeys-cheapest-build",
+        "title": "Build the fare planner",
+        "task": "Read a count and directed origin destination positive-cost lines, then start and target. Allow any number of legs. Print the cheapest total, -1 if unreachable, or 0 when start equals target. At most 25 stops.",
+        "starter": "count = int(input())\nroutes = {}\n",
+        "hint": "Keep tentative costs and a set of settled stops. Each round choose the cheapest unsettled reached stop, then update its neighbours.",
+        "cases": [
+          {
+            "input": "5\nA D 15\nA B 2\nB C 3\nC D 4\nC A 1\nA D",
+            "output": "9"
+          },
+          {
+            "input": "1\nA B 3\nB A",
+            "output": "-1"
+          },
+          {
+            "input": "0\nX X",
+            "output": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stacks",
+    "year": 11,
+    "title": "Model undo with a stack",
+    "concept": "A stack removes the most recently added item first. append pushes a value and pop removes the last value. Check that a stack contains an item before popping it. This models undo history or nested brackets.",
+    "example": "history = [\"sketch\", \"shade\"]\nhistory.append(\"label\")\nprint(history.pop())\nprint(history[-1])",
+    "exampleInput": "",
+    "exampleOutput": "label\nshade",
+    "exercises": [
+      {
+        "id": "stacks-undo",
+        "title": "Undo a sequence of edits",
+        "task": "Read space-separated commands. Each word pushes an edit name except UNDO, which removes the latest edit if present. Print the last remaining name or Empty.",
+        "starter": "history = []\ncommands = input().split()\n",
+        "hint": "Ignore UNDO on an empty history.",
+        "cases": [
+          {
+            "input": "paint crop UNDO",
+            "output": "paint"
+          },
+          {
+            "input": "UNDO label UNDO",
+            "output": "Empty"
+          },
+          {
+            "input": "x y",
+            "output": "y"
+          }
+        ]
+      },
+      {
+        "id": "stacks-brackets",
+        "title": "Check bracket balance",
+        "task": "Read a nonempty string containing only ( and ). Print Balanced if every closing bracket has an earlier unmatched opening bracket and none remain at the end. Otherwise print Unbalanced.",
+        "starter": "text = input()\ndepth = 0\n",
+        "hint": "A negative depth is a failure even if the final total comes back to zero.",
+        "cases": [
+          {
+            "input": "(()())",
+            "output": "Balanced"
+          },
+          {
+            "input": ")(",
+            "output": "Unbalanced"
+          },
+          {
+            "input": "(()",
+            "output": "Unbalanced"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "queues",
+    "year": 11,
+    "title": "Simulate a service queue",
+    "concept": "A queue serves arrivals in their original order. Keep a list and a head index so serving an item can advance the index without moving all the remaining values. The waiting count is the list length minus the head index.",
+    "example": "arrivals = [\"Ada\", \"Bo\", \"Cal\"]\nhead = 0\nprint(arrivals[head])\nhead += 1\nprint(len(arrivals) - head)",
+    "exampleInput": "",
+    "exampleOutput": "Ada\n2",
+    "exercises": [
+      {
+        "id": "queues-serve",
+        "title": "Serve the next arrival",
+        "task": "Read space-separated commands. A name joins the back, and NEXT serves the front. Output the name or Empty for each NEXT, one per line.",
+        "starter": "queue = []\nhead = 0\n",
+        "hint": "An unsuccessful NEXT leaves the head unchanged.",
+        "cases": [
+          {
+            "input": "Ada Bo NEXT Cal NEXT",
+            "output": "Ada\nBo"
+          },
+          {
+            "input": "NEXT Jo NEXT NEXT",
+            "output": "Empty\nJo\nEmpty"
+          }
+        ]
+      },
+      {
+        "id": "queues-peak",
+        "title": "Measure queue capacity",
+        "task": "A joins one person, S serves one if anyone is waiting. Read a line of space-separated A and S events. Print the largest number waiting at any time.",
+        "starter": "waiting = peak = 0\n",
+        "hint": "Update the peak after each event. Serving an empty queue has no effect.",
+        "cases": [
+          {
+            "input": "A A S A A",
+            "output": "3"
+          },
+          {
+            "input": "S S",
+            "output": "0"
+          },
+          {
+            "input": "A S A",
+            "output": "1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "graph-routes",
+    "year": 11,
+    "title": "Explore a network in layers",
+    "concept": "An adjacency list names each vertex’s neighbours. Breadth-first search uses a queue to visit vertices in order of their distance in edges from the start. Mark each vertex when you enqueue it so cycles do not cause repeated work.",
+    "example": "graph = {\n    \"A\": [\"B\", \"C\"], \"B\": [\"D\"],\n    \"C\": [], \"D\": []\n}\nqueue = [\"A\"]\nseen = {\"A\"}\nhead = 0\nwhile head < len(queue):\n    node = queue[head]\n    head += 1\n    for neighbour in graph[node]:\n        if neighbour not in seen:\n            seen.add(neighbour)\n            queue.append(neighbour)\nprint(*queue)",
+    "exampleInput": "",
+    "exampleOutput": "A B C D",
+    "exercises": [
+      {
+        "id": "graph-routes-reachable",
+        "title": "Count reachable stations",
+        "task": "In the supplied undirected graph, read one valid start station. Print how many stations can be reached, including the start.",
+        "starter": "graph = {\"A\": [\"B\", \"C\"], \"B\": [\"A\", \"D\"], \"C\": [\"A\"], \"D\": [\"B\"], \"E\": []}\nstart = input()\n",
+        "hint": "Track visited stations, even the starting one. ",
+        "cases": [
+          {
+            "input": "A",
+            "output": "4"
+          },
+          {
+            "input": "E",
+            "output": "1"
+          },
+          {
+            "input": "D",
+            "output": "4"
+          }
+        ]
+      },
+      {
+        "id": "graph-routes-distance",
+        "title": "Shortest station route",
+        "task": "Use the supplied graph. Read valid start and destination stations on separate lines. Print the fewest edges between them or -1 if unreachable.",
+        "starter": "graph = {\"A\": [\"B\", \"C\"], \"B\": [\"A\", \"D\"], \"C\": [\"A\"], \"D\": [\"B\"], \"E\": []}\nstart = input()\nend = input()\n",
+        "hint": "Store a distance alongside each first visit. The start has distance zero.",
+        "cases": [
+          {
+            "input": "C\nD",
+            "output": "3"
+          },
+          {
+            "input": "A\nA",
+            "output": "0"
+          },
+          {
+            "input": "D\nE",
+            "output": "-1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "booking-project",
+    "year": 11,
+    "title": "Build a booking ledger",
+    "concept": "A small application needs rules for how state may change. Validate a request first, then update the ledger exactly once if accepted. Use a running balance and test both accepted requests and rejected ones that must leave it unchanged.",
+    "example": "places = 5\nfor request in [3, 4, 2]:\n    if 0 < request <= places:\n        places -= request\nprint(places)",
+    "exampleInput": "",
+    "exampleOutput": "0",
+    "exercises": [
+      {
+        "id": "booking-project-capacity",
+        "title": "Reserve whole groups",
+        "task": "Read a non-negative capacity then a line of positive group sizes. Accept each group only when every member fits. Print the number of groups accepted and the seats left.",
+        "starter": "seats = int(input())\nrequests = list(map(int, input().split()))\n",
+        "hint": "A rejection leaves both counters unchanged.",
+        "cases": [
+          {
+            "input": "5\n3 4 2",
+            "output": "2 0"
+          },
+          {
+            "input": "0\n1 2",
+            "output": "0 0"
+          },
+          {
+            "input": "4\n5 1",
+            "output": "1 3"
+          }
+        ]
+      },
+      {
+        "id": "booking-project-ledger",
+        "title": "Handle bookings and returns",
+        "task": "Read capacity, initially all available, then a line of signed requests. Positive values book seats, negative values return seats. Accept a request only if the new available count stays between zero and capacity inclusive. Print seats available and number rejected.",
+        "starter": "capacity = int(input())\nfree = capacity\nrejected = 0\n",
+        "hint": "Compute a candidate balance before changing free.",
+        "cases": [
+          {
+            "input": "5\n3 -2 5 -4",
+            "output": "4 2"
+          },
+          {
+            "input": "2\n2 -2",
+            "output": "2 0"
+          },
+          {
+            "input": "0\n1 -1",
+            "output": "0 2"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "task-graph-prerequisites",
+    "year": 11,
+    "project": "Dependency scheduler",
+    "title": "Record distinct prerequisites",
+    "concept": "A dependency points from a prerequisite to a task that needs it. Duplicate declarations must not inflate the number of prerequisites. A set per task models the distinction between records and unique dependencies.",
+    "example": "needs = {\"Cut\": {\"Plan\"}, \"Paint\": {\"Cut\", \"Dry\"}}\nprint(len(needs[\"Paint\"]))",
+    "exampleInput": "",
+    "exampleOutput": "2",
+    "exercises": [
+      {
+        "id": "task-graph-prerequisites-build",
+        "title": "Count prerequisites",
+        "task": "Read a dependency count, then prerequisite task pairs, then a target task. Print its number of distinct direct prerequisites. Repeated pairs represent one dependency.",
+        "starter": "count = int(input())\nneeds = {}",
+        "hint": "Group by the second name and add the first name to a set.",
+        "cases": [
+          {
+            "input": "3\nA C\nB C\nA C\nC",
+            "output": "2"
+          },
+          {
+            "input": "1\nA B\nA",
+            "output": "0"
+          },
+          {
+            "input": "0\nX",
+            "output": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "task-graph-ready",
+    "year": 11,
+    "project": "Dependency scheduler",
+    "title": "Find the available tasks",
+    "concept": "A task is ready when it is unfinished and every prerequisite is already complete. An empty prerequisite set is satisfied at the start. The completed tasks and task names can both be represented as sets.",
+    "example": "done = {\"A\", \"B\"}\nprint({\"A\"} <= done)\nprint({\"C\"} <= done)",
+    "exampleInput": "",
+    "exampleOutput": "True\nFalse",
+    "exercises": [
+      {
+        "id": "task-graph-ready-build",
+        "title": "Display the ready set",
+        "task": "Read a line of distinct uppercase task names, a dependency count, that many prerequisite task pairs, then one line of completed task names (a dash means none). Print the ready unfinished tasks alphabetically or None.",
+        "starter": "tasks = input().split()\ncount = int(input())\nneeds = {task: set() for task in tasks}",
+        "hint": "Use subset comparison to test all prerequisites for one task at once.",
+        "cases": [
+          {
+            "input": "A B C\n2\nA C\nB C\nA",
+            "output": "B"
+          },
+          {
+            "input": "A B\n0\n-",
+            "output": "A B"
+          },
+          {
+            "input": "A B\n1\nA B\nA B",
+            "output": "None"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "task-graph-order",
+    "year": 11,
+    "project": "Dependency scheduler",
+    "title": "Produce a deterministic build order",
+    "concept": "Different legal orders can exist in a dependency graph. Choose the alphabetically first ready task after each completion. Recomputing the ready set matters because a newly available task can precede one that was ready before.",
+    "example": "ready = {\"C\", \"B\"}\nfirst = min(ready)\nready.remove(first)\nready.add(\"A\")\nprint(first, min(ready))",
+    "exampleInput": "",
+    "exampleOutput": "B A",
+    "exercises": [
+      {
+        "id": "task-graph-order-build",
+        "title": "Order an acyclic build",
+        "task": "Read distinct uppercase task names, a dependency count and prerequisite task pairs. The graph is acyclic. Starting with none done, choose the alphabetically first ready task each time. Print the complete order separated by spaces.",
+        "starter": "tasks = input().split()\nneeds = {task: set() for task in tasks}",
+        "hint": "After choosing one task, update the completed set before choosing the next.",
+        "cases": [
+          {
+            "input": "Z B A\n1\nB A",
+            "output": "B A Z"
+          },
+          {
+            "input": "C A B\n0",
+            "output": "A B C"
+          },
+          {
+            "input": "A B C\n2\nC B\nB A",
+            "output": "C B A"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "task-graph-diagnose",
+    "year": 11,
+    "project": "Dependency scheduler",
+    "title": "Report blocked builds",
+    "concept": "If unfinished tasks remain but none is ready, the remaining work cannot proceed. Some remaining tasks can be downstream of a cycle without being part of that cycle. Report them as blocked and retain the usable prefix.",
+    "example": "needs = {\"A\": {\"B\"}, \"B\": {\"A\"}, \"C\": set()}\nprint(*sorted(t for t in needs if not needs[t]))",
+    "exampleInput": "",
+    "exampleOutput": "C",
+    "exercises": [
+      {
+        "id": "task-graph-diagnose-build",
+        "title": "Build a scheduler with cycle handling",
+        "task": "Read distinct task names, a count and prerequisite task pairs. Repeatedly complete the alphabetically first ready task. Print the completed order (a dash if empty), then Complete or Blocked followed by all unfinished names alphabetically. Duplicate edges count once.",
+        "starter": "tasks = input().split()\nneeds = {t: set() for t in tasks}\n",
+        "hint": "Before choosing min, handle the case where the candidate list is empty.",
+        "cases": [
+          {
+            "input": "A B C D\n3\nA B\nB A\nB D",
+            "output": "C\nBlocked A B D"
+          },
+          {
+            "input": "B A\n2\nA B\nA B",
+            "output": "A B\nComplete"
+          },
+          {
+            "input": "X\n1\nX X",
+            "output": "-\nBlocked X"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "text-diff-prefix",
+    "year": 11,
+    "project": "Text comparison tool",
+    "title": "Locate the first changed character",
+    "concept": "A character-by-character scan can isolate a common prefix before more expensive comparison. Stop when either string ends or the characters differ. The first differing position is zero-based and can equal the shorter length.",
+    "example": "left, right = \"plate\", \"plane\"\nfor i in range(min(len(left), len(right))):\n    if left[i] != right[i]:\n        print(i)\n        break",
+    "exampleInput": "",
+    "exampleOutput": "3",
+    "exercises": [
+      {
+        "id": "text-diff-prefix-build",
+        "title": "Measure a common prefix",
+        "task": "Read two lines of text, either possibly empty. Print the number of matching consecutive characters from the start. Compare case and spaces exactly.",
+        "starter": "left = input()\nright = input()\nmatched = 0",
+        "hint": "Advance only while the index is in both strings and the characters at it match.",
+        "cases": [
+          {
+            "input": "cargo\ncarpet",
+            "output": "3"
+          },
+          {
+            "input": "abc\nab",
+            "output": "2"
+          },
+          {
+            "input": "\ncat",
+            "output": "0"
+          },
+          {
+            "input": "Same\nSame",
+            "output": "4"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "text-diff-substitutions",
+    "year": 11,
+    "project": "Text comparison tool",
+    "title": "Measure aligned substitutions",
+    "concept": "When two strings have equal length and insertions or deletions are forbidden, each mismatched position needs one substitution. For unequal lengths the substitution-only problem has no solution. This limitation motivates a richer edit model.",
+    "example": "a, b = \"cone\", \"code\"\nprint(sum(x != y for x, y in zip(a, b)))",
+    "exampleInput": "",
+    "exampleOutput": "1",
+    "exercises": [
+      {
+        "id": "text-diff-substitutions-build",
+        "title": "Count substitutions only",
+        "task": "Read two text lines. Print the number of mismatched positions if their lengths agree. Otherwise print Length mismatch. Matching is case-sensitive.",
+        "starter": "left = input()\nright = input()",
+        "hint": "Check lengths before using zip; zip stops at the shorter input.",
+        "cases": [
+          {
+            "input": "cat\ncut",
+            "output": "1"
+          },
+          {
+            "input": "cat\ncart",
+            "output": "Length mismatch"
+          },
+          {
+            "input": "AB\nba",
+            "output": "2"
+          },
+          {
+            "input": "\n",
+            "output": "0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "text-diff-row",
+    "year": 11,
+    "project": "Text comparison tool",
+    "title": "Compute one edit-distance row",
+    "concept": "A distance table compares prefixes. Extending the source by one character creates a new row. Each cell chooses the cheapest of deleting that character, inserting the target character, or matching/substituting the two characters. Build left to right so the new left neighbour already exists.",
+    "example": "previous = [0, 1, 2]\nrow = [1]\nfor j, char in enumerate(\"ab\", 1):\n    row.append(min(previous[j] + 1, row[-1] + 1, previous[j-1] + int(\"a\" != char)))\nprint(*row)",
+    "exampleInput": "",
+    "exampleOutput": "1 0 1",
+    "exercises": [
+      {
+        "id": "text-diff-row-build",
+        "title": "Extend the prefix table",
+        "task": "Read a target word (possibly empty), a row of space-separated distances for every target prefix including the empty prefix, and one new source character. Print the next row. Its first value is previous[0]+1; use unit insertion, deletion and substitution costs.",
+        "starter": "target = input()\nprevious = list(map(int, input().split()))\ncharacter = input()\nrow = [previous[0] + 1]",
+        "hint": "At column j use previous[j]+1, row[j−1]+1 and previous[j−1] plus 0 for a match or 1 otherwise.",
+        "cases": [
+          {
+            "input": "cat\n0 1 2 3\nc",
+            "output": "1 0 1 2"
+          },
+          {
+            "input": "ab\n1 0 1\nb",
+            "output": "2 1 0"
+          },
+          {
+            "input": "\n2\nx",
+            "output": "3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "text-diff-distance",
+    "year": 11,
+    "project": "Text comparison tool",
+    "title": "Build a minimum-edit calculator",
+    "concept": "Repeating the one-row update handles different lengths and shifted text. Initialise the cost of building each target prefix from an empty source. Keep only the previous and current row, then read the final cell after processing the entire source.",
+    "example": "target = \"map\"\nprevious = list(range(len(target) + 1))\nprint(*previous)",
+    "exampleInput": "",
+    "exampleOutput": "0 1 2 3",
+    "exercises": [
+      {
+        "id": "text-diff-distance-build",
+        "title": "Compare two versions of a word",
+        "task": "Read two text lines of at most 30 characters, including possibly empty lines. Print the minimum number of single-character insertions, deletions and substitutions to turn the first into the second. Each costs one. Matching costs zero; transposition is not a single edit.",
+        "starter": "source = input()\ntarget = input()\nprevious = list(range(len(target) + 1))",
+        "hint": "For each source character build the next row as in the previous stage, then replace previous. An empty source uses the initial row directly.",
+        "cases": [
+          {
+            "input": "kitten\nsitting",
+            "output": "3"
+          },
+          {
+            "input": "\ncat",
+            "output": "3"
+          },
+          {
+            "input": "ab\nba",
+            "output": "2"
+          },
+          {
+            "input": "letter\nletter",
+            "output": "0"
+          },
+          {
+            "input": "map\n",
+            "output": "3"
+          }
+        ]
+      }
+    ]
+  }
+]

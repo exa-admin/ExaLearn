@@ -1,0 +1,23 @@
+<div class="stack-sm">
+    <label>@(Session.Choice.Kind == "iq" ? "IQ set" : "Quiz")
+        <select aria-label="@(Session.Choice.Kind == "iq" ? "IQ set" : "Quiz")" class="input" value="@Session.Choice.SetKey" @onchange="Select" disabled="@Busy">
+            @foreach (var c in Choices.Where(c => c.Kind == Session.Choice.Kind))
+            { <option value="@c.SetKey">@c.Name</option> }
+        </select>
+    </label>
+    @if (Session.Choice.Version > 0 || PreviousBest.HasValue)
+    {
+        <span class="text-xs muted">@(PreviousBest is int best ? $"Best on this version · {best}%" : "Ready to practise")</span>
+    }
+    @if (!string.IsNullOrWhiteSpace(Session.Content.Refresher)) { <p class="practice-refresher">@Session.Content.Refresher</p> }
+</div>
+@code {
+    [Parameter, EditorRequired] public PracticeSession Session { get; set; } = null!;
+    [Parameter] public List<SetChoice> Choices { get; set; } = [];
+    [Parameter] public List<AttemptSummary> History { get; set; } = [];
+    [Parameter] public bool Busy { get; set; }
+    [Parameter] public EventCallback<string> OnSelect { get; set; }
+    private int? PreviousBest => History.Where(a => a.Kind == Session.Choice.Kind && a.SetKey == Session.Choice.SetKey && a.Version == Session.Choice.Version)
+        .Select(a => (int?)a.ScorePct).Max();
+    private Task Select(ChangeEventArgs e) => OnSelect.InvokeAsync(e.Value?.ToString() ?? PracticeService.Original);
+}

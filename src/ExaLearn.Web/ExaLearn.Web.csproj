@@ -9,6 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="Data/Grammar/*.json" />
+    <EmbeddedResource Include="Data/Grammar/*.json" LogicalName="ExaLearn.Grammar.%(Filename).json" />
+    <Content Remove="Data/Curriculum/Projects/*.json" />
+    <EmbeddedResource Include="Data/Curriculum/Projects/*.json" LogicalName="ExaLearn.ProjectCourses.%(Filename).json" />
+    <EmbeddedResource Include="wwwroot/code-lab/lessons.json" LogicalName="ExaLearn.CodeLab.BuiltInLessons" />
+    <PackageReference Include="PdfPig" Version="0.1.14" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.Google" Version="10.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -16,6 +22,9 @@
     </PackageReference>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.0" />
+    <!-- EF Core and its tooling otherwise resolve older SQLite and PKCS binaries. -->
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.12" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
   </ItemGroup>
 
 </Project>

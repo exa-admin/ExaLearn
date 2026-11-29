@@ -1,0 +1,31 @@
+@page "/project/{ProjectId}/{Stage:int}"
+@attribute [Authorize]
+@using ExaLearn.Web.Data.Curriculum
+@inject FamilySessionService Session
+@inject NavigationManager Nav
+
+@if (_child is not null)
+{
+    @if (_project is null || Stage < 1 || Stage > _project.Lessons.Length)
+    {
+        <div class="page-shell"><h1>Project lesson unavailable</h1><a class="btn btn-primary" href="/courses">Browse courses</a></div>
+    }
+    else
+    {
+        <ProjectLessonBook @key="(_child.Id, ProjectId, Stage)" Project="_project" Stage="Stage" Child="_child" School="@School" />
+    }
+}
+
+@code {
+    [Parameter] public string ProjectId { get; set; } = "";
+    [Parameter] public int Stage { get; set; }
+    [SupplyParameterFromQuery] public string? School { get; set; }
+    private ChildProfile? _child;
+    private SubjectProject? _project;
+    protected override async Task OnInitializedAsync()
+    {
+        _child = await Session.GetActiveChildAsync();
+        if (_child is null) Nav.NavigateTo("/register-child");
+    }
+    protected override void OnParametersSet() => _project = SubjectProjects.Find(ProjectId);
+}

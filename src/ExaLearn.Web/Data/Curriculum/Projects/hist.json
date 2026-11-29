@@ -1,0 +1,1394 @@
+[
+  {
+    "id": "skara-house",
+    "year": 3,
+    "subject": "HIST",
+    "title": "Curate a house at Skara Brae",
+    "outcome": "Draw a Stone Age room and write museum labels that separate finds from guesses.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "The site",
+        "text": "At Skara Brae in Orkney, archaeologists found prehistoric stone-built houses. Passages linked several of them."
+      },
+      {
+        "label": "Inside the houses",
+        "text": "Stone furnishings survive, including box-like beds and dressers. A hearth occupied the centre of the main room. These are archaeological descriptions of surviving features."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Historic Scotland · Skara Brae houses",
+        "url": "https://www.historicenvironment.scot/visit/all/skara-brae/history-and-stories/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Find evidence in a room",
+        "teaching": "Archaeology uses surviving objects and structures to investigate past lives.",
+        "task": "Draw a plan showing the central hearth, a bed and a dresser. Use a key to show which marks describe finds.",
+        "question": "Which feature belonged in the middle of the room?",
+        "options": [
+          "Village entrance",
+          "Sea wall",
+          "Hearth"
+        ],
+        "answer": "Hearth",
+        "feedback": "The room description places the hearth centrally."
+      },
+      {
+        "title": "Ask what a feature did",
+        "teaching": "A feature can support a sensible suggestion about use. The reason for the suggestion belongs on the label.",
+        "task": "Write two labels. Describe one stone feature first, then suggest what people might have done near it.",
+        "question": "Which label uses a find as evidence?",
+        "options": [
+          "Everyone ate the same meal",
+          "The hearth suggests a place for a fire",
+          "We know the name of the cook"
+        ],
+        "answer": "The hearth suggests a place for a fire",
+        "feedback": "The hearth supports the fire inference."
+      },
+      {
+        "title": "Connect houses together",
+        "teaching": "An excavated passage is evidence about movement between places.",
+        "task": "Add a neighbouring house and a connecting passage. Write directions for a museum visitor following your plan.",
+        "question": "What supports the idea that people could move between houses through a link?",
+        "options": [
+          "The remains of passages",
+          "A modern visitor ticket",
+          "A guess about the weather"
+        ],
+        "answer": "The remains of passages",
+        "feedback": "Passages physically connect parts of the settlement."
+      },
+      {
+        "title": "Edit a museum label",
+        "teaching": "Some everyday materials survive less well than stone. An absence of objects can have several explanations.",
+        "task": "Write a four-sentence label including a find, a likely use, an unanswered question and the evidence you would look for.",
+        "question": "Which question remains open in this evidence file?",
+        "options": [
+          "Was there a hearth?",
+          "Did stone furniture survive?",
+          "What colours did people wear?"
+        ],
+        "answer": "What colours did people wear?",
+        "feedback": "The surviving features described do not record clothing colours."
+      }
+    ]
+  },
+  {
+    "id": "stonehenge-layers",
+    "year": 3,
+    "subject": "HIST",
+    "title": "Build a Stonehenge time strip",
+    "outcome": "Arrange several stages of a monument and explain what the evidence leaves open.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "First phase",
+        "text": "Around 3000 BC people made an enclosure marked by a bank and ditch at Stonehenge."
+      },
+      {
+        "label": "Later landscape",
+        "text": "The large stones were set up around 2500 BC. Burial mounds were built nearby in the early Bronze Age. Dates for these very old features are approximate."
+      }
+    ],
+    "sources": [
+      {
+        "label": "English Heritage · Stonehenge through time",
+        "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Read a BC timeline",
+        "teaching": "BC years count down towards the present. The larger BC number is earlier.",
+        "task": "Draw a line from 3200 BC to 2200 BC. Put the two dated construction stages on it.",
+        "question": "Which came first?",
+        "options": [
+          "The bank and ditch",
+          "The large stones",
+          "Both on the same day"
+        ],
+        "answer": "The bank and ditch",
+        "feedback": "Around 3000 BC is earlier than around 2500 BC."
+      },
+      {
+        "title": "Show change on a plan",
+        "teaching": "A plan for one moment in time should include the features known for that moment.",
+        "task": "Draw two versions of the site and explain the most important change between your drawings.",
+        "question": "About how many years separate the two dated phases?",
+        "options": [],
+        "answer": "500",
+        "feedback": "The approximate dates differ by five centuries."
+      },
+      {
+        "title": "Extend the landscape",
+        "teaching": "Nearby evidence can tell us that people used the wider landscape after an earlier building phase.",
+        "task": "Add a third panel for the later burial mounds. Use a different symbol for nearby features and the monument itself.",
+        "question": "Which item belongs in the later landscape panel?",
+        "options": [
+          "A surviving visitor ticket",
+          "Early Bronze Age burial mounds",
+          "A photograph taken in prehistory"
+        ],
+        "answer": "Early Bronze Age burial mounds",
+        "feedback": "The mounds belong to a later period in this evidence file."
+      },
+      {
+        "title": "Guide a visitor through time",
+        "teaching": "A sequence can be supported more confidently than a single explanation for everyone’s intentions.",
+        "task": "Write a spoken guide to the three panels. Include one sentence beginning “We are still unsure…” and explain why.",
+        "question": "Which claim is strongest?",
+        "options": [
+          "People changed the site over time",
+          "We know every builder’s reason",
+          "All features were built together"
+        ],
+        "answer": "People changed the site over time",
+        "feedback": "The evidence distinguishes multiple construction phases."
+      }
+    ]
+  },
+  {
+    "id": "vindolanda-post",
+    "year": 4,
+    "subject": "HIST",
+    "title": "Open the Vindolanda postbag",
+    "outcome": "Use a surviving invitation to investigate everyday relationships on a Roman frontier.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Object file",
+        "text": "A thin wooden writing tablet from Vindolanda preserves ink writing. In it Claudia Severa invites Sulpicia Lepidina to a birthday celebration."
+      },
+      {
+        "label": "Writing file",
+        "text": "Most of the message is in one hand. A personal greeting at the end is in another, identified by the editors as Severa’s own hand. A surviving invitation cannot confirm attendance."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Vindolanda tablet 291 · text, translation and editorial notes",
+        "url": "https://csad.romaninscriptionsofbritain.org/inscriptions/TabVindol291"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Catalogue the object",
+        "teaching": "Material, writing and findspot answer different questions about a surviving object.",
+        "task": "Design a catalogue card with the material, type of text and place where the tablet was found.",
+        "question": "What was the message written on?",
+        "options": [
+          "A stone arch",
+          "Wood",
+          "Modern lined paper"
+        ],
+        "answer": "Wood",
+        "feedback": "The object is a thin wooden writing tablet."
+      },
+      {
+        "title": "Reconstruct the message",
+        "teaching": "Separating sender, recipient and purpose helps avoid reversing an invitation.",
+        "task": "Draw an arrow between the two named people. Add a sentence in your own words describing the purpose.",
+        "question": "Who was invited?",
+        "options": [
+          "Sulpicia Lepidina",
+          "Claudia Severa",
+          "The modern editor"
+        ],
+        "answer": "Sulpicia Lepidina",
+        "feedback": "Severa addressed the invitation to Lepidina."
+      },
+      {
+        "title": "Inspect the writing",
+        "teaching": "Differences in handwriting can show that more than one person contributed to a text.",
+        "task": "Use two colours to mark the main message and greeting in your diagram. Explain what the second hand adds to our understanding.",
+        "question": "What evidence supports a personal finishing touch?",
+        "options": [
+          "A signed guest register",
+          "A drawing of the feast",
+          "The change of hand in the greeting"
+        ],
+        "answer": "The change of hand in the greeting",
+        "feedback": "The editors distinguish the final handwriting from the main text."
+      },
+      {
+        "title": "Write a frontier-life caption",
+        "teaching": "One private letter can illuminate a relationship without representing everybody at the fort.",
+        "task": "Write a caption about connections between households and one question a reply or another tablet could answer.",
+        "question": "Which detail would need additional evidence?",
+        "options": [
+          "That the letter concerned a birthday",
+          "Whether Lepidina attended",
+          "Who sent the invitation"
+        ],
+        "answer": "Whether Lepidina attended",
+        "feedback": "An invitation records the request rather than the outcome."
+      }
+    ]
+  },
+  {
+    "id": "sutton-hoo-case",
+    "year": 4,
+    "subject": "HIST",
+    "title": "Assemble a Sutton Hoo case file",
+    "outcome": "Use a ship burial and its objects to support a claim while leaving the person’s identity open.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Excavation file",
+        "text": "Under Mound 1 at Sutton Hoo, excavators traced a large ship. Its decayed timbers left an impression and lines of rivets in the ground."
+      },
+      {
+        "label": "Object file",
+        "text": "The burial chamber contained a helmet, decorated metalwork and other valuable objects. The identity of the person buried there is debated."
+      }
+    ],
+    "sources": [
+      {
+        "label": "National Trust · the excavation and royal burial ground",
+        "url": "https://www.nationaltrust.org.uk/visit/suffolk/sutton-hoo/history-of-sutton-hoo"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Read the traces",
+        "teaching": "Archaeologists can reconstruct an object from its shape and surviving fittings after part of it decays.",
+        "task": "Draw a ship outline with dots for rivets. Label a surviving trace and a reconstructed part.",
+        "question": "Which trace helped identify the ship?",
+        "options": [
+          "A passenger list",
+          "Lines of rivets",
+          "A painted name plate"
+        ],
+        "answer": "Lines of rivets",
+        "feedback": "Rivets and the impression helped reveal its shape."
+      },
+      {
+        "title": "Group the finds",
+        "teaching": "A find’s material, workmanship and setting can help historians ask who had access to resources.",
+        "task": "Make three evidence cards for the ship, helmet and decorated metalwork. Add one question to each.",
+        "question": "Which item comes from the burial chamber?",
+        "options": [
+          "Helmet",
+          "Modern excavation tent",
+          "Living ship’s captain"
+        ],
+        "answer": "Helmet",
+        "feedback": "The helmet belonged to the group of burial goods."
+      },
+      {
+        "title": "Argue for status",
+        "teaching": "An argument becomes stronger when different pieces of evidence point towards the same interpretation.",
+        "task": "Write two reasons the burial suggests high status. Tie one to the ship and the other to an object.",
+        "question": "Which is the best supported inference?",
+        "options": [
+          "Everyone owned such a helmet",
+          "The helmet names its wearer",
+          "Substantial resources went into the burial"
+        ],
+        "answer": "Substantial resources went into the burial",
+        "feedback": "The scale and workmanship support a claim about resources."
+      },
+      {
+        "title": "Try a rival label",
+        "teaching": "An impressive burial can suggest status without proving a particular name.",
+        "task": "Write a confident but careful display label. Challenge a second label that claims the helmet alone identifies its owner.",
+        "question": "What would most directly strengthen a proposed identification?",
+        "options": [
+          "A second drawing of the same helmet",
+          "Reliable naming evidence tied to this burial",
+          "A brighter display light"
+        ],
+        "answer": "Reliable naming evidence tied to this burial",
+        "feedback": "An identity claim needs evidence connecting a name to this burial."
+      }
+    ]
+  },
+  {
+    "id": "domesday-desk",
+    "year": 5,
+    "subject": "HIST",
+    "title": "Run a Domesday enquiry desk",
+    "outcome": "Build a model survey entry and investigate what a royal land survey makes visible.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Historical record",
+        "text": "William I ordered a survey of landholding and resources. Domesday Book records information gathered in 1086 across much of England, including landholders and the value of estates."
+      },
+      {
+        "label": "Practice card",
+        "text": "Invented example for practising the categories: Oakfield, one named landholder, two mills, value £4. This is a classroom example and supplies no list of all residents."
+      }
+    ],
+    "sources": [
+      {
+        "label": "The National Archives · Domesday Book",
+        "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/domesday/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Catalogue the categories",
+        "teaching": "The purpose of a survey influences which facts its makers collect.",
+        "task": "Make a blank entry form with headings for holding, landholder, resources and value. Explain one reason an official might want it.",
+        "question": "Which category fits “two mills”?",
+        "options": [
+          "Name of king",
+          "Household feelings",
+          "Resources"
+        ],
+        "answer": "Resources",
+        "feedback": "Mills are recorded assets on the practice card."
+      },
+      {
+        "title": "Convert a description",
+        "teaching": "A structured record makes the same types of information easier to compare.",
+        "task": "Enter the practice card in your form. Write a separate note identifying which material is invented.",
+        "question": "What value in pounds does the practice card give Oakfield?",
+        "options": [],
+        "answer": "4",
+        "feedback": "The exercise supplies the value as £4."
+      },
+      {
+        "title": "Find what the survey misses",
+        "teaching": "A survey aimed at land and resources has different priorities from a modern list of every person.",
+        "task": "Draft two questions an imaginary resident might ask. Mark each as answerable or unresolved from the practice card.",
+        "question": "Can this entry supply the name of every person in Oakfield?",
+        "options": [
+          "No, it names a landholder only",
+          "Yes, mills count people",
+          "Yes, estate value names residents"
+        ],
+        "answer": "No, it names a landholder only",
+        "feedback": "The recorded categories do not enumerate all inhabitants."
+      },
+      {
+        "title": "Answer the enquiry desk",
+        "teaching": "A good source answer states what the record can show and where more evidence is needed.",
+        "task": "Write a reply to “Can Domesday tell me everything about a village?” Use the real survey’s purpose, the example and one limit.",
+        "question": "Which follow-up question is best matched to the real survey?",
+        "options": [
+          "Which song did every worker sing?",
+          "What did a child dream about?",
+          "What resources were recorded for a holding?"
+        ],
+        "answer": "What resources were recorded for a holding?",
+        "feedback": "Resources and landholding match the scope of the survey."
+      }
+    ]
+  },
+  {
+    "id": "great-fire-map",
+    "year": 5,
+    "subject": "HIST",
+    "title": "Reconstruct London after the Great Fire",
+    "outcome": "Build a dated evidence map that distinguishes conditions before the fire from plans and surveys afterwards.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Before and during",
+        "text": "The Great Fire began in London in September 1666. An August 1666 hearth-tax record names householders charged for hearths before the fire."
+      },
+      {
+        "label": "Afterwards",
+        "text": "The National Archives teaching collection pairs a royal order of 10 September 1666 with a 1667 survey map by Wenceslaus Hollar. Charles II commissioned a survey of the damage. The later map depicts streets and ruins."
+      }
+    ],
+    "sources": [
+      {
+        "label": "The National Archives · Great Fire documents and map",
+        "url": "https://www.nationalarchives.gov.uk/education/teaching-resources/great-fire-of-london-impact/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Sequence the documents",
+        "teaching": "The date a source was made affects what changes its creator could have observed.",
+        "task": "Place the tax record, fire, royal order and survey on a timeline. Mark which predates the disaster.",
+        "question": "Which source comes before the fire?",
+        "options": [
+          "The royal order",
+          "The 1667 survey",
+          "The hearth-tax record"
+        ],
+        "answer": "The hearth-tax record",
+        "feedback": "August came before the September fire."
+      },
+      {
+        "title": "Choose a source for a question",
+        "teaching": "A tax record was created for administration. Its information can answer other questions if the limits are clear.",
+        "task": "Design an index card for a pre-fire household question. Include a field the tax record can help investigate and one it cannot.",
+        "question": "What does the hearth-tax list most directly identify?",
+        "options": [
+          "Every later building repair",
+          "Recorded householders charged for hearths",
+          "The precise route of every escaping family"
+        ],
+        "answer": "Recorded householders charged for hearths",
+        "feedback": "Tax administration explains the names and hearth information."
+      },
+      {
+        "title": "Separate plan from outcome",
+        "teaching": "The king ordered a survey of the damage. A commission shows why a map was wanted. The surviving map shows what was actually depicted.",
+        "task": "Draw two layers titled “ordered” and “subsequently surveyed”. Write how you would compare the order with mapped evidence.",
+        "question": "Why is the survey order alone insufficient to prove a street was rebuilt?",
+        "options": [
+          "It commissioned a map of damage",
+          "It ordered work on every home",
+          "It lists every completed repair"
+        ],
+        "answer": "It commissioned a map of damage",
+        "feedback": "Surveying destruction and repairing buildings are different activities."
+      },
+      {
+        "title": "Write a reconstruction note",
+        "teaching": "Reconstructing a city uses sources with different dates, purposes and scales.",
+        "task": "Write a museum panel explaining what each source contributes and one resident’s experience that remains unknown.",
+        "question": "Which pairing best investigates official priorities and the later mapped landscape?",
+        "options": [
+          "Hearth count and an invented diary",
+          "Two copies of the same order",
+          "Royal order and later survey"
+        ],
+        "answer": "Royal order and later survey",
+        "feedback": "These documents provide different evidence for intent and surveyed conditions."
+      }
+    ]
+  },
+  {
+    "id": "evacuation-archive",
+    "year": 6,
+    "subject": "HIST",
+    "title": "Build a wartime evacuation archive",
+    "outcome": "Curate records that distinguish a national scheme from the experiences of individual children.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Government scheme",
+        "text": "In 1939 the British government organised evacuation from places considered at risk of air attack. Children travelled in organised groups to reception areas, often staying with host households."
+      },
+      {
+        "label": "Archive note",
+        "text": "Government instructions can show arrangements. Local records, family letters and later recollections can answer different questions. Surviving records are incomplete and experiences varied."
+      }
+    ],
+    "sources": [
+      {
+        "label": "The National Archives · government evacuation scheme",
+        "url": "https://www.nationalarchives.gov.uk/education/resources/home-front-1939-1945-part-one/government-evacuation-scheme/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Map the scheme",
+        "teaching": "An evacuation scheme involves a place of departure, travel and a reception area.",
+        "task": "Draw a three-stage diagram. Label where national organisers, local officials or hosts would need information.",
+        "question": "What was the scheme meant to reduce?",
+        "options": [
+          "Exposure to anticipated air raids",
+          "The school leaving age",
+          "The cost of sending letters"
+        ],
+        "answer": "Exposure to anticipated air raids",
+        "feedback": "Moving people away from threatened areas was a protective measure."
+      },
+      {
+        "title": "Read instructions for purpose",
+        "teaching": "The intended audience and job of a document shape its contents.",
+        "task": "Design an archive label for official instructions. Note two arrangements a historian might ask about and one feeling the document cannot reveal directly.",
+        "question": "Which question suits an instruction sheet?",
+        "options": [
+          "How did every child feel?",
+          "How many memories survived?",
+          "What were organisers told to do?"
+        ],
+        "answer": "What were organisers told to do?",
+        "feedback": "Instructions give evidence about planned actions."
+      },
+      {
+        "title": "Match questions to voices",
+        "teaching": "A personal account gives insight into one perspective, which may change with time.",
+        "task": "Choose records to answer questions about arrival, a child’s first week and later memories. Explain one difference between a letter and a later recollection.",
+        "question": "Which most directly records one child’s contemporary perspective?",
+        "options": [
+          "A historian’s invented conversation",
+          "A letter by the child written that week",
+          "A national timetable alone"
+        ],
+        "answer": "A letter by the child written that week",
+        "feedback": "The letter comes from the child at the time."
+      },
+      {
+        "title": "Curate a balanced display",
+        "teaching": "A small collection can present differing experiences without claiming to represent all evacuees.",
+        "task": "Write a display introduction that uses the scheme evidence and proposes two contrasting personal sources. Mark where evidence is missing.",
+        "question": "Which conclusion is justified by one child’s letter?",
+        "options": [
+          "It gives evidence about that writer’s experience",
+          "It proves every placement was alike",
+          "It replaces all local records"
+        ],
+        "answer": "It gives evidence about that writer’s experience",
+        "feedback": "A single account has a limited scope."
+      }
+    ]
+  },
+  {
+    "id": "windrush-manifest",
+    "year": 6,
+    "subject": "HIST",
+    "title": "Investigate a Windrush passenger list",
+    "outcome": "Use an arrival record to build an exhibition panel and trace the limits of one document.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Arrival record",
+        "text": "The Empire Windrush reached Britain in June 1948. Its passenger list includes recorded occupations and intended addresses for passengers. Entries were created for the journey."
+      },
+      {
+        "label": "Archive context",
+        "text": "Other ships brought Caribbean passengers before and after this voyage. Travellers on one ship had different backgrounds and plans. An intended address is evidence of a plan at arrival."
+      }
+    ],
+    "sources": [
+      {
+        "label": "The National Archives · Windrush passenger list",
+        "url": "https://www.nationalarchives.gov.uk/education/resources/commonwealth-migration-since-1945/passenger-list-from-windrush/"
+      },
+      {
+        "label": "The National Archives · three postwar voyages",
+        "url": "https://www.nationalarchives.gov.uk/explore-the-collection/stories/ormonde-almanzora-windrush/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Identify the document",
+        "teaching": "A manifest is an administrative list of people travelling. Its columns reflect the information the record keeper asked for.",
+        "task": "Make a catalogue entry giving document type, approximate date, event and two kinds of detail recorded.",
+        "question": "Which document is at the centre of this enquiry?",
+        "options": [
+          "A diary written by all passengers",
+          "A passenger list",
+          "A later election leaflet"
+        ],
+        "answer": "A passenger list",
+        "feedback": "The source records people travelling on the ship."
+      },
+      {
+        "title": "Build an evidence table",
+        "teaching": "A recorded occupation and a later job are separate facts. The time attached to the record matters.",
+        "task": "Design a research table with separate columns for recorded occupation, intended address and later evidence still needed.",
+        "question": "What does an intended address most directly show?",
+        "options": [
+          "Where a passenger stated they planned to go",
+          "Where they certainly lived ten years later",
+          "Their permanent occupation"
+        ],
+        "answer": "Where a passenger stated they planned to go",
+        "feedback": "The entry records intention at the time of travel."
+      },
+      {
+        "title": "Put the voyage in context",
+        "teaching": "An especially well-known event can become a symbol for a longer history.",
+        "task": "Draw a timeline including journeys before and after 1948. Explain why one ship cannot mark the first ever Caribbean presence in Britain.",
+        "question": "What makes the single-voyage sample limited?",
+        "options": [
+          "It has columns",
+          "It was recorded in June",
+          "It includes only passengers on that journey"
+        ],
+        "answer": "It includes only passengers on that journey",
+        "feedback": "Many other migration journeys lie outside the list."
+      },
+      {
+        "title": "Write a sourced exhibition panel",
+        "teaching": "A museum panel should distinguish what a document records, what it suggests and what another source could establish.",
+        "task": "Draft a panel and propose a follow-up interview or record for a question about a passenger’s subsequent working life. Explain whose perspective is added.",
+        "question": "Which pairing best investigates later experiences?",
+        "options": [
+          "Passenger name and an invented ending",
+          "Manifest entry and a relevant later personal account",
+          "Two copies of the manifest alone"
+        ],
+        "answer": "Manifest entry and a relevant later personal account",
+        "feedback": "A later account can add evidence about life after arrival."
+      }
+    ]
+  },
+  {
+    "id": "magna-carta-editions",
+    "year": 7,
+    "subject": "HIST",
+    "title": "Edit a Magna Carta timeline",
+    "outcome": "Trace negotiation, annulment and reissue before judging the charter’s significance.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Sequence",
+        "text": "King John agreed Magna Carta in 1215 after conflict with rebel barons. The pope annulled the charter that year. Versions were issued under Henry III in 1216, 1217 and 1225."
+      },
+      {
+        "label": "Interpretation notes",
+        "text": "The charter dealt with medieval disputes about power and obligations. Later generations invoked it when arguing about lawful rule. A later use is evidence of later significance."
+      }
+    ],
+    "sources": [
+      {
+        "label": "UK Parliament · the origins and agreement of Magna Carta",
+        "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/originsofparliament/birthofparliament/overview/magnacarta/magnacartahow/"
+      },
+      {
+        "label": "UK Parliament · the charter’s legacy",
+        "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/originsofparliament/birthofparliament/overview/magnacarta/magnacartalegacy/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Reconstruct the crisis",
+        "teaching": "A document’s origin can be explained through the pressures on those making it.",
+        "task": "Draw an actor diagram linking king, barons and pope to agreement or annulment. Give each arrow a verb.",
+        "question": "Who agreed the charter in 1215 as king?",
+        "options": [
+          "Henry III",
+          "Edward I",
+          "John"
+        ],
+        "answer": "John",
+        "feedback": "John was king when the first charter was agreed."
+      },
+      {
+        "title": "Trace the editions",
+        "teaching": "Reissue is a new act of authority. It need not reproduce an earlier text in every detail.",
+        "task": "Build an annotated timeline with agreement, annulment and three reissues. Distinguish the two monarchs.",
+        "question": "How many reissue years are listed under Henry III?",
+        "options": [],
+        "answer": "3",
+        "feedback": "The file lists 1216, 1217 and 1225."
+      },
+      {
+        "title": "Challenge a simple turning point",
+        "teaching": "A single date can hide reversals and later renewal. Distinguish immediate outcome from durability.",
+        "task": "Write opposing captions for “1215 settled the issue permanently”, then adjudicate using two dated events.",
+        "question": "Which event most directly challenges permanence in 1215?",
+        "options": [
+          "Annulment in the same year",
+          "A modern anniversary",
+          "The charter having a name"
+        ],
+        "answer": "Annulment in the same year",
+        "feedback": "Annulment challenged the original settlement almost immediately."
+      },
+      {
+        "title": "Judge two kinds of importance",
+        "teaching": "Immediate effectiveness and later influence are different criteria for historical significance.",
+        "task": "Write a gallery entry judging the charter by both criteria. Identify a later source you would need to document a particular later use.",
+        "question": "Which source best tests how later people used the charter?",
+        "options": [
+          "The 1215 date alone",
+          "An imagined baron’s thoughts",
+          "A dated later argument citing it"
+        ],
+        "answer": "A dated later argument citing it",
+        "feedback": "A later citation supplies evidence of later use."
+      }
+    ]
+  },
+  {
+    "id": "medieval-assembly",
+    "year": 7,
+    "subject": "HIST",
+    "title": "Diagram representation in 1295",
+    "outcome": "Build a representation diagram and evaluate the limits of the label “Model Parliament”.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Summons",
+        "text": "Edward I’s Parliament of 1295 included nobles and churchmen alongside representatives from counties and towns. County knights and town burgesses represented different communities."
+      },
+      {
+        "label": "Interpretation file",
+        "text": "The name “Model Parliament” was applied later. Calling representatives to an assembly differs from giving every adult an equal vote. The medieval Crown sought support, including for taxation."
+      }
+    ],
+    "sources": [
+      {
+        "label": "UK Parliament · Edward I and Parliament",
+        "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/originsofparliament/birthofparliament/overview/edward/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Map who attended",
+        "teaching": "Identify the unit represented before comparing representatives. A town and a county are different constituencies.",
+        "task": "Draw groups around the king and label the relationship of knights and burgesses to places.",
+        "question": "Which group represented towns?",
+        "options": [
+          "Burgesses",
+          "County knights as such",
+          "The whole adult population attending"
+        ],
+        "answer": "Burgesses",
+        "feedback": "Burgesses represented towns."
+      },
+      {
+        "title": "Explain a reason to summon",
+        "teaching": "Seeking consent or support for taxation connected government needs with the people summoned.",
+        "task": "Build a cause-and-effect chain from a need for funds to summoning representatives. Mark one inferred motive.",
+        "question": "Which issue helps explain a royal interest in support?",
+        "options": [
+          "A modern referendum",
+          "A national rail timetable",
+          "Taxation"
+        ],
+        "answer": "Taxation",
+        "feedback": "Consent and support mattered when seeking resources."
+      },
+      {
+        "title": "Audit who is missing",
+        "teaching": "Representation of a community does not establish how widely people could participate.",
+        "task": "Add a second layer showing groups present and questions about how representatives were selected. Identify a claim the summons cannot establish.",
+        "question": "What extra evidence bears on who participated in selection?",
+        "options": [
+          "The date written in larger type",
+          "Local records of selection or election",
+          "The modern nickname alone"
+        ],
+        "answer": "Local records of selection or election",
+        "feedback": "Local procedures can show who took part."
+      },
+      {
+        "title": "Evaluate the later label",
+        "teaching": "A retrospective label can help organise history and also imply too much continuity.",
+        "task": "Write a guide’s note explaining one reason “Model” is useful and one reason it can mislead a reader about democracy. Use your diagram as evidence.",
+        "question": "Which comparison is historically defensible from the file?",
+        "options": [
+          "County and town representation coexisted with strong royal direction",
+          "Every adult had an equal ballot",
+          "The modern Commons already existed unchanged"
+        ],
+        "answer": "County and town representation coexisted with strong royal direction",
+        "feedback": "The assembly’s composition and royal summons support the first interpretation."
+      }
+    ]
+  },
+  {
+    "id": "factory-inspection",
+    "year": 8,
+    "subject": "HIST",
+    "title": "Create an 1833 factory inspection dossier",
+    "outcome": "Distinguish statutory rules from enforcement using an inspector’s later report.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Policy record",
+        "text": "The 1833 Factory Act restricted child employment in covered textile factories and provided for schooling. Four factory inspectors were appointed."
+      },
+      {
+        "label": "Inspection record",
+        "text": "The National Archives supplies an extract from a factory inspector’s report from 1836. An investigated case can demonstrate a failure to comply. The number of investigated cases is not the number of all breaches."
+      }
+    ],
+    "sources": [
+      {
+        "label": "The National Archives · Act and inspector’s report",
+        "url": "https://www.nationalarchives.gov.uk/education/resources/1833-factory-act/"
+      },
+      {
+        "label": "UK Parliament · factory inspection",
+        "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/19thcentury/overview/factoryact/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Translate the provisions",
+        "teaching": "A legal requirement is a standard against which practice can be examined.",
+        "task": "Write a checklist separating employment, schooling and enforcement. Identify which evidence would be needed for each check.",
+        "question": "How many inspectors were initially appointed?",
+        "options": [],
+        "answer": "4",
+        "feedback": "The 1833 system began with four inspectors."
+      },
+      {
+        "title": "Design an inspection file",
+        "teaching": "An inspector needs evidence relevant to a specific requirement and a defined workplace.",
+        "task": "Design a file with columns for rule, evidence, source and uncertainty. Match age certificates and schooling records to questions they could support.",
+        "question": "Which document best helps check an individual worker’s recorded age?",
+        "options": [
+          "The town’s street map",
+          "An age certificate",
+          "Total factory output"
+        ],
+        "answer": "An age certificate",
+        "feedback": "An age certificate bears directly on a recorded age."
+      },
+      {
+        "title": "Interpret a reported breach",
+        "teaching": "A later inspection report tells us about particular evidence available to an inspector. Detection depends on where inspectors went.",
+        "task": "Annotate the 1836 report description with its creator, distance from 1833 and one limit. Explain how one breach challenges a universal claim of compliance.",
+        "question": "How many years after the Act is the named report?",
+        "options": [],
+        "answer": "3",
+        "feedback": "1836 is three years after 1833."
+      },
+      {
+        "title": "Judge impact cautiously",
+        "teaching": "Effectiveness depends on compliance and enforcement over time, as well as the contents of the law.",
+        "task": "Write a judgement that weighs the creation of inspectors against their limited number. Propose a comparison across factories or years.",
+        "question": "What extra evidence best tests whether compliance improved?",
+        "options": [
+          "One copy of the Act printed twice",
+          "The title of one report",
+          "Comparable inspection and workplace evidence over several years"
+        ],
+        "answer": "Comparable inspection and workplace evidence over several years",
+        "feedback": "A repeated comparison can show change, allowing for inspection coverage."
+      }
+    ]
+  },
+  {
+    "id": "school-board",
+    "year": 8,
+    "subject": "HIST",
+    "title": "Build an education reform briefing",
+    "outcome": "Explain how school provision, attendance and fees changed at different times in England and Wales.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Reform chronology",
+        "text": "The 1870 Education Act allowed elected school boards to provide elementary places where existing provision was insufficient. Voluntary schools continued. In 1880 elementary attendance became compulsory for children aged five to ten."
+      },
+      {
+        "label": "Fees and access",
+        "text": "The 1891 fee grant helped make elementary education free in most schools. A school place, a duty to attend and the cost to a family address different barriers."
+      }
+    ],
+    "sources": [
+      {
+        "label": "UK Parliament · the 1870 Education Act and subsequent changes",
+        "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/school/overview/1870educationact/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Identify the provision gap",
+        "teaching": "Legislation can create institutions intended to address an uneven supply of places.",
+        "task": "Draw a town diagram showing an existing school and a district with too few places. Label where a school board might act.",
+        "question": "What problem did the 1870 boards help address?",
+        "options": [
+          "Insufficient elementary school places",
+          "Lack of universities in every street",
+          "Universal compulsory attendance already achieved"
+        ],
+        "answer": "Insufficient elementary school places",
+        "feedback": "Boards could provide schools where provision fell short."
+      },
+      {
+        "title": "Construct a reform timeline",
+        "teaching": "Different reforms may affect the same child through different mechanisms.",
+        "task": "Create three dated cards headed provision, attendance and fees. Explain a link between any two.",
+        "question": "Which year in this chronology introduces compulsory elementary attendance for the stated ages?",
+        "options": [],
+        "answer": "1880",
+        "feedback": "The national attendance change followed the 1870 Act."
+      },
+      {
+        "title": "Apply the distinctions",
+        "teaching": "An available school can still be difficult to attend if cost or family circumstances create barriers.",
+        "task": "For an illustrative family facing fees, explain how the later grant could matter. Identify a separate practical obstacle it might leave.",
+        "question": "Which 1891 change addressed a direct cost?",
+        "options": [
+          "A ban on every local school board",
+          "A fee grant",
+          "Replacing every voluntary school"
+        ],
+        "answer": "A fee grant",
+        "feedback": "The grant helped remove fees in most elementary schools."
+      },
+      {
+        "title": "Write a local history brief",
+        "teaching": "National measures set conditions while local records show when and how changes reached particular children.",
+        "task": "Answer “Did 1870 transform every child’s experience immediately?” Use all three dates and name two local records to test the timing.",
+        "question": "Which comparison most directly tests local attendance changes?",
+        "options": [
+          "School registers across reform dates",
+          "Two national Act titles",
+          "A single undated classroom sketch"
+        ],
+        "answer": "School registers across reform dates",
+        "feedback": "Dated registers can show when attendance changed locally."
+      }
+    ]
+  },
+  {
+    "id": "chartist-petition",
+    "year": 9,
+    "subject": "HIST",
+    "title": "Edit a Chartist petition exhibition",
+    "outcome": "Use the Charter and petition evidence to distinguish demands, reception and later influence.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Programme",
+        "text": "The 1838 People’s Charter set out six political demands, including voting rights for adult men, a secret ballot, payment for MPs and annual parliaments."
+      },
+      {
+        "label": "Petition",
+        "text": "A national petition was presented in 1839. The Commons declined to consider its demands. Further national petitions followed in 1842 and 1848. Petitioning and immediate legislative success are different outcomes."
+      }
+    ],
+    "sources": [
+      {
+        "label": "UK Parliament · the Chartist movement",
+        "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/chartists/overview/chartistmovement/"
+      },
+      {
+        "label": "UK Parliament · the 1839 petition",
+        "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/houseofcommons/reformacts/from-the-parliamentary-collections/collections-reform-acts/great-reform-act/chartist-petition-1839/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Group the demands",
+        "teaching": "A programme can target who participates, how votes are cast and who can afford office.",
+        "task": "Make a three-column display grouping four named demands. Explain the access barrier addressed by payment of MPs.",
+        "question": "Which demand concerns privacy when voting?",
+        "options": [
+          "Annual parliaments",
+          "Secret ballot",
+          "Payment of MPs"
+        ],
+        "answer": "Secret ballot",
+        "feedback": "A secret ballot protects the private casting of a vote."
+      },
+      {
+        "title": "Trace a petition’s journey",
+        "teaching": "Presentation establishes that a demand reached Parliament. Parliamentary action has to be traced separately.",
+        "task": "Make a timeline from programme to petitions, distinguishing 1839 reception from later mobilisation.",
+        "question": "Which year saw the first national petition in this evidence file?",
+        "options": [],
+        "answer": "1839",
+        "feedback": "The programme was issued in 1838 and the first petition followed in 1839."
+      },
+      {
+        "title": "Evaluate what signatures show",
+        "teaching": "A signature can show an act of support. It does not give every signer’s reason or show how non-signers thought.",
+        "task": "Write a caption on collective action and design a source search for differences among supporters.",
+        "question": "What would most directly illuminate one signer’s motives?",
+        "options": [
+          "The total number of pages alone",
+          "Counting the petitions again",
+          "A contemporary personal explanation by that signer"
+        ],
+        "answer": "A contemporary personal explanation by that signer",
+        "feedback": "Personal testimony can add an individual perspective."
+      },
+      {
+        "title": "Judge success over time",
+        "teaching": "Immediate acceptance, sustained mobilisation and later policy overlap are distinct measures of success.",
+        "task": "Write a verdict using two criteria. Explain what extra evidence connects later reforms causally to Chartism.",
+        "question": "Why is a later similar reform alone insufficient to prove causation?",
+        "options": [
+          "No dates are relevant",
+          "Other causes and routes to reform may have intervened",
+          "Similar demands can never matter"
+        ],
+        "answer": "Other causes and routes to reform may have intervened",
+        "feedback": "Similarity shows a connection worth investigating, not the whole causal chain."
+      }
+    ]
+  },
+  {
+    "id": "franchise-timeline",
+    "year": 9,
+    "subject": "HIST",
+    "title": "Test two suffrage anniversary labels",
+    "outcome": "Compare the reach of the 1918 and 1928 reforms and defend a choice of turning point.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Legal changes",
+        "text": "In 1918 some women aged 30 or over meeting qualifications gained the UK parliamentary vote. Men generally qualified from 21. The 1928 Equal Franchise Act put women on the same terms as men from 21."
+      },
+      {
+        "label": "Practice profiles",
+        "text": "Illustrative people for comparison: Ada is 26; Bea is 34 and meets the relevant 1918 qualification. Both otherwise meet the ordinary requirements in 1928. These are invented profiles."
+      }
+    ],
+    "sources": [
+      {
+        "label": "House of Commons Library · the UK parliamentary franchise",
+        "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-11777/"
+      },
+      {
+        "label": "UK Parliament · the Representation of the People Act 1918",
+        "url": "https://www.parliament.uk/globalassets/documents/upload/1918-rep-people-act.pdf"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Define the change",
+        "teaching": "A franchise rule identifies who may vote. Age and other qualifications can operate together.",
+        "task": "Draw a two-column rule card for 1918 and 1928. Underline the word in the file that limits a claim about women in 1918.",
+        "question": "Which statement accurately describes 1918?",
+        "options": [
+          "No woman could vote in parliamentary elections",
+          "Some qualifying women aged at least 30 gained the vote",
+          "All women over 21 gained the vote"
+        ],
+        "answer": "Some qualifying women aged at least 30 gained the vote",
+        "feedback": "The 1918 extension had age and qualification limits."
+      },
+      {
+        "title": "Apply rules to profiles",
+        "teaching": "Trying a rule on concrete cases helps expose exclusions hidden by a broad headline.",
+        "task": "Make a two-by-two eligibility table for Ada and Bea under each reform, using the profiles’ given ages separately for each comparison.",
+        "question": "At the given age of 26, which reform lets Ada qualify?",
+        "options": [
+          "1928",
+          "1918",
+          "Neither reform"
+        ],
+        "answer": "1928",
+        "feedback": "At 26 she clears 21 but is below 30."
+      },
+      {
+        "title": "Choose a criterion of significance",
+        "teaching": "The first admission of a group and the removal of unequal conditions answer different questions about change.",
+        "task": "Draft one headline for each reform and give each a precise supporting clause. Avoid saying age alone settled every 1918 case.",
+        "question": "How many years separate the two Acts?",
+        "options": [],
+        "answer": "10",
+        "feedback": "Subtract 1918 from 1928."
+      },
+      {
+        "title": "Defend a display date",
+        "teaching": "A judgement about a turning point should state its criterion and address a credible counterargument.",
+        "task": "Choose one anniversary for an exhibit about electoral equality. Write a defence that also explains why the other date matters.",
+        "question": "Which criterion most strongly favours 1928?",
+        "options": [
+          "The earliest date in the timeline",
+          "Women and men qualifying on equal terms",
+          "The first admission of any women in these two Acts"
+        ],
+        "answer": "Women and men qualifying on equal terms",
+        "feedback": "The equal franchise criterion points to the 1928 change."
+      }
+    ]
+  },
+  {
+    "id": "sanitary-reform",
+    "year": 10,
+    "subject": "HIST",
+    "title": "Assess the reach of sanitary reform",
+    "outcome": "Evaluate whether national law or local implementation provides the stronger evidence for change.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Policy evidence",
+        "text": "The 1848 Public Health Act created a General Board of Health and mechanisms for local boards. The 1875 Public Health Act consolidated sanitary law and set out local responsibilities including sewerage."
+      },
+      {
+        "label": "Implementation evidence",
+        "text": "A local board order establishes an administrative decision. Engineering accounts can date investment. A completed-works plan can show provision. A health outcome series raises additional questions about causation."
+      }
+    ],
+    "sources": [
+      {
+        "label": "UK Parliament · the 1848 Act and local government",
+        "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/towncountry/towns/tyne-and-wear-case-study/about-the-group/public-administration/the-1848-public-health-act/"
+      },
+      {
+        "label": "Public Health Act 1875 · sanitary provisions as enacted",
+        "url": "https://www.legislation.gov.uk/ukpga/Vict/38-39/55/part/III/enacted"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Separate the mechanisms",
+        "teaching": "A law can establish powers, duties and institutions before physical services change.",
+        "task": "Build a chain from legislation to a working sewer. Mark which steps require local records.",
+        "question": "Which source most directly establishes a statutory duty?",
+        "options": [
+          "The enacted public health legislation",
+          "A single death certificate",
+          "An undated drain sketch"
+        ],
+        "answer": "The enacted public health legislation",
+        "feedback": "The enacted text states legal responsibilities."
+      },
+      {
+        "title": "Compare legal turning points",
+        "teaching": "A difference between Acts can concern scope, local responsibility and enforcement. Dates alone cannot explain implementation.",
+        "task": "Make paired entries for 1848 and 1875, then explain a continuity in the reliance on local action.",
+        "question": "How many years separate these Acts?",
+        "options": [],
+        "answer": "27",
+        "feedback": "1875 minus 1848 equals 27."
+      },
+      {
+        "title": "Audit the local evidence",
+        "teaching": "Approval of expenditure, construction and household access are different events with different records.",
+        "task": "Design an evidence matrix matching each event to a dated local source. Explain what to check if a plan was only proposed.",
+        "question": "Which item best supports a claim that works were finished?",
+        "options": [
+          "The national Act alone",
+          "A dated completion record matched to the site",
+          "An application for funding alone"
+        ],
+        "answer": "A dated completion record matched to the site",
+        "feedback": "Completion evidence links the decision to physical provision."
+      },
+      {
+        "title": "Test a claim about outcomes",
+        "teaching": "A mortality decline after construction could reflect several changes. Timing and a comparable district can strengthen causal reasoning.",
+        "task": "Write a judgement on the claim “the Act alone improved health”. Propose a local comparison and name one rival explanation to investigate.",
+        "question": "Which study design gives the most leverage on local impact?",
+        "options": [
+          "Compare similar districts with different completion dates and other changes recorded",
+          "Use only the national Act date",
+          "Select only districts with improving outcomes"
+        ],
+        "answer": "Compare similar districts with different completion dates and other changes recorded",
+        "feedback": "The timing contrast tests the link while allowing competing explanations."
+      }
+    ]
+  },
+  {
+    "id": "census-link",
+    "year": 10,
+    "subject": "HIST",
+    "title": "Link households across census returns",
+    "outcome": "Test a proposed identity match while accounting for census rules and missing detail.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Recording rules",
+        "text": "In the 1841 census for England and Wales, ages of people 15 or older were generally rounded down to a multiple of five. From 1851 the census included relationship to household head and more specific birthplace information."
+      },
+      {
+        "label": "Model returns",
+        "text": "Invented extracts: 1841, Brook Street, Anne Reed aged 20, dressmaker. 1851 candidate A, Anne Reed aged 33, dressmaker, Brook Street. Candidate B, Anne Reed aged 30, dressmaker, Mill Road. Treat each 1851 age as accurate for this exercise."
+      }
+    ],
+    "sources": [
+      {
+        "label": "The National Archives · census records and recording conventions",
+        "url": "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/census-records/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Read each record on its terms",
+        "teaching": "A recording convention can explain a discrepancy without proving two records concern the same person.",
+        "task": "Annotate the model extracts with known, approximate and missing fields. Convert the 1841 age to a possible age range under the rounding rule.",
+        "question": "What is the highest age that could normally have been recorded as 20 here?",
+        "options": [],
+        "answer": "24",
+        "feedback": "Ages 20 through 24 round down to 20."
+      },
+      {
+        "title": "Construct candidate matches",
+        "teaching": "Compare the interval between census years with the uncertainty in the starting age.",
+        "task": "Work out the plausible age range ten years later. Test both candidates against age alone.",
+        "question": "How many of the two candidates fit that age range?",
+        "options": [],
+        "answer": "2",
+        "feedback": "The expected range is 30 to 34, which includes both 30 and 33."
+      },
+      {
+        "title": "Weigh corroboration",
+        "teaching": "Address and occupation can strengthen a match, but common names and moves make certainty difficult.",
+        "task": "Create an evidence table for both candidates with age, occupation and address. Explain which match is stronger and which assumption remains.",
+        "question": "Which detail distinguishes candidate A in favour of a match?",
+        "options": [
+          "Same occupation",
+          "Age within the possible range",
+          "Same street as the 1841 record"
+        ],
+        "answer": "Same street as the 1841 record",
+        "feedback": "The age range and occupation fit both candidates."
+      },
+      {
+        "title": "Write an identification verdict",
+        "teaching": "A defensible identification names alternatives and specifies a record that could separate them.",
+        "task": "Write a confidence-qualified verdict and suggest one independent record linking family relationships or addresses across dates.",
+        "question": "Which follow-up most directly discriminates between candidates?",
+        "options": [
+          "Reprinting the same two extracts",
+          "A dated family record linking Brook Street Anne to identifiable relatives",
+          "A list of all dressmakers with no names"
+        ],
+        "answer": "A dated family record linking Brook Street Anne to identifiable relatives",
+        "feedback": "Independent links can distinguish people who share a name and trade."
+      }
+    ]
+  },
+  {
+    "id": "emancipation-interpretations",
+    "year": 11,
+    "subject": "HIST",
+    "title": "Evaluate two interpretations of emancipation",
+    "outcome": "Construct a periodised judgement using legal change, labour conditions and whose perspectives survive.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Chronology",
+        "text": "The 1807 Act prohibited the British slave trade. The 1833 Slavery Abolition Act took effect in 1834 across most British colonies. In much of the Caribbean a compulsory “apprenticeship” followed. It ended in 1838."
+      },
+      {
+        "label": "Compensation and perspective",
+        "text": "Compensation was paid to enslavers for the loss of the people they claimed as property. Legal records expose official policy. Other sources are needed to examine the actions and experiences of enslaved and formerly enslaved people."
+      }
+    ],
+    "sources": [
+      {
+        "label": "UK Parliament · the West Indian colonies and emancipation",
+        "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/parliament-and-empire/parliament-and-the-american-colonies-before-1765/the-west-indian-colonies-and-emancipation/"
+      },
+      {
+        "label": "UK Parliament Heritage Collections · transatlantic slave trade",
+        "url": "https://heritagecollections.parliament.uk/stories/the-transatlantic-slave-trade/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Periodise legal change",
+        "teaching": "Stopping a trade and changing the legal status of people already enslaved are distinct interventions.",
+        "task": "Build a four-date timeline. At each date specify the mechanism and whose legal position or economic interests it affected.",
+        "question": "Which change does the 1807 Act directly mark?",
+        "options": [
+          "Immediate freedom for all enslaved people everywhere",
+          "The end of Caribbean apprenticeship",
+          "Prohibition of the British slave trade"
+        ],
+        "answer": "Prohibition of the British slave trade",
+        "feedback": "The 1807 measure targeted the trade."
+      },
+      {
+        "title": "Evaluate a turning-point claim",
+        "teaching": "A judgement about freedom depends on the criterion chosen, including legal status and control over labour.",
+        "task": "Construct rival interpretations centred on 1834 and 1838. Give each a piece of supporting evidence and a geographical qualification.",
+        "question": "Why might a labour-focused interpretation emphasise 1838?",
+        "options": [
+          "Compensation was paid to apprentices then",
+          "Compulsory apprenticeship then ended in the British Caribbean",
+          "All trade began then"
+        ],
+        "answer": "Compulsory apprenticeship then ended in the British Caribbean",
+        "feedback": "The ending of apprenticeship concerns control over labour."
+      },
+      {
+        "title": "Interrogate the compensation record",
+        "teaching": "Records made to administer payments privilege categories needed by those administering the scheme.",
+        "task": "Draft a source commentary on what a compensation claim can show about property interests and what it cannot directly show about a formerly enslaved person’s priorities.",
+        "question": "Who received compensation under the scheme described?",
+        "options": [
+          "Enslavers",
+          "Formerly enslaved workers as a group",
+          "All residents equally"
+        ],
+        "answer": "Enslavers",
+        "feedback": "The scheme compensated those claiming a loss of property."
+      },
+      {
+        "title": "Write and challenge a judgement",
+        "teaching": "A synthesis weighs criteria, incorporates agency and identifies whose perspective remains thin in the available evidence.",
+        "task": "Write a 150-word verdict addressing both interpretations. Propose a specific kind of petition, testimony or local record that could challenge it and explain how.",
+        "question": "Which addition most directly broadens the perspective of compensation records?",
+        "options": [
+          "A second copy of the payment formula",
+          "More totals with no context",
+          "Evidence created by formerly enslaved people about labour and freedom"
+        ],
+        "answer": "Evidence created by formerly enslaved people about labour and freedom",
+        "feedback": "Their own accounts can illuminate priorities and action absent from a compensation ledger."
+      }
+    ]
+  },
+  {
+    "id": "nhs-origins",
+    "year": 11,
+    "subject": "HIST",
+    "title": "Curate an enquiry into the founding of the NHS",
+    "outcome": "Compare planning, legislation and delivery to assess competing accounts of postwar change.",
+    "materials": "Historical evidence file",
+    "evidence": [
+      {
+        "label": "Evidence sequence",
+        "text": "The 1942 Beveridge Report set out proposals for social security and assumed comprehensive health services. The National Health Service Act 1946 established the legislative framework for England and Wales. The NHS opened on 5 July 1948."
+      },
+      {
+        "label": "Interpretation file",
+        "text": "One interpretation emphasises wartime planning and shared aims. Another stresses postwar political decisions and negotiation. Scotland had separate NHS legislation. National documents alone cannot establish an individual patient’s experience."
+      }
+    ],
+    "sources": [
+      {
+        "label": "House of Commons Library · political foundations of the NHS",
+        "url": "https://commonslibrary.parliament.uk/the-most-civilised-thing-in-the-world-the-political-foundations-of-the-nhs/"
+      },
+      {
+        "label": "UK Parliament · National Health Service Act 1946",
+        "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/livinglearning/coll-9-health1/health-01/"
+      }
+    ],
+    "lessons": [
+      {
+        "title": "Define the historical question",
+        "teaching": "An origin story changes depending on whether it explains an idea, an Act or a service operating in practice.",
+        "task": "Build a three-column source map for proposal, legal framework and opening. Set the geographical scope for a study of the 1946 Act.",
+        "question": "Which territory is covered by the named 1946 Act?",
+        "options": [
+          "Scotland alone",
+          "England and Wales",
+          "Every territory in the British Empire"
+        ],
+        "answer": "England and Wales",
+        "feedback": "Scotland had separate legislation."
+      },
+      {
+        "title": "Test a continuity interpretation",
+        "teaching": "An earlier proposal can help explain direction while leaving later design and implementation open.",
+        "task": "Construct a chain from 1942 to 1948. Identify a link supported by chronology and a causal claim requiring additional evidence.",
+        "question": "Which claim does the order of dates establish on its own?",
+        "options": [
+          "The report preceded the Act",
+          "Every negotiation was settled in 1942",
+          "The report guaranteed the final design"
+        ],
+        "answer": "The report preceded the Act",
+        "feedback": "Chronology establishes sequence rather than sufficiency."
+      },
+      {
+        "title": "Build a rival explanation",
+        "teaching": "A later political decision can be crucial even when planners inherited earlier ideas. Test each interpretation against the same outcome.",
+        "task": "Design a comparison matrix for the two interpretations, naming evidence from debates or negotiations that would discriminate between them.",
+        "question": "Which evidence bears most directly on choices still open after the war?",
+        "options": [
+          "A photograph of the opening date alone",
+          "The date of the wartime report alone",
+          "Records comparing competing proposals during postwar negotiations"
+        ],
+        "answer": "Records comparing competing proposals during postwar negotiations",
+        "feedback": "Competing contemporary options help establish the scope of later choices."
+      },
+      {
+        "title": "Deliver a curator’s verdict",
+        "teaching": "An exhibit can weigh necessary groundwork against decisions that shaped the actual service. Scale matters when judging impact.",
+        "task": "Write a 150-word panel judging which interpretation better explains the service that opened. Include a counterargument and one local or patient source needed to test implementation.",
+        "question": "Which source pairing best links national intention to local experience?",
+        "options": [
+          "An undated slogan and an imagined patient",
+          "The Act and relevant dated patient or hospital evidence",
+          "Two copies of the Act alone"
+        ],
+        "answer": "The Act and relevant dated patient or hospital evidence",
+        "feedback": "Policy and independent local evidence illuminate different parts of the claim."
+      }
+    ]
+  }
+]

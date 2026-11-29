@@ -1,0 +1,37 @@
+{
+  "formatVersion": 1,
+  "codeLesson": {
+    "id": "fair-shares",
+    "title": "Fair shares and leftovers",
+    "concept": "Share 14 counters between 3 people. Each person gets 4 counters and 2 stay on the table. In Python, // finds the number of whole groups and % finds how many counters are left over.",
+    "example": "counters = int(input())\nprint(counters // 3, \"each\")\nprint(counters % 3, \"left\")",
+    "exampleInput": "14",
+    "exampleOutput": "4 each\n2 left",
+    "exercises": [
+      {
+        "id": "pairs",
+        "title": "Pair the socks",
+        "task": "Read a whole number of socks. Print the number of complete pairs you can make.",
+        "starter": "socks = int(input())\n# Find how many pairs you can make.",
+        "hint": "How many groups of 2 fit into your number of socks?",
+        "cases": [
+          { "input": "9", "output": "4" },
+          { "input": "12", "output": "6" },
+          { "input": "1", "output": "0" }
+        ]
+      },
+      {
+        "id": "pack-boxes",
+        "title": "Pack the egg boxes",
+        "task": "Each box holds 6 eggs. Read a whole number of eggs. Print the number of full boxes on the first line and the number of loose eggs on the second line.",
+        "starter": "eggs = int(input())\n# Print full boxes, then loose eggs.",
+        "hint": "Use // 6 for full boxes and % 6 for the eggs that are left.",
+        "cases": [
+          { "input": "20", "output": "3\n2" },
+          { "input": "18", "output": "3\n0" },
+          { "input": "4", "output": "0\n4" }
+        ]
+      }
+    ]
+  }
+}

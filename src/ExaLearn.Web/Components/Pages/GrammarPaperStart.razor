@@ -1,0 +1,57 @@
+@page "/grammar-schools/paper/{PaperId}"
+@attribute [Authorize]
+@inject FamilySessionService Family
+@inject GrammarLibraryService Library
+@inject GrammarExamService Exams
+@inject NavigationManager Nav
+
+<PageTitle>Practice paper · ExaLearn</PageTitle>
+<div class="page-shell stack-md prep-exam">
+    @if (_paper is { } p && _child is not null)
+    {
+        <header class="page-banner">
+            <a class="project-back" href="@GrammarCatalogue.Hub(p.School,p.Year)">← @GrammarCatalogue.SchoolName(p.School) · Year @p.Year</a>
+            <h1 class="page-title">@p.Title</h1>
+            <p class="page-subtitle">@p.Items.Length @(p.Items.Length == 1 ? "task" : "questions") · @p.Minutes minutes in timed practice</p>
+        </header>
+        <section class="card card-pad stack-sm">
+            <h2>Before you begin</h2>
+            <p>@(p.ObjectiveTotal == 0 ? "Write your own response to the brief. Your parent can read it alongside the review prompts when you finish." : p.Items.All(i => i.Options.Length > 0) ? "Choose one answer per question. After you finish, review each answer and its explanation." : "Enter each short answer in the form requested. After you finish, review the answers and explanations.")</p>
+            <p>Answers save to @_child.Name’s profile. In timed practice the clock keeps running when you leave, and saved answers are submitted when time runs out.</p>
+            @if (_open is not null)
+            { <a class="btn btn-primary" href="/grammar-schools/attempt/@_open.Id">Resume saved paper →</a> }
+            else
+            {
+                <div class="row-gap">
+                    <button class="btn btn-primary" disabled="@_busy" @onclick="() => StartAsync(false)">Start untimed</button>
+                    <button class="btn btn-secondary" disabled="@_busy" @onclick="() => StartAsync(true)">Start timed · @p.Minutes min</button>
+                </div>
+            }
+        </section>
+    }
+    else if (_loaded)
+    { <h1>Practice paper unavailable</h1><a href="/grammar-schools">Return to preparation</a> }
+</div>
+
+@code {
+    [Parameter] public string PaperId { get; set; } = "";
+    private ChildProfile? _child;
+    private GrammarPaper? _paper;
+    private ExamSummary? _open;
+    private bool _busy, _loaded;
+    protected override async Task OnParametersSetAsync()
+    {
+        _child = await Family.GetActiveChildAsync();
+        if (_child is null) { Nav.NavigateTo("/register-child"); return; }
+        _paper = await Library.ResolveAsync(_child.FamilyAccountId, PaperId);
+        _open = (await Exams.HistoryAsync(_child.Id)).FirstOrDefault(x => x.PaperId == PaperId && x.FinishedUtc is null);
+        _loaded = true;
+    }
+    private async Task StartAsync(bool timed)
+    {
+        if (_busy || _child is null || _paper is null) return;
+        _busy = true;
+        try { var id = await Exams.StartAsync(_child.Id, _paper, timed); Nav.NavigateTo($"/grammar-schools/attempt/{id}"); }
+        finally { _busy = false; }
+    }
+}

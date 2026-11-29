@@ -1,60 +1,158 @@
 @page "/courses"
 @attribute [Authorize]
+@using ExaLearn.Web.Data.Curriculum
 @inject FamilySessionService Session
+@inject ProjectNotebookService Books
 @inject LearningService Learning
 @inject NavigationManager Nav
 
-<div class="page-shell stack-md">
-    <div class="page-header" style="margin-bottom: 0;">
+@{
+    var currentSubject = _subjects.FirstOrDefault(s => s.Code == _selectedSubject);
+    var projects = SubjectProjects.ForCourse(_selectedYear, _selectedSubject).ToArray();
+    var lessonCount = _topics.Sum(t => t.Lessons.Count);
+}
+
+<div class="page-shell stack-md courses-page" style="--subject-accent: @(currentSubject?.AccentHex ?? "var(--primary)");">
+    <header class="page-banner courses-banner">
         <div>
+            @if (_child is not null)
+            {
+                <span class="course-registration">Registered: Year @_child.RegisteredYear (@_child.KeyStageLabel)</span>
+            }
             <h1 class="page-title">Courses — Year @_selectedYear</h1>
             <p class="page-subtitle">Browse UK National Curriculum topics from Year 3 to Year 11. Defaulted to your registered year.</p>
         </div>
-        @if (_child is not null)
-        {
-            <span class="badge badge-primary">Registered: Year @_child.RegisteredYear (@_child.KeyStageLabel)</span>
-        }
-    </div>
+        <div class="course-books" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+        </div>
+    </header>
 
     <!-- Year 3–11 Selector Strip -->
-    <div class="pill-bar">
+    <div class="pill-bar course-years" role="group" aria-label="School year">
         @for (int y = 3; y <= 11; y++)
         {
             var yr = y;
-            <button type="button" class="pill-btn @(yr == _selectedYear ? "active" : "")" @onclick="() => SelectYearAsync(yr)">
+            <button type="button" class="pill-btn @(yr == _selectedYear ? "active" : "")" aria-pressed="@(yr == _selectedYear ? "true" : "false")" @onclick="() => SelectCourse(yr, _selectedSubject)">
                 Year @yr
             </button>
         }
     </div>
 
     <!-- Subject Filter Tabs -->
-    <div class="pill-bar">
+    <div class="pill-bar course-subjects" role="group" aria-label="Subject">
         @foreach (var s in _subjects)
         {
             var code = s.Code;
-            <button type="button" class="pill-btn @(code == _selectedSubject ? "active" : "")" @onclick="() => SelectSubjectAsync(code)">
+            <button type="button" class="pill-btn subject-theme subject-button" style="--subject-accent: @s.AccentHex;"
+                    aria-pressed="@(code == _selectedSubject ? "true" : "false")" @onclick="() => SelectCourse(_selectedYear, code)">
                 @s.Name
             </button>
         }
     </div>
 
-    <!-- Topics & Lessons Table -->
-    <div class="card">
-        <div class="card-header" style="background: var(--surface-subtle);">
+    @if (_selectedYear <= 6)
+    {
+        <a class="prep-course-link" href="/grammar-schools?year=@_selectedYear">Year @_selectedYear Grammar School Prep →</a>
+    }
+
+    <!-- Subject practice labs -->
+    @if (_selectedSubject == "GEOG")
+    {
+        <div class="card card-pad row-between subject-theme course-lab">
             <div>
-                <h2 class="card-title">Year @_selectedYear · @(_subjects.FirstOrDefault(s => s.Code == _selectedSubject)?.Name ?? _selectedSubject)</h2>
-                <p class="card-sub">@_topics.Count topic(s) · @_topics.Sum(t => t.Lessons.Count) structured lesson(s)</p>
+                <strong>Interactive World Globe &amp; Europe/UK Map Quiz</strong>
+                <div class="text-xs muted">Click continents, countries, mountain ranges (The Alps, Himalayas, Andes), and seas directly on the map for +50 pts (£0.50).</div>
+            </div>
+            <a href="/globe" class="btn btn-sm course-action">Open World Globe →</a>
+        </div>
+    }
+    else if (_selectedSubject == "SCIENCE")
+    {
+        <div class="card card-pad row-between subject-theme course-lab">
+            <div>
+                <strong>Hands-On Science Experiments Lab</strong>
+                <div class="text-xs muted">Test hypotheses, inspect apparatus diagrams, fair-test variables, and lab data across Biology, Chemistry &amp; Physics (+40 pts each).</div>
+            </div>
+            <a href="/experiments" class="btn btn-sm course-action">Open Science Lab →</a>
+        </div>
+    }
+
+    else if (_selectedSubject == "COMP")
+    {
+        <section class="card card-pad subject-theme course-lab computing-lab" aria-labelledby="computing-lab-title">
+            <span class="computing-symbol" aria-hidden="true">&gt;_</span>
+            <div>
+                <h2 id="computing-lab-title">Year @_selectedYear Python Code Lab</h2>
+                <p>@PythonFocus(_selectedYear)</p>
+            </div>
+            <a href="/code-lab?year=@_selectedYear" class="btn course-action">Start coding →</a>
+        </section>
+    }
+
+    @if (projects.Length > 0)
+    {
+        <section class="course-projects subject-theme" aria-labelledby="course-projects-title">
+            <div class="project-section-head">
+                <h2 id="course-projects-title">Hands-on projects</h2>
+                <span>@projects.Sum(p => p.Lessons.Length) project lessons</span>
+            </div>
+            <div class="course-project-grid">
+                @for (int index = 0; index < projects.Length; index++)
+                {
+                    var project = projects[index];
+                    var progress = _projectProgress.GetValueOrDefault(project.Id);
+                    <article class="course-project-card">
+                        <p class="project-phase">@(index == 0 ? "Guided project" : "Further challenge")</p>
+                        <h3><a href="/project/@project.Id/@(progress?.ResumeStage ?? 1)">@project.Title</a></h3>
+                        <p>@project.Outcome</p>
+                        @if (progress is not null)
+                        {
+                            <p class="text-xs"><strong>@progress.Completed / @project.Lessons.Length lessons completed</strong></p>
+                        }
+                        <ol>
+                            @for (int n = 0; n < project.Lessons.Length; n++)
+                            {
+                                var saved = progress?.Stages.Find(s => s.Stage == n + 1);
+                                <li><a href="/project/@project.Id/@(n + 1)">@project.Lessons[n].Title</a>
+                                    @if (saved is not null) { <span class="text-xs muted"> · @(saved.Complete ? "Completed" : "Draft")</span> }
+                                </li>
+                            }
+                        </ol>
+                    </article>
+                }
+            </div>
+        </section>
+    }
+
+    <!-- Topics & Lessons Table -->
+    <div class="card subject-theme course-catalogue">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">Year @_selectedYear · @(currentSubject?.Name ?? _selectedSubject)</h2>
+                <p class="card-sub">@_topics.Count @(_topics.Count == 1 ? "topic" : "topics") · @lessonCount structured @(lessonCount == 1 ? "lesson" : "lessons")</p>
             </div>
             <div class="row-gap text-xs muted">
                 <span>Explain → Quiz → IQ Test → Points (1 pt = 1p)</span>
             </div>
         </div>
 
+        @if (_topics.Count > 1)
+        {
+            <details class="course-topic-index" @key="(_selectedYear, _selectedSubject)">
+                <summary>Jump to a topic</summary>
+                <nav aria-label="Topics in this course">
+                    @foreach (var topic in _topics)
+                    {
+                        <a href="@(Nav.Uri.Split('#', 2)[0])#topic-@topic.Id">@topic.Title</a>
+                    }
+                </nav>
+            </details>
+        }
         @foreach (var topic in _topics)
         {
-            <div style="padding: 10px 20px; background: var(--bg); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em;">
-                @topic.Code · @topic.Title
-            </div>
+            <h3 class="course-topic" id="topic-@topic.Id" tabindex="-1">
+                <span class="topic-code">@topic.Code</span> @topic.Title
+            </h3>
 
             @foreach (var lesson in topic.Lessons)
             {
@@ -65,17 +163,27 @@
                     : (quizPct > 0 ? "var(--warning)" : "var(--border-strong)");
 
                 <div class="list-row">
-                    <div class="row-gap" style="gap: 12px;">
+                    <div class="course-lesson">
                         <span style="width: 10px; height: 10px; border-radius: 50%; background: @statusColor; flex-shrink: 0;"></span>
                         <span class="font-mono text-xs muted">@lesson.Code</span>
                         <div>
-                            <div style="font-weight: 600; font-size: 13.5px;">@lesson.Title</div>
+                            <div class="row-gap" style="gap: 6px;">
+                                <span style="font-weight: 600; font-size: 13.5px;">@lesson.Title</span>
+                                @if (!string.IsNullOrWhiteSpace(lesson.StoryPassage))
+                                {
+                                    <span class="badge badge-warning" style="font-size: 10.5px; padding: 1px 6px;">Story + Write in Short</span>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(lesson.ExperimentJson))
+                                {
+                                    <span class="badge badge-success" style="font-size: 10.5px; padding: 1px 6px;">Experiment Lab</span>
+                                }
+                            </div>
                             <div class="text-xs muted">@lesson.SpecRef</div>
                         </div>
                     </div>
 
-                    <div class="row-gap" style="gap: 16px;">
-                        <div style="width: 105px;">
+                    <div class="course-results">
+                        <div class="course-quiz">
                             <div class="row-between text-xs muted tabular" style="margin-bottom: 3px;">
                                 <span>Quiz</span>
                                 <strong style="color: var(--text);">@(prog?.BestQuizScorePct.HasValue == true ? $"{prog.BestQuizScorePct}%" : "—")</strong>
@@ -85,15 +193,15 @@
                             </div>
                         </div>
 
-                        <div class="text-xs muted tabular" style="min-width: 68px;">
+                        <div class="text-xs muted tabular">
                             IQ: <strong style="color: var(--text);">@(prog?.BestIqSas?.ToString() ?? "—")</strong>
                         </div>
 
-                        <div class="text-xs tabular" style="min-width: 96px; font-weight: 700; color: var(--success);">
+                        <div class="text-xs tabular course-reward">
                             +@lesson.PointsReward pts (@PinHasher.FormatPounds(lesson.PointsReward))
                         </div>
 
-                        <a href="/lesson/@lesson.Id" class="btn btn-secondary btn-sm">Open →</a>
+                        <a href="/lesson/@lesson.Id" class="btn btn-sm course-action" aria-label="Open @lesson.Title">Open →</a>
                     </div>
                 </div>
             }
@@ -106,11 +214,26 @@
     [SupplyParameterFromQuery] public string? Subject { get; set; }
 
     private ChildProfile? _child;
+    private Dictionary<string, SavedProject> _projectProgress = [];
     private List<Subject> _subjects = [];
     private List<Topic> _topics = [];
     private Dictionary<int, LessonProgress> _progressMap = [];
     private int _selectedYear = 8;
     private string _selectedSubject = "MATHS";
+
+    private static string PythonFocus(int year) => year switch
+    {
+        3 => "Write a two-voice puppet scene, then print a framed postcard that fits its greeting.",
+        4 => "Time a race lap by lap, then build a fairground till that prices tickets and counts the day’s takings.",
+        5 => "Summarise daily rainfall, then build a quiz host that marks answers and recommends questions to revisit.",
+        6 => "Guide an explorer around obstacles, then run a library shelf that handles loans and returns.",
+        7 => "Detect sustained weather alerts, then rank teams from a log of bonuses and penalties.",
+        8 => "Allocate groups of cinema seats, then route parcels and catch duplicate scans.",
+        9 => "Apply an ordered sequence of image filters, then build an index for two-word searches.",
+        10 => "Schedule talks without clashes, then find the cheapest journey across a directed network.",
+        11 => "Schedule tasks with dependencies, then calculate the fewest edits between two versions of a word.",
+        _ => ""
+    };
 
     protected override async Task OnInitializedAsync()
     {
@@ -122,28 +245,25 @@
         }
 
         _subjects = await Learning.GetSubjectsAsync();
-        _selectedYear = Year is >= 3 and <= 11 ? Year.Value : _child.RegisteredYear;
-        _selectedSubject = !string.IsNullOrWhiteSpace(Subject) ? Subject.ToUpperInvariant() : "MATHS";
-
-        await LoadTopicsAsync();
+        _projectProgress = (await Books.ProgressAsync(_child.Id)).ToDictionary(p => p.Project.Id);
     }
 
-    private async Task SelectYearAsync(int yr)
+    private void SelectCourse(int year, string subject)
     {
-        _selectedYear = yr;
-        await LoadTopicsAsync();
+        if (year == _selectedYear && subject == _selectedSubject) return;
+        Nav.NavigateTo($"/courses?year={year}&subject={subject}", replace: true);
     }
 
-    private async Task SelectSubjectAsync(string code)
-    {
-        _selectedSubject = code;
-        await LoadTopicsAsync();
-    }
-
-    private async Task LoadTopicsAsync()
+    protected override async Task OnParametersSetAsync()
     {
         if (_child is null) return;
-        var (topics, prog) = await Learning.GetCoursesForYearAndSubjectAsync(_child.Id, _selectedYear, _selectedSubject);
+        var year = Year is >= 3 and <= 11 ? Year.Value : _child.RegisteredYear;
+        var subject = _subjects.FirstOrDefault(s => string.Equals(s.Code, Subject, StringComparison.OrdinalIgnoreCase))?.Code ?? "MATHS";
+        if (_topics.Count > 0 && year == _selectedYear && subject == _selectedSubject) return;
+        _selectedYear = year;
+        _selectedSubject = subject;
+        var (topics, prog) = await Learning.GetCoursesForYearAndSubjectAsync(_child.Id, year, subject);
+        if (year != _selectedYear || subject != _selectedSubject) return;
         _topics = topics;
         _progressMap = prog;
     }

@@ -1,0 +1,17 @@
+@inject IJSRuntime JS
+<div class="notebook-transfer" data-sync-child="@ChildId" hidden role="status">
+    <span></span> <a>Review the notebook</a>
+</div>
+@code {
+    [Parameter] public int ChildId { get; set; }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/notebook-sync.js");
+            await module.InvokeVoidAsync("start", ChildId);
+        }
+        catch (JSDisconnectedException) { }
+    }
+}

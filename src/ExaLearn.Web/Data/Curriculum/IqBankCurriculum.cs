@@ -5,7 +5,11 @@ namespace ExaLearn.Web.Data.Curriculum;
 
 public static class IqBankCurriculum
 {
+    /// <summary>The whole IQ bank: these original questions plus every bank file in Data/Curriculum/Iq.</summary>
     public static List<IqQuestion> GetQuestions() =>
+        [.. GetLegacyQuestions(), .. CourseRegistry.GetCourseIqQuestions()];
+
+    public static List<IqQuestion> GetLegacyQuestions() =>
     [
         // --- KS2 (Years 3-6) — 8 questions (2 per battery) ---
         Q("KS2", "NonVerbal", "Look across each row of the 3×3 matrix. Which tile completes the bottom-right space?",

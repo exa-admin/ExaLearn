@@ -81,6 +81,8 @@ public class FamilySessionService(
 
     public async Task SelectChildAsync(int childId)
     {
+        var family = await GetCurrentFamilyAsync();
+        if (family is null || family.Children.All(c => c.Id != childId)) return;
         _selectedChildId = childId;
         await using var db = await dbFactory.CreateDbContextAsync();
         var child = await db.ChildProfiles.FindAsync(childId);

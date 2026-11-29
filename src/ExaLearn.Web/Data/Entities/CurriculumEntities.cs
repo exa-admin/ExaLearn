@@ -41,10 +41,12 @@ public class Topic
     public List<Lesson> Lessons { get; set; } = [];
 }
 
+[Microsoft.EntityFrameworkCore.Index(nameof(OwnerFamilyId), nameof(TopicId), nameof(Code), IsUnique = true)]
 public class Lesson
 {
     public int Id { get; set; }
 
+    public int? OwnerFamilyId { get; set; }
     public int TopicId { get; set; }
     public Topic Topic { get; set; } = null!;
 
@@ -84,6 +86,15 @@ public class Lesson
 
     [MaxLength(400)]
     public string CommonPitfall { get; set; } = string.Empty;
+
+    /// <summary>Optional full reading story passage for English comprehension & "Write in short" exercises.</summary>
+    public string? StoryPassage { get; set; }
+
+    /// <summary>Optional JSON array of key concepts checked when student writes a short summary.</summary>
+    public string? SummaryKeyPointsJson { get; set; }
+
+    /// <summary>Optional JSON object with structured Science Experiment lab details (apparatus, variables, method, observation).</summary>
+    public string? ExperimentJson { get; set; }
 
     /// <summary>Total points awarded for completing Quiz + IQ test on this lesson (1 pt = 1p).</summary>
     public int PointsReward { get; set; } = 80;

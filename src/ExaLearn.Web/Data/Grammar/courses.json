@@ -1,0 +1,1366 @@
+[
+  {
+    "id": "prep-eng-3",
+    "year": 3,
+    "subject": "PREP-ENG",
+    "title": "Read like a detective",
+    "outcome": "Follow clues in a short story and support an idea with a detail.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "At the gate",
+        "text": "Nell balanced a tin on the gatepost. Inside, three tiny screws rattled. When the gate stopped squeaking, she slipped the empty tin into her pocket."
+      },
+      {
+        "label": "Last line",
+        "text": "Her brother gave the gate a push. This time the sleeping dog did not stir."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Find what the text says",
+        "teaching": "A retrieval question asks for information the writer gives directly. Read its exact noun before scanning.",
+        "task": "List what Nell put on the post and what was inside it. Underline the words that give each answer.",
+        "question": "How many screws were in the tin?",
+        "options": [],
+        "answer": "3",
+        "feedback": "The story directly names three screws."
+      },
+      {
+        "title": "Use a clue to infer",
+        "teaching": "An inference connects a detail to an idea the writer leaves unsaid.",
+        "task": "Finish “I think Nell … because …” using both the screws and the sound of the gate.",
+        "question": "What is the strongest inference?",
+        "options": [
+          "The dog hid the screws",
+          "The tin was full at the end",
+          "Nell helped repair the gate"
+        ],
+        "answer": "Nell helped repair the gate",
+        "feedback": "The screws disappear as the squeak stops."
+      },
+      {
+        "title": "Choose the strongest evidence",
+        "teaching": "A final event can confirm a change from the beginning.",
+        "task": "Write a one-sentence summary and choose one detail showing why the ending matters.",
+        "question": "Which detail best shows the gate is quieter?",
+        "options": [
+          "The tin fitted in a pocket",
+          "The dog stayed asleep",
+          "Nell had a brother"
+        ],
+        "answer": "The dog stayed asleep",
+        "feedback": "The gate can now move without waking the dog."
+      }
+    ]
+  },
+  {
+    "id": "prep-eng-4",
+    "year": 4,
+    "subject": "PREP-ENG",
+    "title": "Read between two speakers",
+    "outcome": "Track a change of mind through dialogue and actions.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "The rehearsal",
+        "text": "“I know every line,” said Imran, sliding his script under a chair. When the curtain caught, he smoothed its edge three times. “Shall I hold your page?” asked Mo. Imran brought the script back."
+      },
+      {
+        "label": "At the end",
+        "text": "As the curtain rose, Imran pointed to the first line. Mo nodded without a word."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Track the action",
+        "teaching": "The order of actions can show a shift in confidence.",
+        "task": "Make a three-event timeline from hiding the script to pointing at a line.",
+        "question": "What happens immediately after Mo offers help?",
+        "options": [
+          "Mo drops the curtain",
+          "Imran retrieves his script",
+          "The audience leaves"
+        ],
+        "answer": "Imran retrieves his script",
+        "feedback": "Bringing the script back is his direct response."
+      },
+      {
+        "title": "Read under the dialogue",
+        "teaching": "A repeated action may reveal a feeling that spoken words conceal.",
+        "task": "Contrast Imran’s boast with one action and give a plausible interpretation.",
+        "question": "Which detail most suggests nervousness?",
+        "options": [
+          "Smoothing the edge three times",
+          "Standing near a chair",
+          "Knowing Mo’s name"
+        ],
+        "answer": "Smoothing the edge three times",
+        "feedback": "The repeated action hints at unease."
+      },
+      {
+        "title": "Compare interpretations",
+        "teaching": "A strong interpretation explains both words and behaviour without adding unsupported motives.",
+        "task": "Write a two-sentence judgement about whether accepting help changes the scene. Cite two details.",
+        "question": "Which conclusion fits the ending?",
+        "options": [
+          "Mo takes Imran’s role",
+          "The play is cancelled",
+          "Imran accepts quiet support"
+        ],
+        "answer": "Imran accepts quiet support",
+        "feedback": "Imran points and Mo nods, showing cooperation."
+      }
+    ]
+  },
+  {
+    "id": "prep-eng-5",
+    "year": 5,
+    "subject": "PREP-ENG",
+    "title": "Weigh the evidence in a passage",
+    "outcome": "Distinguish observation, interpretation and tone in an unfamiliar text.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Tide room",
+        "text": "At first light, I counted six salt marks above the harbour steps. “A map of yesterday,” Gran called them. By lunch the lowest two had vanished beneath the water. I closed my notebook before the rain could write in it."
+      },
+      {
+        "label": "Margin note",
+        "text": "The narrator reports only this morning and lunchtime. No tide chart or forecast accompanies the account."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Separate facts from images",
+        "teaching": "A comparison can make observed facts memorable without being literally true.",
+        "task": "Create two columns for measured details and imaginative descriptions. Put three details in the right columns.",
+        "question": "What was counted at first light?",
+        "options": [
+          "Six salt marks",
+          "Six boats",
+          "Two high tides"
+        ],
+        "answer": "Six salt marks",
+        "feedback": "The narrator explicitly counts the salt marks."
+      },
+      {
+        "title": "Explain a writer’s choice",
+        "teaching": "Personification gives a non-human thing an action associated with people.",
+        "task": "Explain the picture created by rain writing in a notebook. Suggest a literal version and compare their effects.",
+        "question": "Which reading fits the rain image?",
+        "options": [
+          "Rain predicts the tide timetable",
+          "The notebook speaks",
+          "Raindrops would mark the page"
+        ],
+        "answer": "Raindrops would mark the page",
+        "feedback": "The writer imagines spots of rain as writing."
+      },
+      {
+        "title": "Bound your conclusion",
+        "teaching": "Strong answers distinguish a supported inference from a prediction beyond the passage.",
+        "task": "Write a short answer about water level using two times. Add one question the passage cannot settle.",
+        "question": "What can we infer by lunch?",
+        "options": [
+          "The upper marks have washed away",
+          "Water covers at least two previously visible marks",
+          "The tide will rise all week"
+        ],
+        "answer": "Water covers at least two previously visible marks",
+        "feedback": "Only the lowest two are described as submerged."
+      }
+    ]
+  },
+  {
+    "id": "prep-eng-6",
+    "year": 6,
+    "subject": "PREP-ENG",
+    "title": "Compare accounts under time pressure",
+    "outcome": "Use precise evidence and eliminate plausible but unsupported readings.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Keeper’s log",
+        "text": "09:10: Four visitors waiting outside. Opened the side door while the main lock was checked. At 09:18 the main entrance reopened."
+      },
+      {
+        "label": "Visitor’s account",
+        "text": "“The side door was hardly an entrance at all: one narrow ribbon of light. When it opened, our little queue unknotted.”"
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Match claims to sources",
+        "teaching": "A log prioritises sequence and time. A personal account can add perception without verifying every technical detail.",
+        "task": "Write a factual two-sentence summary. Label the source supporting each sentence.",
+        "question": "Which detail is supplied by the log alone?",
+        "options": [
+          "The main entrance reopened at 09:18",
+          "A side door opened",
+          "There was a queue"
+        ],
+        "answer": "The main entrance reopened at 09:18",
+        "feedback": "Only the log provides a clock time."
+      },
+      {
+        "title": "Interpret figurative language",
+        "teaching": "Ask what changed physically before choosing the emotional implication of an image.",
+        "task": "Explain “our little queue unknotted” and give one unsupported alternative reading.",
+        "question": "What does “unknotted” most strongly suggest?",
+        "options": [
+          "Everyone left in anger",
+          "A rope held the door shut",
+          "People could begin to move"
+        ],
+        "answer": "People could begin to move",
+        "feedback": "An orderly obstruction gives way as people enter."
+      },
+      {
+        "title": "Edit a timed answer",
+        "teaching": "An efficient comparison identifies one shared fact and one difference in emphasis.",
+        "task": "Write a 40-word comparison. Remove one unsupported claim and check each remaining phrase against a source.",
+        "question": "Which comparison is best supported?",
+        "options": [
+          "The accounts disagree about which door opened",
+          "Both describe access, but the visitor stresses the experience",
+          "The log proves every visitor was afraid"
+        ],
+        "answer": "Both describe access, but the visitor stresses the experience",
+        "feedback": "Both mention access by the side entrance, in different ways."
+      }
+    ]
+  },
+  {
+    "id": "prep-mat-3",
+    "year": 3,
+    "subject": "PREP-MAT",
+    "title": "Count, group and give change",
+    "outcome": "Turn a word problem into a drawing and check the answer using a second method.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Market board",
+        "text": "A pencil costs 12p. A rubber costs 8p. One tray holds 5 pencils."
+      },
+      {
+        "label": "Customer",
+        "text": "Sam has 50p and buys two pencils and one rubber."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Build an equal group",
+        "teaching": "Group multiplication counts equal sets. Use one unit consistently.",
+        "task": "Draw the tray as five boxes and write the price inside each. Total the price of its pencils.",
+        "question": "How many pence do five pencils cost?",
+        "options": [],
+        "answer": "60",
+        "feedback": "Five groups of 12p make 60p."
+      },
+      {
+        "title": "Choose the operations",
+        "teaching": "Calculate repeated items before adding a different item.",
+        "task": "Write Sam’s receipt. Label the quantity and subtotal for each item.",
+        "question": "What is the bill in pence?",
+        "options": [],
+        "answer": "32",
+        "feedback": "Two pencils cost 24p. Adding 8p gives 32p."
+      },
+      {
+        "title": "Check the change",
+        "teaching": "Count up from the bill to the payment. This reverses subtraction.",
+        "task": "Show the change by subtraction and by counting up. Test your result by adding it back.",
+        "question": "How many pence should Sam receive?",
+        "options": [],
+        "answer": "18",
+        "feedback": "32p plus 18p is 50p."
+      }
+    ]
+  },
+  {
+    "id": "prep-mat-4",
+    "year": 4,
+    "subject": "PREP-MAT",
+    "title": "Compare measures and fractions",
+    "outcome": "Use common units and a bar model to solve a packing problem.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Juice kitchen",
+        "text": "A jug contains 1 litre of juice. Each small glass holds 125 mL. A picnic bottle holds three quarters of a litre."
+      },
+      {
+        "label": "Conversions",
+        "text": "1 litre = 1,000 mL. Treat all vessels as full unless the task says otherwise."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Put measures into one unit",
+        "teaching": "A comparison works when the numbers refer to the same unit.",
+        "task": "Draw a one-litre bar and divide it into four equal parts. Label each part in millilitres.",
+        "question": "How many mL are in one quarter of the jug?",
+        "options": [],
+        "answer": "250",
+        "feedback": "1,000 divided by four equals 250."
+      },
+      {
+        "title": "Find the fractional quantity",
+        "teaching": "Three quarters means three equal quarter-parts.",
+        "task": "Shade the picnic bottle’s share on the bar and express it in mL.",
+        "question": "How many mL will fill the picnic bottle?",
+        "options": [],
+        "answer": "750",
+        "feedback": "Three lots of 250 mL make 750 mL."
+      },
+      {
+        "title": "Use the remainder",
+        "teaching": "Different questions may ask what is left or how many servings that remainder makes.",
+        "task": "Fill the bottle from the jug. Draw the small glasses the remaining juice can fill.",
+        "question": "How many full small glasses can the remaining juice fill?",
+        "options": [],
+        "answer": "2",
+        "feedback": "The 250 mL remaining fills two 125 mL glasses."
+      }
+    ]
+  },
+  {
+    "id": "prep-mat-5",
+    "year": 5,
+    "subject": "PREP-MAT",
+    "title": "Plan a timed journey",
+    "outcome": "Combine timetables, quantities and cost with a final reasonableness check.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Museum visit",
+        "text": "A minibus leaves at 09:48 and takes 37 minutes. Entry is booked for 10:40. Tickets cost £4.50 each for eight children."
+      },
+      {
+        "label": "Alternative offer",
+        "text": "A group ticket costs £32 for up to eight children. The bus returns at 13:15."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Cross an hour boundary",
+        "teaching": "Time is grouped into sixties. Split an interval at the next whole hour.",
+        "task": "Draw a timeline to arrival, then add the waiting time before entry.",
+        "question": "How many minutes are there between arrival and the entry slot?",
+        "options": [],
+        "answer": "15",
+        "feedback": "Twelve minutes takes the bus to 10:00 and the remaining 25 to 10:25."
+      },
+      {
+        "title": "Compare two prices",
+        "teaching": "Multiplying all individual tickets gives a fair comparison with a group quote.",
+        "task": "Calculate both totals and explain which option saves money for eight children.",
+        "question": "How many pounds are saved with the group ticket?",
+        "options": [],
+        "answer": "4",
+        "feedback": "Eight tickets cost £36, which is £4 more than £32."
+      },
+      {
+        "title": "Change the condition",
+        "teaching": "The cheapest deal can depend on the number travelling. Keep costs in pence to avoid decimal slips.",
+        "task": "One child is absent. Reprice the trip, identify the cheaper option and check by subtraction.",
+        "question": "How many pence cheaper are seven individual tickets than the group ticket?",
+        "options": [],
+        "answer": "50",
+        "feedback": "Seven tickets cost £31.50, compared with £32."
+      }
+    ]
+  },
+  {
+    "id": "prep-mat-6",
+    "year": 6,
+    "subject": "PREP-MAT",
+    "title": "Solve constrained number problems",
+    "outcome": "Organise possible solutions and check that the chosen one meets every condition.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Print shop",
+        "text": "Sheets come in packs of 12 or 20. A club needs exactly 84 sheets and must buy at least one pack of each size."
+      },
+      {
+        "label": "Prices",
+        "text": "A small pack costs £3 and a large pack costs £4. Count whole packs only."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Build a systematic table",
+        "teaching": "Fix the number of large packs, subtract their sheets and check the remainder in groups of 12.",
+        "task": "Test one, two, three and four large packs. Record the remaining number of sheets in each case.",
+        "question": "With three large packs, how many sheets remain to reach 84?",
+        "options": [],
+        "answer": "24",
+        "feedback": "Three packs supply 60, leaving 24."
+      },
+      {
+        "title": "Prove the solution",
+        "teaching": "A possible total needs whole numbers in both pack sizes. Checking all possible large-pack counts rules out alternatives.",
+        "task": "Circle every remainder divisible by 12. Explain why a fifth large pack cannot qualify.",
+        "question": "How many small packs join the three large packs?",
+        "options": [],
+        "answer": "2",
+        "feedback": "Two small packs give the missing 24 sheets."
+      },
+      {
+        "title": "Evaluate a new target",
+        "teaching": "A changed target needs a fresh search. A correct total and minimum cost are different claims.",
+        "task": "Change the target to 120 sheets and still use both pack sizes. Find the feasible mixed order and calculate its price.",
+        "question": "How many pounds does the mixed order for 120 sheets cost?",
+        "options": [],
+        "answer": "27",
+        "feedback": "Three large packs and five small packs give 60 + 60 sheets, costing £12 + £15."
+      }
+    ]
+  },
+  {
+    "id": "prep-world-3",
+    "year": 3,
+    "subject": "PREP-WORLD",
+    "title": "Read a map and observe materials",
+    "outcome": "Combine map symbols, everyday materials and a simple observation log.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Museum map",
+        "text": "A door lies south of the fossil cabinet. The drawing table lies east of the cabinet. A north arrow points up the page."
+      },
+      {
+        "label": "Object tray",
+        "text": "A clear glass lid lets you see a shell beneath it. An opaque wooden lid hides the shell."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Follow a map key",
+        "teaching": "A symbol stands for a place. A direction tells you how places relate.",
+        "task": "Draw three symbols for the museum and make a key. Trace a walk from the door to the cabinet.",
+        "question": "Which direction takes you from the door to the cabinet?",
+        "options": [
+          "West",
+          "North",
+          "South"
+        ],
+        "answer": "North",
+        "feedback": "The door lies south of the cabinet."
+      },
+      {
+        "title": "Classify evidence",
+        "teaching": "Transparent materials allow a clear view through them. Compare the same object under each lid.",
+        "task": "Make a two-row observation table and choose a lid for an exhibit visitors should see.",
+        "question": "Which lid lets a visitor inspect the shell without lifting it?",
+        "options": [
+          "Clear glass",
+          "Opaque wood",
+          "Both equally"
+        ],
+        "answer": "Clear glass",
+        "feedback": "The tray description says the shell can be seen through the glass."
+      },
+      {
+        "title": "Give a precise response",
+        "teaching": "A short answer needs the requested feature or direction, without unrelated detail.",
+        "task": "Write one instruction for reaching the table and one label for the glass lid. Check each against the evidence.",
+        "question": "Which instruction works from the cabinet?",
+        "options": [
+          "Go west",
+          "Go south",
+          "Go east"
+        ],
+        "answer": "Go east",
+        "feedback": "The drawing table lies east of the cabinet."
+      }
+    ]
+  },
+  {
+    "id": "prep-world-4",
+    "year": 4,
+    "subject": "PREP-WORLD",
+    "title": "Read clues from different subjects",
+    "outcome": "Use chronology, musical patterns and scale to explain a museum programme.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Exhibit cards",
+        "text": "A clay pot was made around AD 300. A printed poster was made in 1890. A photograph is dated 1935."
+      },
+      {
+        "label": "Music trail",
+        "text": "The welcome phrase lasts four beats. A performance repeats it three times. On a floor plan 1 cm represents 2 m."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Order evidence in time",
+        "teaching": "Dates help order objects. A date alone cannot tell us how an owner felt about them.",
+        "task": "Make a timeline of the three exhibit cards and give one question each object could help answer.",
+        "question": "Which object is earliest?",
+        "options": [
+          "Photograph",
+          "Clay pot",
+          "Printed poster"
+        ],
+        "answer": "Clay pot",
+        "feedback": "AD 300 is earlier than either modern date."
+      },
+      {
+        "title": "Listen for a repeating unit",
+        "teaching": "A repeated phrase keeps its length each time it returns.",
+        "task": "Tap four beats, repeat the phrase three times and write a grouped count for the performance.",
+        "question": "How many beats are played?",
+        "options": [],
+        "answer": "12",
+        "feedback": "Three groups of four beats total 12."
+      },
+      {
+        "title": "Translate a plan into a route",
+        "teaching": "A map scale converts distance using a fixed ratio.",
+        "task": "Draw a 5 cm museum route and write a label giving the visitor its real distance.",
+        "question": "How long is that route in metres?",
+        "options": [],
+        "answer": "10",
+        "feedback": "At 2 m per centimetre, 5 cm represents 10 m."
+      }
+    ]
+  },
+  {
+    "id": "prep-world-5",
+    "year": 5,
+    "subject": "PREP-WORLD",
+    "title": "Work across the KS2 curriculum",
+    "outcome": "Read a science table, follow an algorithm and justify a design decision.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Light test",
+        "text": "At equal distance from a lamp, card A casts a dark shadow, tracing paper casts a faint shadow and clear film casts a very faint shadow."
+      },
+      {
+        "label": "Gallery control",
+        "text": "A counter starts at 1. Repeat three times: double the counter, then add 1. A screen for a shadow display must block plenty of light."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Read an investigation",
+        "teaching": "A fair comparison varies one material while other conditions stay alike.",
+        "task": "Make a results table and identify the variable changed and one kept constant.",
+        "question": "Which property is deliberately changed?",
+        "options": [
+          "Position of the screen",
+          "Material in the light path",
+          "Distance from the lamp"
+        ],
+        "answer": "Material in the light path",
+        "feedback": "The investigation compares materials at equal distance."
+      },
+      {
+        "title": "Trace an algorithm",
+        "teaching": "Work through each instruction in order. Record the state after each repeat.",
+        "task": "Make a trace table with columns for start, doubled and after adding one.",
+        "question": "What value is reached after the third repeat?",
+        "options": [],
+        "answer": "15",
+        "feedback": "The counter goes from 1 to 3, then 7, then 15."
+      },
+      {
+        "title": "Defend a design choice",
+        "teaching": "Design decisions connect a requirement with observed evidence and a possible trade-off.",
+        "task": "Recommend one test material for a shadow puppet, explain the result you used and name one property still to test.",
+        "question": "Which evidence supports choosing card A?",
+        "options": [
+          "Its price was lowest",
+          "It was easiest to cut",
+          "It cast the darkest shadow"
+        ],
+        "answer": "It cast the darkest shadow",
+        "feedback": "The shadow result addresses the light-blocking requirement."
+      }
+    ]
+  },
+  {
+    "id": "prep-world-6",
+    "year": 6,
+    "subject": "PREP-WORLD",
+    "title": "Interpret unfamiliar evidence",
+    "outcome": "Combine several Year 5-level ideas in unfamiliar contexts and check your assumptions.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Island archive",
+        "text": "A journal describes orchards on the east slope in 1880. A 1940 map shows terraced homes there. A present-day photo shows homes and two mature trees."
+      },
+      {
+        "label": "Water survey",
+        "text": "Rain collected from equal roof areas in the same week: east 18 L, west 12 L. The survey was carried out only once."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Separate source and inference",
+        "teaching": "A dated description, a map and a photo reveal different details. Cite evidence for change without inventing a precise date.",
+        "task": "Make a three-date timeline. Explain a change that must have happened by 1940.",
+        "question": "Which statement is supported?",
+        "options": [
+          "Both trees in the photo are from 1880",
+          "Homes were mapped on the east slope by 1940",
+          "Every orchard tree was removed in 1881"
+        ],
+        "answer": "Homes were mapped on the east slope by 1940",
+        "feedback": "Only the first statement follows from the dated map."
+      },
+      {
+        "title": "Quantify the comparison",
+        "teaching": "When areas and sampling time match, totals can be compared directly.",
+        "task": "Draw a paired bar chart and calculate the difference and combined collection.",
+        "question": "How many litres were collected in total?",
+        "options": [],
+        "answer": "30",
+        "feedback": "The two roof totals add to 18 + 12 litres."
+      },
+      {
+        "title": "Challenge an overclaim",
+        "teaching": "One sample supports a claim about its observation period. A long-term claim needs repeated evidence.",
+        "task": "Write a two-sentence response to “the east always gets more rain”. Propose one improvement.",
+        "question": "Which evidence would best test the word “always”?",
+        "options": [
+          "One bigger container on the east only",
+          "A drawing of the west roof",
+          "Matched records over many weeks"
+        ],
+        "answer": "Matched records over many weeks",
+        "feedback": "Repeated comparable measurements test whether the pattern persists."
+      }
+    ]
+  },
+  {
+    "id": "prep-write-3",
+    "year": 3,
+    "subject": "PREP-WRITE",
+    "title": "Make an object tell a story",
+    "outcome": "Build a tiny story around one object, a problem and a change.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Starting scene",
+        "text": "A blue mitten sits on a windowsill. A small wet pawprint appears beside it. The window is open a crack."
+      },
+      {
+        "label": "Word bank",
+        "text": "Consider curled, padded, shivered and tugged. Choose the verb that fits the action you imagine."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Notice the unusual detail",
+        "teaching": "A precise detail can make a reader ask what happened. Choose something that can be seen or felt.",
+        "task": "Write two opening sentences about the mitten. Include one observation and one question the character might ask.",
+        "question": "Which detail directly suggests a visitor?",
+        "options": [
+          "The wet pawprint",
+          "The blue wool",
+          "The shape of the sill"
+        ],
+        "answer": "The wet pawprint",
+        "feedback": "The print is a trace an animal could have left."
+      },
+      {
+        "title": "Give the character a choice",
+        "teaching": "A story moves when a character chooses what to do about a problem.",
+        "task": "Plan three boxes for discovery, choice and consequence. Write the choice as an action.",
+        "question": "Which sentence shows a choice?",
+        "options": [
+          "The mitten was blue",
+          "It was Tuesday",
+          "Mia unlatched the window and followed the prints"
+        ],
+        "answer": "Mia unlatched the window and followed the prints",
+        "feedback": "Unlatching and following move the story forwards."
+      },
+      {
+        "title": "Return to the beginning",
+        "teaching": "An ending can revisit the opening object in a changed situation.",
+        "task": "Write a five-sentence story from your plan. End with the mitten somewhere new. Read it aloud to check the stops.",
+        "question": "Which ending ties back to the opening?",
+        "options": [
+          "The school bell was square",
+          "The mitten now lined a tiny nest",
+          "A spaceship arrived without warning"
+        ],
+        "answer": "The mitten now lined a tiny nest",
+        "feedback": "The mitten returns with a changed purpose."
+      }
+    ]
+  },
+  {
+    "id": "prep-write-4",
+    "year": 4,
+    "subject": "PREP-WRITE",
+    "title": "Build a scene from one sound",
+    "outcome": "Move from a sound clue to a deliberate reveal.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Starting sound",
+        "text": "Behind a closed cupboard door came two soft taps, a pause, and one long scrape. The narrator has just been asked to keep the room quiet."
+      },
+      {
+        "label": "Possible clues",
+        "text": "A loose button, a strip of ribbon and a dusty gap under the door. You can choose which clues belong in your story."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Place a reader in the room",
+        "teaching": "A sound becomes interesting when the reader knows what the character wants.",
+        "task": "Write an opening that gives the character a reason for silence before introducing the tapping.",
+        "question": "Which opening creates a conflict with the tapping?",
+        "options": [
+          "The tap had a metal handle",
+          "The baby had only just fallen asleep",
+          "The rug was rectangular"
+        ],
+        "answer": "The baby had only just fallen asleep",
+        "feedback": "A noise now threatens something the character wants."
+      },
+      {
+        "title": "Control the reveal",
+        "teaching": "Offer one clue before revealing the cause. The clue should make sense after the ending.",
+        "task": "Sketch two possible explanations, then choose one and write the clue that supports it.",
+        "question": "Which clue supports a toy running inside the cupboard?",
+        "options": [
+          "A winding key turning under the door",
+          "A timetable on the wall",
+          "A cold teacup outside"
+        ],
+        "answer": "A winding key turning under the door",
+        "feedback": "A moving winding key points towards a mechanical toy."
+      },
+      {
+        "title": "Revise for pace",
+        "teaching": "Changing sentence length can slow listening or speed a discovery.",
+        "task": "Write two short paragraphs. Swap one long sentence for a short one just before the reveal and explain the change.",
+        "question": "Where could a single-word sentence create a deliberate pause?",
+        "options": [
+          "In place of every sentence",
+          "Only in the title",
+          "Just as the tapping stops"
+        ],
+        "answer": "Just as the tapping stops",
+        "feedback": "A sudden break can make the silence stand out."
+      }
+    ]
+  },
+  {
+    "id": "prep-write-5",
+    "year": 5,
+    "subject": "PREP-WRITE",
+    "title": "Respond to an unfamiliar creative brief",
+    "outcome": "Invent an answer to a constraint, develop it and edit for a reader.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Original brief",
+        "text": "A town has lost the shadow of its clock tower. Write from the viewpoint of someone who notices a practical consequence before anyone believes them."
+      },
+      {
+        "label": "Constraints",
+        "text": "Keep one viewpoint. Show a consequence of the missing shadow. You choose whether the explanation is ordinary or imaginary."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Generate two possible premises",
+        "teaching": "Creativity can begin by asking what would change for one particular person.",
+        "task": "List two people who might depend on the shadow for different reasons. Choose one consequence and sketch the opening.",
+        "question": "Which premise directly tackles the consequence?",
+        "options": [
+          "A tourist buys a postcard",
+          "A stallholder loses the cool patch that kept the fruit fresh",
+          "A child counts the roof tiles"
+        ],
+        "answer": "A stallholder loses the cool patch that kept the fruit fresh",
+        "feedback": "The loss of shade changes what the stallholder must do."
+      },
+      {
+        "title": "Hold a viewpoint",
+        "teaching": "Readers know what a viewpoint character can sense, remember or reasonably infer.",
+        "task": "Write a first-person scene in which another character doubts the discovery. Reveal doubt through an observable action.",
+        "question": "Which line keeps first-person limits?",
+        "options": [
+          "She looked at my fruit and raised an eyebrow",
+          "I knew every secret thought in her head",
+          "Across town someone silently dreamed about me"
+        ],
+        "answer": "She looked at my fruit and raised an eyebrow",
+        "feedback": "The narrator can observe the eyebrow without knowing private thoughts."
+      },
+      {
+        "title": "Edit against the brief",
+        "teaching": "Test the work against the original constraint before polishing individual phrases.",
+        "task": "Complete the scene in about twelve sentences. Underline the consequence, remove one distracting detail and check the final image.",
+        "question": "Which revision best answers this brief?",
+        "options": [
+          "Add three unrelated characters",
+          "Describe only the clock’s colour",
+          "Show what the narrator does because the shade is gone"
+        ],
+        "answer": "Show what the narrator does because the shade is gone",
+        "feedback": "A response to the consequence fulfils the central task."
+      }
+    ]
+  },
+  {
+    "id": "prep-write-6",
+    "year": 6,
+    "subject": "PREP-WRITE",
+    "title": "Develop and revise a creative response",
+    "outcome": "Sustain an original idea through a change of perspective or a meaningful ending.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Original brief",
+        "text": "A museum invites objects to choose their own display labels for one night. One object leaves its label blank. Write a response in a form of your choice."
+      },
+      {
+        "label": "Reader check",
+        "text": "Could another reader tell who is speaking, why the blank matters and how the ending grows from an earlier detail?"
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Choose a form with a purpose",
+        "teaching": "A story, letter or exhibit log gives the reader different access to an event.",
+        "task": "Draft the opening as both a letter and a log. Choose one and explain what your reader gains.",
+        "question": "Which reason best justifies a letter format?",
+        "options": [
+          "Letters never need punctuation",
+          "It lets the object address the person who mislabelled it",
+          "Letters always score higher"
+        ],
+        "answer": "It lets the object address the person who mislabelled it",
+        "feedback": "Direct address can make the relationship central."
+      },
+      {
+        "title": "Develop a linked structure",
+        "teaching": "A repeated detail can change meaning as the reader learns more.",
+        "task": "Plan three moments when the blank label is noticed. Change its meaning from a puzzle to a deliberate choice.",
+        "question": "Which sequence shows development?",
+        "options": [
+          "A blank is noticed, an assumption is challenged, the blank becomes a decision",
+          "Three unrelated labels are listed",
+          "The start is copied three times"
+        ],
+        "answer": "A blank is noticed, an assumption is challenged, the blank becomes a decision",
+        "feedback": "The same detail gains a new significance."
+      },
+      {
+        "title": "Make the ending earn its place",
+        "teaching": "A strong edit improves what the reader understands. Check structure, then sentence control.",
+        "task": "Write your finished response. Identify one line you would cut, read the ending aloud and record why the blank now matters.",
+        "question": "Which editing question best tests coherence?",
+        "options": [
+          "Did I use the rarest possible word?",
+          "Are all sentences the same length?",
+          "Does the ending change how the opening detail is understood?"
+        ],
+        "answer": "Does the ending change how the opening detail is understood?",
+        "feedback": "The relation between opening and ending tests the whole response."
+      }
+    ]
+  },
+  {
+    "id": "prep-vr-3",
+    "year": 3,
+    "subject": "PREP-VR",
+    "title": "Sort words and spot relationships",
+    "outcome": "Notice the rule joining words and apply it to a new pair.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Word tray",
+        "text": "otter, robin, salmon, sparrow, trout, blackbird."
+      },
+      {
+        "label": "Pair cards",
+        "text": "A cub grows into a fox. A chick grows into a hen. A seed can grow into a plant."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Name the category",
+        "teaching": "A good category rule explains why each selected word belongs.",
+        "task": "Sort the tray into birds, fish and mammals. Explain one choice.",
+        "question": "Which word belongs with robin and sparrow?",
+        "options": [
+          "Blackbird",
+          "Trout",
+          "Otter"
+        ],
+        "answer": "Blackbird",
+        "feedback": "All three are birds."
+      },
+      {
+        "title": "Keep the direction",
+        "teaching": "An analogy uses the same relationship in the same direction for both pairs.",
+        "task": "Write two young-to-adult pairs. Draw an arrow and label what it means.",
+        "question": "Cub is to fox as chick is to what?",
+        "options": [
+          "Nest",
+          "Feather",
+          "Hen"
+        ],
+        "answer": "Hen",
+        "feedback": "Both pairs go from a young animal to an adult."
+      },
+      {
+        "title": "Test a new pair",
+        "teaching": "Words may be related without fitting the particular rule. Say the rule aloud before choosing.",
+        "task": "Make your own analogy with one correct answer and two tempting wrong answers. Explain each distractor.",
+        "question": "Which pair uses “part of” in that order?",
+        "options": [
+          "Book to read",
+          "Page to book",
+          "Book to page"
+        ],
+        "answer": "Page to book",
+        "feedback": "A page is part of a book. Reversing the pair changes the relation."
+      }
+    ]
+  },
+  {
+    "id": "prep-vr-4",
+    "year": 4,
+    "subject": "PREP-VR",
+    "title": "Transform words one step at a time",
+    "outcome": "Track letter positions and apply a repeatable transformation.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Letter machine",
+        "text": "Move the first letter to the end without changing the others. The machine sends SLIP to LIPS."
+      },
+      {
+        "label": "Second machine",
+        "text": "Replace the final letter with T. The machine sends CAR to CAT. Follow instructions even if a result is an invented word."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Trace a letter move",
+        "teaching": "Mark each position to distinguish moving a letter from deleting it.",
+        "task": "Write SLIP and draw arrows to its four new positions. Apply the same rule to STOP.",
+        "question": "What leaves the first machine when STOP enters?",
+        "options": [
+          "POST",
+          "TOPS",
+          "SPOT"
+        ],
+        "answer": "TOPS",
+        "feedback": "S moves to the end while T, O and P stay in order."
+      },
+      {
+        "title": "Reverse the operation",
+        "teaching": "Undoing a move means reversing its direction. Start with the output rather than trying random words.",
+        "task": "Work backwards from EAST using the first machine. Test your proposed input forwards.",
+        "question": "Which input produces EAST?",
+        "options": [
+          "TEAS",
+          "SEAT",
+          "EATS"
+        ],
+        "answer": "TEAS",
+        "feedback": "Moving the initial T to the end of TEAS gives EAST."
+      },
+      {
+        "title": "Combine two instructions",
+        "teaching": "When machines work in sequence the second receives the first machine’s output.",
+        "task": "Pass SLIP through machine one and then machine two. Trace both intermediate strings.",
+        "question": "What is the final output?",
+        "options": [
+          "LITS",
+          "TLIP",
+          "LIPT"
+        ],
+        "answer": "LIPT",
+        "feedback": "SLIP becomes LIPS and its final S becomes T."
+      }
+    ]
+  },
+  {
+    "id": "prep-vr-5",
+    "year": 5,
+    "subject": "PREP-VR",
+    "title": "Find the link and reject near misses",
+    "outcome": "Use meaning, degree and direction to distinguish plausible word relationships.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Pair file",
+        "text": "drizzle to downpour; murmur to roar; cool to freezing. The second word intensifies the idea."
+      },
+      {
+        "label": "Vocabulary file",
+        "text": "Reserve can mean to keep something for later, or a supply kept back. Its meaning depends on the sentence."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Describe the exact relationship",
+        "teaching": "A word pair can share a topic while changing the strength of an idea.",
+        "task": "Draw three intensity scales from the pair file. Add a new middle word to one scale.",
+        "question": "Which completes “breeze is to …” with a stronger wind?",
+        "options": [
+          "Air",
+          "Gale",
+          "Leaf"
+        ],
+        "answer": "Gale",
+        "feedback": "A gale is a stronger wind, preserving the direction of intensity."
+      },
+      {
+        "title": "Use context to fix meaning",
+        "teaching": "Replace an unfamiliar word with a candidate and check the whole sentence.",
+        "task": "Explain reserve in “We keep a reserve of paper” and “Please reserve a seat.” Write a third sentence with one meaning.",
+        "question": "In “reserve a desk”, which word can replace reserve?",
+        "options": [
+          "Book",
+          "Supply",
+          "Empty"
+        ],
+        "answer": "Book",
+        "feedback": "Here reserve is a verb meaning to arrange for later use."
+      },
+      {
+        "title": "Eliminate a reversed pair",
+        "teaching": "An attractive option can share all the right words in the wrong direction.",
+        "task": "Design a four-option analogy and include one reversed relationship. Write a one-line reason for rejecting it.",
+        "question": "Which pair matches “murmur to roar”?",
+        "options": [
+          "Blaze to glow",
+          "River to bank",
+          "Glow to blaze"
+        ],
+        "answer": "Glow to blaze",
+        "feedback": "Glow to blaze increases intensity, while its reverse decreases it."
+      }
+    ]
+  },
+  {
+    "id": "prep-vr-6",
+    "year": 6,
+    "subject": "PREP-VR",
+    "title": "Track two interleaved rules",
+    "outcome": "Separate a letter sequence into positions and test a competing explanation.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Code strip",
+        "text": "A, Z, C, X, E, V, G, ?. Use alphabet positions A=1 through Z=26."
+      },
+      {
+        "label": "Second strip",
+        "text": "B, Y, E, W, H, U, ?, ?. Each alternating strand follows its own repeated change."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Split the positions",
+        "teaching": "When a sequence appears to jump back and forth, inspect odd and even positions separately.",
+        "task": "Create two rows from the first strip. Label the step size and direction in each row.",
+        "question": "Which letter fills its eighth position?",
+        "options": [
+          "T",
+          "I",
+          "U"
+        ],
+        "answer": "T",
+        "feedback": "The even row is Z, X, V, T, moving back two each time."
+      },
+      {
+        "title": "Predict two terms",
+        "teaching": "A rule must predict the next term in the correct strand. Odd and even rules can have unequal steps.",
+        "task": "Trace the two rows of the second strip and fill both gaps in order.",
+        "question": "Which pair completes the second strip?",
+        "options": [
+          "J then S",
+          "K then T",
+          "K then S"
+        ],
+        "answer": "K then S",
+        "feedback": "B, E, H, K advances three while Y, W, U, S retreats two."
+      },
+      {
+        "title": "Explain and test a rule",
+        "teaching": "One coincidental match is weaker than a rule that fits every observed position.",
+        "task": "Create a new eight-term strip using different step sizes. Give a classmate the first six and a check for the last two.",
+        "question": "Which check provides the strongest evidence for your proposed rule?",
+        "options": [
+          "Count the vowels",
+          "Apply it to every observed term in both strands",
+          "Test only its final letter"
+        ],
+        "answer": "Apply it to every observed term in both strands",
+        "feedback": "The rule must explain each strand consistently."
+      }
+    ]
+  },
+  {
+    "id": "prep-nvr-3",
+    "year": 3,
+    "subject": "PREP-NVR",
+    "title": "Spot a repeating picture rule",
+    "outcome": "Describe one visual feature at a time and extend a sequence.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Shape strip",
+        "text": "●   □   ●   □   ●   ?"
+      },
+      {
+        "label": "Arrow strip",
+        "text": "↑   →   ↓   ←   ↑   ?  (up, right, down, left, up, unknown)"
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Identify what repeats",
+        "teaching": "A repeating unit is the shortest block that rebuilds a strip.",
+        "task": "Draw the first strip and ring each complete unit. Say how both shape and fill change.",
+        "question": "Which tile is missing?",
+        "options": [
+          "△",
+          "□",
+          "●"
+        ],
+        "answer": "□",
+        "feedback": "The pair filled circle then outline square repeats."
+      },
+      {
+        "title": "Follow a quarter turn",
+        "teaching": "A clockwise quarter turn moves up to right, then right to down.",
+        "task": "Draw four arrows on a clock face and trace the arrow strip.",
+        "question": "Which way should the sixth arrow point?",
+        "options": [
+          "Right",
+          "Down",
+          "Left"
+        ],
+        "answer": "Right",
+        "feedback": "After the fifth arrow points up, one clockwise turn gives right."
+      },
+      {
+        "title": "Build a pattern puzzle",
+        "teaching": "A puzzle should give enough terms to show the intended repetition.",
+        "task": "Create a six-tile strip with a three-tile repeating unit. Hide the last tile and explain the rule.",
+        "question": "For △ ○ □ △ ○ ?, which tile completes the repeated unit?",
+        "options": [
+          "○",
+          "△",
+          "□"
+        ],
+        "answer": "□",
+        "feedback": "The last position of each three-tile block is a square."
+      }
+    ]
+  },
+  {
+    "id": "prep-nvr-4",
+    "year": 4,
+    "subject": "PREP-NVR",
+    "title": "Reflect shapes on a grid",
+    "outcome": "Use a mirror line and distinguish a reflection from a turn.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Grid convention",
+        "text": "A three-by-three grid has columns A, B, C from left to right and rows 1, 2, 3 from top to bottom. A vertical mirror runs through column B."
+      },
+      {
+        "label": "Marker map",
+        "text": "A1 has a star, A3 has a dot and B2 has a cross. Other squares are empty."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Match equal distances",
+        "teaching": "A reflection puts a point as far on the other side of the mirror as it was before.",
+        "task": "Draw the grid, label its mirror and reflect the star. Show its horizontal distance from the mirror.",
+        "question": "Where does the star at A1 go?",
+        "options": [
+          "C3",
+          "B1",
+          "C1"
+        ],
+        "answer": "C1",
+        "feedback": "The row stays fixed and A is paired with C."
+      },
+      {
+        "title": "Find fixed points",
+        "teaching": "Points on the mirror line reflect to themselves.",
+        "task": "Reflect all three markers and draw the resulting arrangement. Circle the marker that stays put.",
+        "question": "Which marker keeps its position?",
+        "options": [
+          "Dot",
+          "Cross",
+          "Star"
+        ],
+        "answer": "Cross",
+        "feedback": "The cross is on the line in B2."
+      },
+      {
+        "title": "Compare transformations",
+        "teaching": "A half turn about the centre reverses both row and column. A vertical reflection reverses only the column.",
+        "task": "Draw a reflected copy and a half-turned copy. Label the star position in each.",
+        "question": "After a half turn, where is the original A1 star?",
+        "options": [
+          "C3",
+          "C1",
+          "A3"
+        ],
+        "answer": "C3",
+        "feedback": "Top-left maps to bottom-right under a half turn."
+      }
+    ]
+  },
+  {
+    "id": "prep-nvr-5",
+    "year": 5,
+    "subject": "PREP-NVR",
+    "title": "Complete a two-rule matrix",
+    "outcome": "Identify separate row and column rules, then use both to fill a missing cell.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Matrix",
+        "text": "Read across each row:\n○      ○○      ○○○\n□      □□      □□□\n△      △△      ?"
+      },
+      {
+        "label": "Second matrix",
+        "text": "Row 1 arrows: ↑ → ↓. Row 2 arrows: → ↓ ←. Row 3 arrows: ↓ ← ?. Across and down, each step turns clockwise by one quarter."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Track one feature across",
+        "teaching": "A row rule may control count while a column position fixes how many symbols belong in a cell.",
+        "task": "Copy the first matrix. Write shape and count as two separate headings beneath it.",
+        "question": "How many symbols belong in every final-column cell?",
+        "options": [],
+        "answer": "3",
+        "feedback": "The counts across each row are one, two, three."
+      },
+      {
+        "title": "Combine two constraints",
+        "teaching": "An answer must satisfy the row’s shape and the column’s count.",
+        "task": "Complete the first matrix and reject one answer with the right count but wrong shape.",
+        "question": "What belongs in its bottom-right cell?",
+        "options": [
+          "△△",
+          "△△△",
+          "□□□"
+        ],
+        "answer": "△△△",
+        "feedback": "The bottom row uses triangles and the third column needs three."
+      },
+      {
+        "title": "Check in two directions",
+        "teaching": "A missing cell can be predicted from its left neighbour and independently from above.",
+        "task": "Draw the second matrix and check the bottom-right cell using both paths.",
+        "question": "Which arrow completes the matrix?",
+        "options": [
+          "Up",
+          "Right",
+          "Down"
+        ],
+        "answer": "Up",
+        "feedback": "Turning left clockwise once gives up, from either neighbour."
+      }
+    ]
+  },
+  {
+    "id": "prep-nvr-6",
+    "year": 6,
+    "subject": "PREP-NVR",
+    "title": "Unfold and transform a design",
+    "outcome": "Reverse a sequence of folds and combine two transformations in the correct order.",
+    "materials": "Practice material",
+    "evidence": [
+      {
+        "label": "Paper model",
+        "text": "A four-by-four sheet has columns A–D left to right, rows 1–4 top to bottom. Fold the right half onto the left, then the bottom half onto the top. Punch once through all layers at folded cell A1."
+      },
+      {
+        "label": "Rule card",
+        "text": "Reflection across the vertical centre swaps A with D and B with C. Reflection across the horizontal centre swaps row 1 with 4 and row 2 with 3."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Undo the last fold first",
+        "teaching": "Unfolding mirrors the punched point across the last fold line. Work backwards through the folding instructions.",
+        "task": "Draw the folded corner. Undo just the bottom-to-top fold and mark both holes in the still-folded sheet.",
+        "question": "Which cell joins A1 when only the horizontal fold is undone?",
+        "options": [
+          "B1",
+          "A4",
+          "D1"
+        ],
+        "answer": "A4",
+        "feedback": "Reflecting row 1 across the horizontal centre gives row 4."
+      },
+      {
+        "title": "Restore the whole sheet",
+        "teaching": "Each existing hole is reflected when the next layer opens. Distinct holes remain distinct.",
+        "task": "Undo the vertical fold and write the four hole coordinates. Verify symmetry both ways.",
+        "question": "How many holes appear on the fully opened sheet?",
+        "options": [],
+        "answer": "4",
+        "feedback": "A1 and A4 acquire partners D1 and D4."
+      },
+      {
+        "title": "Test a changed punch",
+        "teaching": "A rule generalises when the same operations work for a new starting cell.",
+        "task": "Repeat with a punch at folded cell B2. Compare the new shape with the corner pattern and check both mirror lines.",
+        "question": "Which is one of the new holes?",
+        "options": [
+          "D4",
+          "A2",
+          "C3"
+        ],
+        "answer": "C3",
+        "feedback": "The four central cells B2, B3, C2 and C3 are paired by the two mirrors."
+      }
+    ]
+  }
+]

@@ -1,0 +1,151 @@
+@using ExaLearn.Web.Data.Curriculum
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@{
+    var lesson = Project.Lessons[Stage - 1];
+    bool prep = Project.Subject.StartsWith("PREP-");
+    var track = GrammarCatalogue.Track(Project.Subject, School);
+    var prepTopic = prep ? GrammarStudio.For(track).FirstOrDefault(t => t.CourseId(Project.Year)==Project.Id) : null;
+    var quizTopic = prepTopic ?? (prep ? GrammarStudio.For(track).FirstOrDefault(t => t.Subject==Project.Subject) : null);
+    var suffix = prep ? $"?school={track}" : "";
+    var courseUrl = prep ? GrammarCatalogue.Hub(track, Project.Year) : $"/courses?year={Project.Year}&subject={Project.Subject}";
+}
+<PageTitle>@lesson.Title · @Project.Title · ExaLearn</PageTitle>
+<div class="page-shell stack-md project-book" @ref="_book" data-child="@Child.Id" data-name="@Child.Name" data-project="@Project.Id" data-stage="@Stage">
+    <header class="page-banner">
+        <div>
+            <a class="project-back" href="@courseUrl">← Year @Project.Year · @SubjectProjects.SubjectName(Project.Subject)</a>
+            <h1 class="page-title">@Project.Title</h1>
+            <p class="page-subtitle">@Project.Outcome</p>
+        </div>
+    </header>
+    <nav class="project-steps" aria-label="Project lessons">
+        @for (var i = 0; i < Project.Lessons.Length; i++)
+        {
+            <a href="@($"/project/{Project.Id}/{i + 1}{suffix}")" aria-current="@(i + 1 == Stage ? "step" : null)" data-step="@(i + 1)">
+                <span class="project-number">@(i+1)</span>@Project.Lessons[i].Title
+            </a>
+        }
+    </nav>
+    <div class="project-columns">
+        <section class="card card-pad project-resource">
+            <h2>@Project.Materials</h2>
+            <dl>
+                @foreach (var item in Project.Evidence)
+                {
+                    <dt>@item.Label</dt><dd>@if(prepTopic is not null)
+                    {
+                        var lines=item.Text.Split('\n');
+                        <p class="prep-example-text">@string.Join("\n",lines.SkipLast(2))</p>
+                        <details class="studio-hint"><summary>Reveal the worked solution</summary><strong>@lines[^2]</strong><p>@lines[^1]</p></details>
+                    }
+                    else { @item.Text }</dd>
+                }
+            </dl>
+            @if (Project.Sources.Length > 0)
+            {
+                <h3>Explore the sources</h3>
+                <ul>@foreach (var source in Project.Sources) { <li><a href="@source.Url" target="_blank" rel="noopener noreferrer">@source.Label</a></li> }</ul>
+            }
+        </section>
+        <section class="card card-pad project-work">
+            <p class="lab-kicker">Lesson @Stage of @Project.Lessons.Length</p>
+            <h2>@lesson.Title</h2>
+            <p>@lesson.Teaching</p>
+            <div class="project-brief"><h3>Your task</h3><p>@lesson.Task</p></div>
+            @if (Stage > 1)
+            {
+                <details><summary>Your earlier work</summary>
+                    @for (var i = 1; i < Stage; i++)
+                    {
+                        <h4>@Project.Lessons[i-1].Title</h4><p class="project-previous" data-previous="@i"></p>
+                    }
+                </details>
+            }
+            @if(prep){<h3>Your working</h3>}
+            <label class="label" for="project-notes">@(prep ? "Lesson notebook" : "Project notebook")</label>
+            <textarea id="project-notes" class="project-notes" data-notes rows="5" maxlength="16000" disabled></textarea>
+            <p class="text-xs muted" data-save-note role="status">Loading @Child.Name’s notebook…</p>
+            <button class="btn btn-secondary btn-sm" data-retry type="button" hidden>Retry sync</button>
+            <section class="project-brief" data-conflict hidden>
+                <h3>Compare the two versions</h3>
+                <p>Your device’s work is in the notebook above. The profile contains this version.</p>
+                <p data-cloud-notes class="project-previous"></p>
+                <p>Profile answer · <span data-cloud-answer></span></p>
+                <div class="row-gap">
+                    <button class="btn btn-secondary" data-use-cloud type="button">Use profile version</button>
+                    <button class="btn btn-primary" data-use-local type="button">Save this device’s version</button>
+                </div>
+            </section>
+            <fieldset data-checkpoint disabled>
+                <legend>Checkpoint</legend><p>@lesson.Question</p>
+                @if (lesson.Options.Length > 0)
+                {
+                    @foreach (var option in lesson.Options)
+                    {
+                        <label class="project-option"><input type="radio" name="checkpoint" value="@option" /> @option</label>
+                    }
+                }
+                else
+                {
+                    <label class="label" for="project-answer">Numerical answer</label>
+                    <input class="project-answer" id="project-answer" data-number maxlength="512" type="text" inputmode="decimal" autocomplete="off" />
+                }
+                <button type="button" data-check class="btn btn-primary">Check this lesson</button>
+            </fieldset>
+            <p class="project-feedback" role="status" data-feedback></p>
+            @if(quizTopic is not null){
+                <div class="studio-exit"><h3>Test this skill</h3><p>@quizTopic.Title · 10 questions with explanations</p>
+                <a class="btn btn-primary btn-sm" href="/grammar-schools/paper/@GrammarStudio.QuizId(track,Project.Year,quizTopic.Key,1)">Open topic quiz →</a></div>
+            }
+            @if (Stage < Project.Lessons.Length)
+            {
+                <a class="btn btn-secondary" href="@($"/project/{Project.Id}/{Stage + 1}{suffix}")">Next lesson →</a>
+            }
+            else
+            {
+                var next = SubjectProjects.ForCourse(Project.Year, Project.Subject).SkipWhile(p => p.Id != Project.Id).Skip(1).FirstOrDefault();
+                @if (next is not null)
+                {
+                    <a class="btn btn-primary" href="/project/@next.Id/1">Next project · @next.Title →</a>
+                }
+                else
+                {
+                    <a class="btn btn-secondary" href="@courseUrl">Return to @(prep ? "Grammar School Prep" : SubjectProjects.SubjectName(Project.Subject)) →</a>
+                }
+            }
+        </section>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public SubjectProject Project { get; set; } = default!;
+    [Parameter] public string? School { get; set; }
+    [Parameter] public int Stage { get; set; }
+    [Parameter, EditorRequired] public ChildProfile Child { get; set; } = default!;
+    private ElementReference _book;
+    private IJSObjectReference? _module;
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/project-book.js");
+            var lesson = Project.Lessons[Stage - 1];
+            await _module.InvokeVoidAsync("mount", _book, lesson.Feedback);
+        }
+        catch (JSDisconnectedException) { }
+    }
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.InvokeVoidAsync("unmount", _book);
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException) { }
+        }
+    }
+}

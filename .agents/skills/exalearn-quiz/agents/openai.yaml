@@ -1,0 +1,3 @@
+interface:
+  display_name: "ExaLearnQuiz"
+  short_description: "Regenerate named quiz and IQ practice sets"

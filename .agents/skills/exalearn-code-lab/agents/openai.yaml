@@ -1,0 +1,3 @@
+interface:
+  display_name: "ExaLearn Code Lab"
+  short_description: "Generate uploadable Python lessons with exercises"

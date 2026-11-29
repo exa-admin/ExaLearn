@@ -1,0 +1,202 @@
+@using System.Text.Json
+@using Microsoft.EntityFrameworkCore
+@inject PracticeService Practice
+@inject IJSRuntime JS
+
+<details class="card card-pad">
+    <summary class="card-title">Lesson uploads and practice sets</summary>
+    <fieldset class="stack-md practice-editor" disabled="@_busy">
+        <div class="grid-2">
+            <label>Year
+                <select aria-label="Year" class="input" @bind="_year" @bind:after="LoadCourses">
+                    <option value="0">Select year</option>
+                    @foreach (int y in Enumerable.Range(3, 9)) { <option value="@y">Year @y</option> }
+                </select>
+            </label>
+            <label>Existing course
+                <select aria-label="Existing course" class="input" @bind="_topicId" @bind:after="ChangeCourse">
+                    <option value="0">Select course</option>
+                    @foreach (var t in _topics) { <option value="@t.Id">@t.Subject.Name · @t.Title (@t.Code)</option> }
+                </select>
+            </label>
+        </div>
+        <label>Upload lesson or practice JSON
+            <InputFile class="input" accept=".json,application/json" OnChange="ReadFile" />
+        </label>
+        @if (Topic is not null)
+        {
+            @if (_package?.Lesson != null)
+            {
+                <label>New lesson number in @Topic.Code
+                    <div class="row-gap"><span>@(Topic.DisplayOrder).</span>
+                    <input class="input" type="number" min="1" max="99" @bind="_number" /></div>
+                </label>
+                <div class="text-xs muted">Existing lessons: @string.Join(", ", Topic.Lessons.Select(l => l.Code))</div>
+            }
+            else
+            {
+                <label>Lesson number
+                    <select aria-label="Lesson number" class="input" @bind="_lessonId" @bind:after="LoadSets">
+                        <option value="0">Select lesson</option>
+                        @foreach (var l in Topic.Lessons) { <option value="@l.Id">@l.Code · @l.Title</option> }
+                    </select>
+                </label>
+            }
+        }
+        @if (_lessonId > 0 && _package?.Lesson == null)
+        {
+            <details><summary>Download questions</summary>
+                @foreach (var c in _choices)
+                {
+                    <div class="list-row"><span>@c.Name · @KindLabel(c.Kind)</span>
+                        <button class="btn btn-secondary btn-sm" @onclick="() => DownloadSet(c)">@(c.Kind == "iq" && c.Version == 0 ? "Download IQ sample" : "Download JSON")</button></div>
+                }
+                @foreach (var a in _history)
+                {
+                    <div class="list-row"><span>@a.Name · @a.FinishedUtc.ToString("dd MMM yyyy HH:mm") UTC · @a.ScorePct%</span>
+                        <button class="btn btn-secondary btn-sm" @onclick="() => DownloadAttempt(a)">Download this attempt</button></div>
+                }
+            </details>
+        }
+        @if (_standaloneIq.Count > 0)
+        {
+            <details><summary>Download previous standalone IQ tests</summary>
+                @foreach (var a in _standaloneIq)
+                {
+                    <div class="list-row"><span>@a.FinishedUtc.ToString("dd MMM yyyy HH:mm") UTC · @a.ScorePct%</span>
+                        <button class="btn btn-secondary btn-sm" @onclick="() => DownloadAttempt(a, true)">Download this IQ attempt</button></div>
+                }
+            </details>
+        }
+        @if (_package?.Lesson is { } full)
+        {
+            <h3 class="card-title">@full.Title</h3>
+            <p>@full.ConceptSummary</p>
+            <img class="practice-diagram" src="@ImportedDiagram.ImageUrl(ImportedDiagram.SafeSvg(full.Diagram.Render()))" alt="@full.Diagram.AltText" />
+            <small>@full.Diagram.Caption</small>
+            <div><strong>@full.KeyRule.Label</strong> · @full.KeyRule.Formula<br/>@full.KeyRule.Note</div>
+            <div><strong>@full.WorkedExample.Prompt</strong>
+                <ol>@foreach (var step in full.WorkedExample.Steps) { <li>@step.Label · @step.Detail</li> }</ol>
+                @full.CommonPitfall
+            </div>
+            <PracticePreview Questions="full.Questions" />
+        }
+        @foreach (var edit in _edits)
+        {
+            <div class="card card-pad stack-sm">
+                <h3 class="card-title">@KindLabel(edit.Set.Kind)</h3>
+                <label>Set name <input class="input" maxlength="200" @bind="edit.Name" /></label>
+                <label>Upload action
+                    <select aria-label="Upload action" class="input" @bind="edit.Target">
+                        <option value="">Append as new set</option>
+                        @foreach (var c in _choices.Where(c => c.Kind == edit.Set.Kind))
+                        { <option value="@c.SetKey">Overwrite · @c.Name</option> }
+                    </select>
+                </label>
+                @if (edit.Set.Refresher != null) { <p class="practice-refresher">@edit.Set.Refresher</p> }
+                <PracticePreview Questions="edit.Set.Questions" />
+            </div>
+        }
+        @if (_package != null)
+        {
+            <button class="btn btn-primary" disabled="@(Topic == null || (_package.Lesson == null && _lessonId == 0))" @onclick="Save">
+                @(_package.Lesson != null ? "Add lesson to course" : "Save practice sets")
+            </button>
+        }
+    </fieldset>
+    @if (_message != null) { <p class="text-sm" role="status">@_message</p> }
+</details>
+
+@code {
+    [Parameter, EditorRequired] public ChildProfile Child { get; set; } = null!;
+    [Parameter] public EventCallback OnSaved { get; set; }
+    private int _year, _topicId, _lessonId, _number;
+    private bool _busy;
+    private string? _message;
+    private List<Topic> _topics = [];
+    private List<SetChoice> _choices = [];
+    private List<AttemptSummary> _history = [];
+    private List<AttemptSummary> _standaloneIq = [];
+    protected override async Task OnInitializedAsync() => _standaloneIq = await Practice.HistoryAsync(Child.Id, null);
+    private LessonPackage? _package;
+    private List<SetEdit> _edits = [];
+    private Topic? Topic => _topics.FirstOrDefault(t => t.Id == _topicId);
+    private sealed class SetEdit(PracticeSet set)
+    {
+        public PracticeSet Set { get; } = set;
+        public string Name { get; set; } = set.Name;
+        public string Target { get; set; } = "";
+    }
+    private static string KindLabel(string kind) => kind == "iq" ? "IQ practice" : "Quiz";
+
+    private async Task Run(Func<Task> action)
+    {
+        if (_busy) return;
+        _busy = true; _message = null;
+        try { await action(); }
+        catch (Exception ex) when (ex is IOException or InvalidDataException or JsonException or System.Xml.XmlException or InvalidOperationException)
+        { _message = ex.Message; }
+        catch (DbUpdateException) { _message = "The course changed while saving. Refresh the selection and try again."; }
+        finally { _busy = false; }
+    }
+
+    private Task LoadCourses() => Run(async () =>
+    {
+        _topics = []; _topicId = 0; ClearLesson();
+        if (_year != 0) _topics = await Practice.CoursesAsync(_year, Child.FamilyAccountId);
+    });
+    private void ClearLesson()
+    {
+        _lessonId = 0; _choices = []; _history = [];
+        foreach (var edit in _edits) edit.Target = "";
+    }
+    private void ChangeCourse() { ClearLesson(); SuggestNumber(); _message = null; }
+    private void SuggestNumber() => _number = Topic?.Lessons.Select(l => l.DisplayOrder).DefaultIfEmpty(0).Max() + 1 ?? 1;
+    private Task LoadSets() => Run(RefreshSets);
+    private async Task RefreshSets()
+    {
+        _choices = []; _history = [];
+        foreach (var edit in _edits) edit.Target = "";
+        if (_lessonId == 0) return;
+        _choices = await Practice.ChoicesAsync(Child.FamilyAccountId, _lessonId);
+        _history = await Practice.HistoryAsync(Child.Id, _lessonId);
+    }
+    private Task ReadFile(InputFileChangeEventArgs e) => Run(async () =>
+    {
+        _package = null; _edits = [];
+        using var reader = new StreamReader(e.File.OpenReadStream(LessonPackage.FileLimit));
+        _package = LessonPackage.Read(await reader.ReadToEndAsync());
+        _edits = (_package.Sets ?? []).Select(s => new SetEdit(s)).ToList();
+        if (_package.Lesson != null) SuggestNumber();
+    });
+    private Task Save() => Run(async () =>
+    {
+        if (_package == null || Topic == null) return;
+        var number = _package.Lesson != null ? _number : int.Parse(Topic.Lessons.Single(l => l.Id == _lessonId).Code.Split('.')[1]);
+        var choices = _edits.Select(e => new PracticeSelection(e.Set.Kind, e.Name, e.Target == "" ? null : e.Target,
+            _choices.FirstOrDefault(c => c.Kind == e.Set.Kind && c.SetKey == e.Target)?.Version ?? 0)).ToArray();
+        var lessonId = await Practice.ImportAsync(Child.FamilyAccountId, _year, _topicId, number, _package, choices);
+        _package = null; _edits = [];
+        _topics = await Practice.CoursesAsync(_year, Child.FamilyAccountId);
+        _lessonId = lessonId; await RefreshSets(); await OnSaved.InvokeAsync();
+        _message = $"Saved to {Topic.Title}, lesson {Topic.DisplayOrder}.{number}.";
+    });
+    private Task DownloadSet(SetChoice c) => Run(async () =>
+    {
+        var session = await Practice.OpenAsync(Child.FamilyAccountId, _lessonId, _year, c.Kind, c.SetKey);
+        await Download(session.Content);
+    });
+    private Task DownloadAttempt(AttemptSummary a, bool standalone = false) => Run(async () => await Download(await Practice.ExportAttemptAsync(Child.Id, a.Id), standalone));
+    private async Task Download(PracticeSet set, bool standalone = false)
+    {
+        var lesson = standalone ? null : Topic!.Lessons.Single(l => l.Id == _lessonId);
+        JsonElement? source = lesson == null ? null : JsonSerializer.SerializeToElement(new { year = _year, course = Topic!.Title, subject = Topic.Subject.Name,
+            lessonNumber = lesson.Code, lessonTitle = lesson.Title, curriculumReference = lesson.SpecRef });
+        var filename = lesson == null ? "iq-attempt.json" : $"{Topic!.Code}-{lesson.Code}-{set.Kind}.json";
+        var package = new LessonPackage(1, Sets: [set], Source: source);
+        using var stream = new MemoryStream(JsonSerializer.SerializeToUtf8Bytes(package, LessonPackage.Json));
+        using var reference = new DotNetStreamReference(stream);
+        await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/practice-download.js");
+        await module.InvokeVoidAsync("download", filename, reference);
+    }
+}

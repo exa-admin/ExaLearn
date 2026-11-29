@@ -1,6 +1,7 @@
 @page "/lesson/{LessonId:int}"
 @attribute [Authorize]
 @inject FamilySessionService Session
+@inject PracticeService Practice
 @inject LearningService Learning
 @inject NavigationManager Nav
 
@@ -11,8 +12,8 @@
 else if (_lesson is null)
 {
     <div class="page-shell">
-        <div class="card card-pad">
-            <h2 class="card-title">Lesson not found</h2>
+        <div class="page-banner">
+            <h1 class="page-title">Lesson not found</h1>
             <a href="/courses" class="btn btn-primary btn-sm" style="margin-top: 12px;">Back to courses</a>
         </div>
     </div>
@@ -20,10 +21,14 @@ else if (_lesson is null)
 else
 {
     var steps = LearningService.ParseSteps(_lesson.ExampleStepsJson);
+    var experiment = LearningService.ParseExperiment(_lesson.ExperimentJson);
+    var pythonLesson = _lesson.OwnerFamilyId is null && _lesson.Topic.Subject.Code == "COMP"
+        ? ExaLearn.Web.Data.Curriculum.ComputingProjectLinks.PythonLesson(_lesson.Topic.Code, _lesson.Code)
+        : null;
 
     <div class="page-shell stack-md">
         <!-- Breadcrumb & Title -->
-        <div class="page-header" style="margin-bottom: 0;">
+        <div class="page-banner page-header">
             <div>
                 <div class="row-gap text-xs muted">
                     <a href="/courses?year=@_lesson.Topic.YearGroup&subject=@_lesson.Topic.Subject.Code">Year @_lesson.Topic.YearGroup · @_lesson.Topic.Subject.Name</a>
@@ -46,7 +51,7 @@ else
                     </button>
                     <span class="muted">→</span>
                     <button type="button" class="pill-btn @(_tab == "quiz" ? "active" : "")" @onclick='() => _tab = "quiz"'>
-                        2. Practice Quiz (@_lesson.QuizQuestions.Count Qs)
+                        2. Practice Quiz (@Questions.Length Qs)
                     </button>
                     <span class="muted">→</span>
                     <a href="/iq-test?lessonId=@_lesson.Id" class="pill-btn">
@@ -76,7 +81,7 @@ else
                         <span class="text-xs muted">@_lesson.SpecRef</span>
                     </div>
 
-                    <p style="margin: 0; font-size: 14.5px; line-height: 1.65;">@_lesson.ConceptSummary</p>
+                    <p style="margin: 0; font-size: 14.5px; line-height: 1.65; white-space: pre-line;">@_lesson.ConceptSummary.Trim()</p>
 
                     <div class="diagram-canvas">
                         @((MarkupString)_lesson.DiagramSvg)
@@ -90,13 +95,134 @@ else
                         </div>
                         <div class="text-xs muted" style="max-width: 300px;">@_lesson.KeyRuleNote</div>
                     </div>
+
+                    @if (_lesson.Topic.Subject.Code == "GEOG")
+                    {
+                        <div class="alert alert-success row-between">
+                            <span><strong>Interactive Map Practice:</strong> Find continents, countries, The Alps, and seas on the live globe.</span>
+                            <a href="/globe" class="btn btn-success btn-sm">Open World Globe →</a>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(_lesson.StoryPassage))
+                    {
+                        <!-- Full Short Story Reading Box + Write It in Short Workshop -->
+                        <div class="card card-pad stack-md" style="background: #FFFDF7; border-color: #FDE68A;">
+                            <div class="row-between">
+                                <span class="badge badge-warning">Reading Story Passage</span>
+                                <span class="text-xs muted">Read carefully, then write the story in short below</span>
+                            </div>
+                            <div style="font-size: 14.5px; line-height: 1.75; color: var(--text); white-space: pre-line;">@_lesson.StoryPassage.Trim()</div>
+                        </div>
+
+                        <div class="card card-pad stack-sm" style="border-color: var(--primary); background: var(--primary-soft);">
+                            <div class="row-between">
+                                <div>
+                                    <div class="text-xs" style="font-weight: 800; text-transform: uppercase; color: var(--primary);">Write This Story in Short (+25 pts / £0.25)</div>
+                                    <div class="text-xs muted">Retell the whole story in 2–3 concise sentences (target: 15–75 words) in your own words.</div>
+                                </div>
+                                <span class="badge badge-neutral tabular">@SummaryWordCount words</span>
+                            </div>
+
+                            <textarea class="textarea" rows="4" @bind="_summaryDraft" @bind:event="oninput"
+                                      placeholder="Write your short summary here: Who is the story about? What problem happened? How did they solve it?"></textarea>
+
+                            <div class="row-between">
+                                <span class="text-xs muted">
+                                    @if (_progress?.StorySummaryScorePct.HasValue == true)
+                                    {
+                                        <span>Best summary score: <strong>@_progress.StorySummaryScorePct%</strong></span>
+                                    }
+                                </span>
+                                <button type="button" class="btn btn-primary btn-sm" disabled="@(string.IsNullOrWhiteSpace(_summaryDraft))" @onclick="SubmitSummaryAsync">
+                                    Check My Short Summary
+                                </button>
+                            </div>
+
+                            @if (_summaryResult is not null)
+                            {
+                                <div class="alert @(_summaryResult.ScorePct >= 60 ? "alert-success" : "alert-warning") stack-sm">
+                                    <div>
+                                        <strong>Summary Score: @_summaryResult.ScorePct%</strong>
+                                        (@_summaryResult.WordCount words — @(_summaryResult.IsConcise ? "great concise length!" : _summaryResult.WordCount < 12 ? "a bit too brief — aim for 15–75 words." : "slightly long — tighten to under 75 words."))
+                                        @if (_summaryResult.PointsAwarded > 0)
+                                        {
+                                            <span> 🎉 <strong>+@_summaryResult.PointsAwarded pts (@PinHasher.FormatPounds(_summaryResult.PointsAwarded))</strong> awarded!</span>
+                                        }
+                                    </div>
+                                    @if (_summaryResult.MatchedPoints.Count > 0)
+                                    {
+                                        <div class="row-gap">
+                                            <span class="text-xs"><strong>Captured:</strong></span>
+                                            @foreach (var mp in _summaryResult.MatchedPoints)
+                                            {
+                                                <span class="badge badge-success">✓ @mp</span>
+                                            }
+                                        </div>
+                                    }
+                                    @if (_summaryResult.MissingPoints.Count > 0)
+                                    {
+                                        <div class="row-gap">
+                                            <span class="text-xs"><strong>Try mentioning:</strong></span>
+                                            @foreach (var miss in _summaryResult.MissingPoints)
+                                            {
+                                                <span class="badge badge-warning">+ @miss</span>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    @if (experiment is not null)
+                    {
+                        <!-- Embedded Science Experiment Practical Card -->
+                        <div class="card card-pad stack-sm" style="border-color: var(--success); background: var(--success-soft);">
+                            <div class="row-between">
+                                <span class="badge badge-success">Practical Science Experiment</span>
+                                <a href="/experiments" class="btn btn-success btn-sm">Open Interactive Science Lab →</a>
+                            </div>
+                            <div class="text-sm"><strong>Aim:</strong> @experiment.Aim</div>
+                            <div class="grid-2" style="gap: 10px;">
+                                <div class="step-box" style="background: var(--surface);">
+                                    <div class="text-xs" style="font-weight: 700; color: var(--primary);">Variables</div>
+                                    <div class="text-xs"><strong>Change (IV):</strong> @experiment.IndependentVar</div>
+                                    <div class="text-xs"><strong>Measure (DV):</strong> @experiment.DependentVar</div>
+                                    <div class="text-xs"><strong>Control:</strong> @string.Join(", ", experiment.ControlVars)</div>
+                                </div>
+                                <div class="step-box" style="background: var(--surface);">
+                                    <div class="text-xs" style="font-weight: 700; color: var(--success);">Apparatus</div>
+                                    <div class="text-xs">@string.Join(" · ", experiment.Apparatus)</div>
+                                </div>
+                            </div>
+                            <div class="step-box" style="background: var(--surface);">
+                                <div class="text-xs" style="font-weight: 700;">Lab Method</div>
+                                <ol class="text-xs" style="margin: 4px 0 0; padding-left: 18px; line-height: 1.6;">
+                                    @foreach (var ms in experiment.MethodSteps)
+                                    {
+                                        <li>@ms</li>
+                                    }
+                                </ol>
+                            </div>
+                            <div class="text-xs"><strong>Expected Observation:</strong> @experiment.ExpectedObservation</div>
+                            <div class="text-xs"><strong>Conclusion:</strong> @experiment.ScientificConclusion</div>
+                        </div>
+                    }
                 </div>
 
                 <!-- Step-by-Step Worked Example -->
                 <div class="col-5 card card-pad stack-md">
                     <div class="row-between">
-                        <span class="text-xs" style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--success);">Worked Example</span>
-                        <span class="badge badge-neutral">Exam Method</span>
+                        <span class="text-xs" style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--success);">@(pythonLesson is null ? "Worked Example" : "Project brief")</span>
+                        @if (pythonLesson is null)
+                        {
+                            <span class="badge badge-neutral">Exam Method</span>
+                        }
+                        else
+                        {
+                            <a class="btn btn-primary btn-sm" href="@($"/code-lab?year={_lesson.Topic.YearGroup}&lesson={pythonLesson}")">Open project in Python →</a>
+                        }
                     </div>
 
                     <div class="step-box" style="font-weight: 600; font-size: 13.5px;">
@@ -131,11 +257,12 @@ else
                     <div class="row-between" style="padding-bottom: 12px; border-bottom: 1px solid var(--border);">
                         <div>
                             <div class="text-xs" style="font-weight: 700; text-transform: uppercase; color: var(--primary);">Practice Quiz</div>
-                            <h2 class="card-title">Answer all @_lesson.QuizQuestions.Count questions to earn +@(_lesson.PointsReward / 2) pts (@PinHasher.FormatPounds(_lesson.PointsReward / 2))</h2>
+                            <h2 class="card-title">@_practice!.Content.Name · @Questions.Length questions</h2>
                         </div>
                         <span class="badge badge-neutral">Pass mark: 67%</span>
                     </div>
 
+                    <PracticePicker Session="_practice!" Choices="_choices" History="_history" OnSelect="SelectSet" Busy="_saving" />
                     @if (_quizResult is not null)
                     {
                         <div class="alert @(_quizResult.Passed ? "alert-success" : "alert-warning")">
@@ -155,18 +282,20 @@ else
                         </div>
                     }
 
-                    @foreach (var (q, qIndex) in _lesson.QuizQuestions.Select((q, i) => (q, i)))
+                    @foreach (var (q, qIndex) in Questions.Select((q, i) => (q, i)))
                     {
-                        var opts = LearningService.ParseOptions(q.OptionsJson);
-                        _selectedAnswers.TryGetValue(q.Id, out int chosen);
-                        bool hasChosen = _selectedAnswers.ContainsKey(q.Id);
+                        var opts = q.Options;
+                        _selectedAnswers.TryGetValue(qIndex, out int chosen);
+                        bool hasChosen = _selectedAnswers.ContainsKey(qIndex);
+                        var shown = DisplayOrder(qIndex, opts.Length);
 
                         <div class="step-box stack-sm" style="background: var(--surface);">
                             <div style="font-weight: 700; font-size: 13.5px;">Q@(qIndex + 1). @q.Prompt</div>
                             <div class="grid-2" style="gap: 8px;">
-                                @for (int oi = 0; oi < opts.Count; oi++)
+                                @for (int oi = 0; oi < shown.Length; oi++)
                                 {
-                                    var optIdx = oi;
+                                    var letter = (char)('A' + oi);
+                                    var optIdx = shown[oi];
                                     string cls = "option-card";
                                     if (_quizResult is not null)
                                     {
@@ -178,8 +307,8 @@ else
                                         cls += " selected";
                                     }
 
-                                    <button type="button" class="@cls" @onclick="() => SelectAnswer(q.Id, optIdx)">
-                                        <span class="font-mono muted" style="margin-right: 6px;">@((char)('A' + optIdx)).</span>@opts[optIdx]
+                                    <button type="button" class="@cls" disabled="@(_saving || _quizResult != null)" @onclick="() => SelectAnswer(qIndex, optIdx)">
+                                        <span class="font-mono muted" style="margin-right: 6px;">@letter.</span>@opts[optIdx]
                                     </button>
                                 }
                             </div>
@@ -195,9 +324,10 @@ else
                     <div class="row-between" style="padding-top: 6px;">
                         <button type="button" class="btn btn-secondary" @onclick='() => _tab = "explain"'>← Review Diagram</button>
                         <div class="row-gap">
-                            <button type="button" class="btn btn-primary" disabled="@(_selectedAnswers.Count < _lesson.QuizQuestions.Count)" @onclick="SubmitQuizAsync">
+                            <button type="button" class="btn btn-primary" disabled="@(_saving || _quizResult != null || _selectedAnswers.Count < Questions.Length)" @onclick="SubmitQuizAsync">
                                 Submit Quiz
                             </button>
+                            @if (_quizResult != null) { <button class="btn btn-secondary" @onclick="() => SelectSet(_practice!.Choice.SetKey)">Try again</button> }
                             @if (_quizResult is not null || _progress?.QuizPassed == true)
                             {
                                 <a href="/iq-test?lessonId=@_lesson.Id" class="btn btn-success">Take IQ test →</a>
@@ -211,7 +341,7 @@ else
                     <h3 class="card-title">Working Pad</h3>
                     <p class="text-xs muted" style="margin: 0;">Jot down formula steps and checks before selecting your answer.</p>
                     <textarea class="textarea font-mono" rows="8" @bind="_workingNotes"
-                              placeholder="Step 1: Write formula...&#10;Step 2: Substitute numbers...&#10;Step 3: Check units..."></textarea>
+                              placeholder="@WorkingPadHint"></textarea>
                     <div class="row-between text-xs muted" style="padding-top: 6px; border-top: 1px solid var(--border);">
                         <span>Quiz reward</span>
                         <strong style="color: var(--success);">+@(_lesson.PointsReward / 2) pts (@PinHasher.FormatPounds(_lesson.PointsReward / 2))</strong>
@@ -229,14 +359,29 @@ else
 @code {
     [Parameter] public int LessonId { get; set; }
 
+    private const string WorkingPadHint = "Step 1: Write formula...\nStep 2: Substitute numbers...\nStep 3: Check units...";
+
     private ChildProfile? _child;
     private Lesson? _lesson;
     private LessonProgress? _progress;
     private bool _loading = true;
+    private bool _saving;
+    private PracticeSession? _practice;
+    private PracticeQuestion[] Questions => _practice?.Content.Questions ?? [];
+    private List<SetChoice> _choices = [];
+    private List<AttemptSummary> _history = [];
+
     private string _tab = "explain";
     private readonly Dictionary<int, int> _selectedAnswers = [];
     private string? _workingNotes;
     private QuizSubmissionResult? _quizResult;
+    private string _summaryDraft = "";
+    private SummaryEvaluationResult? _summaryResult;
+
+    private int SummaryWordCount =>
+        string.IsNullOrWhiteSpace(_summaryDraft)
+            ? 0
+            : _summaryDraft.Split([' ', '\t', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries).Length;
 
     protected override async Task OnParametersSetAsync()
     {
@@ -252,9 +397,49 @@ else
         _lesson = lesson;
         _progress = progress;
         _workingNotes = progress?.LastWorkingNotes;
+        _summaryDraft = progress?.StorySummaryText ?? "";
+        _summaryResult = null;
+        _tab = "explain";
+        if (lesson != null)
+        {
+            _choices = await Practice.ChoicesAsync(_child.FamilyAccountId, LessonId);
+            _history = await Practice.HistoryAsync(_child.Id, LessonId);
+            await SelectSet(PracticeService.Original);
+        }
+        _loading = false;
+    }
+
+    private async Task SelectSet(string key)
+    {
+        if (_saving || _child == null) return;
+        _practice = await Practice.OpenAsync(_child.FamilyAccountId, LessonId, _child.RegisteredYear, "quiz", key);
         _selectedAnswers.Clear();
+        _optionOrder.Clear();
         _quizResult = null;
         _loading = false;
+    }
+
+    private async Task SubmitSummaryAsync()
+    {
+        if (_child is null || _lesson is null || string.IsNullOrWhiteSpace(_summaryDraft)) return;
+        _summaryResult = await Learning.SubmitStorySummaryAsync(_child.Id, _lesson.Id, _summaryDraft);
+        var (_, updated) = await Learning.GetLessonAsync(_child.Id, _lesson.Id);
+        _progress = updated;
+        Session.NotifyStateChanged();
+    }
+
+    /// <summary>
+    /// The order a question's options are shown in, shuffled once per visit so the right answer is not
+    /// always in the same place. Answers are still recorded by the option's stored index.
+    /// </summary>
+    private readonly Dictionary<int, int[]> _optionOrder = [];
+
+    private int[] DisplayOrder(int questionId, int count)
+    {
+        if (_optionOrder.TryGetValue(questionId, out var order) && order.Length == count) return order;
+        order = Enumerable.Range(0, count).ToArray();
+        Random.Shared.Shuffle(order);
+        return _optionOrder[questionId] = order;
     }
 
     private void SelectAnswer(int questionId, int optionIndex)
@@ -265,7 +450,14 @@ else
     private async Task SubmitQuizAsync()
     {
         if (_child is null || _lesson is null) return;
-        _quizResult = await Learning.SubmitQuizAsync(_child.Id, _lesson.Id, _selectedAnswers, _workingNotes);
+        if (_saving || _quizResult != null || _practice == null) return;
+        _saving = true;
+        try
+        {
+            _quizResult = await Learning.SubmitQuizAsync(_child.Id, _practice, new(_selectedAnswers), _workingNotes);
+            _history = await Practice.HistoryAsync(_child.Id, LessonId);
+        }
+        finally { _saving = false; }
         var (_, updated) = await Learning.GetLessonAsync(_child.Id, _lesson.Id);
         _progress = updated;
         Session.NotifyStateChanged();

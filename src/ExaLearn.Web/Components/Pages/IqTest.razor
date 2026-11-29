@@ -1,11 +1,12 @@
 @page "/iq-test"
 @attribute [Authorize]
 @inject FamilySessionService Session
+@inject PracticeService Practice
 @inject LearningService Learning
 @inject NavigationManager Nav
 
 <div class="page-shell stack-md">
-    <div class="page-header" style="margin-bottom: 0;">
+    <div class="page-banner page-header">
         <div>
             <div class="row-gap">
                 <span class="badge badge-violet">CAT4-Style Cognitive Test</span>
@@ -17,15 +18,20 @@
             <h1 class="page-title">IQ Test &amp; Exam Score Prediction</h1>
             <p class="page-subtitle">Measures Verbal, Quantitative, Non-Verbal, and Spatial reasoning to estimate your UK exam score.</p>
         </div>
-        <span class="badge badge-success tabular">+40 pts (£0.40) on completion</span>
+        @if (LessonId == null) { <span class="badge badge-success tabular">+40 pts (£0.40) on a qualifying attempt</span> }
     </div>
 
     @if (_loading)
     {
         <p class="muted">Preparing questions...</p>
     }
+    else if (_error != null) { <p role="alert">@_error</p> }
     else
     {
+        @if (LessonId != null && _practice != null)
+        {
+            <PracticePicker Session="_practice" Choices="_choices" History="_history" OnSelect="SelectSet" Busy="_saving" />
+        }
         <div class="grid-12">
             <!-- Questions Column -->
             <div class="col-7 stack-md">
@@ -47,26 +53,30 @@
 
                 @foreach (var (q, idx) in _questions.Select((q, i) => (q, i)))
                 {
-                    var opts = LearningService.ParseOptions(q.OptionsJson);
-                    _answers.TryGetValue(q.Id, out int chosen);
-                    bool hasChosen = _answers.ContainsKey(q.Id);
+                    var opts = q.Options;
+                    _answers.TryGetValue(idx, out int chosen);
+                    bool hasChosen = _answers.ContainsKey(idx);
 
                     <div class="card card-pad stack-sm">
                         <div class="row-between">
                             <span class="badge badge-violet">Q@(idx + 1) · @q.Battery Reasoning</span>
-                            <span class="text-xs muted">@q.KeyStage</span>
+                            <span class="text-xs muted">@(_practice!.Year <= 6 ? "KS2" : _practice.Year <= 9 ? "KS3" : "KS4")</span>
                         </div>
                         <div style="font-weight: 600; font-size: 14px;">@q.Prompt</div>
 
                         @if (!string.IsNullOrWhiteSpace(q.DiagramSvg))
                         {
                             <div class="diagram-canvas">
-                                @((MarkupString)q.DiagramSvg)
+                                @if (_practice!.Choice.Version > 0)
+                                {
+                                    <img class="practice-diagram" src="@ImportedDiagram.ImageUrl(q.DiagramSvg)" alt="Reasoning diagram for question @(idx + 1)" />
+                                }
+                                else { @((MarkupString)q.DiagramSvg) }
                             </div>
                         }
 
                         <div class="grid-2" style="gap: 8px;">
-                            @for (int oi = 0; oi < opts.Count; oi++)
+                            @for (int oi = 0; oi < opts.Length; oi++)
                             {
                                 var optIdx = oi;
                                 string cls = "option-card";
@@ -80,7 +90,7 @@
                                     cls += " selected";
                                 }
 
-                                <button type="button" class="@cls" @onclick="() => _answers[q.Id] = optIdx">
+                                <button type="button" disabled="@(_saving || _result != null)" class="@cls" @onclick="() => _answers[idx] = optIdx">
                                     <span class="font-mono muted" style="margin-right: 6px;">@((char)('A' + optIdx)).</span>@opts[optIdx]
                                 </button>
                             }
@@ -95,7 +105,8 @@
 
                 <div class="row-between">
                     <a href="/" class="btn btn-secondary">← Back to Home</a>
-                    <button type="button" class="btn btn-primary" disabled="@(_answers.Count < _questions.Count)" @onclick="SubmitAsync">
+                    @if (_result != null) { <button class="btn btn-secondary" @onclick="() => SelectSet(_practice!.Choice.SetKey)">Try again</button> }
+                    <button type="button" class="btn btn-primary" disabled="@(_saving || _result != null || _answers.Count < _questions.Length || _questions.Length == 0)" @onclick="SubmitAsync">
                         Submit IQ Test &amp; Calculate Exam Score
                     </button>
                 </div>
@@ -139,7 +150,7 @@
                     else
                     {
                         <p class="text-sm muted" style="margin: 0;">
-                            Answer all @_questions.Count reasoning questions on the left to generate your Standardised Age Score (SAS) across all 4 batteries and calculate your projected UK exam score.
+                            Answer all @_questions.Length reasoning questions on the left to generate your Standardised Age Score (SAS) across all 4 batteries and calculate your projected UK exam score.
                         </p>
                     }
                 </div>
@@ -152,14 +163,20 @@
     [SupplyParameterFromQuery] public int? LessonId { get; set; }
 
     private ChildProfile? _child;
-    private List<IqQuestion> _questions = [];
+    private PracticeQuestion[] _questions => _practice?.Content.Questions ?? [];
+    private PracticeSession? _practice;
+    private List<SetChoice> _choices = [];
+    private List<AttemptSummary> _history = [];
+    private bool _saving;
+    private string? _error;
     private readonly Dictionary<int, int> _answers = [];
     private IqSubmissionResult? _result;
     private IqTestAttempt? _displayAttempt;
     private bool _loading = true;
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnParametersSetAsync()
     {
+        _loading = true; _error = null;
         _child = await Session.GetActiveChildAsync();
         if (_child is null)
         {
@@ -167,16 +184,36 @@
             return;
         }
 
-        _questions = await Learning.GetIqQuestionsForYearAsync(_child.RegisteredYear);
+        try
+        {
+            _choices = LessonId is int id ? await Practice.ChoicesAsync(_child.FamilyAccountId, id) : [];
+            _history = await Practice.HistoryAsync(_child.Id, LessonId);
+            await SelectSet(PracticeService.Original);
+        }
+        catch (InvalidDataException ex) { _error = ex.Message; _loading = false; return; }
         var snap = await Learning.GetDashboardAsync(_child.Id);
         _displayAttempt = snap.LatestIqAttempt;
         _loading = false;
     }
 
+    private async Task SelectSet(string key)
+    {
+        if (_saving || _child == null) return;
+        _practice = await Practice.OpenAsync(_child.FamilyAccountId, LessonId, _child.RegisteredYear, "iq", key);
+        _answers.Clear(); _result = null; _displayAttempt = null;
+    }
+
     private async Task SubmitAsync()
     {
         if (_child is null) return;
-        _result = await Learning.SubmitIqTestAsync(_child.Id, _child.RegisteredYear, LessonId, _answers);
+        if (_saving || _result != null || _practice == null) return;
+        _saving = true;
+        try
+        {
+            _result = await Learning.SubmitIqTestAsync(_child.Id, _practice, new(_answers));
+            _history = await Practice.HistoryAsync(_child.Id, LessonId);
+        }
+        finally { _saving = false; }
         _displayAttempt = _result.Attempt;
         Session.NotifyStateChanged();
     }

@@ -1,6 +1,7 @@
 using System.Text.Json;
 using ExaLearn.Web.Data;
 using ExaLearn.Web.Data.Entities;
+using ExaLearn.Web.Data.Imports;
 using Microsoft.EntityFrameworkCore;
 
 namespace ExaLearn.Web.Services;
@@ -44,6 +45,14 @@ public record IqSubmissionResult(
     bool WeeklyBonusAwarded,
     int WeeklyBonusPoints);
 
+public record SummaryEvaluationResult(
+    int ScorePct,
+    int WordCount,
+    bool IsConcise,
+    List<string> MatchedPoints,
+    List<string> MissingPoints,
+    int PointsAwarded);
+
 public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
 {
     public async Task<DashboardSnapshot> GetDashboardAsync(int childId, int? overrideYear = null)
@@ -62,7 +71,7 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
             .SumAsync(e => (int?)e.Points) ?? 0;
 
         var subjects = await db.Subjects.OrderBy(s => s.DisplayOrder).ToListAsync();
-        var yearLessons = await db.Lessons
+        var yearLessons = await db.LessonsForFamily(child.FamilyAccountId)
             .Include(l => l.Topic)
             .Where(l => l.Topic.YearGroup == year)
             .ToListAsync();
@@ -153,9 +162,11 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         int childId, int year, string subjectCode)
     {
         await using var db = await dbFactory.CreateDbContextAsync();
+        var familyId = await db.ChildProfiles.Where(c => c.Id == childId).Select(c => c.FamilyAccountId).SingleAsync();
+        var visible = db.LessonsForFamily(familyId).Select(l => l.Id);
         var topics = await db.Topics
             .Include(t => t.Subject)
-            .Include(t => t.Lessons.OrderBy(l => l.DisplayOrder))
+            .Include(t => t.Lessons.Where(l => visible.Contains(l.Id)).OrderBy(l => l.DisplayOrder))
             .Where(t => t.YearGroup == year && t.Subject.Code == subjectCode)
             .OrderBy(t => t.DisplayOrder)
             .ToListAsync();
@@ -175,7 +186,7 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
             .Include(l => l.Topic)
                 .ThenInclude(t => t.Subject)
             .Include(l => l.QuizQuestions.OrderBy(q => q.OrderIndex))
-            .FirstOrDefaultAsync(l => l.Id == lessonId);
+            .FirstOrDefaultAsync(l => l.Id == lessonId && (l.OwnerFamilyId == null || db.ChildProfiles.Any(c => c.Id == childId && c.FamilyAccountId == l.OwnerFamilyId)));
 
         if (lesson is null) return (null, null);
 
@@ -204,28 +215,15 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         return (lesson, progress);
     }
 
-    public async Task<QuizSubmissionResult> SubmitQuizAsync(
-        int childId,
-        int lessonId,
-        Dictionary<int, int> selectedAnswers,
-        string? workingNotes)
+    public Task<QuizSubmissionResult> SubmitQuizAsync(int childId, PracticeSession session, Dictionary<int, int> answers, string? workingNotes) =>
+        SubmitPracticeAsync(childId, session, "quiz", answers,
+            (db, correct) => RecordQuizAsync(db, childId, session.LessonId!.Value, session.Content.Questions.Length, correct, workingNotes),
+            result => result.ScorePct);
+
+    private static async Task<QuizSubmissionResult> RecordQuizAsync(ExaLearnDbContext db, int childId, int lessonId,
+        int total, int correct, string? workingNotes)
     {
-        await using var db = await dbFactory.CreateDbContextAsync();
-        var lesson = await db.Lessons
-            .Include(l => l.Topic).ThenInclude(t => t.Subject)
-            .Include(l => l.QuizQuestions)
-            .FirstAsync(l => l.Id == lessonId);
-
-        int total = lesson.QuizQuestions.Count;
-        int correct = 0;
-        foreach (var q in lesson.QuizQuestions)
-        {
-            if (selectedAnswers.TryGetValue(q.Id, out int ans) && ans == q.CorrectIndex)
-            {
-                correct++;
-            }
-        }
-
+        var lesson = await db.Lessons.Include(l => l.Topic).ThenInclude(t => t.Subject).SingleAsync(l => l.Id == lessonId);
         int scorePct = total > 0 ? (int)Math.Round(correct * 100.0 / total) : 0;
         bool passed = scorePct >= 67; // 2/3 or higher
 
@@ -262,47 +260,71 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         return new QuizSubmissionResult(scorePct, correct, total, passed, awarded, bonusAwarded, bonusPts);
     }
 
+    /// <summary>Questions from each reasoning type in one IQ test.</summary>
+    public const int IqQuestionsPerBattery = 3;
+
+    private static readonly string[] IqBatteryOrder = ["Verbal", "Quantitative", "NonVerbal", "Spatial"];
+
+    /// <summary>
+    /// A fresh IQ test for the child's key stage: up to <see cref="IqQuestionsPerBattery"/> questions picked at
+    /// random from each reasoning type, so repeating the test after another lesson gives new puzzles.
+    /// </summary>
     public async Task<List<IqQuestion>> GetIqQuestionsForYearAsync(int yearGroup)
     {
         string ks = yearGroup <= 6 ? "KS2" : (yearGroup <= 9 ? "KS3" : "KS4");
         await using var db = await dbFactory.CreateDbContextAsync();
-        return await db.IqQuestions
-            .Where(q => q.KeyStage == ks)
-            .OrderBy(q => q.Id)
-            .ToListAsync();
+        var bank = await db.IqQuestions.Where(q => q.KeyStage == ks).ToListAsync();
+        return bank
+            .GroupBy(q => q.Battery)
+            .OrderBy(g => Array.IndexOf(IqBatteryOrder, g.Key) is var i and >= 0 ? i : int.MaxValue)
+            .SelectMany(g => g.OrderBy(_ => Random.Shared.Next()).Take(IqQuestionsPerBattery))
+            .ToList();
     }
 
-    public async Task<IqSubmissionResult> SubmitIqTestAsync(
-        int childId,
-        int yearGroup,
-        int? lessonId,
-        Dictionary<int, int> answers)
+    private Task<T> SubmitPracticeAsync<T>(int childId, PracticeSession session, string kind, Dictionary<int, int> answers,
+        Func<ExaLearnDbContext, int, Task<T>> record, Func<T, int> score)
     {
-        await using var db = await dbFactory.CreateDbContextAsync();
-        string ks = yearGroup <= 6 ? "KS2" : (yearGroup <= 9 ? "KS3" : "KS4");
-        var questions = await db.IqQuestions.Where(q => q.KeyStage == ks).ToListAsync();
-
-        int correct = 0;
-        int verbal = 100, quant = 100, nvr = 100, spatial = 100;
-
-        foreach (var q in questions)
+        var questions = session.Content.Questions;
+        if (session.Content.Kind != kind || questions.Length == 0 || answers.Count != questions.Length ||
+            !Enumerable.Range(0, questions.Length).All(i => answers.TryGetValue(i, out int answer) && answer >= 0 && answer < questions[i].Options.Length))
+            throw new InvalidDataException("Answer each question before submitting.");
+        return PracticeService.AtomicAsync(dbFactory, async db =>
         {
-            bool isRight = answers.TryGetValue(q.Id, out int sel) && sel == q.CorrectIndex;
-            if (isRight) correct++;
-
-            int batterySas = isRight ? 124 : 94;
-            switch (q.Battery)
+            if (!await db.ChildProfiles.AnyAsync(c => c.Id == childId && c.FamilyAccountId == session.FamilyId))
+                throw new InvalidDataException("This practice belongs to another family.");
+            var previous = await db.PracticeAttempts.FindAsync(session.AttemptId);
+            if (previous != null && previous.ChildId == childId) return JsonSerializer.Deserialize<T>(previous.ResultJson)!;
+            int correct = questions.Where((q, i) => q.CorrectIndex == answers[i]).Count();
+            var result = await record(db, correct);
+            db.PracticeAttempts.Add(new PracticeAttempt
             {
-                case "Verbal": verbal = batterySas; break;
-                case "Quantitative": quant = batterySas; break;
-                case "NonVerbal": nvr = batterySas; break;
-                case "Spatial": spatial = batterySas; break;
-            }
-        }
+                Id = session.AttemptId, ChildId = childId, LessonId = session.LessonId, SetKey = session.Choice.SetKey,
+                Kind = kind, Name = session.Content.Name, Version = session.Choice.Version, ScorePct = score(result),
+                FinishedUtc = DateTime.UtcNow, ContentJson = JsonSerializer.Serialize(session.Content, LessonPackage.Json),
+                ResultJson = JsonSerializer.Serialize(result)
+            });
+            return result;
+        });
+    }
 
-        int total = Math.Max(1, questions.Count);
+    public Task<IqSubmissionResult> SubmitIqTestAsync(int childId, PracticeSession session, Dictionary<int, int> answers) =>
+        SubmitPracticeAsync(childId, session, "iq", answers, (db, correct) => RecordIqAsync(db, childId, session, answers, correct),
+            result => result.Attempt.ScorePct);
+
+    private static async Task<IqSubmissionResult> RecordIqAsync(ExaLearnDbContext db, int childId, PracticeSession session,
+        Dictionary<int, int> answers, int correct)
+    {
+        int yearGroup = session.Year;
+        int? lessonId = session.LessonId;
+        var questions = session.Content.Questions;
+        var batterySas = questions.Select((q, i) => (q, i)).GroupBy(item => item.q.Battery!)
+            .ToDictionary(g => g.Key, g => (int)Math.Round(94 + 30.0 * g.Count(item => item.q.CorrectIndex == answers[item.i]) / g.Count()));
+        int BatterySas(string battery) => batterySas.TryGetValue(battery, out var s) ? s : 100;
+        int verbal = BatterySas("Verbal"), quant = BatterySas("Quantitative"), nvr = BatterySas("NonVerbal"), spatial = BatterySas("Spatial");
+
+        int total = questions.Length;
         int scorePct = (int)Math.Round(correct * 100.0 / total);
-        int sas = (int)Math.Round((verbal + quant + nvr + spatial) / 4.0);
+        int sas = batterySas.Count > 0 ? (int)Math.Round(batterySas.Values.Average()) : 100;
 
         // Correlate IQ SAS + student's recent curriculum quiz mastery into Predicted Exam Score (%)
         var avgQuiz = await db.LessonProgresses
@@ -406,9 +428,89 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         return (false, 0);
     }
 
+    public async Task<SummaryEvaluationResult> SubmitStorySummaryAsync(
+        int childId,
+        int lessonId,
+        string summaryText)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        var lesson = await db.Lessons
+            .Include(l => l.Topic).ThenInclude(t => t.Subject)
+            .FirstAsync(l => l.Id == lessonId);
+
+        var keyPoints = ParseOptions(lesson.SummaryKeyPointsJson ?? "[]");
+        var cleaned = summaryText.Trim();
+        var lower = cleaned.ToLowerInvariant();
+        var words = cleaned.Split([' ', '\t', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
+        int wordCount = words.Length;
+        bool isConcise = wordCount is >= 12 and <= 80;
+
+        var matched = new List<string>();
+        var missing = new List<string>();
+
+        foreach (var kp in keyPoints)
+        {
+            // Each keypoint can have pipe-separated synonyms, e.g. "lighthouse|tower|beacon"
+            var variants = kp.Split('|', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            var label = variants[0];
+            bool hit = variants.Any(v => lower.Contains(v.ToLowerInvariant()));
+            if (hit) matched.Add(label);
+            else missing.Add(label);
+        }
+
+        double coverage = keyPoints.Count > 0 ? (matched.Count * 100.0 / keyPoints.Count) : 100.0;
+        int scorePct = (int)Math.Round(coverage * (isConcise ? 1.0 : 0.75));
+        scorePct = Math.Clamp(scorePct, 0, 100);
+
+        var progress = await db.LessonProgresses
+            .FirstOrDefaultAsync(p => p.ChildProfileId == childId && p.LessonId == lessonId);
+        if (progress is null)
+        {
+            progress = new LessonProgress { ChildProfileId = childId, LessonId = lessonId, ExplanationRead = true };
+            db.LessonProgresses.Add(progress);
+        }
+
+        int awarded = 0;
+        bool firstTimeGood = scorePct >= 60 && (progress.StorySummaryScorePct ?? 0) < 60;
+        progress.StorySummaryText = cleaned;
+        progress.StorySummaryScorePct = Math.Max(progress.StorySummaryScorePct ?? 0, scorePct);
+        progress.UpdatedAtUtc = DateTime.UtcNow;
+
+        if (firstTimeGood)
+        {
+            awarded = 25;
+            db.PointLedgerEntries.Add(new PointLedgerEntry
+            {
+                ChildProfileId = childId,
+                Description = $"English Summary · {lesson.Title} ({scorePct}%)",
+                Points = awarded
+            });
+        }
+
+        await db.SaveChangesAsync();
+        return new SummaryEvaluationResult(scorePct, wordCount, isConcise, matched, missing, awarded);
+    }
+
+    public async Task<int> AwardActivityPointsAsync(int childId, string description, int points)
+    {
+        if (points <= 0) return 0;
+        await using var db = await dbFactory.CreateDbContextAsync();
+        db.PointLedgerEntries.Add(new PointLedgerEntry
+        {
+            ChildProfileId = childId,
+            Description = description,
+            Points = points
+        });
+        await db.SaveChangesAsync();
+        return points;
+    }
+
     public static List<WorkedStep> ParseSteps(string json) =>
         JsonSerializer.Deserialize<List<WorkedStep>>(json) ?? [];
 
     public static List<string> ParseOptions(string json) =>
         JsonSerializer.Deserialize<List<string>>(json) ?? [];
+
+    public static Data.Curriculum.ExperimentSpec? ParseExperiment(string? json) =>
+        string.IsNullOrWhiteSpace(json) ? null : JsonSerializer.Deserialize<Data.Curriculum.ExperimentSpec>(json);
 }

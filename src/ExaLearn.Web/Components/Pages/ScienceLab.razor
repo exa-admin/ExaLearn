@@ -1,0 +1,318 @@
+@page "/experiments"
+@attribute [Authorize]
+@inject FamilySessionService Session
+@inject LearningService Learning
+@inject NavigationManager Nav
+
+<div class="page-shell stack-md">
+    <div class="page-banner page-header">
+        <div>
+            <div class="row-gap">
+                <span class="badge badge-success">UK Science Practicals Lab</span>
+                <span class="text-xs muted">Biology · Chemistry · Physics · Hypothesis → Variables → Observation → Analysis</span>
+            </div>
+            <h1 class="page-title">Science Experiments Lab</h1>
+            <p class="page-subtitle">Explore hands-on UK curriculum experiments, test your hypothesis, inspect lab measurements, and earn +40 pts (£0.40) per experiment.</p>
+        </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="row-between">
+        <div class="pill-bar">
+            @foreach (var d in new[] { "All", "Biology", "Chemistry", "Physics" })
+            {
+                var disc = d;
+                <button type="button" class="pill-btn @(_discipline == disc ? "active" : "")" @onclick="() => SelectDiscipline(disc)">@disc</button>
+            }
+        </div>
+        <div class="pill-bar">
+            @foreach (var ks in new[] { "All", "KS2", "KS3", "GCSE" })
+            {
+                var stage = ks;
+                <button type="button" class="pill-btn @(_ksFilter == stage ? "active" : "")" @onclick="() => SelectStage(stage)">@(stage == "All" ? "All Years" : stage)</button>
+            }
+        </div>
+    </div>
+
+    <div class="grid-12">
+        <!-- Left 4 cols: Experiment Directory -->
+        <div class="col-4 stack-sm">
+            @foreach (var exp in FilteredExperiments)
+            {
+                var item = exp;
+                bool active = _selected?.Id == item.Id;
+                bool done = _completedIds.Contains(item.Id);
+                <button type="button"
+                        class="card card-pad @(active ? "" : "")"
+                        style="text-align: left; cursor: pointer; padding: 14px; border-color: @(active ? "var(--primary)" : "var(--border)"); background: @(active ? "var(--primary-soft)" : "var(--surface)");"
+                        @onclick="() => SelectExperiment(item)">
+                    <div class="row-between" style="margin-bottom: 6px;">
+                        <span class="badge @(item.Discipline == "Biology" ? "badge-success" : item.Discipline == "Chemistry" ? "badge-violet" : "badge-primary")">@item.Discipline</span>
+                        <div class="row-gap">
+                            <span class="badge badge-neutral">@item.KeyStage</span>
+                            @if (done)
+                            {
+                                <span class="badge badge-success">✓ Done</span>
+                            }
+                        </div>
+                    </div>
+                    <div style="font-weight: 700; font-size: 13.5px; color: var(--text);">@item.Title</div>
+                    <div class="text-xs muted" style="margin-top: 4px;">@item.Aim</div>
+                </button>
+            }
+        </div>
+
+        <!-- Right 8 cols: Active Experiment Lab Bench -->
+        <div class="col-8 stack-md">
+            @if (_selected is not null)
+            {
+                var e = _selected;
+                <div class="card card-pad stack-md">
+                    <div class="row-between">
+                        <div>
+                            <div class="row-gap" style="margin-bottom: 6px;">
+                                <span class="badge badge-primary">@e.Discipline · @e.KeyStage</span>
+                                <span class="badge badge-success tabular">+40 pts (£0.40)</span>
+                            </div>
+                            <h2 style="margin: 0; font-size: 19px; font-weight: 800;">@e.Title</h2>
+                            <p class="text-sm muted" style="margin: 4px 0 0;"><strong>Aim:</strong> @e.Aim</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <strong>Lab Safety:</strong> @e.SafetyNote
+                    </div>
+
+                    <!-- Lab Apparatus Diagram -->
+                    <div class="diagram-canvas">
+                        @((MarkupString)e.DiagramSvg)
+                    </div>
+
+                    <!-- Variables & Apparatus Grid -->
+                    <div class="grid-2">
+                        <div class="step-box stack-sm">
+                            <div class="text-xs" style="font-weight: 800; text-transform: uppercase; color: var(--primary);">Scientific Variables (Fair Test)</div>
+                            <div class="text-xs"><strong>Independent (Change):</strong> @e.IndependentVar</div>
+                            <div class="text-xs"><strong>Dependent (Measure):</strong> @e.DependentVar</div>
+                            <div class="text-xs">
+                                <strong>Control (Keep Same):</strong>
+                                <ul style="margin: 4px 0 0; padding-left: 18px;">
+                                    @foreach (var cv in e.ControlVars)
+                                    {
+                                        <li>@cv</li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step-box stack-sm">
+                            <div class="text-xs" style="font-weight: 800; text-transform: uppercase; color: var(--success);">Apparatus Needed</div>
+                            <ul class="text-xs" style="margin: 0; padding-left: 18px; line-height: 1.7;">
+                                @foreach (var app in e.Apparatus)
+                                {
+                                    <li>@app</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step Method -->
+                    <div class="step-box stack-sm" style="background: var(--surface);">
+                        <div class="text-xs" style="font-weight: 800; text-transform: uppercase; color: var(--text-muted);">Step-by-Step Lab Method</div>
+                        <ol class="text-sm" style="margin: 0; padding-left: 20px; line-height: 1.65;">
+                            @foreach (var step in e.MethodSteps)
+                            {
+                                <li style="margin-bottom: 4px;">@step</li>
+                            }
+                        </ol>
+                    </div>
+
+                    <!-- Interactive Stage 1: Make Hypothesis -->
+                    <div class="step-box stack-sm" style="border-color: var(--primary); background: var(--primary-soft);">
+                        <div class="text-xs" style="font-weight: 800; text-transform: uppercase; color: var(--primary);">Step A · Predict Before Running (Hypothesis)</div>
+                        <div style="font-weight: 700; font-size: 13.5px;">@e.HypothesisPrompt</div>
+                        <div class="stack-sm">
+                            @for (int hi = 0; hi < e.HypothesisOptions.Length; hi++)
+                            {
+                                var idx = hi;
+                                string cls = "option-card";
+                                if (_experimentRun)
+                                {
+                                    if (idx == e.BestHypothesisIndex) cls += " correct";
+                                    else if (_selectedHypothesis == idx) cls += " wrong";
+                                }
+                                else if (_selectedHypothesis == idx)
+                                {
+                                    cls += " selected";
+                                }
+                                <button type="button" class="@cls" @onclick="() => _selectedHypothesis = idx">
+                                    @e.HypothesisOptions[idx]
+                                </button>
+                            }
+                        </div>
+                        @if (!_experimentRun)
+                        {
+                            <button type="button" class="btn btn-primary" disabled="@(_selectedHypothesis is null)" @onclick="() => _experimentRun = true">
+                                Run Experiment &amp; Reveal Lab Observations →
+                            </button>
+                        }
+                    </div>
+
+                    <!-- Interactive Stage 2: Observed Data Table & Conclusion -->
+                    @if (_experimentRun)
+                    {
+                        <div class="stack-md">
+                            <div class="card" style="overflow-x: auto;">
+                                <div class="card-header" style="background: var(--surface-subtle);">
+                                    <h3 class="card-title">Step B · Observed Lab Results</h3>
+                                    <span class="badge badge-success">Recorded Data</span>
+                                </div>
+                                <table style="width: 100%; border-collapse: collapse; font-size: 12.5px;">
+                                    <thead>
+                                        <tr style="border-bottom: 1px solid var(--border); text-align: left; color: var(--text-muted);">
+                                            <th style="padding: 9px 14px;">Trial</th>
+                                            <th style="padding: 9px 14px;">Setup</th>
+                                            <th style="padding: 9px 14px;">Measurement</th>
+                                            <th style="padding: 9px 14px;">Observation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var row in e.ResultsTable)
+                                        {
+                                            <tr style="border-bottom: 1px solid var(--border);">
+                                                <td style="padding: 9px 14px; font-weight: 700;">@row.Trial</td>
+                                                <td style="padding: 9px 14px;">@row.Input</td>
+                                                <td style="padding: 9px 14px; font-weight: 700; color: var(--primary);" class="tabular">@row.Measurement</td>
+                                                <td style="padding: 9px 14px;" class="muted">@row.Observation</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <strong>Scientific Explanation:</strong> @e.ScientificExplanation
+                            </div>
+
+                            <!-- Stage 3: Lab Analysis Question for Points -->
+                            <div class="step-box stack-sm" style="background: var(--surface);">
+                                <div class="text-xs" style="font-weight: 800; text-transform: uppercase; color: var(--success);">Step C · Lab Analysis Check (+40 pts / £0.40)</div>
+                                <div style="font-weight: 700; font-size: 13.5px;">@e.AnalysisQuestion</div>
+                                <div class="grid-2" style="gap: 8px;">
+                                    @for (int ai = 0; ai < e.AnalysisOptions.Length; ai++)
+                                    {
+                                        var aIdx = ai;
+                                        string cls = "option-card";
+                                        if (_analysisSubmitted)
+                                        {
+                                            if (aIdx == e.CorrectAnalysisIndex) cls += " correct";
+                                            else if (_selectedAnalysis == aIdx) cls += " wrong";
+                                        }
+                                        else if (_selectedAnalysis == aIdx)
+                                        {
+                                            cls += " selected";
+                                        }
+                                        <button type="button" class="@cls" @onclick="() => _selectedAnalysis = aIdx">
+                                            @e.AnalysisOptions[aIdx]
+                                        </button>
+                                    }
+                                </div>
+
+                                @if (!_analysisSubmitted)
+                                {
+                                    <button type="button" class="btn btn-success btn-sm" style="width: fit-content;" disabled="@(_selectedAnalysis is null)" @onclick="SubmitAnalysisAsync">
+                                        Check Lab Analysis &amp; Claim Points
+                                    </button>
+                                }
+                                else
+                                {
+                                    <div class="alert @(_analysisCorrect ? "alert-success" : "alert-warning")">
+                                        <strong>@(_analysisCorrect ? "✓ Correct! +40 pts (£0.40) added to your wallet." : "Review the scientific explanation:")</strong>
+                                        @e.AnalysisAnswerNote
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private ChildProfile? _child;
+    private readonly List<ScienceExperimentItem> _all = ScienceExperimentsCatalog.GetAll();
+    private string _discipline = "All";
+    private string _ksFilter = "All";
+    private ScienceExperimentItem? _selected;
+
+    private int? _selectedHypothesis;
+    private bool _experimentRun;
+    private int? _selectedAnalysis;
+    private bool _analysisSubmitted;
+    private bool _analysisCorrect;
+    private readonly HashSet<string> _completedIds = [];
+
+    private List<ScienceExperimentItem> FilteredExperiments =>
+        _all.Where(e => (_discipline == "All" || e.Discipline == _discipline)
+                     && (_ksFilter == "All" || e.KeyStage == _ksFilter))
+            .ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _child = await Session.GetActiveChildAsync();
+        if (_child is null)
+        {
+            Nav.NavigateTo("/register-child");
+            return;
+        }
+        _ksFilter = _child.RegisteredYear <= 6 ? "KS2" : (_child.RegisteredYear <= 9 ? "KS3" : "GCSE");
+        _selected = FilteredExperiments.FirstOrDefault() ?? _all.FirstOrDefault();
+    }
+
+    private void SelectDiscipline(string d)
+    {
+        _discipline = d;
+        _selected = FilteredExperiments.FirstOrDefault();
+        ResetLabUi();
+    }
+
+    private void SelectStage(string s)
+    {
+        _ksFilter = s;
+        _selected = FilteredExperiments.FirstOrDefault();
+        ResetLabUi();
+    }
+
+    private void SelectExperiment(ScienceExperimentItem item)
+    {
+        _selected = item;
+        ResetLabUi();
+    }
+
+    private void ResetLabUi()
+    {
+        _selectedHypothesis = null;
+        _experimentRun = false;
+        _selectedAnalysis = null;
+        _analysisSubmitted = false;
+        _analysisCorrect = false;
+    }
+
+    private async Task SubmitAnalysisAsync()
+    {
+        if (_selected is null || _child is null || _selectedAnalysis is null) return;
+        _analysisSubmitted = true;
+        _analysisCorrect = _selectedAnalysis == _selected.CorrectAnalysisIndex;
+
+        if (_analysisCorrect && _completedIds.Add(_selected.Id))
+        {
+            await Learning.AwardActivityPointsAsync(
+                _child.Id,
+                $"Science Experiment · {_selected.Title}",
+                40);
+            Session.NotifyStateChanged();
+        }
+    }
+}

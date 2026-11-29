@@ -1,0 +1,159 @@
+{
+  "formatVersion": 1,
+  "source": {
+    "file": "counting-minutes-lesson.pdf",
+    "lessonPage": 1,
+    "diagramPage": 1,
+    "questionPages": [
+      2,
+      3
+    ],
+    "answerKeyPage": 4
+  },
+  "lesson": {
+    "title": "Counting minutes across the hour",
+    "specRef": "Year 3 Maths · Measurement · Duration of events",
+    "conceptSummary": "When a clock reaches the next hour, its minutes go back to 00. If you start before the hour and finish after it, you can count the time in two jumps.\n\nFirst, jump from the start time to the next whole hour. Then jump from that hour to the finish time. Add the minutes in both jumps to find how long the whole event took.",
+    "diagram": {
+      "kind": "svg",
+      "caption": "Each small gap is one minute. The two jumps meet at 4:00 pm.",
+      "altText": "A time line runs from 3:45 pm to 4:10 pm. The first jump covers 15 minutes to 4:00 pm. The next jump covers 10 minutes to 4:10 pm.",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 160\" class=\"diagram-svg\" role=\"img\" aria-label=\"A time line runs from 3:45 pm to 4:10 pm. The first jump covers 15 minutes to 4:00 pm. The next jump covers 10 minutes to 4:10 pm.\"><rect x=\"0\" y=\"0\" width=\"400\" height=\"160\" rx=\"8\" fill=\"#E9F4F4\" /><text x=\"134.0\" y=\"37\" fill=\"#16599D\" font-size=\"12\" font-family=\"sans-serif\" font-weight=\"bold\" text-anchor=\"middle\">15 minutes</text><path d=\"M35 100 C84.5 35 183.5 35 233.0 100\" fill=\"none\" stroke=\"#16599D\" stroke-width=\"2\" /><path d=\"M225.0 97 L233.0 100 L232.0 91\" fill=\"none\" stroke=\"#16599D\" stroke-width=\"2\" /><text x=\"299.0\" y=\"37\" fill=\"#067267\" font-size=\"12\" font-family=\"sans-serif\" font-weight=\"bold\" text-anchor=\"middle\">10 minutes</text><path d=\"M233.0 100 C266.0 35 332.0 35 365.0 100\" fill=\"none\" stroke=\"#067267\" stroke-width=\"2\" /><path d=\"M357.0 97 L365.0 100 L364.0 91\" fill=\"none\" stroke=\"#067267\" stroke-width=\"2\" /><line x1=\"35\" y1=\"105\" x2=\"365.0\" y2=\"105\" stroke=\"#183244\" /><line x1=\"35.0\" y1=\"100\" x2=\"35.0\" y2=\"110\" stroke=\"#183244\" /><line x1=\"48.2\" y1=\"102.5\" x2=\"48.2\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"61.4\" y1=\"102.5\" x2=\"61.4\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"74.6\" y1=\"102.5\" x2=\"74.6\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"87.8\" y1=\"102.5\" x2=\"87.8\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"101.0\" y1=\"100\" x2=\"101.0\" y2=\"110\" stroke=\"#183244\" /><line x1=\"114.19999999999999\" y1=\"102.5\" x2=\"114.19999999999999\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"127.39999999999999\" y1=\"102.5\" x2=\"127.39999999999999\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"140.6\" y1=\"102.5\" x2=\"140.6\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"153.8\" y1=\"102.5\" x2=\"153.8\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"167.0\" y1=\"100\" x2=\"167.0\" y2=\"110\" stroke=\"#183244\" /><line x1=\"180.2\" y1=\"102.5\" x2=\"180.2\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"193.39999999999998\" y1=\"102.5\" x2=\"193.39999999999998\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"206.6\" y1=\"102.5\" x2=\"206.6\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"219.79999999999998\" y1=\"102.5\" x2=\"219.79999999999998\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"233.0\" y1=\"100\" x2=\"233.0\" y2=\"110\" stroke=\"#183244\" /><line x1=\"246.2\" y1=\"102.5\" x2=\"246.2\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"259.4\" y1=\"102.5\" x2=\"259.4\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"272.6\" y1=\"102.5\" x2=\"272.6\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"285.79999999999995\" y1=\"102.5\" x2=\"285.79999999999995\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"299.0\" y1=\"100\" x2=\"299.0\" y2=\"110\" stroke=\"#183244\" /><line x1=\"312.2\" y1=\"102.5\" x2=\"312.2\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"325.4\" y1=\"102.5\" x2=\"325.4\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"338.59999999999997\" y1=\"102.5\" x2=\"338.59999999999997\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"351.79999999999995\" y1=\"102.5\" x2=\"351.79999999999995\" y2=\"107.5\" stroke=\"#183244\" /><line x1=\"365.0\" y1=\"100\" x2=\"365.0\" y2=\"110\" stroke=\"#183244\" /><text x=\"35\" y=\"132\" fill=\"#183244\" font-size=\"12\" font-family=\"sans-serif\" font-weight=\"bold\" text-anchor=\"middle\">3:45 pm</text><text x=\"233.0\" y=\"132\" fill=\"#183244\" font-size=\"12\" font-family=\"sans-serif\" font-weight=\"bold\" text-anchor=\"middle\">4:00 pm</text><text x=\"365.0\" y=\"132\" fill=\"#183244\" font-size=\"12\" font-family=\"sans-serif\" font-weight=\"bold\" text-anchor=\"middle\">4:10 pm</text></svg>"
+    },
+    "keyRule": {
+      "label": "Two jumps",
+      "formula": "First jump + second jump = time taken",
+      "note": "Use this when the next whole hour falls between the start and finish. Both jumps are measured in minutes."
+    },
+    "workedExample": {
+      "prompt": "A puppet show begins at 3:45 pm and ends at 4:10 pm. How long does it last?",
+      "steps": [
+        {
+          "label": "Reach the hour",
+          "detail": "From 3:45 pm to 4:00 pm is 15 minutes."
+        },
+        {
+          "label": "Reach the finish",
+          "detail": "From 4:00 pm to 4:10 pm is 10 more minutes."
+        },
+        {
+          "label": "Join the jumps",
+          "detail": "15 + 10 = 25. The puppet show lasts 25 minutes."
+        }
+      ]
+    },
+    "commonPitfall": "A clock has 60 minutes in an hour. From 3:45 pm to 4:00 pm you count 15 minutes, even though the minute display changes back to 00.",
+    "questions": [
+      {
+        "prompt": "From 9:50 am, how many minutes are there until 10:00 am?",
+        "options": [
+          "5 minutes",
+          "10 minutes",
+          "50 minutes",
+          "60 minutes"
+        ],
+        "correctIndex": 1,
+        "explanation": "There are 60 minutes in an hour. The last 10 minutes take you from 9:50 am to 10:00 am."
+      },
+      {
+        "prompt": "A bell rings at 2:00 pm. The doors open at 2:08 pm. How long is the wait?",
+        "options": [
+          "2 minutes",
+          "6 minutes",
+          "8 minutes",
+          "12 minutes"
+        ],
+        "correctIndex": 2,
+        "explanation": "The wait begins exactly on the hour. The minute display moves from 00 to 08, which is 8 minutes."
+      },
+      {
+        "prompt": "Sam starts painting at 10:52 am and finishes at 11:06 am. Which time should he use between his two jumps?",
+        "options": [
+          "10:00 am",
+          "10:40 am",
+          "11:10 am",
+          "11:00 am"
+        ],
+        "correctIndex": 3,
+        "explanation": "11:00 am is the whole hour between the start and finish. Jump to it first, then count the six minutes after it."
+      },
+      {
+        "prompt": "A class starts singing at 8:51 am and finishes at 9:15 am. How long does the class sing?",
+        "options": [
+          "24 minutes",
+          "36 minutes",
+          "15 minutes",
+          "9 minutes"
+        ],
+        "correctIndex": 0,
+        "explanation": "There are 9 minutes until 9:00 am, then 15 more minutes. Add 9 + 15 to get 24 minutes."
+      },
+      {
+        "prompt": "A loaf goes into the oven at 11:56 am and comes out at 12:18 pm. How long is it in the oven?",
+        "options": [
+          "18 minutes",
+          "38 minutes",
+          "22 minutes",
+          "14 minutes"
+        ],
+        "correctIndex": 2,
+        "explanation": "It takes 4 minutes to reach midday and 18 more minutes to reach 12:18 pm. The loaf bakes for 22 minutes."
+      },
+      {
+        "prompt": "A race starts at 1:48 pm and finishes at 2:06 pm. Which addition shows the two jumps?",
+        "options": [
+          "48 + 6",
+          "12 + 6",
+          "12 + 16",
+          "48 + 12"
+        ],
+        "correctIndex": 1,
+        "explanation": "From 1:48 pm to 2:00 pm is 12 minutes. The final 6 minutes bring the total to 18."
+      },
+      {
+        "prompt": "A football match starts at 3:37 pm and ends at 4:13 pm. How long is the match?",
+        "options": [
+          "24 minutes",
+          "50 minutes",
+          "30 minutes",
+          "36 minutes"
+        ],
+        "correctIndex": 3,
+        "explanation": "From 3:37 pm to 4:00 pm is 23 minutes. Add the last 13 minutes to get 36 minutes."
+      },
+      {
+        "prompt": "Jo practises piano from 5:50 pm to 6:10 pm, rests, then plays for 15 more minutes. How many minutes does Jo spend playing?",
+        "options": [
+          "35 minutes",
+          "25 minutes",
+          "45 minutes",
+          "20 minutes"
+        ],
+        "correctIndex": 0,
+        "explanation": "The first practice is 10 + 10 = 20 minutes. Adding the extra 15 minutes gives 35 minutes of playing."
+      },
+      {
+        "prompt": "Book club runs from 2:54 pm to 3:16 pm. Gardening lasts 26 minutes. How much longer is gardening than book club?",
+        "options": [
+          "6 minutes",
+          "22 minutes",
+          "4 minutes",
+          "48 minutes"
+        ],
+        "correctIndex": 2,
+        "explanation": "Book club takes 6 + 16 = 22 minutes. Gardening lasts 26 minutes, which is 4 minutes longer."
+      },
+      {
+        "prompt": "Nina starts reading at 5:49 pm and stops at 6:08 pm. Her target is 20 minutes. How many more minutes does she need?",
+        "options": [
+          "11 minutes",
+          "1 minute",
+          "8 minutes",
+          "19 minutes"
+        ],
+        "correctIndex": 1,
+        "explanation": "Nina reads for 11 + 8 = 19 minutes. One more minute would bring her to 20."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "button-story",
+    "year": 3,
+    "subject": "ENGLISH",
+    "title": "Tell the story of a lost button",
+    "outcome": "Make a four-panel story a younger reader can follow.",
+    "materials": "Original story pieces",
+    "evidence": [
+      {
+        "label": "At the gate",
+        "text": "A brass button winked beside the gate. Nia picked it up. Someone had scratched a tiny star on the back."
+      },
+      {
+        "label": "At the shop",
+        "text": "Mr Wynn was sewing his blue coat with red thread. Three brass buttons shone down the front. Below them was a loose red loop."
+      },
+      {
+        "label": "At the door",
+        "text": "Nia turned the button over in her palm. Mr Wynn touched the star on his smallest button."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Spot the clue",
+        "teaching": "An author can plant a small detail that matters later. Look for an object that appears more than once.",
+        "task": "Draw the found button. Write two labels using details from the first paragraph.",
+        "question": "Which mark could help identify the owner?",
+        "options": [
+          "A tiny star",
+          "A blue stripe",
+          "A red cross"
+        ],
+        "answer": "A tiny star",
+        "feedback": "The star is scratched on the button and appears again at the door."
+      },
+      {
+        "title": "Order the events",
+        "teaching": "A story sequence moves from discovery to investigation to a decision. A time word can guide a reader between panels.",
+        "task": "Make three panels for what happens at the gate, shop and door. Caption each with one action.",
+        "question": "What happens before Mr Wynn touches a button?",
+        "options": [
+          "Nia returns home",
+          "The gate is painted",
+          "Nia finds a button"
+        ],
+        "answer": "Nia finds a button",
+        "feedback": "The discovery at the gate begins the sequence."
+      },
+      {
+        "title": "Give Nia a voice",
+        "teaching": "Speech can reveal what a character has noticed. Use the clues already on the page to decide what she might ask.",
+        "task": "Add one question from Nia and one reply from Mr Wynn. Use speech marks around the spoken words.",
+        "question": "Which question uses the evidence Nia has?",
+        "options": [
+          "“Who lost a green hat?”",
+          "“Is there a star on your buttons?”",
+          "“Where is the glass trophy?”"
+        ],
+        "answer": "“Is there a star on your buttons?”",
+        "feedback": "Nia can compare the scratched star with the marks on the coat buttons."
+      },
+      {
+        "title": "Finish the fourth panel",
+        "teaching": "An ending feels connected when it resolves the problem introduced at the start.",
+        "task": "Draw a final panel and write two ending sentences. Read the four panels aloud and check that the listener learns what happens to the button.",
+        "question": "Which detail would give the ending the clearest link to the opening?",
+        "options": [
+          "The star on the returned button",
+          "A new bus timetable",
+          "The colour of a passing van"
+        ],
+        "answer": "The star on the returned button",
+        "feedback": "The repeated star brings the reader back to the object that started the story."
+      }
+    ]
+  },
+  {
+    "id": "seed-packet",
+    "year": 3,
+    "subject": "ENGLISH",
+    "title": "Write instructions a new gardener can follow",
+    "outcome": "Produce a labelled instruction card and test its sequence on paper.",
+    "materials": "Original instruction notes",
+    "evidence": [
+      {
+        "label": "Materials",
+        "text": "A paper cup with a drainage hole, a saucer, soil, a bean and water."
+      },
+      {
+        "label": "Mixed-up notes",
+        "text": "Cover the bean with soil. Put the cup on its saucer and fill it with soil. Make a small hole for the bean. Place the bean in the hole."
+      },
+      {
+        "label": "After planting",
+        "text": "Dampen the soil gently. Put the cup by a bright window."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Collect precise names",
+        "teaching": "A materials list uses nouns so the reader can gather things before starting. A describing phrase can tell similar objects apart.",
+        "task": "Write a materials list. Add one useful detail to cup and explain why the saucer belongs with it.",
+        "question": "Which phrase describes the required cup most precisely?",
+        "options": [
+          "An object nearby",
+          "A cup with a drainage hole",
+          "A fine thing"
+        ],
+        "answer": "A cup with a drainage hole",
+        "feedback": "The detail distinguishes this cup from a sealed one."
+      },
+      {
+        "title": "Sort the actions",
+        "teaching": "Some steps depend on an earlier action. A reader needs the hole before placing the bean in it.",
+        "task": "Number the four mixed-up notes. Act them out with imaginary objects to check your sequence.",
+        "question": "What must happen immediately before the bean goes into its hole?",
+        "options": [
+          "Make the hole",
+          "Cover the bean",
+          "Move it to the window"
+        ],
+        "answer": "Make the hole",
+        "feedback": "The hole must exist before the bean can be placed inside."
+      },
+      {
+        "title": "Choose command verbs",
+        "teaching": "An instruction often starts with a verb that names the action. A clear verb tells the reader what movement to make.",
+        "task": "Write four short steps beginning with different command verbs. Add the watering step using a word that describes how to water.",
+        "question": "Which opening gives a precise action?",
+        "options": [
+          "The soil is nice",
+          "Somehow the cup",
+          "Dampen the soil gently"
+        ],
+        "answer": "Dampen the soil gently",
+        "feedback": "Dampen names the action and gently describes how to do it."
+      },
+      {
+        "title": "Test the finished card",
+        "teaching": "A useful test is to follow only what is written. If a step needs an item that has not appeared, revise the card.",
+        "task": "Read your instructions as a first-time gardener. Fix one unclear word or missing step and add a small labelled drawing.",
+        "question": "Which comment gives the writer a specific improvement?",
+        "options": [
+          "I like beans",
+          "Tell me when to use the saucer",
+          "This is good"
+        ],
+        "answer": "Tell me when to use the saucer",
+        "feedback": "It identifies exactly which piece of information the card needs."
+      }
+    ]
+  },
+  {
+    "id": "platform-window",
+    "year": 4,
+    "subject": "ENGLISH",
+    "title": "Change the viewpoint of a scene",
+    "outcome": "Write two accounts of one departure and revise them for consistent viewpoint.",
+    "materials": "Original scene",
+    "evidence": [
+      {
+        "label": "Platform",
+        "text": "Mara flattened her ticket against the bench. The clock clicked to nine. She watched the windows pass and counted three empty seats."
+      },
+      {
+        "label": "Train",
+        "text": "Inside, Sol lifted a paper bird to the glass. He saw a girl on the platform look down at her shoes. The bird’s wing bent against the pane."
+      },
+      {
+        "label": "Shared event",
+        "text": "The train leaves. Neither person speaks to the other."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Map what can be seen",
+        "teaching": "A viewpoint limits what the narrator can directly observe. Two people can see different details of one event.",
+        "task": "Draw two columns of observations. Give each character three details the passage actually allows them to see or hear.",
+        "question": "Who can directly feel the bird’s wing bend?",
+        "options": [
+          "Mara",
+          "The clock keeper",
+          "Sol"
+        ],
+        "answer": "Sol",
+        "feedback": "Sol holds the paper bird inside the train."
+      },
+      {
+        "title": "Write from the platform",
+        "teaching": "First-person narration uses I and keeps the reader close to one character’s senses. Another character’s thoughts need to remain guesses.",
+        "task": "Write Mara’s five-sentence account of the departure. Include the ticket and one sound.",
+        "question": "Which sentence stays inside Mara’s knowledge?",
+        "options": [
+          "He remembered folding it at breakfast.",
+          "I wondered why he held up the bird.",
+          "He knew he would never return."
+        ],
+        "answer": "I wondered why he held up the bird.",
+        "feedback": "Mara can report her own question but cannot know Sol’s private memories."
+      },
+      {
+        "title": "Switch to the carriage",
+        "teaching": "A viewpoint switch should change which details receive attention. Preserve shared events so the accounts still fit together.",
+        "task": "Rewrite the moment as Sol. Use one detail Mara could not feel and refer to the girl without giving her thoughts.",
+        "question": "Which detail is especially suited to Sol’s account?",
+        "options": [
+          "Paper pressing against the glass",
+          "The ticket against Mara’s hand",
+          "The bench under Mara"
+        ],
+        "answer": "Paper pressing against the glass",
+        "feedback": "The paper is on Sol’s side of the glass."
+      },
+      {
+        "title": "Edit for consistency",
+        "teaching": "Comparing two versions reveals accidental jumps between minds. Underline knowledge that the narrator could not have obtained.",
+        "task": "Read both accounts together. Replace one unsupported claim with an observation or a question; explain the edit.",
+        "question": "Which revision turns mind-reading into observation?",
+        "options": [
+          "She secretly feared the journey.",
+          "She remembered last winter.",
+          "She looked down at her shoes."
+        ],
+        "answer": "She looked down at her shoes.",
+        "feedback": "Looking down is visible from the train while fear and memory are private."
+      }
+    ]
+  },
+  {
+    "id": "lantern-report",
+    "year": 4,
+    "subject": "ENGLISH",
+    "title": "Publish a fair news report",
+    "outcome": "Turn a witness note into a news report with a headline and an attributed quotation.",
+    "materials": "Original reporting notebook",
+    "evidence": [
+      {
+        "label": "Verified",
+        "text": "At 5 pm on Friday, twelve paper lanterns were displayed in the school hall. The art club made them from reused paper."
+      },
+      {
+        "label": "Witness",
+        "text": "Jas, a pupil at the exhibition, said, “The red one looked like a tiny sunset.”"
+      },
+      {
+        "label": "Unconfirmed",
+        "text": "A visitor guessed that more than two hundred people came. No attendance count was taken."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Separate fact and opinion",
+        "teaching": "A verified detail can be checked against a record or observation. A witness’s comparison tells us how something seemed to them.",
+        "task": "Make a fact column and a viewpoint column. Choose three facts suitable for the opening.",
+        "question": "Which detail has been verified?",
+        "options": [
+          "Twelve lanterns were displayed",
+          "More than 200 attended",
+          "The red lantern was the best"
+        ],
+        "answer": "Twelve lanterns were displayed",
+        "feedback": "The reporting notes confirm the display count but not the attendance estimate."
+      },
+      {
+        "title": "Build the lead",
+        "teaching": "A news opening gives the reader the event, place and time. Select important details before adding description.",
+        "task": "Write a one-sentence lead answering what, where and when. Then add a sentence explaining who made the lanterns.",
+        "question": "Which location belongs in the lead?",
+        "options": [
+          "The town square",
+          "Jas’s garden",
+          "The school hall"
+        ],
+        "answer": "The school hall",
+        "feedback": "The verified location is the school hall."
+      },
+      {
+        "title": "Quote a witness",
+        "teaching": "Quotation marks preserve the witness’s exact words. An attribution tells the reader who spoke.",
+        "task": "Write a second paragraph using part or all of Jas’s actual comparison. Include a reporting clause and check the punctuation.",
+        "question": "Who should receive credit for the sunset comparison?",
+        "options": [
+          "An unnamed attendance officer",
+          "Jas",
+          "The whole art club"
+        ],
+        "answer": "Jas",
+        "feedback": "The notebook directly attributes these words to Jas."
+      },
+      {
+        "title": "Check the headline",
+        "teaching": "A headline must be supported by the report. A dramatic number is weak evidence when no one counted.",
+        "task": "Write two possible headlines, choose the more accurate one and explain why. Assemble the final report.",
+        "question": "Which headline can the notes support?",
+        "options": [
+          "Art club lights up hall with twelve lanterns",
+          "Two hundred visitors counted",
+          "Every pupil votes red lantern best"
+        ],
+        "answer": "Art club lights up hall with twelve lanterns",
+        "feedback": "Only the display and lantern count were verified."
+      }
+    ]
+  },
+  {
+    "id": "tidal-room",
+    "year": 5,
+    "subject": "ENGLISH",
+    "title": "Build suspense in a short story",
+    "outcome": "Write and revise a suspense scene using a repeated sound and controlled timing.",
+    "materials": "Original opening",
+    "evidence": [
+      {
+        "label": "Entry",
+        "text": "At low tide, I slipped into the old boathouse. A rope tapped the wall, once every few seconds. An upturned boat hid the far corner."
+      },
+      {
+        "label": "Discovery",
+        "text": "Under its rim lay a dry envelope. My name ran across it in green ink. Outside, the water brushed the bottom step."
+      },
+      {
+        "label": "Pause",
+        "text": "I lifted the flap. The tapping stopped."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Track the tension",
+        "teaching": "An ordinary detail can become unsettling after the reader notices a pattern. A change in that pattern creates a question.",
+        "task": "Plot three moments on a tension line. Explain how the rope changes meaning between entry and pause.",
+        "question": "Which repeated detail changes at the end?",
+        "options": [
+          "The ink colour",
+          "The boat’s paint",
+          "The tapping rope"
+        ],
+        "answer": "The tapping rope",
+        "feedback": "The sound is established early and then suddenly stops."
+      },
+      {
+        "title": "Control the pace",
+        "teaching": "A long sentence can delay a discovery; a short sentence can cut that delay. Rhythm supports a deliberate effect.",
+        "task": "Rewrite the envelope discovery in two versions. Make one linger and the other abrupt. Read both aloud.",
+        "question": "Which choice would most clearly interrupt a slow description?",
+        "options": [
+          "A longer street address",
+          "A short independent sentence",
+          "A list of identical adjectives"
+        ],
+        "answer": "A short independent sentence",
+        "feedback": "A sudden change in sentence length creates an audible break."
+      },
+      {
+        "title": "Plant a payoff",
+        "teaching": "A planted clue needs a later consequence. A good continuation uses at least one detail already introduced.",
+        "task": "Continue the scene in 70–100 words. Give either the tide or the rope a consequence and retain the first-person viewpoint.",
+        "question": "Which event best pays off the bottom-step detail?",
+        "options": [
+          "Water begins to cover the exit",
+          "A stranger wins a race",
+          "The envelope changes alphabet"
+        ],
+        "answer": "Water begins to cover the exit",
+        "feedback": "A rising tide develops the earlier observation about the step."
+      },
+      {
+        "title": "Revise for restraint",
+        "teaching": "Suspense often depends on when information is withheld and when it is released. An unexplained surprise still needs preparation.",
+        "task": "Cut one line that tells the reader how to feel. Replace it with an action or sound, then annotate the effect.",
+        "question": "Which sentence shows unease through an action?",
+        "options": [
+          "I was very, very nervous.",
+          "It was a scary scene.",
+          "My fingers folded the envelope twice."
+        ],
+        "answer": "My fingers folded the envelope twice.",
+        "feedback": "The repeated physical action lets the reader infer discomfort."
+      }
+    ]
+  },
+  {
+    "id": "library-pitch",
+    "year": 5,
+    "subject": "ENGLISH",
+    "title": "Pitch a library improvement",
+    "outcome": "Write a persuasive letter using evidence, a cost limit and a response to an objection.",
+    "materials": "Original committee brief",
+    "evidence": [
+      {
+        "label": "Survey",
+        "text": "Of 30 respondents, 18 asked for a quiet reading corner, 8 for new posters and 4 for a display table."
+      },
+      {
+        "label": "Budget",
+        "text": "The club has £90. Two cushions cost £24 together and a low shelf costs £48."
+      },
+      {
+        "label": "Concern",
+        "text": "The librarian says the emergency exit and its approach must stay completely clear."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Choose a supportable claim",
+        "teaching": "A survey tells you about its respondents. Do not claim that everyone agrees when the responses differ.",
+        "task": "Write a claim in favour of the reading corner and quote the survey accurately. Identify who was asked and who was not.",
+        "question": "Which claim is fully supported?",
+        "options": [
+          "Nobody wants a display table",
+          "18 of 30 respondents chose the corner",
+          "Everyone wants cushions"
+        ],
+        "answer": "18 of 30 respondents chose the corner",
+        "feedback": "The result describes those who answered, including minority preferences."
+      },
+      {
+        "title": "Organise a paragraph",
+        "teaching": "A point, supporting detail and an explanation give a paragraph direction. Explain why the figure matters to this decision.",
+        "task": "Write a budget paragraph using both prices and the spending limit. Add a sentence linking the cost to feasibility.",
+        "question": "What is the strongest reason the suggested purchase is feasible?",
+        "options": [
+          "Its £72 cost fits the £90 limit",
+          "Every item is free",
+          "The survey pays for the shelf"
+        ],
+        "answer": "Its £72 cost fits the £90 limit",
+        "feedback": "The two costs can be combined and compared with the available budget."
+      },
+      {
+        "title": "Address the objection",
+        "teaching": "A persuasive writer can acknowledge a real concern and propose a concrete change. Dismissing it weakens trust.",
+        "task": "Draft a paragraph that takes the librarian’s concern seriously. Propose a location check before anything is moved.",
+        "question": "Which response directly answers the concern?",
+        "options": [
+          "Ask pupils to walk faster",
+          "Buy brighter cushions",
+          "Mark the clear exit route before placing the shelf"
+        ],
+        "answer": "Mark the clear exit route before placing the shelf",
+        "feedback": "The plan addresses the access requirement itself."
+      },
+      {
+        "title": "Make the request",
+        "teaching": "A useful closing tells the reader what action is requested and how success will be reviewed. Tone should suit the decision-maker.",
+        "task": "Assemble your letter. Ask for a trial and say what evidence the committee should collect afterwards.",
+        "question": "Which ending makes an assessable request?",
+        "options": [
+          "You must agree with me",
+          "Trial the corner for two weeks and record how often it is used",
+          "Libraries are wonderful"
+        ],
+        "answer": "Trial the corner for two weeks and record how often it is used",
+        "feedback": "The duration and observation give the committee a clear next decision."
+      }
+    ]
+  },
+  {
+    "id": "radio-mystery",
+    "year": 6,
+    "subject": "ENGLISH",
+    "title": "Adapt a mystery for radio",
+    "outcome": "Produce a short script that a listener can follow using sound and dialogue alone.",
+    "materials": "Original scene",
+    "evidence": [
+      {
+        "label": "Hallway",
+        "text": "Ruth found the clock face covered. The floor was dusty except for two narrow wheel tracks. A trolley squeaked somewhere behind the wall."
+      },
+      {
+        "label": "Custodian",
+        "text": "“They moved nothing tonight,” said Mr Lee. His keys rattled. The squeak came again, nearer this time."
+      },
+      {
+        "label": "Ending",
+        "text": "Ruth looked down. On the trolley stood the missing clock bell."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Identify silent information",
+        "teaching": "A reader can see an object through description; a radio audience needs an audible route to that information. Decide which visual clues are essential.",
+        "task": "List three visual details and mark which ones the listener must know for the reveal to work.",
+        "question": "Which clue needs adapting because it has no sound of its own?",
+        "options": [
+          "The squeaking trolley",
+          "The rattling keys",
+          "The wheel tracks in dust"
+        ],
+        "answer": "The wheel tracks in dust",
+        "feedback": "The tracks cannot be heard without narration or dialogue."
+      },
+      {
+        "title": "Write sound cues",
+        "teaching": "A sound cue should tell a producer what to play and, if relevant, how it changes. Precise direction can imply movement.",
+        "task": "Write four bracketed cues, including the repeated squeak. Change its distance or volume deliberately.",
+        "question": "Which cue best conveys approach?",
+        "options": [
+          "[Ruth looks worried.]",
+          "[Squeak repeats, louder and nearer.]",
+          "[Mystery happens.]"
+        ],
+        "answer": "[Squeak repeats, louder and nearer.]",
+        "feedback": "The first cue tells a producer exactly which audible effect to create."
+      },
+      {
+        "title": "Differentiate voices",
+        "teaching": "Dialogue should do more than describe visible objects. A character’s word choice can question, conceal or correct information.",
+        "task": "Write six exchanges between Ruth and Mr Lee. Let a spoken detail challenge the claim that nothing moved.",
+        "question": "Which line most directly challenges Mr Lee’s claim?",
+        "options": [
+          "“Then why is that trolley coming closer?”",
+          "“I like clocks.”",
+          "“It is late.”"
+        ],
+        "answer": "“Then why is that trolley coming closer?”",
+        "feedback": "It connects an audible event to the disputed movement."
+      },
+      {
+        "title": "Test the reveal",
+        "teaching": "An audio-only test reveals places where the listener still needs to see the page. Make the discovery understandable without explaining every clue twice.",
+        "task": "Read your script aloud, omitting stage directions that are only visual. Revise the reveal and explain one change.",
+        "question": "Which test best checks whether the adaptation works?",
+        "options": [
+          "Count the commas",
+          "Show the listener a photo of the bell",
+          "Ask a listener to describe the reveal without seeing the script"
+        ],
+        "answer": "Ask a listener to describe the reveal without seeing the script",
+        "feedback": "The intended audience receives sound alone, so the test should too."
+      }
+    ]
+  },
+  {
+    "id": "repair-manual",
+    "year": 6,
+    "subject": "ENGLISH",
+    "title": "Edit a repair guide for a beginner",
+    "outcome": "Turn a muddled set of notes into a tested guide for fixing a paper folder.",
+    "materials": "Original draft",
+    "evidence": [
+      {
+        "label": "Unedited notes",
+        "text": "Stick it there before doing the other thing. A torn folder can be mended using tape. You will need two strips. It should be folded again later."
+      },
+      {
+        "label": "Observation",
+        "text": "The split runs along the folded edge. Lining up the edges before taping helps the folder close."
+      },
+      {
+        "label": "Test",
+        "text": "The repaired folder must close flat and hold three sheets when lifted."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Diagnose ambiguity",
+        "teaching": "A pronoun needs a clear referent. A vague sequence word cannot help a novice who does not know the process.",
+        "task": "Mark two expressions in the draft that a new reader could misunderstand. Replace each with an explicit object or action.",
+        "question": "Which phrase has the least clear referent?",
+        "options": [
+          "“the other thing”",
+          "“two strips”",
+          "“a torn folder”"
+        ],
+        "answer": "“the other thing”",
+        "feedback": "It neither names an object nor identifies a particular step."
+      },
+      {
+        "title": "Order the operations",
+        "teaching": "Procedural writing works when dependencies are visible. Aligning the split before sticking tape prevents a crooked fold.",
+        "task": "Make a numbered plan for preparing, aligning, taping and testing the folder. Explain why two adjacent steps must stay in that order.",
+        "question": "Which action depends on aligning the torn edges?",
+        "options": [
+          "Finding a torn folder",
+          "Counting three test sheets",
+          "Applying the tape across the split"
+        ],
+        "answer": "Applying the tape across the split",
+        "feedback": "Taping fixes the edges in place, so alignment comes first."
+      },
+      {
+        "title": "Choose a useful voice",
+        "teaching": "Active instructions identify the action directly; passive descriptions can focus on the finished object. Select each form for its purpose.",
+        "task": "Rewrite the repair steps as direct commands. Add a final sentence describing what the repaired folder should look like.",
+        "question": "Which sentence works best as a direct instruction?",
+        "options": [
+          "There may have been a fold.",
+          "Press the tape firmly along the fold.",
+          "The fold was once pressed."
+        ],
+        "answer": "Press the tape firmly along the fold.",
+        "feedback": "It gives the reader a specific action they can perform."
+      },
+      {
+        "title": "Specify a success test",
+        "teaching": "A check should allow a reader to judge the outcome without guessing the writer’s intentions. Use observable conditions.",
+        "task": "Write the final guide and a two-part test drawn from the brief. Ask a reader to point out where each test is satisfied.",
+        "question": "Which test covers both requirements?",
+        "options": [
+          "Check it closes flat and lift it with three sheets",
+          "Count the pieces of tape",
+          "Check the cover colour"
+        ],
+        "answer": "Check it closes flat and lift it with three sheets",
+        "feedback": "The specified result concerns closing and holding a load."
+      }
+    ]
+  },
+  {
+    "id": "unreliable-guide",
+    "year": 7,
+    "subject": "ENGLISH",
+    "title": "Write a guide readers can question",
+    "outcome": "Construct an unreliable narrator whose claims can be checked against details in the scene.",
+    "materials": "Original narrator’s account",
+    "evidence": [
+      {
+        "label": "Claim",
+        "text": "I know these tunnels by heart. I have never once lost a customer. We turned left at the blue arrow, just as I had planned."
+      },
+      {
+        "label": "Detail",
+        "text": "Behind us the same blue arrow appeared again, this time beside a chalk mark shaped like a thumb. I tucked our map deeper into my coat."
+      },
+      {
+        "label": "Response",
+        "text": "“Isn’t that my mark?” asked Jo. I told everyone to admire the brickwork."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Separate claim and evidence",
+        "teaching": "A narrator’s confidence is part of the story, not a guarantee that their account is accurate. Compare a claim with an observable detail.",
+        "task": "Make two columns of claims and observations. Identify the first detail that weakens the guide’s confidence.",
+        "question": "Which detail most strongly suggests a repeated route?",
+        "options": [
+          "There is brickwork",
+          "The same arrow and chalk mark reappear",
+          "The guide wears a coat"
+        ],
+        "answer": "The same arrow and chalk mark reappear",
+        "feedback": "The distinctive pair of markers makes a return to the same place plausible."
+      },
+      {
+        "title": "Explain an evasion",
+        "teaching": "What a speaker chooses not to answer can characterise them. Analyse the relationship between a question and the reply it receives.",
+        "task": "Annotate Jo’s question and the reply. Write two sentences explaining what the change of subject invites us to infer.",
+        "question": "Which inference fits the reply most closely?",
+        "options": [
+          "The guide may be avoiding the route problem",
+          "Jo certainly made every arrow",
+          "The bricks are definitely unsafe"
+        ],
+        "answer": "The guide may be avoiding the route problem",
+        "feedback": "Changing the subject supports an inference of evasion without proving every motive."
+      },
+      {
+        "title": "Draft a second contradiction",
+        "teaching": "An unreliable voice works when readers can detect a gap for themselves. Give the narrator a plausible excuse and a detail that unsettles it.",
+        "task": "Write the next 100 words. Include one new physical clue and an explanation from the guide that readers can challenge.",
+        "question": "Which pairing gives a reader evidence of unreliability?",
+        "options": [
+          "“I am unreliable,” repeated three times",
+          "A list of tunnel colours only",
+          "“Exactly on time,” followed by the station clock striking twice more"
+        ],
+        "answer": "“Exactly on time,” followed by the station clock striking twice more",
+        "feedback": "A contrast between a claim and an observable sign gives readers something to weigh."
+      },
+      {
+        "title": "Calibrate the ending",
+        "teaching": "Different interpretations can remain possible. A careful ending can strengthen doubt without supplying facts the narrator could never know.",
+        "task": "Revise the last two sentences so the guide retains their voice. Add a note on one alternative interpretation.",
+        "question": "Which wording leaves an inference open?",
+        "options": [
+          "Jo knows the guide’s thoughts.",
+          "The guide might be embarrassed rather than dishonest.",
+          "The narrator has definitely invented every event."
+        ],
+        "answer": "The guide might be embarrassed rather than dishonest.",
+        "feedback": "The modal wording distinguishes an interpretation from an established fact."
+      }
+    ]
+  },
+  {
+    "id": "soundwalk-review",
+    "year": 7,
+    "subject": "ENGLISH",
+    "title": "Review a soundwalk for two audiences",
+    "outcome": "Use a shared evidence log to write a review and adapt it for a different readership.",
+    "materials": "Original listening log",
+    "evidence": [
+      {
+        "label": "Stop 1",
+        "text": "By the fountain, splashes cover the guide’s first sentence. The pause afterwards leaves the square surprisingly quiet."
+      },
+      {
+        "label": "Stop 2",
+        "text": "Under the arch, a single footstep echoes. The guide asks listeners to wait until the sound disappears."
+      },
+      {
+        "label": "Access",
+        "text": "The route takes 18 minutes. There are benches at the square and the final stop; the arch has no seat."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Distinguish observation and judgement",
+        "teaching": "A review uses judgements supported by particular observations. “Too loud” is a judgement; a lost sentence is specific evidence.",
+        "task": "Choose one success and one difficulty. Give an observation supporting each judgement.",
+        "question": "Which detail best supports a criticism of audibility?",
+        "options": [
+          "The arch has no seat",
+          "Splashes cover the first sentence",
+          "The tour lasts 18 minutes"
+        ],
+        "answer": "Splashes cover the first sentence",
+        "feedback": "The lost speech directly demonstrates a listening difficulty."
+      },
+      {
+        "title": "Explain an effect",
+        "teaching": "Link the technique to the experience it creates for a listener. Naming an echo alone does not explain its value.",
+        "task": "Write a review paragraph about the arch. Track the guide’s instruction, the effect and your judgement.",
+        "question": "What invites the listener to notice the echo’s decay?",
+        "options": [
+          "Waiting until it disappears",
+          "Counting the benches",
+          "Moving on immediately"
+        ],
+        "answer": "Waiting until it disappears",
+        "feedback": "The deliberate pause extends attention to the changing sound."
+      },
+      {
+        "title": "Adapt the emphasis",
+        "teaching": "Different readers need different evidence. A school organiser may value timings and rest stops more than an arts reviewer does.",
+        "task": "Rewrite the opening for a school-trip organiser. Retain one evaluative detail while adding two practical facts.",
+        "question": "Which detail is most relevant when planning rest breaks?",
+        "options": [
+          "The shape of one splash",
+          "The title of the review",
+          "The location of the two benches"
+        ],
+        "answer": "The location of the two benches",
+        "feedback": "Seating locations help a group plan where it can pause."
+      },
+      {
+        "title": "Deliver a balanced verdict",
+        "teaching": "A recommendation should state whom the activity suits and identify any condition that could improve it. Evidence limits what can be promised.",
+        "task": "Write a verdict for each audience. Underline one factual statement shared by both and one emphasis that changes.",
+        "question": "Which recommendation is best supported?",
+        "options": [
+          "Promise that all listeners will hear every word",
+          "Keep the arch pause and move the first explanation away from the fountain",
+          "Remove every pause"
+        ],
+        "answer": "Keep the arch pause and move the first explanation away from the fountain",
+        "feedback": "The recommendation preserves an observed strength and addresses the specific difficulty."
+      }
+    ]
+  },
+  {
+    "id": "public-square-speech",
+    "year": 8,
+    "subject": "ENGLISH",
+    "title": "Build a speech for a public square",
+    "outcome": "Develop a spoken proposal that combines evidence, concession and a memorable close.",
+    "materials": "Original consultation pack",
+    "evidence": [
+      {
+        "label": "Proposal",
+        "text": "Open the square to a monthly evening performance. Events would end at 8 pm."
+      },
+      {
+        "label": "Survey",
+        "text": "Of 80 returned forms, 46 supported a trial, 22 opposed it and 12 were undecided. The forms were voluntary."
+      },
+      {
+        "label": "Resident note",
+        "text": "“I enjoy music. What worries me is the scraping of chairs after everyone leaves.”"
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Frame an honest mandate",
+        "teaching": "The size and method of a survey affect how confidently a speaker can generalise. Precisely attributed evidence can still be persuasive.",
+        "task": "Draft an opening claim that includes the denominator and distinguishes respondents from all residents.",
+        "question": "Which wording preserves the survey’s scope?",
+        "options": [
+          "Most residents definitely want nightly music",
+          "Nobody objected",
+          "46 of 80 respondents backed a trial"
+        ],
+        "answer": "46 of 80 respondents backed a trial",
+        "feedback": "The sample is voluntary and the proposal is monthly."
+      },
+      {
+        "title": "Answer the actual objection",
+        "teaching": "A concession recognises a legitimate concern before proposing a response. Reply to the detail of the objection rather than to an easier substitute.",
+        "task": "Write a paragraph acknowledging the resident and proposing a change to clearing-up practice.",
+        "question": "What is the resident’s stated concern?",
+        "options": [
+          "The number of returned forms",
+          "Noise from clearing chairs",
+          "The choice of music"
+        ],
+        "answer": "Noise from clearing chairs",
+        "feedback": "The quoted distinction directs attention to noise after the event."
+      },
+      {
+        "title": "Shape a spoken refrain",
+        "teaching": "Repetition works when the repeated words develop an argument. Vary what follows the refrain to move from principle to action.",
+        "task": "Write three linked sentences beginning with the same short phrase. Make each add a different reason or condition.",
+        "question": "Which sequence develops rather than merely repeats a point?",
+        "options": [
+          "Listen to performers, listen to neighbours, listen again after the trial",
+          "Good, good, good",
+          "Square, square, square"
+        ],
+        "answer": "Listen to performers, listen to neighbours, listen again after the trial",
+        "feedback": "The repeated verb links distinct actions and ends with a review."
+      },
+      {
+        "title": "Set terms for a trial",
+        "teaching": "A persuasive close can invite a decision that is proportionate to uncertain evidence. Set a review point and specify what to measure.",
+        "task": "Write and read aloud your one-minute speech. Close with a time-limited proposal and a measure of impact.",
+        "question": "Which closing makes the proposal testable?",
+        "options": [
+          "Call the plan perfect",
+          "Claim silence proves support",
+          "Review attendance and noise reports after three events"
+        ],
+        "answer": "Review attendance and noise reports after three events",
+        "feedback": "The specified evidence and review point allow the audience to judge the trial."
+      }
+    ]
+  },
+  {
+    "id": "stage-directions",
+    "year": 8,
+    "subject": "ENGLISH",
+    "title": "Direct the same scene twice",
+    "outcome": "Write two contrasting staging plans while keeping the dialogue unchanged.",
+    "materials": "Original two-line scene",
+    "evidence": [
+      {
+        "label": "Dialogue",
+        "text": "ELI: You kept the key. REN: Somebody had to."
+      },
+      {
+        "label": "Setting",
+        "text": "A single table divides the characters. A key lies between them. Neither character touches it during the dialogue."
+      },
+      {
+        "label": "Performance brief",
+        "text": "Production A should suggest trust under pressure. Production B should suggest an accusation."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Read the ambiguity",
+        "teaching": "Words can support more than one relationship when tone and movement are unspecified. Start from what the script actually fixes.",
+        "task": "Write two readings of “Somebody had to.” Identify one word that can sound reassuring or defensive.",
+        "question": "Which feature is fixed by the script?",
+        "options": [
+          "Eli smiles",
+          "The key stays untouched during the lines",
+          "Ren whispers"
+        ],
+        "answer": "The key stays untouched during the lines",
+        "feedback": "Tone and expression are choices; the untouched key is specified."
+      },
+      {
+        "title": "Stage trust",
+        "teaching": "Distance, eye contact and pace influence how a line is received. One deliberate choice is stronger than a pile of emotional labels.",
+        "task": "Annotate production A with positions, one pause and a vocal instruction. Explain how the choices suggest trust.",
+        "question": "Which note gives a performer a playable instruction?",
+        "options": [
+          "Ren meets Eli’s eyes before answering quietly.",
+          "Trust exists.",
+          "The play means loyalty."
+        ],
+        "answer": "Ren meets Eli’s eyes before answering quietly.",
+        "feedback": "An actor can reproduce the specified action and volume."
+      },
+      {
+        "title": "Reverse the implication",
+        "teaching": "A contrasting production should alter evidence available to the audience while preserving the dialogue. A longer silence can turn reassurance into hesitation.",
+        "task": "Make a second script for production B. Change at least two stage decisions and annotate the new effect.",
+        "question": "Which change respects the brief?",
+        "options": [
+          "Ren pockets the key midway.",
+          "Replace the second line entirely.",
+          "Eli steps back before saying “kept”."
+        ],
+        "answer": "Eli steps back before saying “kept”.",
+        "feedback": "Movement can change interpretation while preserving the spoken text and untouched prop."
+      },
+      {
+        "title": "Defend a directorial choice",
+        "teaching": "A director’s note joins an observed feature to an intended audience response. Acknowledge where another reading remains possible.",
+        "task": "Write a 100-word comparison of the productions. Use one common line and explain how its effect changes across both.",
+        "question": "Which claim best compares the stagings?",
+        "options": [
+          "The prop proves guilt.",
+          "The same pause can invite sympathy in A and suspicion in B when body language changes.",
+          "One script contains different words."
+        ],
+        "answer": "The same pause can invite sympathy in A and suspicion in B when body language changes.",
+        "feedback": "The comparison explains how performance alters an unchanged text."
+      }
+    ]
+  },
+  {
+    "id": "poetry-pair",
+    "year": 9,
+    "subject": "ENGLISH",
+    "title": "Curate a pair of platform poems",
+    "outcome": "Build a comparative commentary from two short original poems.",
+    "materials": "Original poems",
+    "evidence": [
+      {
+        "label": "Platform A",
+        "text": "The clock unspools its ribbon. / A suitcase waits beside my knee. / The rails draw two straight sentences / and neither ends with me."
+      },
+      {
+        "label": "Platform B",
+        "text": "I pocket every minute. / My ticket warms against my thumb. / The rails are open brackets / for the words I have to come."
+      },
+      {
+        "label": "Reading convention",
+        "text": "A slash marks a line break. Compare the speakers’ attitudes towards departure."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Establish a shared question",
+        "teaching": "Comparison starts with a common focus that permits meaningful difference. Both poems use railway features to imagine a future.",
+        "task": "Write a one-sentence comparative claim about agency. Quote a short phrase from each poem.",
+        "question": "Which common focus is explicitly present in both?",
+        "options": [
+          "The weather outside",
+          "Rails imagined through writing",
+          "The price of travel"
+        ],
+        "answer": "Rails imagined through writing",
+        "feedback": "Both speakers transform the rails into features of written language."
+      },
+      {
+        "title": "Track the speaker’s verbs",
+        "teaching": "Grammatical agency can help explain an attitude. Notice which objects act and which speaker performs an action.",
+        "task": "Annotate the clock and suitcase in A, then the first verb in B. Explain how the subject of each verb matters.",
+        "question": "Which phrase gives the second speaker an active role?",
+        "options": [
+          "“I pocket”",
+          "“A suitcase waits”",
+          "“The rails draw”"
+        ],
+        "answer": "“I pocket”",
+        "feedback": "The speaker is the grammatical subject and acts on time."
+      },
+      {
+        "title": "Test a formal reading",
+        "teaching": "Line endings can suspend or complete an idea. Read across a line break before explaining its effect; avoid assuming all breaks work alike.",
+        "task": "Compare A’s last two lines with B’s. Read each aloud and write how the continuation changes the preceding image.",
+        "question": "Which detail most complicates an entirely hopeful reading of B?",
+        "options": [
+          "The rails have vanished",
+          "The journey is complete",
+          "The brackets remain open"
+        ],
+        "answer": "The brackets remain open",
+        "feedback": "An unfinished structure implies possibility but also uncertainty."
+      },
+      {
+        "title": "Write and qualify a comparison",
+        "teaching": "A comparative paragraph moves between texts around one idea and considers the limits of its claim. Integrated quotations make that movement precise.",
+        "task": "Write 150 words comparing control in the poems. Finish with one qualification and evaluate it against a quoted word.",
+        "question": "Which conclusion is most closely grounded in both texts?",
+        "options": [
+          "Both journeys certainly end happily.",
+          "A feels excluded from the future while B imagines room to shape it.",
+          "Both narrators miss the last train."
+        ],
+        "answer": "A feels excluded from the future while B imagines room to shape it.",
+        "feedback": "The sentence and bracket images support the contrast without inventing an outcome."
+      }
+    ]
+  },
+  {
+    "id": "editorial-voices",
+    "year": 9,
+    "subject": "ENGLISH",
+    "title": "Edit an account for two viewpoints",
+    "outcome": "Create two reports from the same verified facts and annotate how emphasis works.",
+    "materials": "Original fact file",
+    "evidence": [
+      {
+        "label": "Decision",
+        "text": "A council voted 7–5 to trial a new market layout for six Saturdays. The trial moves stalls, but preserves the total number of pitches."
+      },
+      {
+        "label": "Trader",
+        "text": "“Customers know my corner. I’ll have to show them where I’ve gone.”"
+      },
+      {
+        "label": "Organiser",
+        "text": "“The wider central aisle should make the busiest hour easier.” No footfall figures have yet been collected."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Fix the common record",
+        "teaching": "An editorial stance may change emphasis, but factual anchors such as vote, duration and scope must stay accurate.",
+        "task": "Create a shared fact box for both reports. Underline what has not yet been measured.",
+        "question": "Which point belongs in the verified record?",
+        "options": [
+          "The market is already busier",
+          "The trial is permanent",
+          "The number of pitches is preserved"
+        ],
+        "answer": "The number of pitches is preserved",
+        "feedback": "The layout changes positions for a defined trial without changing total pitches."
+      },
+      {
+        "title": "Frame a cautious lead",
+        "teaching": "A headline and lead can foreground uncertainty without implying failure. Distinguish an interested person’s concern from an observed outcome.",
+        "task": "Write a lead for a traders’ newsletter using the trader’s words. Avoid claiming any customer has already been lost.",
+        "question": "Which verb accurately reports the trader’s position?",
+        "options": [
+          "Confirms a decline",
+          "Anticipates",
+          "Proves"
+        ],
+        "answer": "Anticipates",
+        "feedback": "The speaker predicts a need to redirect customers rather than reporting measured losses."
+      },
+      {
+        "title": "Frame an optimistic lead",
+        "teaching": "A different emphasis can foreground purpose while preserving uncertainty. Modal verbs are useful when an intended benefit is unmeasured.",
+        "task": "Write the organiser’s version with a different opening. Attribute the expected benefit and keep the trial length.",
+        "question": "Which phrase preserves uncertainty?",
+        "options": [
+          "May ease congestion",
+          "Has eliminated queues",
+          "Guaranteed record sales"
+        ],
+        "answer": "May ease congestion",
+        "feedback": "The intended benefit has yet to be measured."
+      },
+      {
+        "title": "Audit the finished reports",
+        "teaching": "A side-by-side audit separates facts common to both accounts from selection, order and vocabulary. Ask which evidence would resolve a disagreement.",
+        "task": "Create an annotated comparison and propose one data collection method for the six Saturdays.",
+        "question": "Which comparison would best test the aisle claim?",
+        "options": [
+          "Count adjectives",
+          "Record the headline font",
+          "Count people passing the busiest point in comparable periods before and during the trial"
+        ],
+        "answer": "Count people passing the busiest point in comparable periods before and during the trial",
+        "feedback": "Comparable observations directly address the practical claim."
+      }
+    ]
+  },
+  {
+    "id": "harbour-extract",
+    "year": 10,
+    "subject": "ENGLISH",
+    "title": "Develop an interpretation of unseen fiction",
+    "outcome": "Build an evidence-led commentary on how a scene changes the reader’s expectations.",
+    "materials": "Original extract",
+    "evidence": [
+      {
+        "label": "Opening",
+        "text": "Before dawn the harbour held its breath. Even the ropes hung slack. I stood under the arrivals board and practised the first word of my greeting."
+      },
+      {
+        "label": "Turn",
+        "text": "A cleaner erased the chalked name of the ferry. White dust settled on his sleeve. He turned the board around before I could finish reading the line below it."
+      },
+      {
+        "label": "Close",
+        "text": "Then a horn sounded from the wrong side of the wall. My rehearsed word suddenly belonged to a different day."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Locate the reader’s expectation",
+        "teaching": "Narrative openings establish a situation without explaining everything. Identify the expectation and distinguish it from a fact established by the narrator.",
+        "task": "Write a short hypothesis about the greeting and support it with two details. List something the text leaves open.",
+        "question": "Which idea remains an inference?",
+        "options": [
+          "A cleaner erases chalk",
+          "A horn sounds",
+          "The narrator expects to meet someone"
+        ],
+        "answer": "The narrator expects to meet someone",
+        "feedback": "The anticipated meeting is suggested by the rehearsed greeting; the other events are directly narrated."
+      },
+      {
+        "title": "Examine a structural turn",
+        "teaching": "A change in available information can redirect attention. Analyse what the reader is prevented from knowing as well as what appears.",
+        "task": "Map three beats around the cleaner’s action. Explain why turning the board matters after the erasure.",
+        "question": "Which action most directly withholds further information?",
+        "options": [
+          "Ropes hanging slack",
+          "Turning the board around",
+          "Dust settling on a sleeve"
+        ],
+        "answer": "Turning the board around",
+        "feedback": "The narrator loses sight of the line they were trying to read."
+      },
+      {
+        "title": "Develop a close reading",
+        "teaching": "A striking phrase gains force through its relation to the surrounding scene. Test an interpretation against an exact word or contrast.",
+        "task": "Write a paragraph on “a different day”. Explore one figurative reading and one more literal possibility.",
+        "question": "Which claim can the closing phrase sustain?",
+        "options": [
+          "The greeting no longer feels right for the moment",
+          "The clock has definitely moved forward 24 hours",
+          "The ferry has certainly sunk"
+        ],
+        "answer": "The greeting no longer feels right for the moment",
+        "feedback": "The figurative shift in expectation is supported without inventing a disaster."
+      },
+      {
+        "title": "Evaluate a critical statement",
+        "teaching": "Evaluation involves weighing a proposition against evidence that strengthens and complicates it. A simple agreement is not enough.",
+        "task": "Respond in 180 words to “The ending resolves the uncertainty.” Use the horn, board and greeting, then state your judgement.",
+        "question": "Which detail most challenges complete resolution?",
+        "options": [
+          "A sleeve is mentioned",
+          "The scene has a beginning",
+          "The horn comes from an unexplained direction"
+        ],
+        "answer": "The horn comes from an unexplained direction",
+        "feedback": "The unexpected location leaves the reader with a new question."
+      }
+    ]
+  },
+  {
+    "id": "campaign-audit",
+    "year": 10,
+    "subject": "ENGLISH",
+    "title": "Audit a public campaign’s argument",
+    "outcome": "Produce an evidence audit and a revised campaign statement with proportionate claims.",
+    "materials": "Original campaign materials",
+    "evidence": [
+      {
+        "label": "Poster",
+        "text": "“Our refill trial cut waste by half. Every business should copy it tomorrow.”"
+      },
+      {
+        "label": "Records",
+        "text": "One café counted 240 disposable cups during a five-day week before the trial and 120 during five trial days. It served 400 drinks in the first period and 200 in the second."
+      },
+      {
+        "label": "Manager",
+        "text": "“The count is accurate, but a street closure changed how many people came in.”"
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Identify the measured claim",
+        "teaching": "An absolute count and a proportion describe different quantities. Recover the denominator before evaluating a dramatic headline.",
+        "task": "Separate the poster into a measured statement and a recommendation. Explain what “by half” actually counts.",
+        "question": "Which quantity halved in the records?",
+        "options": [
+          "Disposable cup count",
+          "Disposable cups per drink",
+          "Number of businesses in the town"
+        ],
+        "answer": "Disposable cup count",
+        "feedback": "The count fell from 240 to 120 while drink sales also halved."
+      },
+      {
+        "title": "Compare viewpoints and purpose",
+        "teaching": "A qualification can challenge an interpretation without disputing the underlying count. Attend to the manager’s distinction.",
+        "task": "Write a comparison of the poster’s imperative and the manager’s caution. Quote one short phrase from each.",
+        "question": "Which claim is the manager willing to accept?",
+        "options": [
+          "The trial caused the entire fall",
+          "All businesses should copy it",
+          "The count itself is accurate"
+        ],
+        "answer": "The count itself is accurate",
+        "feedback": "The manager questions the explanation and generalisation, not the recorded total."
+      },
+      {
+        "title": "Rebuild the argument",
+        "teaching": "A defensible statement specifies its population, period and measure. Use comparisons that account for exposure.",
+        "task": "Rewrite the poster in 40–60 words using cups per drink and both five-day windows. Add one condition for a stronger test.",
+        "question": "How did the proportion of drinks using disposable cups change?",
+        "options": [
+          "It doubled to 120%",
+          "It stayed at 60%",
+          "It fell from 60% to 30%"
+        ],
+        "answer": "It stayed at 60%",
+        "feedback": "240/400 and 120/200 both equal 0.60."
+      },
+      {
+        "title": "Publish a reasoned verdict",
+        "teaching": "A critical verdict can preserve a useful idea while narrowing an unsupported causal claim. Identify evidence that could change the judgement.",
+        "task": "Write a recommendation to a second café. Explain what to record and which outcome would support expansion.",
+        "question": "Which measure best tests reduced reliance on disposable cups?",
+        "options": [
+          "Disposable cups per drink over comparable trading periods",
+          "Raw poster views",
+          "Number of words on the sign"
+        ],
+        "answer": "Disposable cups per drink over comparable trading periods",
+        "feedback": "Normalising by drinks sold makes periods with different footfall more comparable."
+      }
+    ]
+  },
+  {
+    "id": "memory-diptych",
+    "year": 11,
+    "subject": "ENGLISH",
+    "title": "Curate conflicting memories",
+    "outcome": "Write a comparative literary argument that tests a counter-reading rather than merely naming differences.",
+    "materials": "Two original accounts",
+    "evidence": [
+      {
+        "label": "Account A",
+        "text": "The hall was smaller than my memory had allowed. On the sill, the dent from our old trophy was still there, a small proof against the new paint. I touched it and called the place unchanged."
+      },
+      {
+        "label": "Account B",
+        "text": "There had never been a trophy on that sill. The dent was where the window catch struck the wood. My sister touched it as if a mark could sign its own witness statement."
+      },
+      {
+        "label": "Context within the texts",
+        "text": "The speakers are siblings visiting the same hall. Neither account supplies independent evidence about the dent’s cause."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Define the dispute precisely",
+        "teaching": "Competing accounts can agree on an observation and disagree on its meaning. Identify the smallest common fact before judging credibility.",
+        "task": "Build a two-column evidence ledger. Separate observed details from each explanation of the dent.",
+        "question": "Which point is common ground?",
+        "options": [
+          "The window catch caused the dent",
+          "A dent exists on the sill",
+          "A trophy caused the dent"
+        ],
+        "answer": "A dent exists on the sill",
+        "feedback": "Both accounts describe the mark but attribute it differently."
+      },
+      {
+        "title": "Analyse figurative authority",
+        "teaching": "A metaphor can frame how the reader assesses evidence. Consider how the legal vocabulary in B responds to A’s idea of proof.",
+        "task": "Compare “small proof” with “witness statement” in one analytical paragraph. Examine how each speaker tries to win trust.",
+        "question": "Which reading best explains B’s legal language?",
+        "options": [
+          "It questions whether the physical mark can testify to its own cause.",
+          "It proves a court heard the case.",
+          "It identifies a named witness."
+        ],
+        "answer": "It questions whether the physical mark can testify to its own cause.",
+        "feedback": "The metaphor challenges the certainty placed in the dent."
+      },
+      {
+        "title": "Construct a counter-reading",
+        "teaching": "Apparent confidence is not independent corroboration. Apply the same scrutiny to the second speaker’s certainty as to the first speaker’s memory.",
+        "task": "Write the strongest case for B, then a counter-reading that identifies the assumption B makes. Quote both speakers.",
+        "question": "Which point most limits B’s authority?",
+        "options": [
+          "B cannot see the sill",
+          "A never mentions paint",
+          "B supplies a rival cause without independent confirmation"
+        ],
+        "answer": "B supplies a rival cause without independent confirmation",
+        "feedback": "The assertion about the catch is also an interpretation of the physical trace."
+      },
+      {
+        "title": "Write the exhibition commentary",
+        "teaching": "A sophisticated synthesis can evaluate the texts’ methods while leaving the physical mystery unresolved. Explain why that uncertainty matters.",
+        "task": "Write a 200-word gallery commentary. Make a comparative thesis, test it against both accounts and conclude on the relation between memory and evidence.",
+        "question": "Which ending is most defensible?",
+        "options": [
+          "The catch definitely made the mark.",
+          "The dispute reveals how each sibling recruits the same trace into a story.",
+          "The trophy certainly existed."
+        ],
+        "answer": "The dispute reveals how each sibling recruits the same trace into a story.",
+        "feedback": "It explains the construction of meaning while acknowledging the evidential gap."
+      }
+    ]
+  },
+  {
+    "id": "civic-editor",
+    "year": 11,
+    "subject": "ENGLISH",
+    "title": "Edit an evidence-led opinion column",
+    "outcome": "Deliver a publishable opinion column and an editorial justification of its revisions.",
+    "materials": "Original editorial file",
+    "evidence": [
+      {
+        "label": "Draft",
+        "text": "“Our late bus is an instant success: complaints collapsed from twenty to ten. Nobody can argue with those numbers.”"
+      },
+      {
+        "label": "Service log",
+        "text": "The first month ran 200 journeys and received 20 complaints. The second ran 80 journeys and received 10. Complaint categories and passenger totals are unavailable."
+      },
+      {
+        "label": "Reader letter",
+        "text": "“My last two journeys arrived on time. I still cannot tell whether the timetable works for people on the early shift.”"
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Audit the comparison",
+        "teaching": "Choose a denominator that matches the claim. Counts per journey still describe reported complaints rather than every passenger’s experience.",
+        "task": "Write an editor’s note comparing the two complaint counts and the rates per journey. Name one missing denominator.",
+        "question": "Which statement reflects both logs?",
+        "options": [
+          "Punctuality definitely improved",
+          "Complaints per journey rose from 0.10 to 0.125",
+          "Complaints per passenger halved"
+        ],
+        "answer": "Complaints per journey rose from 0.10 to 0.125",
+        "feedback": "The two rates use recorded journeys. Passenger totals and punctuality data are unavailable."
+      },
+      {
+        "title": "Compare registers of certainty",
+        "teaching": "Absolute language can close down legitimate questions. Contrast the draft’s certainty with the limited scope of the reader’s experience.",
+        "task": "Annotate “Nobody can argue” and “my last two journeys”. Explain the rhetorical effect and the evidential scope of each.",
+        "question": "Which use of the reader letter is justified?",
+        "options": [
+          "Illustrating one rider’s mixed experience",
+          "Establishing system-wide punctuality",
+          "Measuring the early shift’s satisfaction"
+        ],
+        "answer": "Illustrating one rider’s mixed experience",
+        "feedback": "Two journeys cannot determine performance across the whole service."
+      },
+      {
+        "title": "Reframe the column",
+        "teaching": "An opinion column can take a position while making its assumptions visible. A corrected statistic should change the reasoning, not just the decoration.",
+        "task": "Draft 140–180 words arguing for either a revised trial or a specified decision. Include both rates and a counterargument.",
+        "question": "Which revision directly corrects the draft’s inference?",
+        "options": [
+          "Numbers never matter.",
+          "The bus is definitely worse for every passenger.",
+          "A lower count accompanied fewer journeys, so improvement is not yet established."
+        ],
+        "answer": "A lower count accompanied fewer journeys, so improvement is not yet established.",
+        "feedback": "It explains why the headline conclusion cannot follow from the raw counts."
+      },
+      {
+        "title": "Defend the final edit",
+        "teaching": "An editorial rationale states why a revision improves accuracy, tone or fairness to the reader. Separate what more data could establish from what the current text can claim.",
+        "task": "Revise the column, propose evidence about early shifts, and append three editorial notes identifying actual changes and their effects.",
+        "question": "Which follow-up best addresses the letter’s unresolved point?",
+        "options": [
+          "Count commas in the log",
+          "Record arrival times against early-shift start times and ask those passengers about access",
+          "Repeat the same quote"
+        ],
+        "answer": "Record arrival times against early-shift start times and ask those passengers about access",
+        "feedback": "It measures the timing and experience of the group the letter identifies."
+      }
+    ]
+  }
+]

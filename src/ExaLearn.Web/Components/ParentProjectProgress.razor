@@ -1,0 +1,70 @@
+@using ExaLearn.Web.Data.Curriculum
+@inject ProjectNotebookService Books
+
+<section class="card card-pad stack-sm parent-projects" aria-labelledby="notebook-heading">
+    @{ var completed = _projects.Sum(p => p.Completed); }
+    <div class="row-between">
+        <div>
+            <h2 class="card-title" id="notebook-heading">Project and Grammar School Prep notebooks</h2>
+            <p class="card-sub">@Child.Name · @completed @(completed == 1 ? "lesson" : "lessons") completed</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" type="button" @onclick="RefreshAsync">Refresh progress</button>
+    </div>
+    @if (_projects.Count == 0)
+    {
+        <p class="muted">Saved project work will appear here when @Child.Name starts a project or Grammar School Prep lesson.</p>
+    }
+    @foreach (var item in _projects)
+    {
+        var project = item.Project;
+        <article class="parent-project">
+            <button class="parent-project-toggle" type="button" aria-expanded="@(_open == project.Id ? "true" : "false")"
+                    @onclick="() => ToggleAsync(project.Id)">
+                <span><span class="text-xs muted">Year @project.Year · @SubjectProjects.SubjectName(project.Subject)</span><strong>@project.Title</strong></span>
+                <span>@item.Completed / @project.Lessons.Length completed</span>
+            </button>
+            @if (_open == project.Id)
+            {
+                <ol class="parent-notes">
+                    @for (int i = 0; i < project.Lessons.Length; i++)
+                    {
+                        var page = _pages.Find(n => n.Stage == i + 1);
+                        <li>
+                            <strong>@project.Lessons[i].Title</strong>
+                            <span class="badge @(page?.Complete == true ? "badge-success" : "badge-primary")">@(page?.Complete == true ? "Completed" : page is not null && (page.Notes != "" || page.Answer != "") ? "Draft" : "Not started")</span>
+                            @if (!string.IsNullOrEmpty(page?.Notes)) { <p class="project-previous">@(page.Notes)</p> }
+                            @if (!string.IsNullOrEmpty(page?.Answer)) { <p class="text-xs muted">Checkpoint answer · @(page.Answer)</p> }
+                        </li>
+                    }
+                </ol>
+            }
+        </article>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public ChildProfile Child { get; set; } = default!;
+    private List<SavedProject> _projects = [];
+    private List<NotebookPage> _pages = [];
+    private string? _open;
+    protected override Task OnInitializedAsync() => RefreshAsync();
+
+    private async Task RefreshAsync()
+    {
+        _projects = await Books.ProgressAsync(Child.Id);
+        if (_open is { } current) await LoadPagesAsync(current);
+    }
+
+    private async Task ToggleAsync(string id)
+    {
+        _open = _open == id ? null : id;
+        _pages = [];
+        if (_open is not null) await LoadPagesAsync(id);
+    }
+
+    private async Task LoadPagesAsync(string id)
+    {
+        var pages = await Books.PagesAsync(Child.Id, id);
+        if (_open == id) _pages = pages;
+    }
+}

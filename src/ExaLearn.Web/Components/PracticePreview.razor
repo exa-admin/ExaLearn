@@ -1,0 +1,18 @@
+<details>
+    <summary>Preview @Questions.Length questions and answers</summary>
+    <ol>
+        @foreach (var q in Questions)
+        {
+            <li class="step-box">
+                <strong>@q.Prompt</strong>
+                @if (q.DiagramSvg != null) { <img class="practice-diagram" src="@ImportedDiagram.ImageUrl(ImportedDiagram.SafeSvg(q.DiagramSvg))" alt="Reasoning puzzle" /> }
+                <ol type="A">@foreach (var option in q.Options) { <li>@option</li> }</ol>
+                <p>Answer · @q.Options[q.CorrectIndex]<br/>@q.Explanation</p>
+            </li>
+        }
+    </ol>
+</details>
+
+@code {
+    [Parameter, EditorRequired] public PracticeQuestion[] Questions { get; set; } = [];
+}

@@ -1,31 +1,34 @@
 @page "/login"
 @attribute [AllowAnonymous]
+@inject IWebHostEnvironment Host
 @inject IConfiguration Config
 @inject NavigationManager Nav
 
 <div class="center-wrap">
     <div class="auth-card">
-        <div class="row-gap" style="margin-bottom: 14px;">
-            <div class="brand-mark">EL</div>
-            <div>
-                <div class="brand-name" style="font-size: 18px;">ExaLearn</div>
-                <div class="text-xs muted">UK Curriculum Mastery · Years 3–11</div>
+        <header class="page-banner auth-heading">
+            <div class="row-gap">
+                <div class="brand-mark">EL</div>
+                <div>
+                    <div class="brand-name" style="font-size: 18px;">ExaLearn</div>
+                    <div class="text-xs muted">UK Curriculum Mastery · Years 3–11</div>
+                </div>
             </div>
-        </div>
 
-        <h1 style="margin: 0 0 6px; font-size: 20px; font-weight: 700;">@(_isSignUp ? "Create your ExaLearn family account" : "Sign in to ExaLearn")</h1>
-        <p class="text-sm muted" style="margin: 0 0 20px;">
-            @(_isSignUp
-                ? "Continue with Google Gmail to register your child's UK school year (Years 3–11) and unlock weekly study plans."
-                : "Sign in with Google Gmail to open your child's study workspace, track progress, and manage rewards.")
-        </p>
+            <h1 class="page-title">@(_isSignUp ? "Create your ExaLearn family account" : "Sign in to ExaLearn")</h1>
+            <p class="page-subtitle">
+                @(_isSignUp
+                    ? "Continue with Google Gmail to register your child's UK school year (Years 3–11) and unlock weekly study plans."
+                    : "Sign in with Google Gmail to open your child's study workspace, track progress, and manage rewards.")
+            </p>
+        </header>
 
         @if (!string.IsNullOrEmpty(_notice))
         {
             <div class="alert alert-info" style="margin-bottom: 16px;">
                 <strong>Google OAuth not configured yet.</strong> Add <code>Authentication__Google__ClientId</code> and
                 <code>Authentication__Google__ClientSecret</code> in Azure App Service Environment Variables, with callback URL
-                <code>@_callbackUrl</code>. You can use Family Email Sign-In below right now.
+                <code>@_callbackUrl</code>.
             </div>
         }
 
@@ -39,7 +42,7 @@
             <span>Continue with Google (Gmail)</span>
         </a>
 
-        @if (!_googleConfigured)
+        @if (_allowLocalEmail)
         {
             <div class="divider-text">or sign in with email while setting up Google OAuth</div>
 
@@ -65,7 +68,7 @@
 </div>
 
 @code {
-    private bool _googleConfigured;
+    private bool _allowLocalEmail;
     private bool _isSignUp;
     private string _callbackUrl = "";
     private string? _notice;
@@ -74,7 +77,9 @@
     {
         var clientId = Config["Authentication:Google:ClientId"];
         var secret = Config["Authentication:Google:ClientSecret"];
-        _googleConfigured = !string.IsNullOrWhiteSpace(clientId) && !string.IsNullOrWhiteSpace(secret);
+        _allowLocalEmail = Host.IsDevelopment() && (string.IsNullOrWhiteSpace(clientId) || string.IsNullOrWhiteSpace(secret))
+            && string.IsNullOrWhiteSpace(Config.GetConnectionString("Learning"))
+            && string.IsNullOrWhiteSpace(Config.GetConnectionString("DefaultConnection"));
 
         var uri = new Uri(Nav.BaseUri);
         _callbackUrl = $"{uri.Scheme}://{uri.Authority}/signin-google";

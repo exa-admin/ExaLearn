@@ -1,0 +1,141 @@
+@inject IJSRuntime JS
+@inject GrammarLibraryService Library
+@inject ILogger<GrammarPdfManager> Log
+
+<section class="card card-pad stack-sm prep-import" aria-labelledby="pdf-heading">
+    <h2 class="card-title" id="pdf-heading">Past paper library</h2>
+    <p>Upload a previous grammar school test as a PDF. Review its topics, then create ten-question quizzes for your family. Finishing a quiz makes the next set available automatically.</p>
+    <div class="studio-controls">
+        <label>Target school<select class="input" @bind="_school" @bind:after="ResetDraft" disabled="@_busy"><option value="reading">Reading School</option><option value="salisbury">Bishop Wordsworth’s School</option></select></label>
+        <label>Practice year<select class="input" @bind="_year" disabled="@_busy">@for (int i=3;i<=6;i++) { <option value="@i">Year @i</option> }</select></label>
+        <label>Past paper PDF <span class="muted">(up to 12 MB)</span><InputFile @ref="_input" @key="_inputVersion" class="input" accept=".pdf,application/pdf" OnChange="ReadPdfAsync" disabled="@_busy" /></label>
+    </div>
+    @if (_map is { } map)
+    {
+        <label>Paper title<input class="input" maxlength="100" @bind="_title" disabled="@_busy" /></label>
+        @if(map.ScanPages is { Length: >0 } pages)
+        {
+            <div class="row-gap"><button class="btn btn-secondary btn-sm" type="button" disabled="@_busy" @onclick="ScanAsync">Read scanned text</button>
+            <span class="text-xs muted">@pages.Length @(pages.Length==1?"page has":"pages have") little embedded text. Recognition runs on this device.</span></div>
+        }
+        <fieldset class="studio-select" disabled="@_busy">
+            <legend>Choose the skills to practise</legend>
+            <p>@map.PageCount @(map.PageCount==1 ? "page" : "pages") inspected. @(map.Matches.Length == 0 && map.Calculations.Length == 0 ? "Choose topics manually for a scanned, diagram-only or unrecognised paper." : "Tick the matches you want to keep. You can also add another topic.")</p>
+            @if (map.Calculations.Length>0)
+            { <label><input type="checkbox" @bind="_arithmetic" /> New numbers for @map.Calculations.Length calculation patterns · pages @string.Join(", ",map.Calculations.Select(c=>c.Page).Distinct())</label> }
+            @foreach (var topic in GrammarStudio.For(_school))
+            {
+                var match=map.Matches.FirstOrDefault(m=>m.Key==topic.Key);
+                <label><input type="checkbox" checked="@_keys.Contains(topic.Key)" @onchange="e => Toggle(topic.Key,e.Value is true)" /> @topic.Title
+                    @if (match is not null) { <small>· p. @string.Join(", ",match.Pages)</small> }</label>
+            }
+        </fieldset>
+        <button class="btn btn-primary" disabled="@(_busy || _title.Trim()=="" || (_keys.Count==0 && !_arithmetic))" @onclick="SaveAsync">Save PDF and create first quiz</button>
+    }
+    <p role="status" class="text-xs">@_status
+        @if (_latest is not null) { <a class="prep-text-link" href="/grammar-schools/paper/@_latest">Open new quiz →</a> }</p>
+    @foreach (var source in _sources)
+    {
+        <div class="row-between prep-parent-paper">
+            <div><strong>@source.Title</strong><p class="text-xs muted">@GrammarCatalogue.SchoolName(source.School) · Year @source.Year · @source.Edition @(source.Edition==1 ? "quiz" : "quizzes")</p></div>
+            <div class="row-gap"><button class="btn btn-secondary btn-sm" disabled="@_busy" @onclick="() => DownloadAsync(source.Id)">Download PDF</button>
+                <button class="btn btn-secondary btn-sm" disabled="@_busy" @onclick="() => NextAsync(source.Id)">Create another quiz</button></div>
+        </div>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public ChildProfile Child { get; set; } = default!;
+    private string _school="reading", _title="", _status="";
+    private string? _latest;
+    private int _year, _inputVersion;
+    private bool _busy, _arithmetic;
+    private InputFile? _input;
+    private byte[]? _pdf;
+    private PaperMap? _map;
+    private HashSet<string> _keys=[];
+    private List<GrammarSourceInfo> _sources=[];
+    protected override async Task OnInitializedAsync()
+    {
+        _year=Math.Clamp(Child.RegisteredYear,3,6);
+        _sources=await Library.SourcesAsync(Child.FamilyAccountId);
+    }
+    private void ResetDraft()
+    {
+        _pdf=null; _map=null; _keys.Clear(); _latest=null; _arithmetic=false; _title=""; _status=""; _inputVersion++;
+    }
+    private void Toggle(string key,bool selected) { if(selected) _keys.Add(key); else _keys.Remove(key); }
+    private async Task ReadPdfAsync(InputFileChangeEventArgs e)
+    {
+        if (_busy) return;
+        _busy=true; _map=null; _pdf=null; _latest=null; _keys=[]; _status="Reading the PDF…";
+        try
+        {
+            var f=e.File;
+            if(f.Size>GrammarPdf.MaxBytes) throw new InvalidDataException("Choose a PDF of up to 12 MB.");
+            using var memory=new MemoryStream();
+            await using var stream=f.OpenReadStream(GrammarPdf.MaxBytes);
+            await stream.CopyToAsync(memory);
+            _pdf=memory.ToArray();
+            _map=await Task.Run(()=>GrammarPdf.Inspect(_pdf,_school));
+            _title=Path.GetFileNameWithoutExtension(f.Name); _title=_title[..Math.Min(100,_title.Length)];
+            _keys=_map.Matches.Select(m=>m.Key).ToHashSet(); _arithmetic=_map.Calculations.Length>0;
+            _status="Review the matches before saving.";
+        }
+        catch (InvalidDataException ex) { _status=ex.Message; }
+        catch (Exception ex) { Log.LogWarning("Could not read past paper ({ErrorType})",ex.GetType().Name); _status="This PDF could not be read. Try an unlocked PDF or export a fresh copy."; }
+        finally { _busy=false; }
+    }
+    private async Task ScanAsync()
+    {
+        if (_busy || _map?.ScanPages is not { Length: > 0 } pages || _input?.Element is not { } input) return;
+        _busy=true;
+        _status="Loading English text recognition…";
+        try
+        {
+            await using var module=await JS.InvokeAsync<IJSObjectReference>("import","./js/grammar-ocr.js");
+            await using var scanner=await module.InvokeAsync<IJSObjectReference>("openScanner",TimeSpan.FromMinutes(2),input);
+            try
+            {
+                foreach(var page in pages)
+                {
+                    _status=$"Recognising page {page} of {_map.PageCount}…";
+                    await InvokeAsync(StateHasChanged);
+                    var text=await scanner.InvokeAsync<string>("readPage",TimeSpan.FromMinutes(2),page);
+                    var old=_map;
+                    _map=GrammarPdf.AddText(old,_school,page,text);
+                    foreach(var match in _map.Matches.Where(m=>!old.Matches.Any(x=>x.Key==m.Key))) _keys.Add(match.Key);
+                    if(old.Calculations.Length==0 && _map.Calculations.Length>0) _arithmetic=true;
+                    _map=_map with { ScanPages = _map.ScanPages!.Where(n=>n!=page).ToArray() };
+                }
+                _status="Scan complete. Review the suggested topics and add any diagram skills.";
+            }
+            finally { await scanner.InvokeVoidAsync("close"); }
+        }
+        catch(Exception ex) when(ex is JSException or OperationCanceledException)
+        { _status="Text recognition could not finish. Retry or choose the topics shown on the paper."; }
+        finally { _busy=false; }
+    }
+    private async Task SaveAsync()
+    {
+        if(_pdf is null || _map is null || _busy) return;
+        await RunAsync(async () => { var id=await Library.SavePdfAsync(Child.FamilyAccountId,_title,_school,_year,_pdf,_map,_keys.ToArray(),_arithmetic); ResetDraft(); return id; });
+    }
+    private async Task DownloadAsync(Guid id)
+    {
+        var document=await Library.DocumentAsync(Child.FamilyAccountId,id);
+        using var stream=new DotNetStreamReference(new MemoryStream(document.Pdf));
+        await using var module=await JS.InvokeAsync<IJSObjectReference>("import","./js/practice-download.js");
+        await module.InvokeVoidAsync("download",document.Name,stream,"application/pdf");
+    }
+    private Task NextAsync(Guid id)=>RunAsync(()=>Library.NextAsync(Child.FamilyAccountId,id));
+    private async Task RunAsync(Func<Task<string>> operation)
+    {
+        if(_busy) return;
+        _busy=true; _latest=null;
+        try { _latest=await operation(); _sources=await Library.SourcesAsync(Child.FamilyAccountId); _status="Your new quiz is saved."; }
+        catch (InvalidDataException ex) { _status=ex.Message; }
+        catch (Exception ex) { Log.LogError(ex,"Could not create family grammar quiz"); _status="Could not save the quiz. Refresh the paper list and try again."; }
+        finally { _busy=false; }
+    }
+}

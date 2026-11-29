@@ -1,0 +1,258 @@
+@page "/grammar-schools/attempt/{AttemptId:guid}"
+@attribute [Authorize]
+@implements IDisposable
+@using ExaLearn.Web.Data.Curriculum
+@inject FamilySessionService Family
+@inject GrammarLibraryService Library
+@inject GrammarExamService Exams
+@inject NavigationManager Nav
+
+<PageTitle>@(_paper?.Title ?? "Practice paper") · ExaLearn</PageTitle>
+<div class="page-shell stack-md prep-exam">
+    @if (_attempt is { } attempt && _paper is { } paper)
+    {
+        <header class="page-banner">
+            <a class="project-back" href="@GrammarCatalogue.Hub(paper.School,paper.Year)">← @GrammarCatalogue.SchoolName(paper.School) · Year @paper.Year</a>
+            <h1 class="page-title">@paper.Title</h1>
+            <p class="page-subtitle">@(attempt.FinishedUtc.HasValue ? "Paper complete" : $"Question {_index + 1} of {paper.Items.Length}") · @_child!.Name</p>
+        </header>
+        @if (attempt.FinishedUtc.HasValue)
+        {
+            var answers = attempt.Answers;
+            <section class="card card-pad stack-sm">
+                <h2>@(paper.ObjectiveTotal == 0 ? "Creative response" : $"Score · {attempt.Correct} / {paper.ObjectiveTotal}")</h2>
+                <p>@(attempt.DeadlineUtc.HasValue && attempt.FinishedUtc == attempt.DeadlineUtc ? "Time ended. " : "")@answers.Count of @paper.Items.Length answered.</p>
+                <div class="studio-breakdown">
+                    @foreach(var group in paper.Items.Select((q,i)=>new {Q=q,Index=i}).Where(x=>!x.Q.IsWriting).GroupBy(x=>x.Q.Topic ?? x.Q.Skill))
+                    {
+                        <span><strong>@group.Count(x=>x.Q.IsCorrect(answers.GetValueOrDefault(x.Index,""))) / @group.Count()</strong> @(GrammarStudio.Find(group.Key)?.Title ?? SubjectProjects.SubjectName("PREP-"+group.Key))</span>
+                    }
+                </div>
+                @if(_followUp is not null){<a class="btn btn-primary" href="/grammar-schools/paper/@_followUp">Open the next quiz from this PDF →</a>}
+                <details class="prep-material-review"><summary>Reread the paper brief</summary><p>@paper.Context</p></details>
+                @if (paper.ObjectiveTotal == 0 && answers.Count > 0) { <p>Your writing is ready for parent review.</p> }
+            </section>
+            @for (int j = 0; j < paper.Items.Length; j++)
+            {
+                var item = paper.Items[j];
+                var answer = answers.GetValueOrDefault(j, "");
+                <article class="card card-pad stack-sm prep-review">
+                    <span class="project-phase">Question @(j + 1) · @(answer == "" ? "Unanswered" : item.IsWriting ? "Written response" : item.IsCorrect(answer) ? "Correct" : "Revisit")</span>
+                    <h3>@item.Prompt</h3>
+                    @if (item.Figure.Length > 0) { <pre class="prep-figure">@item.Figure</pre> }
+                    <p class="prep-response"><strong>Your answer</strong> @(answer == "" ? "—" : answer)</p>
+                    @if (!item.IsWriting && !item.IsCorrect(answer)) { <p><strong>Answer</strong> @item.Answers[0]</p> }
+                    <p><strong>@(item.IsWriting ? "Review together" : "Reasoning")</strong> @item.Explanation</p>
+                    <a class="prep-text-link" href="/project/prep-@(item.Topic ?? item.Skill.ToLowerInvariant())-@paper.Year/1?school=@paper.School">Revisit @(GrammarStudio.Find(item.Topic)?.Title ?? SubjectProjects.SubjectName("PREP-" + item.Skill)) →</a>
+                </article>
+            }
+            <div class="row-gap"><a class="btn btn-primary" href="@GrammarCatalogue.Hub(paper.School,paper.Year)">Back to preparation</a>
+                <a class="btn btn-secondary" href="/grammar-schools/paper/@paper.Id">Try this paper again</a></div>
+        }
+        else
+        {
+            var item = paper.Items[_index];
+            <div class="row-between prep-status"><span>@attempt.Answers.Count / @paper.Items.Length saved</span>
+                @if (attempt.DeadlineUtc is { } deadline)
+                { <strong role="timer">@TimeLeft(deadline) remaining</strong> }
+                else { <strong>Untimed practice</strong> }
+            </div>
+            <progress class="studio-progress" max="@paper.Items.Length" value="@attempt.Answers.Count" aria-label="Questions answered"></progress>
+            <details class="card card-pad"><summary>Question navigator</summary><nav class="studio-question-map" aria-label="Questions">
+                @for (int j=0;j<paper.Items.Length;j++)
+                {
+                    var target=j;
+                    var answered=attempt.Answers.ContainsKey(j);
+                    <button class="btn btn-secondary btn-sm" disabled="@(_busy || _conflict)" aria-current="@(j==_index?"step":null)" data-answered="@(answered?"true":"false")"
+                            aria-label="Question @(j+1), @(answered?"answered":"unanswered")" @onclick="()=>MoveAsync(target-_index)">@(j+1) @(answered?"✓":"")</button>
+                }
+            </nav></details>
+            <div class="prep-exam-columns">
+                <aside class="card card-pad prep-material"><h2>Paper brief</h2><p>@paper.Context</p></aside>
+                <section class="card card-pad stack-sm" @key="_index">
+                    <label class="lab-kicker" id="prep-q">Question @(_index + 1)</label>
+                    <h2 id="prep-prompt">@item.Prompt</h2>
+                    @if (item.Figure.Length > 0) { <pre class="prep-figure">@item.Figure</pre> }
+                    @if (item.Options.Length > 0)
+                    {
+                        <fieldset class="prep-options" aria-labelledby="prep-prompt" disabled="@_busy">
+                            @foreach (var option in item.Options)
+                            {
+                                <label class="project-option"><input type="radio" name="answer" checked="@(_draft == option)" @onchange="() => ChooseAsync(option)" /> @option</label>
+                            }
+                        </fieldset>
+                    }
+                    else
+                    {
+                        <label class="label" for="prep-answer">@(item.IsWriting ? "Your creative response" : "Your short answer")</label>
+                        <textarea id="prep-answer" class="project-notes" rows="@(item.IsWriting ? 9 : 2)" maxlength="@(item.IsWriting ? 12000 : 512)"
+                                  disabled="@_busy" value="@_draft" @oninput="TypeAnswer"></textarea>
+                    }
+                    @if(attempt.DeadlineUtc is null && GrammarStudio.Find(item.Topic) is { } topic)
+                    { <details class="studio-hint"><summary>Show a method hint</summary><p>@topic.Method</p></details> }
+                    <p role="status" class="text-xs muted">@_status</p>
+                    @if (_conflict)
+                    {
+                        <div class="project-brief">
+                            <h3>This answer changed on another device</h3><p class="prep-response">Profile answer · @_original</p>
+                            <div class="row-gap"><button class="btn btn-secondary" @onclick="UseProfile">Use profile answer</button>
+                                <button class="btn btn-primary" @onclick="KeepDraftAsync">Save my answer</button></div>
+                        </div>
+                    }
+                    <div class="row-gap">
+                        @if (_index > 0) { <button class="btn btn-secondary" disabled="@(_busy || _conflict)" @onclick="() => MoveAsync(-1)">Previous</button> }
+                        @if (_index + 1 < paper.Items.Length) { <button class="btn btn-primary" disabled="@(_busy || _conflict)" @onclick="() => MoveAsync(1)">Save and next →</button> }
+                        <button class="btn btn-secondary" disabled="@(_busy || _conflict)" @onclick="PrepareFinishAsync">Finish paper</button>
+                    </div>
+                    @if (_confirm && !_conflict)
+                    {
+                        <div class="project-brief">
+                            <p>@(paper.Items.Length - attempt.Answers.Count) unanswered. Submit the saved answers for this attempt?</p>
+                            <div class="row-gap"><button class="btn btn-primary" disabled="@_busy" @onclick="SubmitAsync">Submit paper</button>
+                                <button class="btn btn-secondary" @onclick="() => _confirm = false">Keep working</button></div>
+                        </div>
+                    }
+                </section>
+            </div>
+        }
+    }
+    else if (_loaded)
+    { <h1>Paper unavailable for this profile</h1><a href="/grammar-schools">Browse practice papers</a> }
+</div>
+
+@code {
+    [Parameter] public Guid AttemptId { get; set; }
+    private ChildProfile? _child;
+    private GrammarAttempt? _attempt;
+    private GrammarPaper? _paper;
+    private string? _followUp;
+    private string _draft = "", _original = "", _status = "";
+    private int _index;
+    private bool _loaded, _busy, _confirm, _conflict;
+    private readonly SemaphoreSlim _gate = new(1);
+    private readonly CancellationTokenSource _life = new();
+    private CancellationTokenSource? _delay;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        CancelTyping();
+        _child = await Family.GetActiveChildAsync();
+        if (_child is null) { Nav.NavigateTo("/register-child"); return; }
+        var result = await Exams.ChangeAsync(_child.Id, AttemptId);
+        _attempt = result.Attempt;
+        _paper = _attempt is null ? null : await Library.ResolveAsync(_child.FamilyAccountId, _attempt.PaperId);
+        if (_paper is not null)
+        {
+            var answers = _attempt!.Answers;
+            _index = Enumerable.Range(0, _paper.Items.Length).FirstOrDefault(i => !answers.ContainsKey(i));
+            OpenQuestion();
+        }
+        _followUp = _attempt?.FinishedUtc is not null ? await Library.FollowUpAsync(_child.Id,_attempt.PaperId) : null;
+        _loaded = true;
+    }
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender) _ = TickAsync();
+        return Task.CompletedTask;
+    }
+
+    private async Task TickAsync()
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(_life.Token))
+            {
+                if (_attempt is not { FinishedUtc: null, DeadlineUtc: { } end }) continue;
+                await InvokeAsync(async () =>
+                {
+                    if (end <= DateTime.UtcNow) await PersistAsync();
+                    StateHasChanged();
+                });
+            }
+        }
+        catch (OperationCanceledException) when (_life.IsCancellationRequested) { }
+    }
+
+    private static string TimeLeft(DateTime end)
+    {
+        var secs = Math.Max(0, (int)Math.Ceiling((end - DateTime.UtcNow).TotalSeconds));
+        return $"{secs / 60}:{secs % 60:00}";
+    }
+    private void OpenQuestion()
+    {
+        _draft = _original = _attempt!.Answers.GetValueOrDefault(_index, "");
+        _status = _draft == "" ? "Your answer saves automatically." : "Saved to your profile.";
+        _conflict = _confirm = false;
+    }
+    private void CancelTyping() { _delay?.Cancel(); }
+    private async Task ChooseAsync(string option)
+    {
+        _draft = option; _confirm = false;
+        if (!_conflict) await PersistAsync();
+    }
+    private async Task TypeAnswer(ChangeEventArgs e)
+    {
+        _draft = e.Value?.ToString() ?? "";
+        _confirm = false;
+        if (_conflict) return;
+        _status = "Saving…";
+        CancelTyping();
+        using var delay = new CancellationTokenSource();
+        _delay = delay;
+        try { await Task.Delay(450, delay.Token); await PersistAsync(); }
+        catch (OperationCanceledException) when (delay.IsCancellationRequested) { }
+        finally { if (ReferenceEquals(_delay, delay)) _delay = null; }
+    }
+    private async Task<bool> PersistAsync(bool submit = false)
+    {
+        await _gate.WaitAsync();
+        try
+        {
+            if (_attempt is null || _child is null || _life.IsCancellationRequested) return false;
+            var id = _attempt.Id;
+            var draft = _draft;
+            var edit = _conflict || draft.Trim() == _original ? null : new ExamEdit(_index, _original, draft);
+            var updated = await Exams.ChangeAsync(_child.Id, id, edit, submit);
+            if (id != AttemptId || _life.IsCancellationRequested) return false;
+            _attempt = updated.Attempt;
+            if (_attempt is null) return false;
+            if (_attempt.FinishedUtc.HasValue)
+            {
+                _followUp=await Library.FollowUpAsync(_child.Id,_attempt.PaperId);
+                return false;
+            }
+            _original = _attempt.Answers.GetValueOrDefault(_index, "");
+            if (updated.Conflict) { _conflict = true; _status = "Choose which answer to keep."; return false; }
+            if (edit is null && !_conflict && _draft == draft) _draft = _original;
+            _status = "Saved to your profile.";
+            return !_conflict;
+        }
+        catch (Microsoft.EntityFrameworkCore.DbUpdateException)
+        { _status = "Could not save yet. Keep this paper open and try again."; return false; }
+        finally { _gate.Release(); }
+    }
+    private async Task MoveAsync(int by)
+    {
+        if (_busy) return;
+        _busy = true; CancelTyping();
+        try { if (await PersistAsync()) { _index += by; OpenQuestion(); } }
+        finally { _busy = false; }
+    }
+    private async Task PrepareFinishAsync()
+    {
+        if (_busy) return;
+        _busy = true; CancelTyping();
+        try { _confirm = await PersistAsync(); } finally { _busy = false; }
+    }
+    private async Task SubmitAsync()
+    {
+        if (_busy || _conflict) return;
+        _busy = true; CancelTyping();
+        try { await PersistAsync(true); } finally { _busy = false; }
+    }
+    private void UseProfile() => OpenQuestion();
+    private async Task KeepDraftAsync() { _conflict = false; await PersistAsync(); }
+    public void Dispose() { CancelTyping(); _life.Cancel(); }
+}

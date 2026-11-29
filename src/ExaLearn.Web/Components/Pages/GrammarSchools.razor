@@ -1,0 +1,145 @@
+@page "/grammar-schools"
+@attribute [Authorize]
+@using ExaLearn.Web.Data.Curriculum
+@inject FamilySessionService Family
+@inject ProjectNotebookService Books
+@inject GrammarExamService Exams
+@inject GrammarLibraryService Library
+@inject NavigationManager Nav
+
+<PageTitle>Grammar School Prep · ExaLearn</PageTitle>
+@if (_child is not null)
+{
+    var courses = GrammarCatalogue.Courses.Where(c=>c.Year==_year && GrammarCatalogue.Track(c.Subject,_school)==_school).ToArray();
+    var papers = GrammarCatalogue.Papers.Where(p=>p.Year==_year && p.School==_school).ToArray();
+    var quizzes = papers.Where(p=>p.Id.StartsWith("quiz-")).ToArray();
+    var tests = papers.Except(quizzes).ToArray();
+    var started = courses.Select(c=>_progress.GetValueOrDefault(c.Id)).Where(p=>p is not null).OrderByDescending(p=>p!.Stages.Max(x=>x.UpdatedUtc)).FirstOrDefault(p=>p!.Completed<p.Project.Lessons.Length);
+    var next = started?.Project ?? courses.FirstOrDefault(c=>_progress.GetValueOrDefault(c.Id)?.Completed != c.Lessons.Length) ?? courses[0];
+    var nextStage = started?.ResumeStage ?? 1;
+    <div class="page-shell stack-md studio prep-hub">
+        <header class="page-banner studio-banner">
+            <div><p class="studio-eyebrow">@GrammarCatalogue.SchoolName(_school) · Year @_year</p>
+                <h1 class="page-title">Grammar School Prep</h1>
+                <p class="page-subtitle">@(started is null ? $"First lesson: {next.Lessons[nextStage-1].Title}." : $"Pick up where you left off in {next.Title}.")</p>
+                <a class="btn btn-primary" href="/project/@next.Id/@nextStage?school=@_school">@(started is null ? "Start a lesson" : "Continue lesson") →</a>
+            </div>
+            <div class="studio-stats"><div><strong>@courses.Length</strong><span>topics</span></div><div><strong>@quizzes.Length</strong><span>quizzes</span></div><div><strong>@tests.Length</strong><span>tests</span></div></div>
+        </header>
+        <div class="studio-toolbar">
+            <label>Target school<select class="input" value="@_school" @onchange="e=>ChangeSchool(e.Value?.ToString())"><option value="reading">Reading School</option><option value="salisbury">Bishop Wordsworth’s School, Salisbury</option></select></label>
+            <nav class="pill-bar course-years" aria-label="Preparation year">@for(int y=3;y<=6;y++){<a class="pill-btn @(y==_year?"active":"")" aria-current="@(y==_year?"page":null)" href="@Url(_school,y,_view)">Year @y</a>}</nav>
+        </div>
+        <nav class="studio-tabs" aria-label="Study activities">
+            @foreach(var tab in Tabs)
+            { <a href="@Url(_school,_year,tab.Key)" aria-current="@(tab.Key==_view?"page":null)">@tab.Value</a> }
+        </nav>
+        @if (_view is "lessons" or "quizzes")
+        {
+            <div class="row-between studio-section"><div><h2>@(_view=="lessons" ? "Topic library" : "Topic quizzes")</h2>
+                <p>@(_view=="lessons" ? $"{courses.Sum(c=>c.Lessons.Length)} lessons with worked examples, notebook tasks and checkpoints." : "Each quiz has ten questions. Try set A, review your answers, then use set B to check what stuck.")</p></div>
+                <label>Subject<select class="input" @bind="_strand"><option value="">All subjects</option>@foreach(var strand in courses.Select(c=>c.Subject).Distinct()){<option value="@strand">@SubjectProjects.SubjectName(strand)</option>}</select></label>
+            </div>
+            <div class="studio-grid">
+                @foreach(var course in courses.Where(c=>_strand=="" || c.Subject==_strand))
+                {
+                    var topic=GrammarStudio.For(_school).FirstOrDefault(t=>t.CourseId(_year)==course.Id);
+                    if(_view=="quizzes" && topic is null) continue;
+                    var saved=_progress.GetValueOrDefault(course.Id);
+                    <article class="studio-tile" data-strand="@course.Subject">
+                        <div class="row-between"><span class="studio-subject">@SubjectProjects.SubjectName(course.Subject)</span>
+                            @if(_view=="lessons" && saved is not null){<small>@saved.Completed / @course.Lessons.Length complete</small>}</div>
+                        <h3>@course.Title</h3><p>@course.Outcome</p>
+                        @if(_view=="lessons")
+                        {
+                            <div class="studio-actions"><a class="btn btn-secondary btn-sm" href="/project/@course.Id/@(saved?.ResumeStage ?? 1)?school=@_school">@(saved is null?"Start topic":"Open topic") →</a>
+                                <details><summary>@course.Lessons.Length lessons</summary><ol>@for(int i=0;i<course.Lessons.Length;i++){<li><a href="/project/@course.Id/@(i+1)?school=@_school">@course.Lessons[i].Title</a></li>}</ol></details></div>
+                        }
+                        else if(topic is not null)
+                        {
+                            <div class="studio-actions">@for(int set=1;set<=2;set++){
+                                var id=GrammarStudio.QuizId(_school,_year,topic.Key,set);
+                                var result=_history.FirstOrDefault(a=>a.PaperId==id);
+                                <a class="btn btn-secondary btn-sm" href="/grammar-schools/paper/@id">@(result is {FinishedUtc:null}?"Resume ":"")Set @(set==1?"A":"B") @(result?.FinishedUtc is not null?$"· {result.Correct}/10":"→")</a>
+                            }</div>
+                        }
+                    </article>
+                }
+            </div>
+        }
+        else if (_view=="tests")
+        {
+            <div class="studio-section"><h2>Exam practice</h2><p>Choose a timed rehearsal or take the same test at your own pace.</p></div>
+            @foreach(bool mixed in new[]{true,false})
+            {
+                <h3>@(mixed ? "Mixed tests" : "Short practice papers")</h3>
+                <div class="studio-grid">@foreach(var paper in tests.Where(p=>p.Id.StartsWith("test-")==mixed))
+                {
+                    var previous=_history.FirstOrDefault(a=>a.PaperId==paper.Id);
+                    <article class="studio-tile" data-strand="PREP-TEST"><span class="studio-subject">@paper.Items.Length @(paper.Items.Length==1?"task":"questions") · @paper.Minutes min timed</span>
+                        <h3>@paper.Title</h3><div class="studio-actions"><a class="btn btn-primary btn-sm" href="/grammar-schools/paper/@paper.Id">@(previous is { FinishedUtc:null }?"Resume test":"Open test") →</a>
+                        @if(previous?.FinishedUtc is not null){<a class="prep-text-link" href="/grammar-schools/attempt/@previous.Id">Review result</a>}</div></article>
+                }</div>
+            }
+        }
+        else if (_view=="family")
+        {
+            <div class="studio-section"><h2>Family quizzes</h2><p>Quizzes created from your family’s past papers for this school and year.</p></div>
+            @if(!_personal.Any(p=>p.Year==_year && p.School==_school))
+            { <div class="card card-pad"><h3>Add your first past paper</h3><p>Open the Parent tab, unlock it and upload a PDF in the Past paper library.</p><a class="prep-text-link" href="/parent">Go to Parent →</a></div> }
+            <div class="studio-grid">@foreach(var p in _personal.Where(p=>p.Year==_year && p.School==_school))
+            {
+                var result=_history.FirstOrDefault(a=>a.PaperId==p.Id);
+                <article class="studio-tile" data-strand="PREP-TEST"><span class="studio-subject">Past paper practice · 10 questions</span><h3>@p.Title</h3><div class="studio-actions"><a class="btn btn-primary btn-sm" href="/grammar-schools/paper/@p.Id">@(result is {FinishedUtc:null}?"Resume quiz":"Open quiz") →</a>
+                @if(result?.FinishedUtc is not null){<a href="/grammar-schools/attempt/@result.Id">Review @result.Correct/10</a>}</div></article>
+            }</div>
+        }
+        else
+        {
+        <section class="card card-pad prep-guide stack-sm">
+            <h2>@GrammarCatalogue.SchoolName(_school) exam guide</h2>
+            @if (_school == "reading")
+            {
+                <p>For 2027 entry, Reading’s familiarisation guide described multiple-choice, short-answer and creative-response tasks drawing on subjects taught through Year 5. These lessons practise all three answer styles.</p>
+                <p>Plan ahead in Year 5. For that intake, Reading scheduled July testing for boarding and in-catchment day applicants, and September testing for out-of-catchment day applicants. Check the school’s timetable for your child’s intake.</p>
+                <div class="row-gap"><a href="https://www.reading-school.co.uk/admissions/year-7-entry">Year 7 admissions and current dates ↗</a>
+                    <a href="https://www.reading-school.co.uk/attachments/download.asp?file=1698&amp;type=pdf">Explorer’s Field Journal (PDF) ↗</a></div>
+            }
+            else
+            {
+                <p>For 2028 entry, the school lists a September 2027 test. Its provider, Quest, describes two 45-minute multiple-choice papers with a break. The first pairs English with verbal reasoning, and the second pairs maths with non-verbal reasoning.</p>
+                <p>Use the provider’s sample booklets to try marking answers on paper. Check the school’s admissions page for the arrangements for your child’s intake.</p>
+                <div class="row-gap"><a href="https://www.bishopwordsworths.org.uk/admissions/year-7-admissions">Year 7 admissions and current dates ↗</a>
+                    <a href="https://questassessments.com/parent-guidance-consortium/bishop-wordsworth-school-11">Quest sample booklets and answer sheets ↗</a></div>
+            }
+        </section>
+        }
+    </div>
+}
+@code {
+    [SupplyParameterFromQuery] public string? School {get;set;}
+    [SupplyParameterFromQuery] public string? Year {get;set;}
+    [SupplyParameterFromQuery] public string? View {get;set;}
+    private static readonly Dictionary<string,string> Tabs = new() { ["lessons"]="Lessons", ["quizzes"]="Quizzes", ["tests"]="Tests", ["family"]="Family quizzes", ["guide"]="School guide" };
+    private ChildProfile? _child;
+    private int _year;
+    private string _school="reading", _view="lessons", _strand="";
+    private Dictionary<string,SavedProject> _progress=[];
+    private List<ExamSummary> _history=[];
+    private List<GrammarPaperInfo> _personal=[];
+    private static string Url(string school,int year,string view)=>GrammarCatalogue.Hub(school,year)+"&view="+view;
+    private void ChangeSchool(string? value)=>Nav.NavigateTo(Url(value=="salisbury"?"salisbury":"reading",_year,_view));
+    protected override async Task OnParametersSetAsync()
+    {
+        _child=await Family.GetActiveChildAsync();
+        if(_child is null){ Nav.NavigateTo("/register-child"); return; }
+        var school=School=="salisbury"?"salisbury":"reading";
+        if(school!=_school) _strand="";
+        _school=school;
+        _year=int.TryParse(Year,out var year)&&year is >=3 and <=6 ? year:Math.Clamp(_child.RegisteredYear,3,6);
+        _view=View is not null && Tabs.ContainsKey(View)?View:"lessons";
+        _progress=(await Books.ProgressAsync(_child.Id)).ToDictionary(p=>p.Project.Id);
+        _history=await Exams.HistoryAsync(_child.Id);
+        _personal=await Library.LibraryAsync(_child.FamilyAccountId);
+    }
+}

@@ -1,0 +1,37 @@
+@inject GrammarExamService Exams
+@inject GrammarLibraryService Library
+
+<section class="card card-pad stack-sm" aria-labelledby="parent-papers">
+    <div class="row-between">
+        <div><h2 id="parent-papers" class="card-title">Grammar School Prep results</h2>
+            <p class="card-sub">@Child.Name · @_results.Count(a => a.FinishedUtc.HasValue) completed</p></div>
+        <button type="button" class="btn btn-secondary btn-sm" @onclick="RefreshAsync">Refresh papers</button>
+    </div>
+    @if (_results.Count == 0)
+    { <p class="muted">Papers will appear here when @Child.Name starts Reading or Salisbury practice.</p> }
+    @foreach (var result in _results)
+    {
+        if ((GrammarCatalogue.Paper(result.PaperId) ?? _familyPapers.GetValueOrDefault(result.PaperId)) is not { } paper) continue;
+        <article class="prep-parent-paper row-between">
+            <div><span class="text-xs muted">@GrammarCatalogue.SchoolName(paper.School) · Year @paper.Year · @result.StartedUtc.ToString("d MMM yyyy, HH:mm") UTC</span>
+                <h3>@paper.Title</h3></div>
+            @if (result.FinishedUtc.HasValue)
+            { <a class="btn btn-secondary btn-sm" href="/grammar-schools/attempt/@result.Id">@(paper.ObjectiveTotal == 0 ? "Review creative response" : $"Review answers · {result.Correct}/{paper.ObjectiveTotal}") →</a> }
+            else
+            { <span class="badge badge-primary">In progress</span> }
+        </article>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public ChildProfile Child { get; set; } = default!;
+    private List<ExamSummary> _results = [];
+    protected override Task OnParametersSetAsync() => RefreshAsync();
+    private Dictionary<string,GrammarPaper> _familyPapers = [];
+    private async Task RefreshAsync()
+    {
+        _results = await Exams.HistoryAsync(Child.Id);
+        foreach (var id in _results.Select(r => r.PaperId).Where(id => id.StartsWith("family-")).Distinct())
+            if (!_familyPapers.ContainsKey(id) && await Library.ResolveAsync(Child.FamilyAccountId,id) is { } p) _familyPapers[id] = p;
+    }
+}

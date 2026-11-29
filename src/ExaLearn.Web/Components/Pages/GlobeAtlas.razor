@@ -1,0 +1,413 @@
+@page "/globe"
+@attribute [Authorize]
+@implements IDisposable
+@inject FamilySessionService Session
+@inject LearningService Learning
+@inject IJSRuntime JS
+@inject NavigationManager Nav
+
+<div class="page-shell stack-md">
+    <div class="page-banner page-header">
+        <div>
+            <div class="row-gap">
+                <span class="badge badge-success">Natural Earth Vector Globe</span>
+                <span class="text-xs muted">Drag to spin in 3D · Click real countries, continents, mountains (Alps, Himalayas, Andes) &amp; seas</span>
+            </div>
+            <h1 class="page-title">Interactive World Globe &amp; Map Quiz</h1>
+            <p class="page-subtitle">Spin the 3D vector globe or switch to Flat World / Europe &amp; UK view — then launch Map Quiz Mode to earn +50 pts (£0.50).</p>
+        </div>
+
+        <div class="row-gap">
+            <div class="pill-bar">
+                <button type="button" class="pill-btn @(_viewMode == "globe" ? "active" : "")" @onclick='() => SetViewModeAsync("globe")'>3D Globe</button>
+                <button type="button" class="pill-btn @(_viewMode == "flat" ? "active" : "")" @onclick='() => SetViewModeAsync("flat")'>Flat World</button>
+                <button type="button" class="pill-btn @(_viewMode == "europe" ? "active" : "")" @onclick='() => SetViewModeAsync("europe")'>Europe &amp; UK</button>
+            </div>
+            <button type="button" class="btn @(_quizActive ? "btn-secondary" : "btn-primary") btn-sm" @onclick="ToggleQuizModeAsync">
+                @(_quizActive ? "Exit Quiz Mode" : "Start Map Quiz (+50p)")
+            </button>
+        </div>
+    </div>
+
+    <!-- Category Filters & Quick Region Spin -->
+    <div class="row-between">
+        <div class="pill-bar">
+            @foreach (var cat in new[] { ("All", "All Features"), ("Continent", "Continents"), ("Country", "Countries"), ("Mountain", "Mountains (Alps…)"), ("Sea", "Seas & Oceans") })
+            {
+                if (_viewMode == "europe" && cat.Item1 == "Continent") continue;
+                var code = cat.Item1;
+                <button type="button" class="pill-btn @(_categoryFilter == code ? "active" : "")" @onclick="() => SetCategoryAsync(code)">
+                    @cat.Item2
+                </button>
+            }
+        </div>
+
+        @if (_viewMode == "globe")
+        {
+            <div class="row-gap">
+                <span class="text-xs muted">Spin to:</span>
+                <button type="button" class="btn btn-secondary btn-sm" @onclick="() => SpinToAsync(8, 49)">Europe &amp; UK</button>
+                <button type="button" class="btn btn-secondary btn-sm" @onclick="() => SpinToAsync(88, 28)">Asia</button>
+                <button type="button" class="btn btn-secondary btn-sm" @onclick="() => SpinToAsync(-75, 10)">Americas</button>
+                <button type="button" class="btn btn-secondary btn-sm" @onclick="() => SpinToAsync(22, 6)">Africa</button>
+                <button type="button" class="btn btn-secondary btn-sm" @onclick="() => SpinToAsync(135, -24)">Oceania</button>
+            </div>
+        }
+    </div>
+
+    <!-- Quiz Banner -->
+    @if (_quizActive)
+    {
+        <div class="card card-pad" style="border-color: var(--primary); background: var(--primary-soft);">
+            @if (_quizFinished)
+            {
+                <div class="row-between">
+                    <div>
+                        <div style="font-weight: 800; font-size: 16px; color: var(--primary);">
+                            Globe Quiz Complete! Score: @_quizCorrect / @_quizQueue.Count (@QuizScorePct%)
+                        </div>
+                        <div class="text-sm" style="margin-top: 3px;">
+                            @if (_quizPointsAwarded > 0)
+                            {
+                                <strong style="color: var(--success);">+@_quizPointsAwarded pts (@PinHasher.FormatPounds(_quizPointsAwarded)) added to your wallet!</strong>
+                            }
+                            else
+                            {
+                                <span>Score 75% or higher to earn +50 pts (£0.50). Try again!</span>
+                            }
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-sm" @onclick="StartQuizAsync">Play New Round →</button>
+                </div>
+            }
+            else if (CurrentTarget is not null)
+            {
+                <div class="row-between">
+                    <div>
+                        <span class="badge badge-primary">Question @(_quizIndex + 1) of @_quizQueue.Count · @CurrentTarget.Category</span>
+                        <div style="font-size: 17px; font-weight: 800; margin-top: 6px; color: var(--text);">
+                            Find &amp; click on the globe: <span style="color: var(--primary);">@CurrentTarget.Name</span>
+                        </div>
+                        @if (!string.IsNullOrEmpty(_quizFeedback))
+                        {
+                            <div class="text-xs" style="margin-top: 4px; font-weight: 600; color: @(_lastCorrect ? "var(--success)" : "var(--danger)");">
+                                @_quizFeedback
+                            </div>
+                        }
+                    </div>
+                    <div class="row-gap">
+                        <span class="badge badge-success tabular">Score: @_quizCorrect / @_quizIndex</span>
+                        @if (_awaitingNext)
+                        {
+                            <button type="button" class="btn btn-primary btn-sm" @onclick="NextQuizQuestionAsync">Next Location →</button>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="grid-12">
+        <!-- Left 8 cols: True Vector 3D Globe / Natural Earth Map Canvas -->
+        <div class="col-8 card card-pad stack-sm" style="padding: 14px;">
+            <div class="row-between text-xs muted">
+                <span>@(_viewMode == "globe" ? "Tip: Drag anywhere on the globe to rotate in 3D, or click any country/marker." : "Click any highlighted country polygon, mountain peak (▲), or sea marker.")</span>
+                <div class="row-gap">
+                    <button type="button" class="btn btn-secondary btn-sm" style="padding: 3px 9px;" @onclick="() => ZoomAsync(0.2)">+</button>
+                    <button type="button" class="btn btn-secondary btn-sm" style="padding: 3px 9px;" @onclick="() => ZoomAsync(-0.2)">−</button>
+                    <button type="button" class="btn btn-secondary btn-sm" style="padding: 3px 9px;" @onclick="ResetZoomAsync">Reset</button>
+                </div>
+            </div>
+
+            <div id="exalearn-globe-canvas" style="width: 100%; min-height: 430px; border-radius: 12px; overflow: hidden; background: #071830;"></div>
+
+            <div class="row-between text-xs muted" style="padding-top: 2px;">
+                <div class="row-gap" style="gap: 14px;">
+                    <span>● Blue = Country</span>
+                    <span>● Violet = Continent</span>
+                    <span>▲ Amber = Mountain Range</span>
+                    <span>■ Cyan = Sea / Ocean</span>
+                </div>
+                <span>Natural Earth 110m Vector Geometry</span>
+            </div>
+        </div>
+
+        <!-- Right 4 cols: Fact Sheet & Interactive Index -->
+        <div class="col-4 stack-md">
+            <div class="card card-pad stack-sm">
+                @if (_selectedFeature is not null)
+                {
+                    <div class="row-between">
+                        <span class="badge @GetCategoryBadge(_selectedFeature.Category)">@_selectedFeature.Category</span>
+                        <span class="text-xs muted tabular">@($"{Math.Abs(_selectedFeature.Lat):0.0}°{(_selectedFeature.Lat >= 0 ? "N" : "S")}, {Math.Abs(_selectedFeature.Lon):0.0}°{(_selectedFeature.Lon >= 0 ? "E" : "W")}")</span>
+                    </div>
+                    <h2 style="margin: 2px 0 0; font-size: 18px; font-weight: 800;">@_selectedFeature.Name</h2>
+                    <div class="text-xs" style="font-weight: 700; color: var(--primary);">@_selectedFeature.RegionLabel</div>
+                    <p class="text-sm" style="margin: 4px 0 0; line-height: 1.6;">@_selectedFeature.KeyFact</p>
+                    <div class="alert alert-info" style="margin-top: 6px;">
+                        <strong>UK Geography Exam Link:</strong> @_selectedFeature.UkExamNote
+                    </div>
+                }
+                else
+                {
+                    <h2 class="card-title">Explore the Vector Globe</h2>
+                    <p class="text-sm muted" style="margin: 0;">
+                        Drag to spin the Earth and click any country, continent, mountain range (like <strong>The Alps</strong> or <strong>The Himalayas</strong>), or sea — or start <strong>Map Quiz Mode</strong> for +50 pts (£0.50).
+                    </p>
+                }
+            </div>
+
+            <div class="card card-pad stack-sm">
+                <h3 class="card-title">Atlas Directory (@VisibleFeatures.Count)</h3>
+                <p class="text-xs muted" style="margin: 0;">
+                    @(_quizActive ? "Labels are hidden during Quiz Mode — locate features directly on the globe!" : "Click any location to spin the globe straight to it:")
+                </p>
+                @if (!_quizActive)
+                {
+                    <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;">
+                        @foreach (var f in VisibleFeatures)
+                        {
+                            var feat = f;
+                            <button type="button" class="pill-btn @(_selectedFeature?.Id == feat.Id ? "active" : "")"
+                                    style="padding: 4px 9px; font-size: 11.5px;"
+                                    @onclick="() => FocusFeatureAsync(feat)">
+                                @feat.Name
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private ChildProfile? _child;
+    private DotNetObjectReference<GlobeAtlas>? _dotNetRef;
+    private readonly List<AtlasFeature> _allFeatures = AtlasCatalog.GetAllFeatures();
+    private string _viewMode = "globe"; // "globe" | "flat" | "europe"
+    private string _categoryFilter = "All";
+    private AtlasFeature? _selectedFeature;
+    private bool _renderedOnce;
+
+    private bool _quizActive;
+    private bool _quizFinished;
+    private bool _awaitingNext;
+    private bool _lastCorrect;
+    private string? _lastClickedId;
+    private string? _quizFeedback;
+    private List<AtlasFeature> _quizQueue = [];
+    private int _quizIndex;
+    private int _quizCorrect;
+    private int _quizPointsAwarded;
+
+    private List<AtlasFeature> ScopeFeatures =>
+        _viewMode == "europe"
+            ? _allFeatures.Where(f => f.InEuropeView).ToList()
+            : _allFeatures;
+
+    private List<AtlasFeature> VisibleFeatures =>
+        _categoryFilter == "All"
+            ? ScopeFeatures
+            : ScopeFeatures.Where(f => f.Category == _categoryFilter).ToList();
+
+    private AtlasFeature? CurrentTarget =>
+        _quizIndex < _quizQueue.Count ? _quizQueue[_quizIndex] : null;
+
+    private int QuizScorePct =>
+        _quizQueue.Count > 0 ? (int)Math.Round(_quizCorrect * 100.0 / _quizQueue.Count) : 0;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _child = await Session.GetActiveChildAsync();
+        if (_child is null)
+        {
+            Nav.NavigateTo("/register-child");
+            return;
+        }
+        _selectedFeature = _allFeatures.FirstOrDefault(f => f.Id == "mtn-alps");
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _dotNetRef = DotNetObjectReference.Create(this);
+            _renderedOnce = true;
+            await RenderGlobeAsync(focusLon: 10, focusLat: 46);
+        }
+    }
+
+    private async Task RenderGlobeAsync(double? focusLon = null, double? focusLat = null)
+    {
+        if (!_renderedOnce || _dotNetRef is null) return;
+        var payload = new
+        {
+            mode = _viewMode,
+            selectedId = _selectedFeature?.Id,
+            quizActive = _quizActive,
+            awaitingNext = _awaitingNext,
+            targetId = CurrentTarget?.Id,
+            lastClickedId = _lastClickedId,
+            focusLon,
+            focusLat,
+            features = VisibleFeatures.Select(f => new
+            {
+                id = f.Id,
+                name = f.Name,
+                category = f.Category,
+                lon = f.Lon,
+                lat = f.Lat,
+                isoNumeric = f.IsoNumeric
+            }).ToArray()
+        };
+        await JS.InvokeVoidAsync("ExaLearnGlobe.initOrUpdate", "exalearn-globe-canvas", _dotNetRef, payload);
+    }
+
+    [JSInvokable]
+    public async Task OnFeatureSelectedFromJs(string featureId)
+    {
+        var clicked = _allFeatures.FirstOrDefault(f => f.Id == featureId);
+        if (clicked is null) return;
+
+        if (!_quizActive)
+        {
+            _selectedFeature = clicked;
+            await RenderGlobeAsync();
+            StateHasChanged();
+            return;
+        }
+
+        if (_quizFinished || _awaitingNext || CurrentTarget is null) return;
+
+        _lastClickedId = clicked.Id;
+        _selectedFeature = CurrentTarget;
+        _awaitingNext = true;
+
+        if (clicked.Id == CurrentTarget.Id)
+        {
+            _quizCorrect++;
+            _lastCorrect = true;
+            _quizFeedback = $"✓ Spot on! You found {CurrentTarget.Name} ({CurrentTarget.RegionLabel}).";
+        }
+        else
+        {
+            _lastCorrect = false;
+            _quizFeedback = $"You clicked {clicked.Name}. {CurrentTarget.Name} is now highlighted in green on the globe!";
+        }
+
+        if (_quizIndex == _quizQueue.Count - 1)
+        {
+            await FinishQuizAsync();
+        }
+
+        await RenderGlobeAsync(focusLon: _viewMode == "globe" ? CurrentTarget.Lon : null,
+                               focusLat: _viewMode == "globe" ? CurrentTarget.Lat : null);
+        StateHasChanged();
+    }
+
+    private async Task FocusFeatureAsync(AtlasFeature feat)
+    {
+        _selectedFeature = feat;
+        await RenderGlobeAsync();
+        if (_viewMode == "globe")
+        {
+            await JS.InvokeVoidAsync("ExaLearnGlobe.rotateTo", feat.Lon, feat.Lat);
+        }
+    }
+
+    private async Task SetViewModeAsync(string mode)
+    {
+        _viewMode = mode;
+        if (_viewMode == "europe" && _categoryFilter == "Continent") _categoryFilter = "All";
+        _quizActive = false;
+        await JS.InvokeVoidAsync("ExaLearnGlobe.resetZoom");
+        await RenderGlobeAsync();
+    }
+
+    private async Task SetCategoryAsync(string cat)
+    {
+        _categoryFilter = cat;
+        if (_quizActive) await StartQuizAsync();
+        else await RenderGlobeAsync();
+    }
+
+    private async Task SpinToAsync(double lon, double lat)
+    {
+        await JS.InvokeVoidAsync("ExaLearnGlobe.rotateTo", lon, lat);
+    }
+
+    private async Task ZoomAsync(double delta) => await JS.InvokeVoidAsync("ExaLearnGlobe.zoom", delta);
+    private async Task ResetZoomAsync() => await JS.InvokeVoidAsync("ExaLearnGlobe.resetZoom");
+
+    private async Task ToggleQuizModeAsync()
+    {
+        if (_quizActive)
+        {
+            _quizActive = false;
+            _quizFinished = false;
+            _quizFeedback = null;
+            await RenderGlobeAsync();
+        }
+        else
+        {
+            await StartQuizAsync();
+        }
+    }
+
+    private async Task StartQuizAsync()
+    {
+        var pool = VisibleFeatures;
+        var rng = new Random();
+        _quizQueue = pool.OrderBy(_ => rng.Next()).Take(Math.Min(8, pool.Count)).ToList();
+        _quizIndex = 0;
+        _quizCorrect = 0;
+        _quizPointsAwarded = 0;
+        _quizActive = true;
+        _quizFinished = false;
+        _awaitingNext = false;
+        _quizFeedback = null;
+        _lastClickedId = null;
+        _selectedFeature = null;
+        await RenderGlobeAsync();
+    }
+
+    private async Task NextQuizQuestionAsync()
+    {
+        _quizIndex++;
+        _awaitingNext = false;
+        _quizFeedback = null;
+        _lastClickedId = null;
+        if (_quizIndex >= _quizQueue.Count)
+        {
+            await FinishQuizAsync();
+        }
+        await RenderGlobeAsync();
+    }
+
+    private async Task FinishQuizAsync()
+    {
+        _quizFinished = true;
+        if (_child is not null && QuizScorePct >= 75)
+        {
+            _quizPointsAwarded = await Learning.AwardActivityPointsAsync(
+                _child.Id,
+                $"Geography Vector Globe Quiz ({_viewMode} · {QuizScorePct}%)",
+                50);
+            Session.NotifyStateChanged();
+        }
+    }
+
+    private static string GetCategoryBadge(string cat) => cat switch
+    {
+        "Mountain" => "badge-warning",
+        "Sea" => "badge-primary",
+        "Continent" => "badge-violet",
+        _ => "badge-success"
+    };
+
+    public void Dispose()
+    {
+        _dotNetRef?.Dispose();
+    }
+}

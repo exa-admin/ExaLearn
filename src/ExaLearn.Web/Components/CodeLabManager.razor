@@ -1,0 +1,107 @@
+@inject CodeLabService Lab
+@inject ILogger<CodeLabManager> Logger
+
+<details class="card card-pad">
+    <summary class="card-title">Code Lab lesson uploads</summary>
+    <fieldset class="stack-md practice-editor" disabled="@_busy" aria-label="Code Lab lesson upload">
+        <label>Python lesson JSON
+            <InputFile @key="_fileKey" class="input" accept=".json,application/json" OnChange="ReadFile" />
+        </label>
+        @if (_package?.CodeLesson is { } lesson)
+        {
+            <div>
+                <h3>@lesson.Title</h3>
+                <p>@lesson.Concept</p>
+                <details><summary>Worked example</summary>
+                    <pre>@lesson.Example</pre>
+                    @if (!string.IsNullOrEmpty(lesson.ExampleInput)) { <strong>Input</strong><pre>@lesson.ExampleInput</pre> }
+                    <strong>Expected output</strong><pre>@ShowOutput(lesson.ExampleOutput)</pre>
+                </details>
+                <h4>Exercises (@lesson.Exercises.Length)</h4>
+                @foreach (var exercise in lesson.Exercises)
+                {
+                    <details>
+                        <summary>@exercise.Title · @exercise.Cases.Length check(s)</summary>
+                        <p>@exercise.Task</p>
+                        <strong>Starter code</strong><pre>@exercise.Starter</pre>
+                        <p>Hint: @exercise.Hint</p>
+                        @foreach (var test in exercise.Cases)
+                        {
+                            <div class="lab-sample">
+                                <div><strong>Input</strong><pre>@(test.Input.Length == 0 ? "(no input)" : test.Input)</pre></div>
+                                <div><strong>Expected output</strong><pre>@ShowOutput(test.Output)</pre></div>
+                            </div>
+                        }
+                    </details>
+                }
+            </div>
+            <label>Position in Code Lab
+                <select class="input" @bind="_before">
+                    @for (var i = 0; i < _course.Count; i++)
+                    {
+                        <option value="@_course[i].Id">@(i + 1) · Before @_course[i].Title</option>
+                    }
+                    <option value="">@(_course.Count + 1) · At the end</option>
+                </select>
+            </label>
+            <button type="button" class="btn btn-primary" @onclick="Add">Add lesson to Code Lab</button>
+        }
+        @if (_message is not null) { <p role="status">@_message</p> }
+        <details><summary>Current lesson order</summary><ol>
+            @foreach (var item in _course) { <li>@item.Title</li> }
+        </ol></details>
+    </fieldset>
+</details>
+
+@code {
+    [Parameter, EditorRequired] public int FamilyId { get; set; }
+    private List<CodeLesson> _course = [];
+    private CodeLabPackage? _package;
+    private string _before = "";
+    private string? _message;
+    private bool _busy;
+    private int _fileKey;
+
+    protected override async Task OnInitializedAsync() => _course = await Lab.CourseAsync(FamilyId);
+    private static string ShowOutput(string output) => output.Length == 0 ? "(no output)" : output;
+
+    private async Task ReadFile(InputFileChangeEventArgs args)
+    {
+        if (_busy) return;
+        _busy = true;
+        _message = null;
+        _package = null;
+        try
+        {
+            if (args.File.Size > CodeLabPackage.FileLimit) throw new InvalidDataException("Choose a file of 256 KB or less.");
+            using var reader = new StreamReader(args.File.OpenReadStream(CodeLabPackage.FileLimit));
+            _package = CodeLabPackage.Read(await reader.ReadToEndAsync());
+        }
+        catch (System.Text.Json.JsonException) { _message = "The file does not match the Code Lab JSON format."; }
+        catch (Exception ex) when (ex is InvalidDataException or IOException) { _message = ex.Message; }
+        finally { _busy = false; }
+    }
+
+    private async Task Add()
+    {
+        if (_busy || _package is null) return;
+        _busy = true;
+        try
+        {
+            await Lab.AddAsync(FamilyId, _package, _before.Length == 0 ? null : _before);
+            var title = _package.CodeLesson.Title;
+            _package = null;
+            _before = "";
+            _fileKey++;
+            _message = $"Added {title} to your family's Code Lab.";
+            _course = await Lab.CourseAsync(FamilyId);
+        }
+        catch (InvalidDataException ex) { _message = ex.Message; }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Could not complete Code Lab upload for family {FamilyId}", FamilyId);
+            _message = "Could not confirm the upload. Reopen the portal to check the current lesson order.";
+        }
+        finally { _busy = false; }
+    }
+}

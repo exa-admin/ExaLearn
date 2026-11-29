@@ -7,31 +7,35 @@ public static class HumanitiesAndComputingCurriculum
         // ==================== GEOGRAPHY (YEARS 3 TO 11) ====================
         new("GEOG", 3, "Y3-G1", "UK Geography, Compass Points & OS Maps", 1,
         [
-            new("1.1", "Countries, Cities of the UK & 8-Point Compass", "UK NC Y3-G1",
-                "The United Kingdom comprises four nations: England (London), Scotland (Edinburgh), Wales (Cardiff), and Northern Ireland (Belfast). An 8-point compass adds NE, SE, SW, and NW between N, E, S, and W.",
-                DiagramLibrary.WaterCycle, "Physical and human landmarks shape UK geography across all four nations.",
-                "8-Point Compass", "N · NE · E · SE · S · SW · W · NW", "Great Britain = England + Scotland + Wales; the UK adds Northern Ireland!",
-                "Which compass direction lies exactly halfway between South and West?",
-                [new("Step 1 · Identify cardinal points", "South and West"), new("Step 2 · Combine (N/S always comes first)", "South-West (SW)")],
-                "Always put North or South FIRST in intercardinal points (say NE or SW, never EN or WS!).",
+            new("1.1", "The Four Countries of the UK and the 8-Point Compass", "UK NC Y3-G1",
+                "Imagine flying over the UK in a hot air balloon. Below you are four countries: England, Scotland, Wales and Northern Ireland. Each country has a capital city. A capital city is the most important city, where the country's leaders meet. To find your way, you can use a compass. It has 8 points, so you can say exactly which way to go.",
+                LessonModels.Model("y3-uk-compass", Year3HumanitiesDiagrams.UkCountriesCompass, new { start = "map" }), "Try it: tap each country to see its name and capital city. Then press Compass treasure hunt and walk the explorer to the treasure. Press Give me one to try for a new task.",
+                "The 8 points of the compass", "N · NE · E · SE · S · SW · W · NW", "North is at the top of most maps. The in-between points join two names, with north or south first. Great Britain is England, Scotland and Wales. Add Northern Ireland and you have the UK.",
+                "Which compass point is halfway between south and west?",
+                [new("Step 1 · Find the two points", "South points down the map and west points to the left. Find both on the compass."), new("Step 2 · Look between them", "Halfway between them is a point that goes down and to the left."), new("Step 3 · Name it", "Say north or south first, then east or west. So it is south-west, written SW.")],
+                "Watch out: always say north or south first. It is north-east (NE), never east-north.",
                 [
-                    new("What is the capital city of Scotland?", ["Edinburgh", "Glasgow", "Cardiff", "Belfast"], 0, "Edinburgh is Scotland's capital city."),
-                    new("Which direction is opposite to North-East (NE)?", ["South-West (SW)", "North-West (NW)", "South-East (SE)", "West"], 0, "Flip both North↔South and East↔West → SW."),
-                    new("Which four nations make up the United Kingdom?", ["England, Scotland, Wales, Northern Ireland", "England, Wales, France, Ireland", "England, Scotland, Wales only", "Britain and Iceland"], 0, "The UK consists of Great Britain plus Northern Ireland."),
-                    new("Which ocean borders the western coast of the UK?", ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Southern Ocean"], 0, "The North Atlantic lies west of the British Isles.")
+                    new("What is the capital city of Scotland?", ["Edinburgh", "Glasgow", "Cardiff", "Belfast"], 0, "Edinburgh is the capital of Scotland. Glasgow is Scotland's biggest city, but it is not the capital."),
+                    new("What is the capital city of Wales?", ["Cardiff", "Swansea", "London", "Belfast"], 0, "Cardiff is the capital of Wales. Swansea is a big Welsh city too, but it is not the capital."),
+                    new("Which country of the UK is on the island of Ireland?", ["Northern Ireland", "Wales", "Scotland", "England"], 0, "Northern Ireland is across the sea, on the island of Ireland. The other three countries are on Great Britain."),
+                    new("Which direction is opposite north-east?", ["South-west", "North-west", "South-east", "West"], 0, "Turn all the way round. North becomes south and east becomes west, so the answer is south-west."),
+                    new("Which countries make up Great Britain?", ["England, Scotland and Wales", "England, Scotland, Wales and Northern Ireland", "England and Wales only", "England and France"], 0, "Great Britain is the big island with England, Scotland and Wales on it. Add Northern Ireland and you have the UK."),
+                    new("Which ocean is to the west of the UK?", ["The Atlantic Ocean", "The North Sea", "The Pacific Ocean", "The Indian Ocean"], 0, "The Atlantic Ocean is to the west of the UK. The North Sea is to the east, and it is a sea, not an ocean.")
                 ]),
-            new("1.2", "The Water Cycle & UK Weather", "UK NC Y3-G2",
-                "The Sun heats oceans causing evaporation into water vapour; rising vapour cools and condenses into clouds; heavy droplets fall as precipitation (rain/snow) and flow back to the sea via rivers (surface runoff).",
-                DiagramLibrary.WaterCycle, "Continuous hydrological loop connecting ocean evaporation, clouds, rain, and rivers.",
-                "4 Water Cycle Stages", "Evaporation → Condensation → Precipitation → Surface Runoff", "Precipitation includes rain, hail, sleet, AND snow — not just rain!",
-                "Trace a drop of seawater from the English Channel to a mountain stream.",
-                [new("Step 1 · Evaporation", "Sun heats sea → water turns into vapour"), new("Step 2 · Condensation", "Vapour rises, cools into cloud droplets"), new("Step 3 · Precipitation & Runoff", "Rain falls on hills and flows downhill in streams.")],
-                "Clouds are made of tiny LIQUID droplets / ice crystals, NOT invisible water vapour gas!",
+            new("1.2", "The Water Cycle and UK Weather", "UK NC Y3-G2",
+                "Where does a puddle go on a sunny day? The Sun warms the water, and it turns into a gas called water vapour. The vapour rises into the sky, cools down and makes clouds. Then the water falls as rain and runs back to the sea. The same water goes round and round, so we call it the water cycle. Winds from the sea bring lots of this water to the UK as rain.",
+                LessonModels.Model("y3-water-cycle", Year3HumanitiesDiagrams.WaterCycleSimple, new { full = 3 }), "Try it: press Turn up the Sun, then Cool the air to grow a cloud. When the cloud is full, press Make it rain. Then press Give me one to try and tap the word for the question mark.",
+                "The four steps of the water cycle", "Evaporation → Condensation → Precipitation → Collection", "Evaporation: warm water rises as vapour. Condensation: the vapour cools into tiny drops that make clouds. Precipitation: rain, snow, sleet or hail falls. Collection: the water gathers in rivers and seas.",
+                "Follow one drop of sea water all the way round the water cycle.",
+                [new("Step 1 · Evaporation", "The Sun warms the sea. The drop turns into water vapour and floats up with the warm air."), new("Step 2 · Condensation", "High in the sky the air is cold. The vapour cools and turns back into a tiny drop. Lots of drops make a cloud."), new("Step 3 · Precipitation", "The tiny drops join up and get heavy. They are too heavy to float, so they fall as rain on the hills."), new("Step 4 · Collection", "The rain runs into streams and rivers. The rivers carry it back to the sea, and the cycle starts again.")],
+                "Watch out: you cannot see water vapour, so a cloud is not vapour. A cloud is made of millions of tiny drops of water.",
                 [
-                    new("Which process turns rising water vapour into visible clouds?", ["Condensation", "Evaporation", "Runoff", "Erosion"], 0, "Cooling vapour condenses into tiny liquid droplets forming clouds."),
-                    new("What drives evaporation from the oceans?", ["Heat energy from the Sun", "Ocean fish", "Moonlight", "Wind turbines"], 0, "Solar heating gives surface water molecules energy to evaporate."),
-                    new("Rain, snow, sleet, and hail falling from clouds are all forms of:", ["Precipitation", "Evaporation", "Infiltration", "Transpiration"], 0, "Any moisture falling from clouds to Earth is precipitation."),
-                    new("Water flowing over land back into rivers and seas is called:", ["Surface runoff", "Condensation", "Freezing", "Subduction"], 0, "Gravity pulls surface runoff downhill into river basins.")
+                    new("A puddle on the playground dries up on a sunny day. Which word names this?", ["Evaporation", "Condensation", "Precipitation", "Collection"], 0, "The Sun warms the puddle. The water turns into vapour and goes up into the air. That is evaporation."),
+                    new("Which step of the water cycle makes clouds?", ["Condensation", "Evaporation", "Precipitation", "Collection"], 0, "Vapour cools high in the sky and turns into tiny drops. The drops make a cloud. That is condensation."),
+                    new("Rain, snow, sleet and hail are all kinds of:", ["Precipitation", "Evaporation", "Condensation", "Collection"], 0, "Any water that falls from a cloud is called precipitation."),
+                    new("What warms the sea so that its water evaporates?", ["The Sun", "The Moon", "The clouds", "The fish"], 0, "Heat from the Sun warms the water. Warm water evaporates into vapour."),
+                    new("You take a cold can of drink out of the fridge. Drops of water soon appear on the outside. Which word names this?", ["Condensation", "Evaporation", "Precipitation", "Collection"], 0, "Water vapour in the air touches the cold can. It cools and turns into drops, just like in a cloud."),
+                    new("Why does the UK get lots of rain?", ["Wind often brings damp air in from the Atlantic Ocean", "The UK is the hottest country in the world", "Rain comes from the Moon", "The sea around the UK is frozen"], 0, "Wind often blows in from the Atlantic Ocean. It brings damp air, which makes clouds and rain.")
                 ])
         ]),
         new("GEOG", 4, "Y4-G1", "4-Figure Grid References, Latitude & Rivers", 1,
@@ -166,18 +170,20 @@ public static class HumanitiesAndComputingCurriculum
         // ==================== HISTORY (YEARS 3 TO 11) ====================
         new("HIST", 3, "Y3-H1", "Stone Age to Iron Age & Roman Britain", 1,
         [
-            new("1.1", "Stone Age to Iron Age & Roman Legacy in Britain", "UK NC Y3-H1",
-                "Prehistoric Britain progressed from Palaeolithic hunter-gatherers to Neolithic farmers (Skara Brae, Stonehenge), Bronze Age metalwork, and Iron Age hillforts. In AD 43 Emperor Claudius conquered Britain, bringing straight paved roads, towns, aqueducts, and Latin.",
-                DiagramLibrary.HistorySourceMatrix, "Archaeological artefacts serve as primary evidence for periods before written records.",
-                "Chronology Key", "Stone Age → Bronze Age → Iron Age → Roman Britain (AD 43–410)", "BC dates count DOWN towards 0; AD dates count UP from 1!",
-                "Why did the Romans build Hadrian’s Wall across northern Britain in AD 122?",
-                [new("Step 1 · Defence & border control", "Marked the northern frontier of the Roman Empire against Caledonian tribes"), new("Step 2 · Trade & taxation", "Controlled movement and taxed goods crossing the border.")],
-                "Julius Caesar raided Britain in 55 BC, but Emperor CLAUDIUS led the full permanent conquest in AD 43!",
+            new("1.1", "From the Stone Age to the Romans in Britain", "UK NC Y3-H1",
+                "Imagine making all your tools from stone! For thousands of years, people in Britain did just that. This long time is called the Stone Age. Then people learned to make metal: first bronze, and later stronger iron. Last of all, the Romans came and built roads and towns. Stone Age people did not write. We learn about them from things they left behind, like tools, pots and bones.",
+                LessonModels.Model("y3-history-timeline", Year3HumanitiesDiagrams.StoneAgeToRomansTimeline, new { start = "order" }), "Try it: tap the cards to build the timeline, oldest first. Read what was new in each time. Then press Match the clue, read the clue and tap the right time.",
+                "The order of the times", "Stone Age → Bronze Age → Iron Age → Romans", "Each of the three ages is named after what people made their tools from. The Romans invaded Britain in AD 43, about 2,000 years ago. They stayed for almost 400 years.",
+                "Put these in order, oldest first: an iron sword, a Roman road, a flint axe and a bronze axe.",
+                [new("Step 1 · Find the stone tool", "Flint is a kind of stone. Stone tools came first, before anyone made metal. So the flint axe is the oldest."), new("Step 2 · Then bronze", "Bronze was the first metal that lots of people in Britain used for tools. It is copper mixed with tin. So the bronze axe comes next."), new("Step 3 · Then iron", "Iron is harder than bronze, and people learned to make it later. So the iron sword is third."), new("Step 4 · The Romans last", "The Romans arrived in AD 43, after the Iron Age. So the Roman road is the newest.")],
+                "Watch out: the Romans did not come first. They arrived after the Stone Age, the Bronze Age and the Iron Age.",
                 [
-                    new("Which major shift happened during the NEOLITHIC (New Stone Age)?", ["People began farming crops and settling in permanent villages", "Romans built London", "Steam trains were invented", "Vikings raided Lindisfarne"], 0, "Farming replaced nomadic hunter-gathering."),
-                    new("Who led the Iceni rebellion against Roman rule in AD 60–61?", ["Boudica", "Queen Victoria", "King Alfred", "William the Conqueror"], 0, "Boudica led a fierce uprising burning Colchester, London, and St Albans."),
-                    new("Which Roman Emperor ordered the successful invasion of Britain in AD 43?", ["Claudius", "Nero", "Constantine", "Augustus"], 0, "Claudius sent four legions to establish Roman Britannia."),
-                    new("Why do historians rely on archaeology for the Stone Age?", ["There were no written records yet in Britain", "All books were lost at sea", "Stone Age people spoke Latin", "Cameras hadn't been invented"], 0, "'Prehistory' literally means before written historical records.")
+                    new("Which of these times came first?", ["The Stone Age", "The Bronze Age", "The Iron Age", "The Romans"], 0, "The Stone Age came first. People used stone tools for a very long time before anyone made metal."),
+                    new("In the Stone Age, people began to farm. What did farming change?", ["People could stay in one place and build villages", "People could drive cars", "People began to speak Latin", "People built straight roads"], 0, "Before farming, people moved around to hunt and find food. Growing crops meant they could settle down in one place."),
+                    new("Bronze is made by mixing which two metals?", ["Copper and tin", "Iron and gold", "Silver and iron", "Gold and tin"], 0, "Bronze is copper mixed with tin. It was the first metal that lots of people in Britain used for tools."),
+                    new("Which people invaded Britain in AD 43 and built long, straight roads?", ["The Romans", "The Vikings", "The Stone Age hunters", "The Normans"], 0, "The Romans invaded in AD 43. The Vikings and the Normans came hundreds of years later."),
+                    new("Who led a big rebellion against the Romans in Britain?", ["Boudica", "Queen Victoria", "Henry VIII", "Julius Caesar"], 0, "Boudica was queen of the Iceni tribe. She led a huge fight against Roman rule."),
+                    new("Why do we learn about the Stone Age from objects, not books?", ["Stone Age people did not write things down", "All their books were lost at sea", "They only wrote in Latin", "Their books are kept secret"], 0, "Nobody in Britain wrote in the Stone Age. So we study the tools, pots and bones they left behind.")
                 ])
         ]),
         new("HIST", 4, "Y4-H1", "Anglo-Saxons, Vikings & Ancient Civilisations", 1,
@@ -312,18 +318,20 @@ public static class HumanitiesAndComputingCurriculum
         // ==================== COMPUTING (YEARS 3 TO 11) ====================
         new("COMP", 3, "Y3-C1", "Algorithms, Sequence, Loops & Online Safety", 1,
         [
-            new("1.1", "Algorithms, Debugging & Digital Citizenship", "UK NC Y3-C1",
-                "An algorithm is a precise, step-by-step set of instructions to solve a problem. Computers follow instructions literally — if an instruction is out of order or unclear, a BUG occurs, and finding/fixing it is DEBUGGING.",
-                DiagramLibrary.AlgorithmFlow, "Flowcharts map sequential instructions and yes/no selection branches clearly.",
-                "3 Core Constructs", "Sequence (Order) · Selection (If/Else) · Repetition (Loops)", "Never share personal details (full name, school, address, passwords) with strangers online!",
-                "Why is a loop ('Repeat 4 times: Forward 10, Turn Right 90°') better than writing 8 separate lines to draw a square?",
-                [new("Step 1 · Concise", "Shorter, cleaner code with fewer typing mistakes"), new("Step 2 · Reusable", "Changing side length once updates all 4 sides instantly.")],
-                "Order matters strictly in Sequence — putting 'Put on shoes' before 'Put on socks' breaks the algorithm!",
+            new("1.1", "Algorithms, Bugs and Staying Safe Online", "UK NC Y3-C1",
+                "Have you ever followed a recipe to make cakes? A recipe is a list of steps in the right order. In computing, a list of steps like this is called an algorithm. A computer does exactly what you tell it, one step at a time. If a step is wrong, the program has a bug. Finding and fixing the bug is called debugging.",
+                LessonModels.Model("y3-robot-program", Year3HumanitiesDiagrams.RobotProgram, new { start = "write", maxSteps = 10 }), "Try it: press Forward, Turn left and Turn right to build a program, then press Run the program. In Fix the bug, run the program, then tap the wrong step to change it.",
+                "Algorithm, bug and debugging", "Algorithm = steps in the right order · Bug = a mistake in the steps · Debugging = finding and fixing it", "Online, keep your full name, school, address and passwords private. If something online worries you, tell a trusted adult.",
+                "The robot starts at the bottom, facing up. The star is 2 squares up and then 1 square to the right. Write a program to get there.",
+                [new("Step 1 · Go up first", "The robot faces up. Forward, then forward again moves it 2 squares up."), new("Step 2 · Turn to face the star", "Turn right. The robot turns on the spot and now faces right."), new("Step 3 · Finish the trip", "Forward once more moves it 1 square right, onto the star."), new("Step 4 · Test it", "Run the program and watch. If the robot misses, find the wrong step and fix it. That is debugging.")],
+                "Watch out: a turn does not move the robot. It only changes the way it faces, so you still need a forward step.",
                 [
-                    new("What is an algorithm?", ["A precise step-by-step set of instructions to solve a task", "A computer keyboard", "A type of Wi-Fi router", "A broken screen"], 0, "Algorithms specify exact unambiguous steps."),
-                    new("Finding and fixing mistakes in a computer program is called:", ["Debugging", "Deleting", "Downloading", "Browsing"], 0, "Debugging removes logic or syntax errors."),
-                    new("Repeating a block of instructions multiple times is called:", ["Repetition / Iteration (a Loop)", "Selection", "Storage", "Encryption"], 0, "Loops automate repeated actions efficiently."),
-                    new("What should you do if someone you don't know messages asking for your school name?", ["Do not reply and tell a trusted adult immediately", "Reply with your address", "Send a photo", "Share your password"], 0, "Protect personal identifying information at all times.")
+                    new("What is an algorithm?", ["A list of steps in the right order to do a job", "A kind of computer screen", "A game you play online", "A mistake in a program"], 0, "An algorithm is a set of steps, in order, like a recipe. A mistake in it is called a bug."),
+                    new("Finding and fixing mistakes in a program is called:", ["Debugging", "Deleting", "Downloading", "Drawing"], 0, "A mistake is called a bug. Finding and fixing it is called debugging."),
+                    new("A robot faces up. Its program is: turn right, forward. Which way does it move?", ["Right", "Up", "Left", "Down"], 0, "Turn right makes the robot face right. Then forward moves it one square that way."),
+                    new("A program says: repeat 3 times: forward. How many squares does the robot move?", ["3", "1", "4", "0"], 0, "Repeat 3 times means do the step 3 times. That is 3 forward steps, so 3 squares."),
+                    new("Which algorithm for getting dressed has the steps in the right order?", ["Put on socks, then put on shoes", "Put on shoes, then put on socks", "Put on shoes, then take off socks", "Put on a coat, then put on a vest"], 0, "Socks go on before shoes. If the order is wrong, the algorithm does not work."),
+                    new("Someone you do not know sends you a message asking for your school's name. What should you do?", ["Do not reply, and tell a trusted adult", "Reply with your school's name", "Send them a photo in your school uniform", "Keep it a secret from everyone"], 0, "Your school's name is private. Do not reply, and tell a grown-up you trust straight away.")
                 ])
         ]),
         new("COMP", 4, "Y4-C1", "Selection (IF/ELSE), Variables & How the Internet Works", 1,

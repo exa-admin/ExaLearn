@@ -1,5 +1,6 @@
 using ExaLearn.Web.Data;
 using ExaLearn.Web.Data.Entities;
+using ExaLearn.Web.Data.Curriculum;
 using Microsoft.EntityFrameworkCore;
 
 namespace ExaLearn.Web.Services;
@@ -54,8 +55,8 @@ public class ParentService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         {
             var lesson = await db.Lessons
                 .Include(l => l.Topic).ThenInclude(t => t.Subject)
-                .Where(l => l.Topic.YearGroup == yearGroup && l.Topic.Subject.Code == code)
-                .OrderBy(l => l.DisplayOrder)
+                .Where(l => l.Topic.YearGroup == yearGroup && l.Topic.Subject.Code == code && l.OwnerFamilyId == null)
+                .OrderBy(l => l.Topic.DisplayOrder).ThenBy(l => l.DisplayOrder)
                 .FirstOrDefaultAsync();
 
             if (lesson is not null)
@@ -112,10 +113,10 @@ public class ParentService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         await db.SaveChangesAsync();
     }
 
-    public async Task<List<Lesson>> GetAvailableLessonsForYearAsync(int yearGroup)
+    public async Task<List<Lesson>> GetAvailableLessonsForYearAsync(int yearGroup, int familyId)
     {
         await using var db = await dbFactory.CreateDbContextAsync();
-        return await db.Lessons
+        return await db.LessonsForFamily(familyId)
             .Include(l => l.Topic).ThenInclude(t => t.Subject)
             .Where(l => l.Topic.YearGroup == yearGroup)
             .OrderBy(l => l.Topic.Subject.DisplayOrder)
@@ -200,8 +201,23 @@ public class ParentService(IDbContextFactory<ExaLearnDbContext> dbFactory)
             scopeLabel = $"{subj?.Name ?? "Subject"} · Year {yearGroup}";
         }
 
+        var scopeSubjects = db.Subjects.Where(s => !subjectId.HasValue || s.Id == subjectId);
+        var subjectCodes = await scopeSubjects.Select(s => s.Code).ToListAsync();
+        var projectIds = subjectCodes.SelectMany(code => SubjectProjects.ForCourse(yearGroup, code)).Select(p => p.Id).ToList();
+        var completedPages = await db.ProjectNotebooks.Where(n => n.ChildProfileId == childId && n.Complete && projectIds.Contains(n.ProjectId))
+            .ToListAsync();
+        foreach (var page in completedPages)
+        {
+            page.Complete = false;
+            page.Revision++;
+            page.UpdatedUtc = DateTime.UtcNow;
+        }
+
         var rows = await query.ToListAsync();
         db.LessonProgresses.RemoveRange(rows);
+        var resetLessons = db.Lessons.Where(l => l.Topic.YearGroup == yearGroup && (!subjectId.HasValue || l.Topic.SubjectId == subjectId)).Select(l => l.Id);
+        var practiceAttempts = await db.PracticeAttempts.Where(a => a.ChildId == childId && a.LessonId.HasValue && resetLessons.Contains(a.LessonId.Value)).ToListAsync();
+        db.PracticeAttempts.RemoveRange(practiceAttempts);
 
         if (!subjectId.HasValue)
         {

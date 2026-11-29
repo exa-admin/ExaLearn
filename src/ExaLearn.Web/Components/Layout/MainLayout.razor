@@ -20,6 +20,10 @@
                 <nav class="nav-pills">
                     <NavLink href="/" Match="NavLinkMatch.All" class="nav-link">Home</NavLink>
                     <NavLink href="/courses" class="nav-link">Courses</NavLink>
+                    <NavLink href="/grammar-schools" class="nav-link">Grammar School Prep</NavLink>
+                    <NavLink href="/globe" class="nav-link">World Globe</NavLink>
+                    <NavLink href="/experiments" class="nav-link">Science Lab</NavLink>
+                    <NavLink href="/code-lab" class="nav-link">Code Lab</NavLink>
                     <NavLink href="/iq-test" class="nav-link">IQ Test</NavLink>
                     <NavLink href="/parent" class="nav-link">Parent</NavLink>
                 </nav>
@@ -53,6 +57,11 @@
         </AuthorizeView>
     </div>
 </div>
+
+@if (_activeChild is not null)
+{
+    <NotebookTransfer @key="_activeChild.Id" ChildId="_activeChild.Id" />
+}
 
 <main>
     @Body

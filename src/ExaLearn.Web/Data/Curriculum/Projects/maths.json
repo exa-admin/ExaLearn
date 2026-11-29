@@ -1,0 +1,1108 @@
+[
+  {
+    "id": "fruit-stall",
+    "year": 3,
+    "subject": "MATHS",
+    "title": "Run a fruit stall",
+    "outcome": "Make a price board, a receipt and a change check for a customer.",
+    "materials": "Stall prices",
+    "evidence": [
+      {
+        "label": "Apples",
+        "text": "One apple costs 18p."
+      },
+      {
+        "label": "Pears",
+        "text": "One pear costs 25p."
+      },
+      {
+        "label": "Customer",
+        "text": "Mina buys two apples and one pear. She pays with £1."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Make the price board",
+        "teaching": "Write every price in the same unit before adding. A pound is 100 pence.",
+        "task": "Draw a two-row price board. Add a line showing how many pennies make the customer’s pound.",
+        "question": "How many pence does Mina hand over?",
+        "options": [],
+        "answer": "100",
+        "feedback": "One pound exchanges for one hundred pennies."
+      },
+      {
+        "title": "Price repeated items",
+        "teaching": "Two identical items have twice the unit price. Add the two prices or double one.",
+        "task": "Show the cost of two apples using coins or a number line. Record your addition.",
+        "question": "How many pence do two apples cost?",
+        "options": [],
+        "answer": "36",
+        "feedback": "18 + 18 = 36 pence."
+      },
+      {
+        "title": "Write the receipt",
+        "teaching": "A receipt adds line totals. The apple line already includes both apples.",
+        "task": "Use your apple total, add the pear and write a receipt with two lines and a total.",
+        "question": "What is the total bill in pence?",
+        "options": [],
+        "answer": "61",
+        "feedback": "36p for the apples plus 25p for the pear gives 61p."
+      },
+      {
+        "title": "Check the change",
+        "teaching": "Count from the bill to the amount paid. Adding the change back should give the original payment.",
+        "task": "Find Mina’s change and draw coins that make it. Add bill and change to check your receipt.",
+        "question": "How many pence change should Mina get?",
+        "options": [],
+        "answer": "39",
+        "feedback": "61 + 39 = 100, so 39p completes the payment."
+      }
+    ]
+  },
+  {
+    "id": "tile-studio",
+    "year": 3,
+    "subject": "MATHS",
+    "title": "Design a tiled nameplate",
+    "outcome": "Plan a rectangle, add a repeating border and count the tiles for a second order.",
+    "materials": "Design brief",
+    "evidence": [
+      {
+        "label": "Board",
+        "text": "A rectangular board has 3 rows, each with 6 square spaces."
+      },
+      {
+        "label": "Colour rule",
+        "text": "Across each row the pattern is red, blue, red, blue. Every row starts red."
+      },
+      {
+        "label": "New order",
+        "text": "The next board has 4 rows of 8 spaces and follows the same rule."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Sketch the array",
+        "teaching": "A row runs across the board. Equal rows let you count in groups instead of counting every square separately.",
+        "task": "Draw the first board. Label the rows and mark the six spaces across the top.",
+        "question": "How many spaces belong to one row?",
+        "options": [],
+        "answer": "6",
+        "feedback": "Each of the three rows is six squares wide."
+      },
+      {
+        "title": "Count by equal groups",
+        "teaching": "Multiplication counts rows of the same size. Three groups of six can be checked by repeated addition.",
+        "task": "Write an addition and a multiplication beside your sketch. Check that both give the same tile order.",
+        "question": "How many tiles fill the first board?",
+        "options": [],
+        "answer": "18",
+        "feedback": "6 + 6 + 6 = 18."
+      },
+      {
+        "title": "Extend the colour pattern",
+        "teaching": "An alternating pair repeats three times in a row of six. Count the red tiles in one row before scaling up.",
+        "task": "Colour the first board and make a tally of each colour. Explain why the tallies match.",
+        "question": "How many red tiles does the first board need?",
+        "options": [],
+        "answer": "9",
+        "feedback": "There are three red tiles per row and three rows."
+      },
+      {
+        "title": "Quote a larger order",
+        "teaching": "A new row length changes the number of colour pairs per row. Work out one new row first.",
+        "task": "Draw or describe the larger board. Give the customer the total and the number of blue tiles needed.",
+        "question": "How many blue tiles go on the larger board?",
+        "options": [],
+        "answer": "16",
+        "feedback": "Half of eight tiles are blue in each of four rows: 4 × 4 = 16."
+      }
+    ]
+  },
+  {
+    "id": "reading-relay",
+    "year": 4,
+    "subject": "MATHS",
+    "title": "Schedule a reading relay",
+    "outcome": "Produce a running order that includes changeovers and fits before lunch.",
+    "materials": "Relay timetable",
+    "evidence": [
+      {
+        "label": "Opening",
+        "text": "The first reading begins at 10:35."
+      },
+      {
+        "label": "Performances",
+        "text": "There are three readings of 18 minutes each and two changeovers of 4 minutes."
+      },
+      {
+        "label": "Deadline",
+        "text": "The hall must be empty by 11:45."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Mark the first interval",
+        "teaching": "Split a time interval at the hour if necessary. Minutes belong to groups of sixty.",
+        "task": "Draw a clock line starting at 10:35. Mark the first reading’s end and label the minutes used.",
+        "question": "What is the minute part of the first finish time?",
+        "options": [],
+        "answer": "53",
+        "feedback": "35 + 18 = 53, so the first reading ends at 10:53."
+      },
+      {
+        "title": "Add the changeovers",
+        "teaching": "A gap is needed only between neighbouring readings. Three readings have two such gaps.",
+        "task": "Add both changeovers to your running order and calculate the total minutes spent changing readers.",
+        "question": "How many minutes are used for changeovers?",
+        "options": [],
+        "answer": "8",
+        "feedback": "Two changeovers of four minutes take eight minutes."
+      },
+      {
+        "title": "Cross the hour",
+        "teaching": "An event lasting 60 minutes finishes at the same minute of the next hour. Carry the remaining minutes forward.",
+        "task": "Complete all start and finish times. Check the last finish by adding total duration to 10:35.",
+        "question": "How many minutes after 11:00 does the last reading finish?",
+        "options": [],
+        "answer": "37",
+        "feedback": "54 reading minutes plus 8 changeover minutes is 62. At 10:35 plus 62 minutes it is 11:37."
+      },
+      {
+        "title": "Allow for a delay",
+        "teaching": "Spare time is the gap between the planned finish and the deadline. A delay uses some of that gap.",
+        "task": "One reading overruns by 5 minutes. Update the finish and tell the organiser the time left to clear the hall.",
+        "question": "How many minutes remain after the overrun?",
+        "options": [],
+        "answer": "3",
+        "feedback": "The new finish is 11:42, leaving three minutes to 11:45."
+      }
+    ]
+  },
+  {
+    "id": "garden-fence",
+    "year": 4,
+    "subject": "MATHS",
+    "title": "Build a garden fence plan",
+    "outcome": "Compare two rectangular gardens and order fence panels for one.",
+    "materials": "Site measurements",
+    "evidence": [
+      {
+        "label": "Garden A",
+        "text": "A rectangle 8 m long and 4 m wide."
+      },
+      {
+        "label": "Garden B",
+        "text": "A rectangle 7 m long and 5 m wide."
+      },
+      {
+        "label": "Ordering",
+        "text": "One 2 m opening is left for a gate. Panels cover 2 m each and may be cut, with offcuts reused. Choose B for the order."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Draw opposite sides",
+        "teaching": "Opposite sides of a rectangle have equal lengths. A drawing can show all four lengths even when the brief names only two.",
+        "task": "Sketch garden A and label every side. Trace the boundary once.",
+        "question": "What is the length in metres of the side opposite the 8 m side?",
+        "options": [],
+        "answer": "8",
+        "feedback": "Opposite sides of a rectangle match."
+      },
+      {
+        "title": "Measure the boundary",
+        "teaching": "Perimeter is the total length around the outside. Include two lengths and two widths.",
+        "task": "Calculate both perimeters. Explain how different side lengths can give the same boundary length.",
+        "question": "What is garden B’s perimeter in metres?",
+        "options": [],
+        "answer": "24",
+        "feedback": "7 + 5 + 7 + 5 = 24 metres."
+      },
+      {
+        "title": "Compare growing space",
+        "teaching": "Area counts square metres inside the boundary. A larger area need not have a longer perimeter.",
+        "task": "Draw a square grid or use multiplication. Record which garden has more growing space and by how much.",
+        "question": "How many more square metres does B enclose than A?",
+        "options": [],
+        "answer": "3",
+        "feedback": "B has 35 m² and A has 32 m², a difference of 3 m²."
+      },
+      {
+        "title": "Place the gate and order panels",
+        "teaching": "Subtract the gate opening from the boundary before dividing by panel length.",
+        "task": "In your plan for B, show the gate. Write a panel order and a multiplication that checks its coverage.",
+        "question": "How many fence panels cover the remaining boundary?",
+        "options": [],
+        "answer": "11",
+        "feedback": "24 − 2 = 22 metres of fence; 22 ÷ 2 = 11."
+      }
+    ]
+  },
+  {
+    "id": "smoothie-batch",
+    "year": 5,
+    "subject": "MATHS",
+    "title": "Scale a smoothie recipe",
+    "outcome": "Prepare a scaled recipe and a shopping list that accounts for pack sizes.",
+    "materials": "Recipe card",
+    "evidence": [
+      {
+        "label": "Four servings",
+        "text": "Use 300 mL of juice, 200 g of berries and 2 bananas."
+      },
+      {
+        "label": "Order",
+        "text": "The café needs 10 equal servings."
+      },
+      {
+        "label": "Packs",
+        "text": "Juice comes in 500 mL cartons and berries in 200 g packs."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Find a single serving",
+        "teaching": "A unit rate gives the quantity for one serving. Divide each ingredient by the original number of servings.",
+        "task": "Make a per-serving recipe card for juice, berries and bananas. Keep the units beside each number.",
+        "question": "How many millilitres of juice go in one serving?",
+        "options": [],
+        "answer": "75",
+        "feedback": "300 ÷ 4 = 75 mL."
+      },
+      {
+        "title": "Scale by a non-whole factor",
+        "teaching": "Ten servings are two and a half batches of four. Use the same factor for every ingredient.",
+        "task": "Write the recipe for ten using your unit card. Show one value using the batch factor as a second check.",
+        "question": "How many grams of berries are required?",
+        "options": [],
+        "answer": "500",
+        "feedback": "Ten servings each use 50 g, giving 500 g."
+      },
+      {
+        "title": "Order whole packs",
+        "teaching": "Ingredients may be measured in fractions of a pack, but the shopping list needs whole packs. Round up only after calculating the full requirement.",
+        "task": "List the cartons and berry packs to buy. Record the leftover quantity for each ingredient in its own unit.",
+        "question": "How many 200 g berry packs must the café buy?",
+        "options": [],
+        "answer": "3",
+        "feedback": "Two packs provide 400 g, so a third is needed."
+      },
+      {
+        "title": "Audit the leftovers",
+        "teaching": "Leftover quantity equals purchased quantity less used quantity. Keep mass and volume separate.",
+        "task": "Check both leftovers. Write a short instruction to the next cook explaining how much juice remains.",
+        "question": "How many millilitres of juice remain after the batch?",
+        "options": [],
+        "answer": "250",
+        "feedback": "Two cartons supply 1,000 mL and ten servings use 750 mL."
+      }
+    ]
+  },
+  {
+    "id": "gallery-plan",
+    "year": 5,
+    "subject": "MATHS",
+    "title": "Draw a scale gallery",
+    "outcome": "Make a scale plan that fits furniture and leaves enough display space.",
+    "materials": "Gallery brief",
+    "evidence": [
+      {
+        "label": "Room",
+        "text": "The gallery is 12 m by 8 m. On the plan, 1 cm represents 2 m."
+      },
+      {
+        "label": "Display",
+        "text": "A display table measures 4 m by 2 m."
+      },
+      {
+        "label": "Walking space",
+        "text": "Allow 1 m clear on every side of the table. Treat table and clearance as a rectangle."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Choose a scale",
+        "teaching": "A linear scale converts lengths on the page and ground by the same factor for every direction.",
+        "task": "Draw the room to scale and label both real dimensions and both plan dimensions.",
+        "question": "How many centimetres long is the 12 m side on the plan?",
+        "options": [],
+        "answer": "6",
+        "feedback": "Divide the real length by two metres per centimetre."
+      },
+      {
+        "title": "Place the exhibit",
+        "teaching": "Apply the same scale to the table so it can be compared with the room. A floor plan looks down from above.",
+        "task": "Draw a scale table inside the room, away from its edges. Add a key for the table and clear floor.",
+        "question": "How many square metres does the table itself cover?",
+        "options": [],
+        "answer": "8",
+        "feedback": "The footprint is 4 × 2 = 8 m²."
+      },
+      {
+        "title": "Add an access margin",
+        "teaching": "Clearance at both ends adds twice the clearance to a dimension. The same reasoning applies to the width.",
+        "task": "Draw the outer clearance rectangle around the table. Write down its actual length and width.",
+        "question": "What is the clearance rectangle’s total area in square metres, including the table?",
+        "options": [],
+        "answer": "24",
+        "feedback": "Its dimensions are 6 m and 4 m, giving 24 m²."
+      },
+      {
+        "title": "Check the usable floor",
+        "teaching": "Subtract the reserved footprint from the whole room. Use real areas throughout or convert all lengths before multiplying.",
+        "task": "Write the gallery manager a note stating the area outside the reserved rectangle and how you checked the scale.",
+        "question": "How many square metres lie outside the reserved rectangle?",
+        "options": [],
+        "answer": "72",
+        "feedback": "The room area is 96 m² and the reserved area is 24 m²."
+      }
+    ]
+  },
+  {
+    "id": "trip-budget",
+    "year": 6,
+    "subject": "MATHS",
+    "title": "Balance a school-trip budget",
+    "outcome": "Compare transport offers and revise a budget when attendance changes.",
+    "materials": "Quotations",
+    "evidence": [
+      {
+        "label": "Group",
+        "text": "24 pupils travel. Admission costs £6.50 per pupil."
+      },
+      {
+        "label": "Transport",
+        "text": "Coach A charges £180 total. Coach B charges £8 per pupil. Both have enough seats."
+      },
+      {
+        "label": "Budget",
+        "text": "The school has £350. In the revised plan 26 pupils travel and admission is unchanged."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Build the cost table",
+        "teaching": "Separate costs paid once from costs paid for every pupil. Keeping these in separate rows prevents accidental multiplication.",
+        "task": "Make a two-column budget for 24 pupils. Calculate the admission row before transport.",
+        "question": "What is the admission bill for 24 pupils in pounds?",
+        "options": [],
+        "answer": "156",
+        "feedback": "24 × £6.50 = £156."
+      },
+      {
+        "title": "Compare like quotations",
+        "teaching": "Convert each transport quotation into the total for the same group before comparing.",
+        "task": "Fill in the two coach totals. State the cheaper option and the difference.",
+        "question": "How many pounds cheaper is Coach A for 24 pupils?",
+        "options": [],
+        "answer": "12",
+        "feedback": "B costs 24 × £8 = £192, compared with £180 for A."
+      },
+      {
+        "title": "Find the reserve",
+        "teaching": "A reserve is the unspent part of a budget. Include admission and the chosen transport once each.",
+        "task": "Choose the cheaper coach and write a complete 24-pupil budget with its reserve.",
+        "question": "What is the reserve in pounds?",
+        "options": [],
+        "answer": "14",
+        "feedback": "£350 − (£156 + £180) = £14."
+      },
+      {
+        "title": "Revise a fixed-cost plan",
+        "teaching": "A fixed transport quote survives an attendance change. Only the per-pupil rows need recalculating.",
+        "task": "Update your chosen plan for 26 pupils and decide whether it still fits. Show the new total and reserve.",
+        "question": "How many pounds remain for 26 pupils using A?",
+        "options": [],
+        "answer": "1",
+        "feedback": "Admission rises to £169; total cost is £349."
+      }
+    ]
+  },
+  {
+    "id": "sports-survey",
+    "year": 6,
+    "subject": "MATHS",
+    "title": "Report a sports survey",
+    "outcome": "Use fractions, percentages and sample limits to advise a club.",
+    "materials": "Practice survey",
+    "evidence": [
+      {
+        "label": "Responses",
+        "text": "Of 40 respondents, 18 chose swimming, 12 cycling and 10 running. Each selected one option."
+      },
+      {
+        "label": "Second group",
+        "text": "Of 20 new respondents, 5 chose swimming, 9 cycling and 6 running."
+      },
+      {
+        "label": "Sampling",
+        "text": "The first group volunteered at a sports club; the second volunteered at a library."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Reconcile a frequency table",
+        "teaching": "A single-choice survey should have one recorded choice per respondent. Add frequencies before calculating shares.",
+        "task": "Make the first group’s frequency table and add a total row. Give cycling’s share as a fraction in simplest form.",
+        "question": "What is cycling’s share in tenths of the first group?",
+        "options": [],
+        "answer": "3",
+        "feedback": "12/40 simplifies to 3/10."
+      },
+      {
+        "title": "Convert a share to a percentage",
+        "teaching": "A percentage compares the selected count to the whole group, scaled to one hundred.",
+        "task": "Calculate all three percentages for group one. Check that your values add to 100%.",
+        "question": "What percentage of group one chose swimming?",
+        "options": [],
+        "answer": "45",
+        "feedback": "18 ÷ 40 × 100 = 45%."
+      },
+      {
+        "title": "Combine groups by counts",
+        "teaching": "When group sizes differ, pool the frequencies and totals before converting to a percentage.",
+        "task": "Construct the combined table using both groups. Compare the combined cycling result with group one.",
+        "question": "What percentage of all respondents chose cycling?",
+        "options": [],
+        "answer": "35",
+        "feedback": "21 out of 60 is 35%."
+      },
+      {
+        "title": "Qualify a recommendation",
+        "teaching": "The location where people volunteer can influence the responses. A numerical result needs the group it actually describes.",
+        "task": "Write a recommendation using one figure, one sampling limitation and a plan for a fairer follow-up.",
+        "question": "Which follow-up would best reduce recruitment bias?",
+        "options": [
+          "Ask only swimmers",
+          "Duplicate the sports-club answers",
+          "Sample pupils across several classes"
+        ],
+        "answer": "Sample pupils across several classes",
+        "feedback": "A broader selection reduces dependence on one group’s interests."
+      }
+    ]
+  },
+  {
+    "id": "festival-catering",
+    "year": 7,
+    "subject": "MATHS",
+    "title": "Cater for a festival",
+    "outcome": "Scale portions, compare suppliers and price an extra order.",
+    "materials": "Supplier sheet",
+    "evidence": [
+      {
+        "label": "Portions",
+        "text": "Rice and beans are mixed in the mass ratio 3:2. Each portion contains 250 g in total."
+      },
+      {
+        "label": "Order",
+        "text": "Prepare 60 portions."
+      },
+      {
+        "label": "Rice suppliers",
+        "text": "A sells 3 kg bags at £6.60. B sells 2 kg bags at £4.20. Buy whole bags."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Split a ratio",
+        "teaching": "Add the ratio parts to find the number of equal shares. Multiply one share by the relevant part count.",
+        "task": "Draw a five-part bar and label the mass of each ingredient in one portion.",
+        "question": "How many grams of rice are in one portion?",
+        "options": [],
+        "answer": "150",
+        "feedback": "250 ÷ 5 × 3 = 150 g."
+      },
+      {
+        "title": "Scale and convert units",
+        "teaching": "A ratio stays fixed as the batch grows. Converting to kilograms helps match the supplier’s unit.",
+        "task": "Calculate the rice and beans for 60 portions. Record a check using total batch mass.",
+        "question": "How many kilograms of rice are needed?",
+        "options": [],
+        "answer": "9",
+        "feedback": "60 × 150 g = 9,000 g = 9 kg."
+      },
+      {
+        "title": "Separate unit price and bill",
+        "teaching": "The cheaper price per kilogram need not give the smaller bill when only whole bags are available.",
+        "task": "Calculate both unit prices and both complete bills for the order. Explain why they lead to different choices here.",
+        "question": "How many pounds does the cheaper whole-bag order cost?",
+        "options": [],
+        "answer": "19.8",
+        "feedback": "A supplies 9 kg for £19.80; five bags from B cost £21."
+      },
+      {
+        "title": "Reconsider at a new quantity",
+        "teaching": "A choice can change when required mass crosses a pack boundary. Recalculate the number of bags before choosing.",
+        "task": "Revise the comparison for 70 portions. Explain which supplier now has the cheaper whole-bag order.",
+        "question": "How much does supplier B charge for the revised order in pounds?",
+        "options": [],
+        "answer": "25.2",
+        "feedback": "10.5 kg requires six 2 kg bags, costing £25.20; A needs four bags at £26.40."
+      }
+    ]
+  },
+  {
+    "id": "weather-statistics",
+    "year": 7,
+    "subject": "MATHS",
+    "title": "Compare two weather stations",
+    "outcome": "Build a short statistical argument using centre, spread and the effect of an outlier.",
+    "materials": "Model midday temperatures (°C)",
+    "evidence": [
+      {
+        "label": "Site A",
+        "text": "10, 11, 12, 13, 14."
+      },
+      {
+        "label": "Site B",
+        "text": "8, 9, 12, 15, 16."
+      },
+      {
+        "label": "Correction",
+        "text": "The last Site B reading was transcribed as 26 in a draft report. The confirmed value is 16."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Represent the readings",
+        "teaching": "A common number line lets two distributions share a scale. Put repeated measurements in separate positions if they coincide.",
+        "task": "Draw a dot plot for each site on the same scale. List the central ordered value.",
+        "question": "What is Site B’s median temperature in °C?",
+        "options": [],
+        "answer": "12",
+        "feedback": "The central item of five ordered readings is the third value."
+      },
+      {
+        "title": "Compare spread",
+        "teaching": "Range measures the gap between extremes, independently of where the centre lies.",
+        "task": "Calculate each range and use the plots to explain which site varied more.",
+        "question": "What is Site B’s range in °C?",
+        "options": [],
+        "answer": "8",
+        "feedback": "16 − 8 = 8°C."
+      },
+      {
+        "title": "Track a transcription error",
+        "teaching": "Changing one value changes the total by the same amount. Divide that change by the number of readings to find the mean shift.",
+        "task": "Compute Site B’s true mean and its draft mean with 26. Record which summary shifted and which median stayed fixed.",
+        "question": "How many degrees higher is the draft mean?",
+        "options": [],
+        "answer": "2",
+        "feedback": "The extra ten degrees spread across five readings increases the mean by two."
+      },
+      {
+        "title": "Defend the comparison",
+        "teaching": "Identical means can occur alongside different spreads. Support a claim about steadiness with a measure of variation.",
+        "task": "Write a two-sentence forecast briefing using both a centre and a spread. Limit it to these five observations.",
+        "question": "Which claim follows from the corrected figures?",
+        "options": [
+          "B has the lower median",
+          "A must always be warmer",
+          "A has the smaller range"
+        ],
+        "answer": "A has the smaller range",
+        "feedback": "Both medians are 12°C; A’s range is 4°C against B’s 8°C."
+      }
+    ]
+  },
+  {
+    "id": "print-contract",
+    "year": 8,
+    "subject": "MATHS",
+    "title": "Choose a print contract",
+    "outcome": "Model two linear charges and recommend a contract for different print runs.",
+    "materials": "Print offers",
+    "evidence": [
+      {
+        "label": "Contract A",
+        "text": "£12 setup plus £0.18 per copy."
+      },
+      {
+        "label": "Contract B",
+        "text": "£3 setup plus £0.33 per copy."
+      },
+      {
+        "label": "Orders",
+        "text": "Compare orders of 20, 60 and 100 copies. Assume all copies have the same specification."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Write two cost rules",
+        "teaching": "A linear cost has a fixed intercept and a variable charge per copy. The intercept applies even to an empty print run under this model.",
+        "task": "Write a formula for each offer using n copies. Identify the gradient and intercept in pounds.",
+        "question": "What is A’s charge for zero copies in pounds?",
+        "options": [],
+        "answer": "12",
+        "feedback": "Setting n to zero leaves the £12 setup charge."
+      },
+      {
+        "title": "Construct a comparison table",
+        "teaching": "Substitute the same order size into both rules so the quotation is comparable.",
+        "task": "Complete a table for 20, 60 and 100 copies. Underline the lower charge in each row.",
+        "question": "What does B charge for 20 copies in pounds?",
+        "options": [],
+        "answer": "9.6",
+        "feedback": "3 + 20 × 0.33 = £9.60."
+      },
+      {
+        "title": "Locate the crossover",
+        "teaching": "At the crossover both expressions give the same total. The difference in setup is offset by the saving on each copy.",
+        "task": "Solve the equality algebraically and check the result in your table.",
+        "question": "At how many copies do the contracts cost the same?",
+        "options": [],
+        "answer": "60",
+        "feedback": "The setup difference is £9; £9 ÷ £0.15 per copy = 60."
+      },
+      {
+        "title": "Write a conditional recommendation",
+        "teaching": "Either side of the crossover, the sign of the cost difference changes. State a rule that includes the equality case.",
+        "task": "Advise a client who may order 20 or 100 copies. Include the saving at 100 and what to do at equality.",
+        "question": "How many pounds does A save at 100 copies?",
+        "options": [],
+        "answer": "6",
+        "feedback": "A costs £30 and B costs £36 for that order."
+      }
+    ]
+  },
+  {
+    "id": "ramp-model",
+    "year": 8,
+    "subject": "MATHS",
+    "title": "Design a scale ramp model",
+    "outcome": "Use gradients, scale and a footprint limit to compare two model ramps.",
+    "materials": "Model design brief",
+    "evidence": [
+      {
+        "label": "Design A",
+        "text": "Vertical rise 0.6 m; horizontal run 6 m."
+      },
+      {
+        "label": "Design B",
+        "text": "Same rise, with horizontal run 7.5 m. The available horizontal space is 7 m."
+      },
+      {
+        "label": "Drawing",
+        "text": "Use scale 1:50 for the side view. This is a classroom model."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Draw the side profile",
+        "teaching": "A side view distinguishes horizontal run from sloping length. A scale factor must use the same unit on drawing and model.",
+        "task": "Draw A in centimetres at 1:50. Label rise and run separately.",
+        "question": "What is the drawn run of A in centimetres?",
+        "options": [],
+        "answer": "12",
+        "feedback": "6 m = 600 cm and 600 ÷ 50 = 12."
+      },
+      {
+        "title": "Compare steepness",
+        "teaching": "Gradient is rise divided by horizontal run. Expressing it as a percentage makes two profiles easy to compare.",
+        "task": "Calculate the percentage gradients of A and B. Explain why extending the run reduces gradient.",
+        "question": "What is B’s gradient as a percentage?",
+        "options": [],
+        "answer": "8",
+        "feedback": "0.6 ÷ 7.5 × 100 = 8%."
+      },
+      {
+        "title": "Test the space constraint",
+        "teaching": "Both the gradient and the available footprint matter. A gentler design may exceed a space limit.",
+        "task": "Mark the 7 m limit on your drawing. Calculate the overrun of B and list which proposed design fits.",
+        "question": "How many centimetres does B overrun the available space?",
+        "options": [],
+        "answer": "50",
+        "feedback": "7.5 − 7 = 0.5 m, which is 50 cm."
+      },
+      {
+        "title": "Adapt the specification",
+        "teaching": "Rearrange rise/run to find a permitted rise for a target gradient on a fixed run.",
+        "task": "Design a third model using the full 7 m run at exactly 8%. Label its rise and explain the trade-off.",
+        "question": "What rise in metres gives 8% over 7 m?",
+        "options": [],
+        "answer": "0.56",
+        "feedback": "Rise = 0.08 × 7 = 0.56 m."
+      }
+    ]
+  },
+  {
+    "id": "packaging-prototype",
+    "year": 9,
+    "subject": "MATHS",
+    "title": "Optimise a display box",
+    "outcome": "Model a folded tray and choose the best of three integer cut sizes.",
+    "materials": "Prototype sheet",
+    "evidence": [
+      {
+        "label": "Sheet",
+        "text": "A rectangle of card is 20 cm by 14 cm."
+      },
+      {
+        "label": "Fold",
+        "text": "Cut a square of side x cm from each corner and fold the four edges up. Use paper or a labelled drawing."
+      },
+      {
+        "label": "Candidates",
+        "text": "Compare x = 1, 2 and 3 cm. Ignore card thickness."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Make a net",
+        "teaching": "Corner squares remove length at both ends of each base dimension. The cut size becomes the height.",
+        "task": "Sketch the net and label length, width and height in terms of x. Draw the base for x = 2.",
+        "question": "What is the base width in cm when x = 2?",
+        "options": [],
+        "answer": "10",
+        "feedback": "14 − 2 × 2 = 10 cm."
+      },
+      {
+        "title": "Build a volume model",
+        "teaching": "Volume multiplies the new base dimensions by the height. The original sheet area is not the new base area.",
+        "task": "Write V(x) and calculate the volume for cuts of 1 and 2 cm. Include cubic units.",
+        "question": "What is V(2) in cm³?",
+        "options": [],
+        "answer": "320",
+        "feedback": "2 × (20 − 4) × (14 − 4) = 320."
+      },
+      {
+        "title": "Compare prototypes",
+        "teaching": "A taller side also reduces the base. Larger cuts need not keep increasing volume.",
+        "task": "Add x = 3 to your comparison table and recommend the best of the three tested sizes.",
+        "question": "What is V(3) in cm³?",
+        "options": [],
+        "answer": "336",
+        "feedback": "3 × 14 × 8 = 336 cm³, larger than 320 and 216."
+      },
+      {
+        "title": "Check the claim’s scope",
+        "teaching": "A best tested value does not establish an optimum over all possible cuts. Geometry also limits the domain of x.",
+        "task": "Test x = 4 and explain whether the original conclusion applies to untested fractional sizes.",
+        "question": "What is V(4) in cm³?",
+        "options": [],
+        "answer": "288",
+        "feedback": "4 × 12 × 6 = 288 cm³. Testing four integers cannot settle all real cut sizes."
+      }
+    ]
+  },
+  {
+    "id": "chance-game",
+    "year": 9,
+    "subject": "MATHS",
+    "title": "Audit a fairground game",
+    "outcome": "Use a probability model and observed results to propose a fair entry price.",
+    "materials": "Game rules",
+    "evidence": [
+      {
+        "label": "Bag",
+        "text": "Five equally likely counters: 2 gold, 1 silver and 2 blue. Replace the counter after every draw."
+      },
+      {
+        "label": "Payout",
+        "text": "Gold pays 5 tokens, silver pays 2 and blue pays 0. Entry costs 3 tokens."
+      },
+      {
+        "label": "Trial",
+        "text": "In 20 draws the results were 10 gold, 2 silver and 8 blue."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Model one draw",
+        "teaching": "Equally likely counters are outcomes, but colour labels need not be equally likely. Count counters for each colour.",
+        "task": "Draw a probability bar with five equal sections and calculate each colour probability.",
+        "question": "What is the model probability of gold as a decimal?",
+        "options": [],
+        "answer": "0.4",
+        "feedback": "Two of five counters are gold."
+      },
+      {
+        "title": "Weight the payouts",
+        "teaching": "Expected payout is the sum of each payout multiplied by its probability. It describes a long-run average per draw.",
+        "task": "Build a payout table and find the expected payout before the entry fee.",
+        "question": "What is the expected payout in tokens?",
+        "options": [],
+        "answer": "2.4",
+        "feedback": "0.4 × 5 + 0.2 × 2 + 0.4 × 0 = 2.4."
+      },
+      {
+        "title": "Audit the trial",
+        "teaching": "Observed average payout uses actual counts. A short trial can differ from the model without contradicting it.",
+        "task": "Work out tokens paid out in the trial and the average payout. Compare it with the model.",
+        "question": "What was the trial’s mean payout per draw?",
+        "options": [],
+        "answer": "2.7",
+        "feedback": "(10 × 5 + 2 × 2) ÷ 20 = 2.7."
+      },
+      {
+        "title": "Set a fair batch price",
+        "teaching": "A fair price in expectation matches expected payout. Selling a batch can avoid fractional token prices for single games.",
+        "task": "Recommend an integer fee for five draws that gives expected net gain zero. Contrast it with five ordinary entries.",
+        "question": "What is the fair five-draw price in tokens?",
+        "options": [],
+        "answer": "12",
+        "feedback": "5 × 2.4 = 12, compared with 15 tokens under the current fee."
+      }
+    ]
+  },
+  {
+    "id": "solar-model",
+    "year": 10,
+    "subject": "MATHS",
+    "title": "Test an energy-payback model",
+    "outcome": "Compare two installation models and show how a change in savings alters the decision.",
+    "materials": "Illustrative costs",
+    "evidence": [
+      {
+        "label": "Plan A",
+        "text": "Initial cost £3,000; constant annual savings £450."
+      },
+      {
+        "label": "Plan B",
+        "text": "Initial cost £4,200; constant annual savings £650."
+      },
+      {
+        "label": "Scope",
+        "text": "Net saving = cumulative savings less initial cost. Ignore inflation, maintenance and interest."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Define the net functions",
+        "teaching": "A negative intercept represents money paid at the start. The slope measures annual savings in the chosen model.",
+        "task": "Write net-saving functions for A and B. Evaluate each after four years.",
+        "question": "What is A’s net saving after four years in pounds?",
+        "options": [],
+        "answer": "-1200",
+        "feedback": "4 × £450 − £3,000 = −£1,200."
+      },
+      {
+        "title": "Solve for break-even",
+        "teaching": "Break-even with the starting position occurs when the plan’s own net saving reaches zero. Round up for the first full year with non-negative net saving.",
+        "task": "Calculate the exact break-even time of B and its first full year above zero.",
+        "question": "At the end of which whole year is B first above break-even?",
+        "options": [],
+        "answer": "7",
+        "feedback": "4,200 ÷ 650 is just over 6.46, so the seventh year is the first whole one."
+      },
+      {
+        "title": "Find the point of indifference",
+        "teaching": "When two net functions are equal, the plans give the same cumulative result even if neither has paid back yet.",
+        "task": "Solve for the time when A and B are equal. Give the common net saving and interpret its sign.",
+        "question": "After how many years are the two net savings equal?",
+        "options": [],
+        "answer": "6",
+        "feedback": "£1,200 extra initial cost is offset by £200 extra saving per year over six years."
+      },
+      {
+        "title": "Stress-test the advice",
+        "teaching": "A recommendation depends on the assumed saving rate. Change one input while retaining the others to isolate its effect.",
+        "task": "Reduce B’s annual saving to £550. Recalculate the crossover with A and advise for a ten-year horizon.",
+        "question": "What is the revised crossover time in years?",
+        "options": [],
+        "answer": "12",
+        "feedback": "The annual difference falls to £100, so £1,200 takes twelve years to recover."
+      }
+    ]
+  },
+  {
+    "id": "delivery-path",
+    "year": 10,
+    "subject": "MATHS",
+    "title": "Design a delivery shortcut",
+    "outcome": "Compare a grid route and a diagonal route using Pythagoras, speeds and time.",
+    "materials": "Route plan",
+    "evidence": [
+      {
+        "label": "Layout",
+        "text": "From depot to library, travel 6 km east and 8 km north along streets. A direct path follows the diagonal."
+      },
+      {
+        "label": "Speeds",
+        "text": "Street route: 21 km/h. Direct path: 15 km/h."
+      },
+      {
+        "label": "Delay",
+        "text": "A crossing adds 4 minutes to the street journey only. Ignore stops elsewhere."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Represent the routes",
+        "teaching": "A displacement diagram separates two perpendicular components from the direct line. The street route follows both legs.",
+        "task": "Draw a right triangle and label both actual travel routes. Calculate street distance.",
+        "question": "What is the street distance in kilometres?",
+        "options": [],
+        "answer": "14",
+        "feedback": "The street route follows 6 km plus 8 km."
+      },
+      {
+        "title": "Calculate the diagonal",
+        "teaching": "The hypotenuse squared equals the sum of the squares of the two legs. Keep squared lengths distinct from distances.",
+        "task": "Find the direct distance. Check that it lies between the longer leg and the street total.",
+        "question": "How long is the direct path in kilometres?",
+        "options": [],
+        "answer": "10",
+        "feedback": "36 + 64 = 100, whose positive square root is 10."
+      },
+      {
+        "title": "Compare travel times",
+        "teaching": "Distance alone does not settle the fastest route. Convert hours to minutes before adding a delay.",
+        "task": "Make a time table for the two routes, first ignoring and then including the crossing delay.",
+        "question": "How many minutes does the street route take with the delay?",
+        "options": [],
+        "answer": "44",
+        "feedback": "14/21 of an hour is 40 minutes, then the delay adds four."
+      },
+      {
+        "title": "Find a threshold speed",
+        "teaching": "At a time limit, required speed equals distance divided by available hours. The threshold makes assumptions visible.",
+        "task": "Find the direct-path speed needed to match 40 minutes without the crossing. Explain which route wins at the supplied speeds and delay.",
+        "question": "What direct-path speed in km/h gives a 40-minute trip?",
+        "options": [],
+        "answer": "15",
+        "feedback": "10 ÷ (40/60) = 15 km/h; at this speed the direct route saves four minutes with the delay."
+      }
+    ]
+  },
+  {
+    "id": "tolerance-design",
+    "year": 11,
+    "subject": "MATHS",
+    "title": "Specify a component tolerance",
+    "outcome": "Use error intervals and worst-case reasoning to approve a fit.",
+    "materials": "Workshop specification",
+    "evidence": [
+      {
+        "label": "Opening",
+        "text": "The opening width is recorded as 50.0 mm to the nearest 0.1 mm."
+      },
+      {
+        "label": "Insert",
+        "text": "The insert width is recorded as 49.7 mm to the nearest 0.1 mm."
+      },
+      {
+        "label": "Requirement",
+        "text": "Clearance = opening minus insert. Every permitted pair must give at least 0.15 mm clearance. Use lower-inclusive, upper-exclusive rounding intervals."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Convert readings to intervals",
+        "teaching": "Rounding to the nearest tenth gives a half-width of 0.05 mm. The upper endpoint belongs to the next recorded value.",
+        "task": "Write inequalities for both true widths and draw their intervals on a number line.",
+        "question": "What is the lower bound of opening width in mm?",
+        "options": [],
+        "answer": "49.95",
+        "feedback": "Subtract half of 0.1 from the recorded 50.0 mm."
+      },
+      {
+        "title": "Bound a difference",
+        "teaching": "The least possible clearance is approached using the smallest opening and largest insert. Pairing both minima gives the wrong bound.",
+        "task": "Find lower and upper bounds on clearance. Annotate which endpoint pairs produce them.",
+        "question": "What is the lower bound on clearance in mm?",
+        "options": [],
+        "answer": "0.2",
+        "feedback": "49.95 − 49.75 = 0.20 mm. The insert cannot reach its upper endpoint."
+      },
+      {
+        "title": "Decide against a requirement",
+        "teaching": "A guaranteed minimum is established by comparing the worst-case lower bound with the specification.",
+        "task": "Write an approval statement for the original insert. Quantify the margin between the clearance lower bound and the required value.",
+        "question": "What is that margin in mm?",
+        "options": [],
+        "answer": "0.05",
+        "feedback": "0.20 − 0.15 = 0.05 mm of margin at the bound."
+      },
+      {
+        "title": "Redesign and justify",
+        "teaching": "Changing a nominal width shifts its whole tolerance interval. Recheck the extreme pair even if nominal clearance looks adequate.",
+        "task": "A supplier proposes an insert recorded as 49.8 mm with the same precision. Write a counterexample or bound showing whether it can be approved.",
+        "question": "What is the proposed clearance lower bound in mm?",
+        "options": [],
+        "answer": "0.1",
+        "feedback": "49.95 − 49.85 = 0.10, below 0.15; some permitted pairs fail."
+      }
+    ]
+  },
+  {
+    "id": "population-projection",
+    "year": 11,
+    "subject": "MATHS",
+    "title": "Challenge a growth projection",
+    "outcome": "Compare linear and exponential projections and evaluate sensitivity to a change of rate.",
+    "materials": "Model inputs",
+    "evidence": [
+      {
+        "label": "Starting count",
+        "text": "At year zero an illustrative population index is 1,000."
+      },
+      {
+        "label": "Models",
+        "text": "L adds 100 index units each year. E multiplies the previous index by 1.10 each year."
+      },
+      {
+        "label": "Comparison",
+        "text": "Use discrete yearly steps. Keep unrounded values until a question asks you to round."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Formalise the competing models",
+        "teaching": "A constant increment gives a linear sequence. A constant percentage applies to the latest value and compounds.",
+        "task": "Write formulas for each index at year n, then compare the values at years 0, 1 and 2.",
+        "question": "What is E’s index at year 2?",
+        "options": [],
+        "answer": "1210",
+        "feedback": "1,000 × 1.1² = 1,210 while L gives 1,200."
+      },
+      {
+        "title": "Measure the divergence",
+        "teaching": "An absolute gap and a relative gap answer different questions. Name the baseline when giving a percentage difference.",
+        "task": "Calculate both at year 3. Report the absolute difference and the percentage difference relative to L.",
+        "question": "What is the absolute index gap at year 3?",
+        "options": [],
+        "answer": "31",
+        "feedback": "E = 1,331 and L = 1,300, giving a gap of 31."
+      },
+      {
+        "title": "Locate a discrete threshold",
+        "teaching": "For yearly observations, identify the first integer year satisfying the threshold. Check the preceding year as well.",
+        "task": "Find the first whole year in which E reaches at least 1,500. Show the two values that bracket the threshold.",
+        "question": "What is the first qualifying year?",
+        "options": [],
+        "answer": "5",
+        "feedback": "Year 4 is 1,464.1 and year 5 is 1,610.51."
+      },
+      {
+        "title": "Evaluate rate sensitivity",
+        "teaching": "A lower multiplier affects every later compounding step. Comparing two assumptions gives a scenario range rather than a measured forecast error.",
+        "task": "Change E to 5% annual growth. Compare the year-five projection with the original and explain what real measurements could distinguish the models.",
+        "question": "What is the revised year-five index rounded to the nearest whole number?",
+        "options": [],
+        "answer": "1276",
+        "feedback": "1,000 × 1.05⁵ is about 1,276.28."
+      }
+    ]
+  }
+]

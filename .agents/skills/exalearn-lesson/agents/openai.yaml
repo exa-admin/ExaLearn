@@ -1,0 +1,3 @@
+interface:
+  display_name: "ExaLearn Lesson"
+  short_description: "Convert lesson PDFs into ExaLearn uploads"

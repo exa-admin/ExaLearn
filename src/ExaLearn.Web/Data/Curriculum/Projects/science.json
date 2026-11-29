@@ -1,0 +1,1144 @@
+[
+  {
+    "id": "shadow-clock",
+    "year": 3,
+    "subject": "SCIENCE",
+    "title": "Make a shadow diary",
+    "outcome": "Draw three shadows and use them to explain a change during the day.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Class observations",
+        "text": "A stick stood upright in the same place. Its shadow measured 32 cm at 9 am, 14 cm at noon and 25 cm at 3 pm."
+      },
+      {
+        "label": "Sketch notes",
+        "text": "The shadow pointed to a different mark at each reading. The stick did not move."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Trace the light path",
+        "teaching": "A shadow forms where an object blocks light travelling towards a surface.",
+        "task": "Draw the Sun, stick and ground. Add an arrow from the Sun and shade the area behind the stick.",
+        "question": "What blocks the sunlight here?",
+        "options": [
+          "The stick",
+          "The ground marking",
+          "The time label"
+        ],
+        "answer": "The stick",
+        "feedback": "The stick interrupts light on its way to the ground."
+      },
+      {
+        "title": "Build a shadow strip",
+        "teaching": "Keeping one scale helps a reader compare lengths fairly.",
+        "task": "Draw the three lengths as bars and label the bars with their times and units.",
+        "question": "How long was the shortest shadow in cm?",
+        "options": [],
+        "answer": "14",
+        "feedback": "The noon observation is the shortest of the three."
+      },
+      {
+        "title": "Explain the changes",
+        "teaching": "The apparent position of the Sun changes during the day. A low light source can cast a long shadow.",
+        "task": "Add a caption comparing morning with noon, citing the measurements.",
+        "question": "By how many centimetres did the shadow shorten from 9 am to noon?",
+        "options": [],
+        "answer": "18",
+        "feedback": "Subtract the noon reading of 14 from the morning reading of 32."
+      },
+      {
+        "title": "Design tomorrow’s check",
+        "teaching": "Comparing two days is easier with the same object, position and reading times.",
+        "task": "Make a blank diary for tomorrow and note how you would record a cloudy reading.",
+        "question": "What should a missing shadow reading say?",
+        "options": [
+          "No clear shadow visible",
+          "Always zero centimetres",
+          "Exactly yesterday’s length"
+        ],
+        "answer": "No clear shadow visible",
+        "feedback": "A missing observation has no measured length."
+      }
+    ]
+  },
+  {
+    "id": "rock-desk",
+    "year": 3,
+    "subject": "SCIENCE",
+    "title": "Open a rock sorting desk",
+    "outcome": "Create a sorting key and see whether a classmate could use it on a mystery sample.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Sample cards",
+        "text": "A is speckled and rounded. B is plain and rounded. C is speckled and angular. D is plain and angular."
+      },
+      {
+        "label": "Mystery card",
+        "text": "E is angular with visible speckles. You have no information about its weight, hardness or origin."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Describe a sample",
+        "teaching": "An observation records a feature someone else could check.",
+        "task": "Draw A and C and label two shared or different features.",
+        "question": "Which visible feature do A and C share?",
+        "options": [
+          "Equal weight",
+          "Speckles",
+          "Rounded edges"
+        ],
+        "answer": "Speckles",
+        "feedback": "Both cards describe speckles."
+      },
+      {
+        "title": "Choose a sorting rule",
+        "teaching": "A yes-or-no sorting question splits a set by one feature.",
+        "task": "Sort A–D by the question “Is it rounded?” and record the letters in each group.",
+        "question": "How many of A–D go into the rounded group?",
+        "options": [],
+        "answer": "2",
+        "feedback": "A and B are rounded."
+      },
+      {
+        "title": "Build a branching key",
+        "teaching": "A second question can separate items that shared the first answer.",
+        "task": "Draw two levels using shape first and speckles second. Put all four cards at the ends.",
+        "question": "Which sample shares the mystery card’s two features?",
+        "options": [
+          "A",
+          "D",
+          "C"
+        ],
+        "answer": "C",
+        "feedback": "Only C is both angular and speckled."
+      },
+      {
+        "title": "Test what the key can say",
+        "teaching": "Objects can share visible features without being made of the same material.",
+        "task": "Write directions for using the key and a label explaining one limit when E reaches its endpoint.",
+        "question": "What has the key established about E?",
+        "options": [
+          "It weighs the same as C",
+          "It fits C’s observed group",
+          "It came from C’s quarry"
+        ],
+        "answer": "It fits C’s observed group",
+        "feedback": "The key uses shape and speckles only."
+      }
+    ]
+  },
+  {
+    "id": "ice-parcel",
+    "year": 4,
+    "subject": "SCIENCE",
+    "title": "Design an ice parcel",
+    "outcome": "Use a fair comparison to recommend a covering for a cold parcel.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Model trial",
+        "text": "Equal 40 g ice pieces were left for ten minutes in the same room. Water collected: no wrap 19 g, paper 14 g, felt 8 g."
+      },
+      {
+        "label": "Repeat trial",
+        "text": "Using new equal pieces, the collected water was 17 g, 16 g and 10 g in that order. All meltwater was collected."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Follow the change of state",
+        "teaching": "Ice takes in energy from its surroundings as it melts into liquid water.",
+        "task": "Draw the start and finish of the test. Label the two states and where the measured water came from.",
+        "question": "Which change produced the measured water?",
+        "options": [
+          "Freezing",
+          "Condensing from steam",
+          "Melting"
+        ],
+        "answer": "Melting",
+        "feedback": "The trial collected liquid from the ice pieces."
+      },
+      {
+        "title": "Plan a fair comparison",
+        "teaching": "Change the covering while keeping the ice and time alike.",
+        "task": "Make a method card naming the factor changed and two things to control.",
+        "question": "What mass of ice in grams starts each test?",
+        "options": [],
+        "answer": "40",
+        "feedback": "Equal starting masses help isolate the effect of covering."
+      },
+      {
+        "title": "Display the repeats",
+        "teaching": "A repeated result helps show whether the first comparison was unusual.",
+        "task": "Make paired bars for each wrap. Circle the least melting in each trial.",
+        "question": "How many grams of water did felt give across the two trials combined?",
+        "options": [],
+        "answer": "18",
+        "feedback": "The felt readings total 8 plus 10 grams."
+      },
+      {
+        "title": "Write the parcel recommendation",
+        "teaching": "A good recommendation links the measured outcome to the job the material must do.",
+        "task": "Write a parcel label naming the chosen wrap, two results and one condition to test next.",
+        "question": "Which statement fits both trials?",
+        "options": [
+          "Felt stopped all melting",
+          "Paper always speeds up melting",
+          "Felt slowed melting most in these trials"
+        ],
+        "answer": "Felt slowed melting most in these trials",
+        "feedback": "Felt produced the least collected water on both occasions."
+      }
+    ]
+  },
+  {
+    "id": "sound-workshop",
+    "year": 4,
+    "subject": "SCIENCE",
+    "title": "Tune a model string instrument",
+    "outcome": "Produce a tuning guide that distinguishes pitch from loudness.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "String trials",
+        "text": "Same string, same tension and pluck. A 20 cm vibrating length sounded low, 15 cm sounded medium, 10 cm sounded high."
+      },
+      {
+        "label": "Second test",
+        "text": "At 15 cm, a gentle pluck sounded quiet and a stronger pluck louder. The class heard the same musical note."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Find the vibrating part",
+        "teaching": "A plucked string moves backwards and forwards and makes the surrounding air vibrate.",
+        "task": "Draw the string at rest and vibrating, then label the path from string to listener.",
+        "question": "What begins to vibrate when the string is plucked?",
+        "options": [
+          "Its length label",
+          "The listener’s chair",
+          "The string"
+        ],
+        "answer": "The string",
+        "feedback": "The string sets nearby air vibrating."
+      },
+      {
+        "title": "Order the notes",
+        "teaching": "Pitch describes how high or low a note sounds.",
+        "task": "Make a three-note keyboard on paper using the string lengths as labels.",
+        "question": "Which length in centimetres makes the highest note in this test?",
+        "options": [],
+        "answer": "10",
+        "feedback": "The shortest tested vibrating length gave the highest pitch."
+      },
+      {
+        "title": "Separate two controls",
+        "teaching": "A louder note can have the same pitch. A fair test changes one control at a time.",
+        "task": "Add two controls to your drawing for changing pitch and loudness. Give evidence from both tests.",
+        "question": "In the second test what was held at 15 cm?",
+        "options": [
+          "Vibrating length",
+          "Loudness",
+          "Strength of pluck"
+        ],
+        "answer": "Vibrating length",
+        "feedback": "Only the strength of pluck was deliberately varied."
+      },
+      {
+        "title": "Score a short tune",
+        "teaching": "A useful performance instruction specifies both the note and how it should sound.",
+        "task": "Write directions for a low quiet note followed by a high louder note. Mark one combination the class should check experimentally.",
+        "question": "Which comparison checks loudness alone?",
+        "options": [
+          "Two lengths and two strengths",
+          "Two lengths with one strength",
+          "Same length with two pluck strengths"
+        ],
+        "answer": "Same length with two pluck strengths",
+        "feedback": "Holding length fixed isolates the change in pluck strength."
+      }
+    ]
+  },
+  {
+    "id": "moon-viewer",
+    "year": 5,
+    "subject": "SCIENCE",
+    "title": "Make a Moon phase viewer",
+    "outcome": "Construct a paper sequence and explain the view from Earth.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Model observation strip",
+        "text": "Day 0 new Moon, day 7 first quarter, day 15 full Moon, day 22 last quarter, day 29 near new. The days are rounded for this strip."
+      },
+      {
+        "label": "Model pieces",
+        "text": "Draw a fixed Sun, a central Earth and four Moon positions around Earth. Sunlight illuminates half the Moon outside an eclipse."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Order the observations",
+        "teaching": "Phases follow a recurring sequence as the Moon orbits Earth.",
+        "task": "Sketch the five named views on a dated timeline, leaving the gaps proportional.",
+        "question": "On which model day is the full Moon?",
+        "options": [],
+        "answer": "15",
+        "feedback": "The observation strip places it at day 15."
+      },
+      {
+        "title": "Illuminate the model",
+        "teaching": "Sunlight comes from the same side in this small model. The half facing the Sun is illuminated.",
+        "task": "Shade the half facing away from the Sun at each Moon position. Compare what an observer at Earth sees.",
+        "question": "Which half is lit in the model?",
+        "options": [
+          "Always the half facing Earth",
+          "Only the upper half of the page",
+          "The half facing the Sun"
+        ],
+        "answer": "The half facing the Sun",
+        "feedback": "The Sun is the light source."
+      },
+      {
+        "title": "Match views to positions",
+        "teaching": "At quarter phase we see roughly half of the Moon’s visible disc illuminated.",
+        "task": "Connect two Earth-view sketches to their positions. Explain how the lit fraction we see can change.",
+        "question": "At quarter phase what fraction of the visible disc looks lit?",
+        "options": [
+          "All of it",
+          "About one half",
+          "One quarter"
+        ],
+        "answer": "About one half",
+        "feedback": "Quarter names the stage in the cycle."
+      },
+      {
+        "title": "Make a prediction card",
+        "teaching": "A model can predict an approximate sequence while rounding real intervals.",
+        "task": "Predict a phase roughly a week after full Moon and add a sentence distinguishing phase from an eclipse.",
+        "question": "Which view follows full Moon in the observation strip?",
+        "options": [
+          "Last quarter",
+          "First quarter",
+          "New Moon immediately"
+        ],
+        "answer": "Last quarter",
+        "feedback": "The visible lit portion decreases towards last quarter."
+      }
+    ]
+  },
+  {
+    "id": "paper-fall",
+    "year": 5,
+    "subject": "SCIENCE",
+    "title": "Engineer a slow-falling paper shape",
+    "outcome": "Use repeated falls to choose a design and improve the test.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Model drop log",
+        "text": "Three equal-mass sheets were dropped from 1.5 m. Flat sheet times 1.8, 2.0, 1.9 s. Crumpled sheet times 0.5, 0.6, 0.7 s."
+      },
+      {
+        "label": "Design brief",
+        "text": "The shape must fall as slowly as possible using the same mass of paper. Timing by hand makes small differences hard to judge."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Map the forces",
+        "teaching": "Gravity pulls the paper down. Air resistance opposes its downward motion.",
+        "task": "Draw the falling shapes and label the two force directions.",
+        "question": "Which force on the falling paper points upwards?",
+        "options": [
+          "The release height",
+          "Air resistance",
+          "Gravity"
+        ],
+        "answer": "Air resistance",
+        "feedback": "Air resistance opposes motion through air."
+      },
+      {
+        "title": "Specify a fair release",
+        "teaching": "Changing release height or pushing the paper would change the comparison.",
+        "task": "Draft a release checklist naming shape as the changed factor and two controlled conditions.",
+        "question": "Which release gives the fairer test?",
+        "options": [
+          "Let go from a fixed mark",
+          "Push the slower shape",
+          "Drop the flat one from higher up"
+        ],
+        "answer": "Let go from a fixed mark",
+        "feedback": "A fixed mark and no push make releases comparable."
+      },
+      {
+        "title": "Compare repeated times",
+        "teaching": "The range is the largest reading minus the smallest. It describes spread.",
+        "task": "Create two dot plots and calculate the range of each design. Identify the more useful design for the brief.",
+        "question": "What is the flat design’s range in seconds?",
+        "options": [],
+        "answer": "0.2",
+        "feedback": "Its longest time minus its shortest is 2.0 minus 1.8."
+      },
+      {
+        "title": "Redesign with evidence",
+        "teaching": "An improvement proposal needs a prediction and a result that could challenge it.",
+        "task": "Sketch a third fold, predict its fall time relative to one tested shape, and specify a repeat plan.",
+        "question": "Which result best supports choosing the flat shape from these trials?",
+        "options": [
+          "Crumpling increased its mass",
+          "Every flat-sheet fall took longer",
+          "All six times were identical"
+        ],
+        "answer": "Every flat-sheet fall took longer",
+        "feedback": "Even the quickest flat fall exceeded the slowest crumpled fall."
+      }
+    ]
+  },
+  {
+    "id": "circuit-desk",
+    "year": 6,
+    "subject": "SCIENCE",
+    "title": "Diagnose a classroom lighting circuit",
+    "outcome": "Produce a troubleshooting guide from circuit diagrams and observations.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Low-voltage model cards",
+        "text": "A has one cell, a closed switch and a lamp in a complete loop. B has the same parts with the switch open. C has a loose connection. Only A lights."
+      },
+      {
+        "label": "Follow-up",
+        "text": "D contains two identical lamps in the same single loop with one cell. Both light. Removing one lamp leaves a gap."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Draw a complete loop",
+        "teaching": "A working lamp needs a conducting path between both ends of a cell.",
+        "task": "Draw and label circuit A, then trace a continuous route from one cell terminal to the other.",
+        "question": "Which card has the switched-off gap?",
+        "options": [
+          "D before removal",
+          "B",
+          "A"
+        ],
+        "answer": "B",
+        "feedback": "B’s open switch breaks the path."
+      },
+      {
+        "title": "Locate a fault",
+        "teaching": "A gap anywhere in a single loop prevents current flowing around it.",
+        "task": "Show B and C on a fault chart. Suggest one change to repair each model.",
+        "question": "What should be changed first on C?",
+        "options": [
+          "Reconnect the loose joint",
+          "Add a second switch",
+          "Remove the cell"
+        ],
+        "answer": "Reconnect the loose joint",
+        "feedback": "The known break is the loose connection."
+      },
+      {
+        "title": "Predict a series change",
+        "teaching": "A single series loop has no alternative path around a missing component.",
+        "task": "Draw D before and after removing a lamp. Add your predicted observation to each drawing.",
+        "question": "How many of D’s lamps remain lit after the gap appears?",
+        "options": [],
+        "answer": "0",
+        "feedback": "The gap interrupts the shared loop."
+      },
+      {
+        "title": "Publish a diagnosis guide",
+        "teaching": "Testing one repair at a time helps identify which change restored the path.",
+        "task": "Make a branching guide for an unlit model lamp. Include a check using a known working lamp and explain its purpose.",
+        "question": "Which test isolates the lamp as a possible fault?",
+        "options": [
+          "Add another gap",
+          "Swap only the lamp for a working one",
+          "Replace every component together"
+        ],
+        "answer": "Swap only the lamp for a working one",
+        "feedback": "Keeping the rest fixed makes the lamp change interpretable."
+      }
+    ]
+  },
+  {
+    "id": "periscope-drawing",
+    "year": 6,
+    "subject": "SCIENCE",
+    "title": "Design a corner viewer",
+    "outcome": "Trace reflected rays and evaluate a two-mirror periscope on paper.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Model viewer",
+        "text": "Light from a high object travels horizontally to an upper mirror, vertically down to a lower mirror, then horizontally to the eye. Both mirrors are parallel at 45° to the horizontal."
+      },
+      {
+        "label": "Test cards",
+        "text": "A uses the arrangement described. B has the lower mirror removed. C has opaque card across the vertical tube."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Trace the journey",
+        "teaching": "We see an object when light from it reaches our eyes. Arrows on a ray show the direction light travels.",
+        "task": "Draw the three straight parts of the route and label the eye and object.",
+        "question": "Where should the final ray arrow point?",
+        "options": [
+          "Towards the opaque wall",
+          "Towards the eye",
+          "From the eye to the object"
+        ],
+        "answer": "Towards the eye",
+        "feedback": "Light arrives at the eye."
+      },
+      {
+        "title": "Position the mirrors",
+        "teaching": "A mirror changes a ray’s direction. The two mirrors in this model each turn the path through a right angle.",
+        "task": "Mark the two turns and sketch both mirrors with parallel faces.",
+        "question": "How many reflections connect the object to the eye?",
+        "options": [],
+        "answer": "2",
+        "feedback": "There is one reflection at each mirror."
+      },
+      {
+        "title": "Diagnose two broken viewers",
+        "teaching": "Following a ray until the first missing or blocked part locates the fault.",
+        "task": "Trace B and C in different colours. Label where each route first fails.",
+        "question": "In C what interrupts the straight vertical section?",
+        "options": [
+          "The eye",
+          "The high object",
+          "The opaque card"
+        ],
+        "answer": "The opaque card",
+        "feedback": "The card blocks light before it reaches the second mirror."
+      },
+      {
+        "title": "Specify a viewing test",
+        "teaching": "A useful test changes one part and checks whether the same object remains visible.",
+        "task": "Write assembly instructions and a test comparing A with one fault card. Include what your ray drawings predict.",
+        "question": "What should be kept fixed when testing a mirror adjustment?",
+        "options": [
+          "The final result",
+          "Object and eye positions",
+          "Both mirrors and the object moved together"
+        ],
+        "answer": "Object and eye positions",
+        "feedback": "Fixed positions let the change in the reflected path explain the result."
+      }
+    ]
+  },
+  {
+    "id": "trolley-journey",
+    "year": 7,
+    "subject": "SCIENCE",
+    "title": "Reconstruct a trolley journey",
+    "outcome": "Turn position readings into a motion graph and a defensible journey report.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Model track readings",
+        "text": "Time (s): 0, 2, 4, 6, 8. Position along a straight track (m): 0, 3, 6, 6, 10. The trolley never reverses."
+      },
+      {
+        "label": "Graph guide",
+        "text": "Use time horizontally and position vertically. Mean speed = distance travelled ÷ elapsed time."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Plot the position log",
+        "teaching": "A position reading is a location at an instant. The slope between readings shows the average rate of change.",
+        "task": "Plot all five points with units. Join neighbouring points as a simple model.",
+        "question": "Where is the trolley at 4 s, in metres?",
+        "options": [],
+        "answer": "6",
+        "feedback": "Read position against the 4 s time stamp."
+      },
+      {
+        "title": "Annotate a stop",
+        "teaching": "A horizontal section means the position stays constant over that interval in the joined-line model.",
+        "task": "Shade the level section. Write its start time, end time and duration.",
+        "question": "How long is the model stop in seconds?",
+        "options": [],
+        "answer": "2",
+        "feedback": "The graph is level from 4 to 6 s."
+      },
+      {
+        "title": "Compare interval speeds",
+        "teaching": "Distance divided by interval duration lets you compare sections of different lengths.",
+        "task": "Calculate the speeds for 0–4 s and 6–8 s. Add a label explaining which line is steeper.",
+        "question": "What is the final interval’s mean speed in m/s?",
+        "options": [],
+        "answer": "2",
+        "feedback": "Four metres in two seconds gives 2 m/s."
+      },
+      {
+        "title": "Challenge the reconstruction",
+        "teaching": "Joining samples by straight lines assumes a constant rate between them. Finer readings could test that assumption.",
+        "task": "Draft a journey report with the overall mean and one movement the sparse log could hide.",
+        "question": "What is the mean speed over the full eight seconds in m/s?",
+        "options": [],
+        "answer": "1.25",
+        "feedback": "Total distance is 10 m including the time spent stationary."
+      }
+    ]
+  },
+  {
+    "id": "dissolving-desk",
+    "year": 7,
+    "subject": "SCIENCE",
+    "title": "Separate dissolving speed from capacity",
+    "outcome": "Design two investigations that answer different questions about dissolving.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Time trial",
+        "text": "In 100 mL of water at the same temperature, 5 g of sugar disappeared in 90 s without stirring and 35 s when stirred. Both samples dissolved completely."
+      },
+      {
+        "label": "Capacity trial",
+        "text": "In fresh 100 mL samples, the maximum masses of model substance X dissolved at equilibrium were 20 g at 20 °C and 32 g at 40 °C."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Frame two questions",
+        "teaching": "Time to dissolve a fixed mass describes rate. Maximum mass dissolved at equilibrium describes capacity.",
+        "task": "Make two method cards and match the logs to the right question.",
+        "question": "Which trial measures capacity?",
+        "options": [
+          "Both timing readings alone",
+          "The maximum-mass trial",
+          "The fixed 5 g timing trial"
+        ],
+        "answer": "The maximum-mass trial",
+        "feedback": "The capacity trial allows equilibrium and measures the maximum dissolved."
+      },
+      {
+        "title": "Control a rate test",
+        "teaching": "The evidence for stirring is stronger when mass, water volume and temperature match.",
+        "task": "Prepare a repeat-table for both stirring conditions. Name another feature of the sugar to standardise.",
+        "question": "How many seconds shorter was the stirred time?",
+        "options": [],
+        "answer": "55",
+        "feedback": "Subtract 35 from 90 seconds."
+      },
+      {
+        "title": "Model excess solid",
+        "teaching": "Once a solution reaches its capacity, extra solid remains under the stated conditions.",
+        "task": "For 28 g of X added at each temperature, diagram dissolved and undissolved masses after equilibrium.",
+        "question": "How many grams remain undissolved at 20 °C?",
+        "options": [],
+        "answer": "8",
+        "feedback": "Only 20 of the 28 g can dissolve in this sample."
+      },
+      {
+        "title": "Evaluate a product claim",
+        "teaching": "A faster process need not change how much will ultimately dissolve. Different substances need their own evidence.",
+        "task": "Write a reply to “stirring doubles the maximum amount”. Separate what the sugar data show from what still needs testing.",
+        "question": "Which follow-up tests the claim directly?",
+        "options": [
+          "Add more water to the stirred sample only",
+          "Measure maximum dissolved at equal temperature with and without stirring",
+          "Compare the two sugar times again"
+        ],
+        "answer": "Measure maximum dissolved at equal temperature with and without stirring",
+        "feedback": "Maximum mass must be measured under comparable equilibrium conditions."
+      }
+    ]
+  },
+  {
+    "id": "cooling-case",
+    "year": 8,
+    "subject": "SCIENCE",
+    "title": "Choose an insulation sleeve",
+    "outcome": "Compare cooling curves and design a fair follow-up for two sleeves.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Model readings",
+        "text": "Room 20 °C. At 0, 5, 10 and 15 minutes, sleeve A water was 70, 59, 51, 45 °C. Sleeve B was 70, 62, 55, 50 °C."
+      },
+      {
+        "label": "Set-up",
+        "text": "Identical lidded cups, equal water volumes and the same room. Only sleeve material differed. One run per sleeve."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Plot paired curves",
+        "teaching": "Compare both cooling records on the same temperature and time scales.",
+        "task": "Plot the eight values and mark room temperature as a reference line.",
+        "question": "How far above room temperature is B at 15 min, in °C?",
+        "options": [],
+        "answer": "30",
+        "feedback": "The water is at 50 °C and the room is at 20 °C."
+      },
+      {
+        "title": "Compare cooling rates",
+        "teaching": "Use temperature drop divided by interval duration for a mean cooling rate.",
+        "task": "Calculate A’s mean cooling rate in each five-minute interval. Describe the pattern.",
+        "question": "What is A’s mean drop per minute in the first interval in °C/min?",
+        "options": [],
+        "answer": "2.2",
+        "feedback": "The initial 11-degree drop occurs in five minutes."
+      },
+      {
+        "title": "Choose a sleeve",
+        "teaching": "The aim is to keep water warm at a specified time. Use that criterion explicitly.",
+        "task": "Write a purchase note for a 15-minute journey, with the final temperatures and a limitation.",
+        "question": "By how many degrees is B warmer than A at 15 min?",
+        "options": [],
+        "answer": "5",
+        "feedback": "At the deadline B is 50 °C and A is 45 °C."
+      },
+      {
+        "title": "Improve confidence",
+        "teaching": "A single run cannot show trial-to-trial spread. Repeating and swapping cup positions helps examine variation.",
+        "task": "Plan repeats and a results table. Record what outcome would make your recommendation less secure.",
+        "question": "Which change directly investigates repeatability?",
+        "options": [
+          "Repeat each sleeve under the same conditions",
+          "Start B hotter",
+          "Double only A’s water volume"
+        ],
+        "answer": "Repeat each sleeve under the same conditions",
+        "feedback": "Repeated comparable runs reveal variation."
+      }
+    ]
+  },
+  {
+    "id": "pressure-platform",
+    "year": 8,
+    "subject": "SCIENCE",
+    "title": "Design a load-spreading platform",
+    "outcome": "Size a support, test a constraint and explain the safety margin in a paper model.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Model floor",
+        "text": "A crate exerts a downward force of 240 N. The model surface tolerates at most 3 N/cm². Mean pressure = force ÷ total contact area."
+      },
+      {
+        "label": "Design cards",
+        "text": "Platform A has four 15 cm² feet, B has four 25 cm² feet. Assume even loading unless a foot lifts."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Map the contact area",
+        "teaching": "Pressure depends on the area actually touching the surface.",
+        "task": "Draw each platform from below and shade the contact patches. Calculate both total areas.",
+        "question": "What is A’s total contact area in cm²?",
+        "options": [],
+        "answer": "60",
+        "feedback": "Four feet each cover 15 cm²."
+      },
+      {
+        "title": "Compare mean pressures",
+        "teaching": "For the same force, spreading the load over a larger area lowers mean pressure.",
+        "task": "Calculate both model pressures and label which satisfies the stated limit.",
+        "question": "What is B’s mean pressure in N/cm²?",
+        "options": [],
+        "answer": "2.4",
+        "feedback": "Divide 240 by 100 cm²."
+      },
+      {
+        "title": "Test a changed condition",
+        "teaching": "A lifted foot shrinks the contact area. Recompute before trusting the original conclusion.",
+        "task": "Cross out one foot on B. Work out the new mean and write a revised judgement.",
+        "question": "What is the new mean pressure in N/cm²?",
+        "options": [],
+        "answer": "3.2",
+        "feedback": "Three feet provide 75 cm², so the mean exceeds 3."
+      },
+      {
+        "title": "Redesign for one missing foot",
+        "teaching": "Work backwards from the maximum pressure to the minimum remaining area.",
+        "task": "Propose four equal whole-cm² feet that pass even if only three share the load evenly. Show the inequality.",
+        "question": "What is the smallest whole-cm² area per foot that passes this test?",
+        "options": [],
+        "answer": "27",
+        "feedback": "Three feet need at least 80 cm². Three times 26 is too small."
+      }
+    ]
+  },
+  {
+    "id": "energy-audit",
+    "year": 9,
+    "subject": "SCIENCE",
+    "title": "Audit a model lifting device",
+    "outcome": "Build an energy account and distinguish efficiency from useful output.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Trial data",
+        "text": "Device A receives 500 J and transfers 350 J to a lifted load. B receives 360 J and transfers 270 J to its load."
+      },
+      {
+        "label": "Design brief",
+        "text": "A job needs at least 300 J transferred to the load in one cycle. Efficiency (%) = useful transfer ÷ input × 100."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Balance an energy account",
+        "teaching": "Energy is conserved. Input not transferred usefully goes to other stores or surroundings.",
+        "task": "Draw equal-scale transfer bars for A. Label the useful transfer and the remainder.",
+        "question": "How many joules are transferred elsewhere by A?",
+        "options": [],
+        "answer": "150",
+        "feedback": "The rest of the 500 J input is 500 minus 350 J."
+      },
+      {
+        "title": "Calculate efficiencies",
+        "teaching": "An efficiency percentage relates the useful transfer to the energy supplied.",
+        "task": "Calculate both percentages and annotate the bars with your working.",
+        "question": "What is B’s efficiency as a percentage?",
+        "options": [],
+        "answer": "75",
+        "feedback": "270 divided by 360 is 0.75."
+      },
+      {
+        "title": "Select for the job",
+        "teaching": "A device can have higher efficiency while delivering less useful energy per cycle.",
+        "task": "Write a selection note naming the model that meets the one-cycle requirement and explaining the trade-off.",
+        "question": "Which device meets the stated one-cycle job?",
+        "options": [
+          "Both",
+          "Only A",
+          "Only B"
+        ],
+        "answer": "Only A",
+        "feedback": "A transfers 350 J usefully, while B delivers 270 J."
+      },
+      {
+        "title": "Specify a redesign",
+        "teaching": "Assuming efficiency stays constant gives a testable estimate of the required input.",
+        "task": "Calculate the new input B would need for exactly 300 J useful transfer. Describe a measurement to test the assumption.",
+        "question": "At unchanged efficiency how many joules must be supplied?",
+        "options": [],
+        "answer": "400",
+        "feedback": "300 divided by 0.75 gives 400 J."
+      }
+    ]
+  },
+  {
+    "id": "wave-studio",
+    "year": 9,
+    "subject": "SCIENCE",
+    "title": "Decode two repeating wave signals",
+    "outcome": "Produce a signal guide using period, frequency and wavelength.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Model traces",
+        "text": "Signal A completes 6 cycles in 3 s. B completes 12 cycles in 3 s. Both travel at 8 m/s in the same medium."
+      },
+      {
+        "label": "Relationships",
+        "text": "Frequency = cycles ÷ time. Period = 1 ÷ frequency. Wave speed = frequency × wavelength. The traces have equal amplitude."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Read repeated cycles",
+        "teaching": "A cycle runs from one crest to the next equivalent crest. Frequency counts cycles per second.",
+        "task": "Sketch representative time traces for A and B using the same three-second axis. Label equal amplitudes.",
+        "question": "What is B’s frequency in Hz?",
+        "options": [],
+        "answer": "4",
+        "feedback": "Twelve cycles in three seconds means four per second."
+      },
+      {
+        "title": "Measure a period",
+        "teaching": "The period is the duration of one cycle. Increasing frequency shortens the period.",
+        "task": "Mark one period on each trace and convert the values into seconds.",
+        "question": "What is A’s period in seconds?",
+        "options": [],
+        "answer": "0.5",
+        "feedback": "A has two cycles per second, so one takes half a second."
+      },
+      {
+        "title": "Switch to a distance view",
+        "teaching": "A time trace follows a point. A spatial snapshot shows crest spacing at an instant.",
+        "task": "Draw a distance snapshot for each wave using the stated speed and label the wavelength.",
+        "question": "What is B’s wavelength in metres?",
+        "options": [],
+        "answer": "2",
+        "feedback": "Eight metres per second divided by four hertz gives two metres."
+      },
+      {
+        "title": "Diagnose a new trace",
+        "teaching": "Several properties can change independently. State which assumptions let you infer a speed.",
+        "task": "A new wave has a 0.25 s period and a 3 m wavelength. Add it to your guide and evaluate whether it fits the original speed.",
+        "question": "What speed in m/s do the new measurements imply?",
+        "options": [],
+        "answer": "12",
+        "feedback": "The new frequency is 4 Hz and the wavelength is 3 m."
+      }
+    ]
+  },
+  {
+    "id": "resistor-design",
+    "year": 10,
+    "subject": "SCIENCE",
+    "title": "Specify a model sensor circuit",
+    "outcome": "Use current–voltage data to select a resistor and test the limits of a model.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Model component A",
+        "text": "At 1, 2 and 3 V the currents are 0.05, 0.10 and 0.15 A. B has 30 Ω constant resistance. Assume fixed temperature."
+      },
+      {
+        "label": "Circuit brief",
+        "text": "Use A and B in series across 5 V. Series resistances add. Voltage = current × resistance. A new indicator needs 0.08–0.12 A."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Characterise a component",
+        "teaching": "A straight line through the origin on an I–V graph supports a constant-resistance model over the tested range.",
+        "task": "Plot A’s data and calculate resistance from two pairs of readings.",
+        "question": "What is A’s model resistance in ohms?",
+        "options": [],
+        "answer": "20",
+        "feedback": "At 2 V the current is 0.10 A, giving 20 Ω."
+      },
+      {
+        "title": "Predict the series current",
+        "teaching": "In one series loop both resistors carry the same current. Sum resistances before using the supply voltage.",
+        "task": "Draw the circuit and annotate its equivalent resistance and predicted current.",
+        "question": "What is the predicted series current in amperes?",
+        "options": [],
+        "answer": "0.1",
+        "feedback": "Five volts across 50 Ω gives 0.10 A."
+      },
+      {
+        "title": "Check the voltage budget",
+        "teaching": "Potential differences across series components sum to the supply voltage.",
+        "task": "Label both component voltages at the predicted current. Compare the sum with the supply.",
+        "question": "What is the predicted voltage across B in volts?",
+        "options": [],
+        "answer": "3",
+        "feedback": "The 30 Ω resistor carries 0.10 A."
+      },
+      {
+        "title": "Test a tolerance case",
+        "teaching": "An operating limit should be checked at a plausible extreme as well as at the nominal value.",
+        "task": "Suppose B rises to 42.5 Ω with A unchanged. Decide whether the indicator still qualifies and state one measurement that tests your prediction.",
+        "question": "What is the new current in amperes?",
+        "options": [],
+        "answer": "0.08",
+        "feedback": "Five divided by 62.5 gives 0.08 A, exactly the specified lower limit."
+      }
+    ]
+  },
+  {
+    "id": "trolley-braking",
+    "year": 10,
+    "subject": "SCIENCE",
+    "title": "Review a trolley stopping model",
+    "outcome": "Use repeated stopping distances to test a proportional model and identify a hidden delay.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Model log",
+        "text": "At release speeds of 1, 2 and 3 m/s, mean braking distances after the brake engaged were 0.2, 0.8 and 1.8 m. Same trolley and surface."
+      },
+      {
+        "label": "Timing note",
+        "text": "A sensor command is followed by a 0.10 s delay at constant speed before braking begins. Total stopping distance includes this delay."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Find the pattern",
+        "teaching": "Testing proportionality involves looking at ratios across several measurements.",
+        "task": "Make columns for speed, speed squared and braking distance. Test whether braking distance divided by speed squared is constant.",
+        "question": "What is that ratio for 2 m/s?",
+        "options": [],
+        "answer": "0.2",
+        "feedback": "Divide 0.8 by 4."
+      },
+      {
+        "title": "Predict a fourth trial",
+        "teaching": "A model based on observed trials makes a prediction outside their range, with an assumption about conditions.",
+        "task": "Using your ratio, estimate braking distance at 4 m/s. Label the estimate as extrapolation.",
+        "question": "What is the estimated braking distance in metres?",
+        "options": [],
+        "answer": "3.2",
+        "feedback": "The model gives 0.2 times 16."
+      },
+      {
+        "title": "Account for the delay",
+        "teaching": "Distance during a constant-speed delay equals speed times delay time.",
+        "task": "Add a second distance column to the three observed rows and calculate each total distance.",
+        "question": "At 3 m/s what is the predicted total stopping distance in metres?",
+        "options": [],
+        "answer": "2.1",
+        "feedback": "The delay adds 0.3 m to the 1.8 m braking distance."
+      },
+      {
+        "title": "Evaluate the model",
+        "teaching": "Distances measured from the command and from brake engagement answer different questions.",
+        "task": "Draft a test protocol with clear start markers, repeat trials and a way to challenge the squared-speed relationship.",
+        "question": "Which finding would most directly challenge the braking model?",
+        "options": [
+          "The combined distance exceeds braking distance",
+          "The braking-distance to speed-squared ratio changes systematically",
+          "Delay distance increases with speed"
+        ],
+        "answer": "The braking-distance to speed-squared ratio changes systematically",
+        "feedback": "A systematic change in the defining ratio challenges proportionality."
+      }
+    ]
+  },
+  {
+    "id": "thermal-capacity",
+    "year": 11,
+    "subject": "SCIENCE",
+    "title": "Evaluate a heat-capacity measurement",
+    "outcome": "Estimate specific heat capacity and audit two competing explanations for a biased result.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Model run",
+        "text": "A 0.50 kg block receives 4,800 J measured electrically and warms by 20 °C. Specific heat capacity = energy gained by block ÷ (mass × temperature rise)."
+      },
+      {
+        "label": "Second estimate",
+        "text": "A separate measurement estimates 800 J transferred to the surroundings during heating. The temperature probe records to the nearest 1 °C."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Build the energy account",
+        "teaching": "A simple estimate attributes all measured electrical energy to the block.",
+        "task": "Draw the system boundary, list quantities with units and compute the uncorrected specific heat capacity.",
+        "question": "What is the uncorrected value in J/(kg °C)?",
+        "options": [],
+        "answer": "480",
+        "feedback": "Divide 4,800 by 0.50 times 20."
+      },
+      {
+        "title": "Correct for a loss",
+        "teaching": "Thermal energy transferred to the surroundings is unavailable to raise the block’s temperature.",
+        "task": "Revise the energy diagram and recalculate using the independent estimate. Explain the direction of the correction.",
+        "question": "What corrected value in J/(kg °C) follows?",
+        "options": [],
+        "answer": "400",
+        "feedback": "4,000 J remains for the block, divided by 10 kg °C."
+      },
+      {
+        "title": "Test a rival explanation",
+        "teaching": "With energy and mass held fixed, underestimating temperature rise inflates the estimate. The size of the error matters.",
+        "task": "Use 4,800 J and an alternative rise of 21 °C. Round the inferred capacity to the nearest whole unit and compare the change with the loss correction.",
+        "question": "What is that rounded capacity in J/(kg °C)?",
+        "options": [],
+        "answer": "457",
+        "feedback": "4,800 divided by 10.5 is about 457."
+      },
+      {
+        "title": "Design a discriminating repeat",
+        "teaching": "Insulation and temperature measurement affect different parts of the measurement chain.",
+        "task": "Plan two runs or controls to distinguish loss to surroundings from probe error. Predict the direction of change for each and name an unresolved uncertainty.",
+        "question": "Which change specifically investigates probe calibration?",
+        "options": [
+          "Insulate only the block",
+          "Increase the mass without measuring it",
+          "Compare the probe against a reference thermometer"
+        ],
+        "answer": "Compare the probe against a reference thermometer",
+        "feedback": "A reference tests the temperature measurement independently."
+      }
+    ]
+  },
+  {
+    "id": "spectrum-review",
+    "year": 11,
+    "subject": "SCIENCE",
+    "title": "Compare evidence from galaxy spectra",
+    "outcome": "Fit a simple redshift model and decide how strongly two lines support it.",
+    "materials": "Investigation materials",
+    "evidence": [
+      {
+        "label": "Model spectral readings",
+        "text": "Rest wavelengths 500 and 600 nm. Galaxy A lines occur at 510 and 612 nm. Galaxy B lines occur at 520 and 625 nm. Measured peaks have an uncertainty of ±2 nm."
+      },
+      {
+        "label": "Working model",
+        "text": "Redshift z = (observed − rest) ÷ rest. For a common shift, predicted observed wavelength = rest × (1 + z). Treat rest values as exact here."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Measure fractional change",
+        "teaching": "A common redshift predicts equal fractional changes across lines, even though absolute changes differ.",
+        "task": "Calculate A’s absolute and fractional shifts for each line. Explain why comparing only nanometre differences can mislead.",
+        "question": "What is z for A’s 500 nm line?",
+        "options": [],
+        "answer": "0.02",
+        "feedback": "The increase of 10 nm is divided by the 500 nm rest value."
+      },
+      {
+        "title": "Predict an independent line",
+        "teaching": "Fit one line then test on another to avoid judging the model only on the fitting datum.",
+        "task": "Use B’s first line to estimate z, then predict the observed wavelength for its 600 nm line.",
+        "question": "What is the prediction in nm?",
+        "options": [],
+        "answer": "624",
+        "feedback": "B’s first line implies z = 0.04, so multiply 600 by 1.04."
+      },
+      {
+        "title": "Weigh the discrepancy",
+        "teaching": "A residual is observed minus predicted. Compare its size with the measurement uncertainty before rejecting a model.",
+        "task": "Draw an interval around B’s second measurement and mark the prediction. Write a judgement about consistency.",
+        "question": "What is the signed residual in nm for B’s second line?",
+        "options": [],
+        "answer": "1",
+        "feedback": "625 minus 624 is +1 nm, inside the stated measurement tolerance."
+      },
+      {
+        "title": "Write a review recommendation",
+        "teaching": "Agreement within uncertainty supports a model but does not uniquely establish the line identification.",
+        "task": "Write a short review comparing the galaxies. Specify one further measurement and an outcome that would count against the shared-shift interpretation.",
+        "question": "Which is the strongest independent check?",
+        "options": [
+          "Refit z separately to every line and stop",
+          "Ignore measurement uncertainty",
+          "Predict a third identified line before measuring it"
+        ],
+        "answer": "Predict a third identified line before measuring it",
+        "feedback": "An advance prediction tests whether one model explains new data."
+      }
+    ]
+  }
+]

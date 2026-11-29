@@ -7,47 +7,55 @@ public static class ScienceCurriculum
         // ==================== YEAR 3 SCIENCE ====================
         new("SCIENCE", 3, "Y3-S1", "Plants, Animals & Skeletons (Biology)", 1,
         [
-            new("1.1", "Parts of a Flowering Plant & Water Transport", "UK NC Y3-B1",
-                "Roots anchor the plant and absorb water/minerals; the stem transports water upward to leaves and flowers; leaves make food using sunlight; flowers carry out reproduction and seed dispersal.",
-                DiagramLibrary.PlantCell, "Plant structures work together to absorb water, make food, and reproduce.",
-                "Plant Requirements", "Light + Water + Air + Warmth + Soil Nutrients = Healthy Growth", "Plants make their own food in their leaves — soil provides minerals, not food!",
-                "Why does a white carnation turn blue when placed in blue-dyed water?",
-                [new("Step 1 · Absorption", "Water enters the stem base"), new("Step 2 · Transport tubes", "Tiny xylem tubes carry the coloured water up the stem into the petals.")],
-                "Seeds need water and warmth to germinate, NOT sunlight (light is needed once green leaves emerge!).",
+            new("1.1", "Parts of a Flowering Plant & How Water Travels Up", "UK NC Y3-B1",
+                "Have you ever seen a plant flop over on a hot day? It was thirsty! A flowering plant has four main parts, and each part has a job. The roots hold the plant in the soil and drink up water. The stem carries the water up to the leaves and the flower. The leaves use sunlight to make food, and the flower makes seeds for new plants.",
+                LessonModels.Model("y3-plant-grower", Year3ScienceDiagrams.FloweringPlantParts, new { water = true, light = true }), "Try it: press the buttons to take away water or light, and watch what happens to the plant. Tap each part to see its job. Then press Give me one to try.",
+                "A plant needs these to grow well", "Light + water + air + warmth + room to grow + goodness from the soil = a healthy plant", "Plants make their own food in their leaves, using sunlight. The soil does not feed them. It gives them water and tiny bits of goodness called nutrients.",
+                "A white flower stands in a glass of water with blue food colouring. The next day, its petals have turned blue. Why?",
+                [new("Step 1 · Water goes in at the bottom", "The cut stem sits in the blue water. The plant takes the water in, just as roots do."), new("Step 2 · The stem carries it up", "Inside the stem are tiny tubes, like thin straws. They carry the blue water up the plant."), new("Step 3 · It reaches the petals", "The water travels all the way up to the flower. The blue colour stays in the petals."), new("Step 4 · The answer", "The petals turned blue because the stem carried the water up. This shows how water travels through a plant.")],
+                "Watch out: plants do not get their food from the soil; they make it in their leaves, using sunlight.",
                 [
-                    new("Which part of a plant anchors it and absorbs water from soil?", ["Roots", "Petals", "Anther", "Bark"], 0, "Root hairs maximise surface area for water absorption."),
-                    new("What is the main function of green leaves?", ["Making food using sunlight (photosynthesis)", "Anchoring the plant", "Attracting bees", "Producing soil"], 0, "Leaves capture sunlight to manufacture sugars."),
-                    new("Which part transports water from the roots up to the leaves?", ["Stem", "Petals", "Pollen", "Seeds"], 0, "The stem contains transport vessels carrying water upward."),
-                    new("How are dandelion seeds dispersed?", ["By the wind", "By ocean waves", "By exploding pods", "By sticking to fur"], 0, "Light feathery parachutes allow wind dispersal.")
+                    new("Which part of a plant holds it in the soil and drinks up water?", ["Roots", "Petals", "Leaves", "Flower"], 0, "The roots spread out under the ground. They hold the plant firm and take in water."),
+                    new("What do green leaves do?", ["Make food for the plant using sunlight", "Hold the plant in the ground", "Drink water from the soil", "Make seeds"], 0, "Leaves catch sunlight. They use it to make food for the whole plant."),
+                    new("Which part carries water from the roots up to the leaves?", ["Stem", "Petals", "Seeds", "Flower"], 0, "The stem has tiny tubes inside, like straws. They carry water up the plant."),
+                    new("A plant is left in a dark cupboard for a week. What happens to its leaves?", ["They go pale and yellow", "They grow bigger and greener", "They turn blue", "Nothing at all"], 0, "Leaves need light to make food. Without light, the plant gets weak and its leaves go pale."),
+                    new("What is the job of the flower?", ["To make seeds for new plants", "To drink water", "To hold the plant up", "To make soil"], 0, "Bees carry pollen, a fine yellow dust, from flower to flower. This helps the flower make seeds, and seeds grow into new plants."),
+                    new("How are dandelion seeds spread?", ["By the wind", "By ocean waves", "By exploding pods", "By sticking to fur"], 0, "Dandelion seeds have fluffy parachutes. The wind carries them far away to grow.")
                 ]),
-            new("1.2", "Human Skeletons, Muscles & Nutrition", "UK NC Y3-B2",
-                "The human skeleton has three vital roles: Support (upright posture), Protection (skull protects brain, ribcage protects heart/lungs), and Movement (joints pulled by pairs of antagonistic muscles).",
-                DiagramLibrary.ForcesDiagram, "Muscles can ONLY PULL (contract) — they never push, so they always work in opposing pairs.",
-                "Skeleton 3 Jobs", "Support · Protection · Movement (Muscles PULL in pairs)", "When your biceps contracts to bend your arm, your triceps relaxes!",
-                "Why do we need TWO muscles (biceps and triceps) to move the forearm up and down?",
-                [new("Step 1 · Bending arm", "Biceps contracts (pulls forearm up); triceps relaxes"), new("Step 2 · Straightening arm", "Triceps contracts (pulls forearm down); biceps relaxes")],
-                "Never write that muscles 'push' bones — muscles strictly contract (pull) or relax.",
+            new("1.2", "Your Skeleton, Your Muscles & the Food You Need", "UK NC Y3-B2",
+                "Squeeze your arm and feel the hard bone inside. All your bones join up to make your skeleton. It holds you up, keeps soft parts like your brain and heart safe, and helps you move. Muscles pull on your bones to move them. Your body also needs the right food to stay healthy. People cannot make their own food like plants do, so we have to eat it.",
+                LessonModels.Model("y3-body-explorer", Year3ScienceDiagrams.SkeletonAndArmMuscles, new { start = "skeleton" }), "Try it: tap the bones to find their jobs. Choose Arm muscles and bend the arm to watch the muscles take turns. Choose Food plate to build a meal. Then press Give me one to try.",
+                "Your skeleton's three jobs", "Hold you up  ·  Keep soft parts safe  ·  Help you move (muscles pull in pairs)", "A muscle can only pull, never push. To bend your arm, the biceps pulls and the triceps relaxes. To straighten it, they swap.",
+                "You need two muscles, the biceps and the triceps, to move your lower arm up and down. Why two?",
+                [new("Step 1 · Bend your arm", "Your biceps, on the front of your upper arm, gets short and fat. It pulls your lower arm up."), new("Step 2 · The other muscle rests", "While the biceps pulls, the triceps at the back relaxes. It goes long and thin."), new("Step 3 · Straighten your arm", "Now the triceps pulls and the biceps relaxes. Your arm goes straight again."), new("Step 4 · The answer", "A muscle can only pull, not push. So one muscle pulls the arm up and the other pulls it back.")],
+                "Watch out: muscles never push bones; they can only pull (by getting shorter) or relax.",
                 [
-                    new("Which bones protect the heart and lungs?", ["Ribcage", "Skull", "Femur", "Pelvis"], 0, "The curved ribcage shields vital thoracic organs."),
-                    new("How do muscles move bones at a joint?", ["By contracting and pulling in opposing pairs", "By pushing bones apart", "By inflating with air", "By melting cartilage"], 0, "Muscles only exert pulling forces when they contract."),
-                    new("Animals WITHOUT a backbone (like insects and snails) are called:", ["Invertebrates", "Vertebrates", "Mammals", "Amphibians"], 0, "Vertebrates have a spine; invertebrates do not."),
-                    new("Which nutrient group is primarily needed for growth and muscle repair?", ["Proteins", "Fibre", "Water only", "Salt"], 0, "Proteins provide amino acids for tissue growth and repair.")
+                    new("Which bones keep your heart and lungs safe?", ["Your ribs", "Your skull", "Your leg bones", "Your backbone"], 0, "Your ribs curve round your chest like a cage. They keep your heart and lungs safe."),
+                    new("Which bone protects your brain?", ["Your skull", "Your ribs", "Your knee", "Your arm bone"], 0, "Your skull is like a hard helmet. Your brain sits safely inside it."),
+                    new("How do muscles move your bones?", ["They pull on them, working in pairs", "They push the bones apart", "They fill up with air", "They make the bones longer"], 0, "A muscle gets shorter to pull a bone. Then its partner muscle pulls it back."),
+                    new("When you bend your arm, what does your triceps do?", ["It relaxes", "It pulls hard", "It pushes the arm up", "It gets short and fat"], 0, "The biceps pulls to bend the arm. The triceps relaxes and goes long and thin."),
+                    new("Sam grazed his knee. Which food helps his body grow and mend?", ["Chicken, eggs or beans", "Sweets", "Crisps", "A fizzy drink"], 0, "These foods have lots of protein. Protein helps your body grow and mend itself."),
+                    new("Which of these animals has no bones at all?", ["A worm", "A dog", "A fish", "A frog"], 0, "Dogs, fish and frogs all have skeletons. A worm has no bones, so its soft body can bend any way."),
+                    new("Plants make their own food. What about people?", ["We must eat food to get what we need", "We make food in our skin", "We get all our food from the air", "We only need water"], 0, "People cannot make their own food. We get energy and goodness by eating the right foods.")
                 ])
         ]),
         new("SCIENCE", 3, "Y3-S2", "Rocks, Light & Magnets (Chemistry & Physics)", 2,
         [
-            new("2.1", "Rock Types, Fossils & Light Shadows", "UK NC Y3-CP1",
-                "Rocks fall into three groups: Igneous (cooled magma, e.g. granite), Sedimentary (compressed layers where fossils form, e.g. sandstone), and Metamorphic (changed by heat/pressure, e.g. marble). Light travels strictly in straight lines; opaque objects block light to cast shadows.",
-                DiagramLibrary.TectonicPlates, "Earth processes form igneous, sedimentary, and metamorphic rocks over millions of years.",
-                "Light & Magnets", "Light travels in straight lines  |  Like poles REPEL · Opposite poles ATTRACT", "Only iron, steel, nickel, and cobalt are magnetic — copper and aluminium are NOT magnetic!",
-                "What happens to a shadow's size when you move an opaque object CLOSER to a torch?",
-                [new("Step 1 · Straight light rays", "Closer object blocks a wider angle of light rays from the source"), new("Step 2 · Result", "The shadow becomes LARGER.")],
-                "The Moon is NOT a light source — it reflects sunlight!",
+            new("2.1", "Rocks, Fossils, Shadows & Magnets", "UK NC Y3-CP1",
+                "Have you ever made a shadow puppet with a torch? Rocks are made in three ways: from melted rock, from layers pressed together, or by heat and squeezing. Fossils are usually found in the layered kind, called sedimentary rock. Light travels in straight lines, so anything that blocks it makes a shadow. Magnets pull things made of iron or steel, and they can push or pull other magnets.",
+                LessonModels.Model("y3-rocks-light-magnets", Year3ScienceDiagrams.ShadowsRocksMagnets, new { start = "shadows" }), "Try it: choose Shadows and move the puppet nearer the torch to see the shadow grow. Then try Rock sorter and Magnets. Press Give me one to try in each one.",
+                "Three things to remember", "Light goes in straight lines  |  Blocking light makes a shadow  |  Different poles pull together (attract), same poles push apart (repel)", "Not every metal is magnetic. A magnet pulls iron and steel, but not copper, aluminium or gold.",
+                "You hold a card puppet between a torch and a wall. You move the puppet closer to the torch. What happens to its shadow?",
+                [new("Step 1 · Light goes in straight lines", "Light shines out from the torch in straight lines. It cannot bend round the puppet."), new("Step 2 · The puppet blocks some light", "Card is opaque, which means light cannot get through it. Where the light is blocked, a shadow forms on the wall."), new("Step 3 · Move it closer to the torch", "Near the torch, the puppet blocks much more of the light. So a bigger patch of wall is left dark."), new("Step 4 · The answer", "The shadow gets bigger. Move the puppet away from the torch and the shadow gets smaller.")],
+                "Watch out: the Moon makes no light of its own; it only shines because sunlight bounces off it.",
                 [
-                    new("In which rock type are fossils almost always found?", ["Sedimentary rock", "Igneous rock", "Metamorphic lava", "Pure quartz"], 0, "Gentle sediment layers preserve remains without melting them."),
-                    new("What happens when two North magnetic poles are brought close together?", ["They repel each other", "They attract strongly", "Nothing happens", "They melt"], 0, "Like magnetic poles repel; opposite poles (N–S) attract."),
-                    new("Which material is OPAQUE (blocks all light)?", ["Cardboard", "Clear glass", "Tracing paper", "Clean water"], 0, "Opaque materials let zero light pass through, forming dark shadows."),
-                    new("Which metal is magnetic?", ["Iron", "Copper", "Aluminium", "Gold"], 0, "Iron (and steel) is strongly magnetic; copper, gold, and aluminium are not.")
+                    new("In which kind of rock are fossils found?", ["Sedimentary rock", "Igneous rock", "Metamorphic rock", "Inside hot lava"], 0, "Sedimentary rock forms slowly in gentle layers. Plants and animals trapped in the layers can become fossils."),
+                    new("What happens when you put two North poles of magnets together?", ["They push apart (repel)", "They pull together (attract)", "Nothing happens", "They lose their magnetism"], 0, "Same poles push each other away. Different poles, N and S, pull together."),
+                    new("Which of these makes a dark shadow?", ["A piece of cardboard", "A clear glass", "Clean water in a jar", "A clear plastic bag"], 0, "Cardboard is opaque, so light cannot get through it. Light passes through clear things, so their shadows are faint or missing."),
+                    new("Which of these will a magnet pull?", ["An iron nail", "A copper wire", "An aluminium can", "A gold ring"], 0, "Iron and steel are magnetic. Copper, aluminium and gold are metals too, but a magnet does not pull them."),
+                    new("You move a puppet closer to the torch. What happens to its shadow?", ["It gets bigger", "It gets smaller", "It disappears", "It stays the same"], 0, "Closer to the torch, the puppet blocks more of the light, so the shadow grows."),
+                    new("Granite was made when hot, melted rock cooled down. What kind of rock is it?", ["Igneous", "Sedimentary", "Metamorphic", "A fossil"], 0, "Igneous rock is made from melted rock that cooled down and went hard."),
+                    new("Why should you never look straight at the Sun?", ["Its light is so strong it can hurt your eyes", "It makes the Sun go dim", "It makes your shadow vanish", "It is not bright enough to see"], 0, "Sunlight is very strong. Looking straight at the Sun can damage your eyes, even with sunglasses on.")
                 ])
         ]),
 
@@ -68,18 +76,18 @@ public static class ScienceCurriculum
                     new("How does sound travel from a vibrating drum to your ear?", ["As vibrations travelling through air particles", "As light beams", "Through a total vacuum", "By electricity"], 0, "Sound requires vibrating particles and cannot travel through a vacuum.")
                 ]),
             new("1.2", "Electrical Circuits, Conductors & Insulators", "UK NC Y4-P1",
-                "Electricity flows only around a complete, unbroken circuit loop containing a power source (cell/battery). Conductors (metals like copper) let current flow easily; insulators (plastic, rubber, wood) block current for safety.",
-                DiagramLibrary.ElectricCircuit, "A complete series loop allows current to flow continuously from the cell through components.",
-                "Circuit Rule", "Complete Loop + Power Source = Current Flows  |  Open Switch = Break in Loop", "Adding more bulbs in a single series loop makes each bulb DIMMER.",
+                "A cell can light a bulb when a conducting path connects one end of the cell, through the bulb, to the other end. A flow of electric charge around the loop is called a current.\n\nImagine leaving a gap between two clips. A strip of bare copper joining the clips completes the path. A dry plastic strip fills the space but does not let enough current through to light the bulb. This difference explains why a lead has copper on the inside and plastic on the outside.",
+                Year4CircuitDiagrams.ConductorTester, "Test a conducting bridge and an insulating bridge in the same low-voltage circuit. Watch the bulb.",
+                "Circuit rule", "A cell and a complete conducting loop allow current to flow.", "An open switch breaks the path anywhere in a series circuit.",
                 "Why are copper electrical wires always wrapped in plastic?",
-                [new("Step 1 · Inside wire", "Copper is an excellent electrical conductor carrying current"), new("Step 2 · Outer sleeve", "Plastic is an insulator preventing electric shocks.")],
+                [new("Step 1 · Find the path", "Current travels along the copper core."), new("Step 2 · Identify the covering", "Plastic is an electrical insulator."), new("Step 3 · Explain both jobs", "The core carries current. The covering separates it from your hand.")],
                 "A broken bulb or open switch anywhere in a series loop turns OFF every bulb in that loop!",
                 [
                     new("Which material is a good electrical CONDUCTOR?", ["Copper", "Plastic", "Rubber", "Dry wood"], 0, "Metals like copper conduct electricity readily."),
                     new("Why will a bulb NOT light if a switch in a series circuit is open?", ["There is a gap breaking the complete circuit loop", "The battery ran out instantly", "The bulb is too hot", "Air conducts too much power"], 0, "Current cannot jump across an open air gap."),
                     new("Adding a second identical cell (battery) in the same direction makes a bulb:", ["Brighter", "Dimmer", "Go out", "Change colour"], 0, "Higher voltage pushes greater current through the bulb."),
-                    new("In a food chain (Grass → Rabbit → Fox), the grass is called a:", ["Producer", "Apex predator", "Primary consumer", "Decomposer"], 0, "Green plants produce their own food via sunlight.")
-                ])
+                    new("A dry plastic strip bridges two clips. Why does the test bulb stay dark?", ["The plastic is an insulator", "Every solid is a conductor", "The clips must be the same colour", "The bulb needs a second switch"], 0, "Dry plastic does not provide a conducting path between the clips.")
+                ], ModelKey: "y4-conductor-bench")
         ]),
 
         // ==================== YEAR 5 SCIENCE ====================

@@ -14,15 +14,17 @@
     {
         <div class="center-wrap" style="min-height: 60vh;">
             <div class="auth-card" style="max-width: 400px;">
-                <span class="badge badge-warning" style="margin-bottom: 10px;">Parent Access</span>
-                <h1 style="margin: 0 0 6px; font-size: 19px; font-weight: 700;">Enter Parent PIN</h1>
-                <p class="text-xs muted" style="margin: 0 0 16px;">
-                    Protects weekly targets, payout approvals, and progress reset controls.
-                    @if (_family?.IsDefaultPin == true)
-                    {
-                        <span> (Default PIN: <strong>1234</strong>)</span>
-                    }
-                </p>
+                <header class="page-banner auth-heading">
+                    <span class="badge badge-warning">Parent Access</span>
+                    <h1 class="page-title">Enter Parent PIN</h1>
+                    <p class="page-subtitle">
+                        Protects weekly targets, payout approvals, and progress reset controls.
+                        @if (_family?.IsDefaultPin == true)
+                        {
+                            <span> (Default PIN: <strong>1234</strong>)</span>
+                        }
+                    </p>
+                </header>
 
                 @if (!string.IsNullOrEmpty(_pinError))
                 {
@@ -41,7 +43,7 @@
     else if (_child is not null && _snap is not null)
     {
         <!-- Header -->
-        <div class="page-header" style="margin-bottom: 0;">
+        <div class="page-banner page-header">
             <div>
                 <div class="row-gap">
                     <span class="badge badge-warning">Parent Control Centre</span>
@@ -65,6 +67,14 @@
         {
             <div class="alert alert-success">@_statusMsg</div>
         }
+
+        <ParentProjectProgress @key="(_child.Id, _projectRefresh)" Child="_child" />
+
+        <GrammarPdfManager @key="(_child.Id, 1)" Child="_child" />
+        <ParentGrammarPapers @key="(_child.Id, _projectRefresh, true)" Child="_child" />
+
+        <PracticeManager @key="_child.Id" Child="_child" OnSaved="LoadPortalDataAsync" />
+        <CodeLabManager FamilyId="_child.FamilyAccountId" />
 
         <div class="grid-12">
             <!-- Left 7 cols: Cross-Subject Weekly Plan Builder -->
@@ -239,7 +249,7 @@
             </div>
 
             <p class="text-sm muted" style="margin: 0;">
-                This clears lesson completions and quiz scores for <strong>@_resetScopeLabel</strong> so your child can retry from scratch.
+                This clears lesson completions and quiz scores for <strong>@_resetScopeLabel</strong> so your child can retry. Saved project notes and answers are kept.
             </p>
 
             <label class="step-box row-gap" style="cursor: pointer;">
@@ -266,6 +276,7 @@
 
     private bool _loading = true;
     private bool _unlocked;
+    private int _projectRefresh;
     private string _pinInput = "";
     private string? _pinError;
     private string? _statusMsg;
@@ -314,7 +325,7 @@
     {
         if (_child is null) return;
         _snap = await Learning.GetDashboardAsync(_child.Id);
-        _yearLessons = await ParentSvc.GetAvailableLessonsForYearAsync(_child.RegisteredYear);
+        _yearLessons = await ParentSvc.GetAvailableLessonsForYearAsync(_child.RegisteredYear, _child.FamilyAccountId);
         _selectedLessonIds = _snap.ActivePlan?.Items.Select(i => i.LessonId).ToHashSet() ?? [];
         _bonusPoints = _snap.ActivePlan?.CompletionBonusPoints ?? 150;
         _ledger = await ParentSvc.GetLedgerAsync(_child.Id);
@@ -359,8 +370,19 @@
     private async Task ConfirmResetAsync()
     {
         if (_child is null) return;
-        await ParentSvc.ResetSubjectProgressAsync(_child.Id, _child.RegisteredYear, _resetSubjectId, _resetClearPoints);
+        try
+        {
+            await ParentSvc.ResetSubjectProgressAsync(_child.Id, _child.RegisteredYear, _resetSubjectId, _resetClearPoints);
+        }
+        catch (Microsoft.EntityFrameworkCore.DbUpdateConcurrencyException)
+        {
+            _showResetModal = false;
+            _projectRefresh++;
+            _statusMsg = "A notebook changed during the reset. Review the latest progress and try again.";
+            return;
+        }
         _showResetModal = false;
+        _projectRefresh++;
         await LoadPortalDataAsync();
         _statusMsg = $"Progress reset completed for {_resetScopeLabel}.";
         Session.NotifyStateChanged();

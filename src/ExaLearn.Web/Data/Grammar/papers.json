@@ -1,0 +1,2864 @@
+[
+  {
+    "id": "reading-3-a-v1",
+    "school": "reading",
+    "year": 3,
+    "title": "Adventure practice · The garden gate",
+    "minutes": 6,
+    "context": "A garden gate has a brass bell. When Ava pushes the gate, the bell rings and a blackbird leaves the path.",
+    "items": [
+      {
+        "skill": "ENG",
+        "prompt": "Which action makes the bell ring?",
+        "figure": "",
+        "options": [
+          "Ava crosses the path",
+          "The bird lands",
+          "The sun rises",
+          "Ava pushes the gate"
+        ],
+        "answers": [
+          "Ava pushes the gate"
+        ],
+        "explanation": "The passage links pushing the gate with the sound."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "There are 4 rows of 6 seedlings. How many seedlings are there?",
+        "figure": "",
+        "options": [
+          "28",
+          "10",
+          "24",
+          "20"
+        ],
+        "answers": [
+          "24"
+        ],
+        "explanation": "Four equal groups of six make 24."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "Which part of a plant usually takes in water from the soil?",
+        "figure": "",
+        "options": [
+          "Fruit",
+          "Roots",
+          "Petals",
+          "Seeds"
+        ],
+        "answers": [
+          "Roots"
+        ],
+        "explanation": "Roots absorb water from the soil."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "A sign points east. Which way on a north-up map should its arrow point?",
+        "figure": "",
+        "options": [
+          "Right",
+          "Left",
+          "Down",
+          "Up"
+        ],
+        "answers": [
+          "Right"
+        ],
+        "explanation": "East is to the right when north is up."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which statement identifies the noun naming the bird in “a blackbird leaves the narrow path”?",
+        "figure": "",
+        "options": [
+          "Path names the bird",
+          "Leaves names the bird",
+          "Blackbird names the bird",
+          "Narrow names the bird"
+        ],
+        "answers": [
+          "Blackbird names the bird"
+        ],
+        "explanation": "Blackbird is the noun naming the animal."
+      }
+    ]
+  },
+  {
+    "id": "reading-3-b-v1",
+    "school": "reading",
+    "year": 3,
+    "title": "Beacon practice · Short answers",
+    "minutes": 6,
+    "context": "A school display has 3 shelves with 7 shells on each. The label reads: “We collected shells on Sunday.”",
+    "items": [
+      {
+        "skill": "MAT",
+        "prompt": "How many shells are displayed? Enter the number.",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "21"
+        ],
+        "explanation": "Multiply three shelves by seven shells."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Copy the day of the week from the label.",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "Sunday"
+        ],
+        "explanation": "Sunday is the named day."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "Name the opposite compass direction to east.",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "west",
+          "W"
+        ],
+        "explanation": "East and west are opposites."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "Five shells are moved elsewhere. How many remain?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "16"
+        ],
+        "explanation": "21 minus 5 leaves 16."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "A drum pattern contains two beats followed by two more. How many beats is that?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "4"
+        ],
+        "explanation": "Two plus two gives a four-beat phrase."
+      }
+    ]
+  },
+  {
+    "id": "reading-3-c-v1",
+    "school": "reading",
+    "year": 3,
+    "title": "Compass practice · A moving shadow",
+    "minutes": 6,
+    "context": "A shadow on the playground measures 15 cm in the morning and 9 cm later. The same stick and ruler are used.",
+    "items": [
+      {
+        "skill": "MAT",
+        "prompt": "How much shorter is the later shadow?",
+        "figure": "",
+        "options": [
+          "9 cm",
+          "24 cm",
+          "15 cm",
+          "6 cm"
+        ],
+        "answers": [
+          "6 cm"
+        ],
+        "explanation": "Subtract 9 cm from 15 cm."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "Which item blocks the light to make the measured shadow?",
+        "figure": "",
+        "options": [
+          "The time",
+          "The stick",
+          "The number nine",
+          "The centimetre label"
+        ],
+        "answers": [
+          "The stick"
+        ],
+        "explanation": "The stick stands in the light path."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which sentence describes something already finished?",
+        "figure": "",
+        "options": [
+          "We measured the shadow.",
+          "Measure the shadow!",
+          "We will measure the shadow.",
+          "Are we measuring it?"
+        ],
+        "answers": [
+          "We measured the shadow."
+        ],
+        "explanation": "Measured is in the past tense."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "Which tool lets a historian study how this playground looked long ago?",
+        "figure": "",
+        "options": [
+          "Today’s ruler alone",
+          "Tomorrow’s weather guess",
+          "A dated photograph",
+          "A loose rubber"
+        ],
+        "answers": [
+          "A dated photograph"
+        ],
+        "explanation": "A dated photograph records an earlier appearance."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "Three children each draw two shadows. How many drawings do they make?",
+        "figure": "",
+        "options": [
+          "6",
+          "5",
+          "8",
+          "3"
+        ],
+        "answers": [
+          "6"
+        ],
+        "explanation": "Three groups of two are six."
+      }
+    ]
+  },
+  {
+    "id": "reading-4-a-v1",
+    "school": "reading",
+    "year": 4,
+    "title": "Adventure practice · The ferry log",
+    "minutes": 8,
+    "context": "A ferry leaves the west bank at 10:35 and reaches the east bank at 10:52. The keeper writes: “The mist lifted like a curtain.”",
+    "items": [
+      {
+        "skill": "MAT",
+        "prompt": "How many minutes is the crossing?",
+        "figure": "",
+        "options": [
+          "52",
+          "27",
+          "17",
+          "15"
+        ],
+        "answers": [
+          "17"
+        ],
+        "explanation": "52 minus 35 is 17."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "What does the curtain image suggest?",
+        "figure": "",
+        "options": [
+          "The bank is made of cloth",
+          "The ferry is indoors",
+          "The view gradually becomes visible",
+          "Night begins"
+        ],
+        "answers": [
+          "The view gradually becomes visible"
+        ],
+        "explanation": "Lifting a curtain reveals what is behind it."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "In which direction does the ferry travel?",
+        "figure": "",
+        "options": [
+          "East",
+          "South",
+          "West",
+          "North"
+        ],
+        "answers": [
+          "East"
+        ],
+        "explanation": "It travels from the west bank to the east bank."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "The ticket price is 75p. How much change comes from £2?",
+        "figure": "",
+        "options": [
+          "£1.75",
+          "£1.35",
+          "£0.25",
+          "£1.25"
+        ],
+        "answers": [
+          "£1.25"
+        ],
+        "explanation": "200p minus 75p gives 125p."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "A model ferry moves 2 squares east and 1 north, repeated twice. What is its total eastward movement?",
+        "figure": "",
+        "options": [
+          "4 squares",
+          "3 squares",
+          "6 squares",
+          "2 squares"
+        ],
+        "answers": [
+          "4 squares"
+        ],
+        "explanation": "Each repeat adds two eastward squares."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which word could replace “mist” here most closely?",
+        "figure": "",
+        "options": [
+          "Wake",
+          "Tide",
+          "Haze",
+          "Frost"
+        ],
+        "answers": [
+          "Haze"
+        ],
+        "explanation": "Haze, like mist, can obscure a view."
+      }
+    ]
+  },
+  {
+    "id": "reading-4-b-v1",
+    "school": "reading",
+    "year": 4,
+    "title": "Beacon practice · The museum label",
+    "minutes": 7,
+    "context": "A model theatre opened in 1912. Its music box plays 5 notes in each phrase. A scale plan uses 1 cm for 3 m.",
+    "items": [
+      {
+        "skill": "MAT",
+        "prompt": "How many notes are in four complete phrases?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "20"
+        ],
+        "explanation": "Four groups of five total twenty."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "A real wall is 12 m long. How many cm long is it on the plan?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "4"
+        ],
+        "explanation": "Divide 12 m by 3 m per centimetre."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Write the plural of “box”.",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "boxes"
+        ],
+        "explanation": "Add -es to box."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "The model was repaired in 1932. How many years after opening was that?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "20"
+        ],
+        "explanation": "1932 minus 1912 equals 20."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "Three quarters of 20 seats are occupied. How many seats are occupied?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "15"
+        ],
+        "explanation": "A quarter of 20 is five, so three quarters is fifteen."
+      }
+    ]
+  },
+  {
+    "id": "reading-4-c-v1",
+    "school": "reading",
+    "year": 4,
+    "title": "Compass practice · A shared invention",
+    "minutes": 8,
+    "context": "Jo made a cardboard bridge. Its flat deck bent under four counters. She folded the same card into ridges; it then held eight counters.",
+    "items": [
+      {
+        "skill": "WORLD",
+        "prompt": "What did Jo deliberately change?",
+        "figure": "",
+        "options": [
+          "The material",
+          "The bridge’s colour",
+          "The unit of mass",
+          "The shape of the card"
+        ],
+        "answers": [
+          "The shape of the card"
+        ],
+        "explanation": "The fold changes shape while the material stays the same."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "How many more counters did the folded deck hold?",
+        "figure": "",
+        "options": [
+          "8",
+          "2",
+          "12",
+          "4"
+        ],
+        "answers": [
+          "4"
+        ],
+        "explanation": "The difference is eight minus four."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which word best links the two findings?",
+        "figure": "",
+        "options": [
+          "However",
+          "Yesterday",
+          "Underneath",
+          "Nobody"
+        ],
+        "answers": [
+          "However"
+        ],
+        "explanation": "However signals a contrast in outcomes."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "Which trial would most fairly repeat the comparison?",
+        "figure": "",
+        "options": [
+          "Use heavier counters only on the flat card",
+          "Use identical counters and the same span",
+          "Shorten only the folded bridge",
+          "Use metal for one deck"
+        ],
+        "answers": [
+          "Use identical counters and the same span"
+        ],
+        "explanation": "Keeping load type and span fixed helps isolate shape."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "Eight equal counters weigh 40 g. What do three weigh?",
+        "figure": "",
+        "options": [
+          "5 g",
+          "15 g",
+          "12 g",
+          "24 g"
+        ],
+        "answers": [
+          "15 g"
+        ],
+        "explanation": "Each counter weighs 5 g, so three weigh 15 g."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which statement is a prediction?",
+        "figure": "",
+        "options": [
+          "The first deck bent",
+          "Jo used cardboard",
+          "Eight counters stood on the second deck",
+          "Another identical folded deck should hold a similar load"
+        ],
+        "answers": [
+          "Another identical folded deck should hold a similar load"
+        ],
+        "explanation": "This statement suggests what might happen in a future trial."
+      }
+    ]
+  },
+  {
+    "id": "reading-5-a-v1",
+    "school": "reading",
+    "year": 5,
+    "title": "Adventure practice · Archive of the canal",
+    "minutes": 10,
+    "context": "An 1840 map marks a lock beside a mill. An 1890 photograph shows the lock and a warehouse. In her notebook a visitor writes, “The gate swallowed our boat, then the town appeared above us.”",
+    "items": [
+      {
+        "skill": "ENG",
+        "prompt": "What does “swallowed” best convey here?",
+        "figure": "",
+        "options": [
+          "The boat disappeared into the enclosed lock",
+          "The boat sank",
+          "The gate broke",
+          "The visitor ate lunch"
+        ],
+        "answers": [
+          "The boat disappeared into the enclosed lock"
+        ],
+        "explanation": "The image presents the enclosure as a mouth around the boat."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "Which question can the 1840 map answer most directly?",
+        "figure": "",
+        "options": [
+          "How cold was the water?",
+          "What did the visitor hear?",
+          "Who owned the boat in 1890?",
+          "Where was the lock relative to the mill?"
+        ],
+        "answers": [
+          "Where was the lock relative to the mill?"
+        ],
+        "explanation": "A map records spatial relationships."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "The lock raises a boat 2.4 m in four equal rises. How high is each rise?",
+        "figure": "",
+        "options": [
+          "0.8 m",
+          "6 m",
+          "0.6 m",
+          "0.4 m"
+        ],
+        "answers": [
+          "0.6 m"
+        ],
+        "explanation": "2.4 divided by four is 0.6."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "Which comparison best investigates how the site changed?",
+        "figure": "",
+        "options": [
+          "Use the boat’s name",
+          "Count the notebook pages",
+          "Compare dated features in map and photo",
+          "Read the photo caption backwards"
+        ],
+        "answers": [
+          "Compare dated features in map and photo"
+        ],
+        "explanation": "The two dated sources show the site at different times."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A cargo of 80 crates is three fifths full of apples by crate count. How many apple crates are there?",
+        "figure": "",
+        "options": [
+          "60",
+          "48",
+          "32",
+          "16"
+        ],
+        "answers": [
+          "48"
+        ],
+        "explanation": "One fifth of 80 is 16, so three fifths is 48."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which word identifies the writer’s viewpoint in the quotation?",
+        "figure": "",
+        "options": [
+          "Town",
+          "Boat",
+          "Gate",
+          "Us"
+        ],
+        "answers": [
+          "Us"
+        ],
+        "explanation": "Us includes the narrator among the travellers."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "A boat’s control repeats “move 3, turn right” four times on a square grid. Where does it finish?",
+        "figure": "",
+        "options": [
+          "One side north",
+          "At its starting point",
+          "In the centre of a side",
+          "Two sides east"
+        ],
+        "answers": [
+          "At its starting point"
+        ],
+        "explanation": "Four equal sides and four right turns close a square."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "An unloading team starts at 11:46 and finishes 38 minutes later. At what time does it finish?",
+        "figure": "",
+        "options": [
+          "11:84",
+          "12:24",
+          "12:14",
+          "12:34"
+        ],
+        "answers": [
+          "12:24"
+        ],
+        "explanation": "Fourteen minutes reaches noon, leaving 24 minutes."
+      }
+    ]
+  },
+  {
+    "id": "reading-5-b-v1",
+    "school": "reading",
+    "year": 5,
+    "title": "Beacon practice · A field notebook",
+    "minutes": 9,
+    "context": "A plot is 9 m by 6 m. Rainfall on three days was 4, 7 and 10 mm. A label reads “The stems were flexible after rain.”",
+    "items": [
+      {
+        "skill": "MAT",
+        "prompt": "What is the plot’s area in square metres?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "54"
+        ],
+        "explanation": "Multiply the two perpendicular side lengths."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "What is the plot’s perimeter in metres?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "30"
+        ],
+        "explanation": "Two lengths of nine and two widths of six total 30."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "How many millimetres of rain fell over the three days altogether?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "21"
+        ],
+        "explanation": "4 + 7 + 10 = 21."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Copy the adjective describing the stems.",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "flexible"
+        ],
+        "explanation": "Flexible describes what the stems were like."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "A recorder starts at 2 and repeats “add 3” four times. What is its final value?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "14"
+        ],
+        "explanation": "The sequence is 2, 5, 8, 11, 14."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "One third of the plot is planted. How many square metres is that?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "18"
+        ],
+        "explanation": "One third of 54 is 18."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Write the past tense of “bend”.",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "bent"
+        ],
+        "explanation": "The past-tense form is bent."
+      }
+    ]
+  },
+  {
+    "id": "reading-5-c-v1",
+    "school": "reading",
+    "year": 5,
+    "title": "Compass practice · On the observatory roof",
+    "minutes": 10,
+    "context": "A pupil records a Moon sketch at the same time on four clear evenings. A second pupil labels the drawings afterwards. The telescope case costs £18.50 and has a strap 0.8 m long.",
+    "items": [
+      {
+        "skill": "WORLD",
+        "prompt": "What helps make the four observations comparable?",
+        "figure": "",
+        "options": [
+          "Guessing on cloudy nights",
+          "Observing at the same time",
+          "Removing the dates",
+          "Choosing four different instruments deliberately"
+        ],
+        "answers": [
+          "Observing at the same time"
+        ],
+        "explanation": "A common observation time controls one condition."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A 20% discount is applied to the case. What is the discount?",
+        "figure": "",
+        "options": [
+          "£3.70",
+          "£14.80",
+          "£1.85",
+          "£2.70"
+        ],
+        "answers": [
+          "£3.70"
+        ],
+        "explanation": "Ten per cent is £1.85, so twenty per cent is £3.70."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which sentence clearly identifies who added the labels?",
+        "figure": "",
+        "options": [
+          "These were theirs.",
+          "It happened afterwards.",
+          "The second pupil labelled all four sketches.",
+          "They did it later."
+        ],
+        "answers": [
+          "The second pupil labelled all four sketches."
+        ],
+        "explanation": "The sentence names the person and the action."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "What provides the light we see reflected from the Moon?",
+        "figure": "",
+        "options": [
+          "Earth’s shadow",
+          "Clouds",
+          "The telescope",
+          "The Sun"
+        ],
+        "answers": [
+          "The Sun"
+        ],
+        "explanation": "Sunlight illuminates the Moon."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "How many centimetres is the strap?",
+        "figure": "",
+        "options": [
+          "80",
+          "0.08",
+          "8",
+          "800"
+        ],
+        "answers": [
+          "80"
+        ],
+        "explanation": "One metre is 100 cm."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "A musical signal lasts three bars of four beats, then one silent bar of four beats. How many beats elapse?",
+        "figure": "",
+        "options": [
+          "16",
+          "12",
+          "7",
+          "20"
+        ],
+        "answers": [
+          "16"
+        ],
+        "explanation": "Four bars elapse including the silent one."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A lens box is a cube of side 3 cm. How many 1 cm cubes fill it?",
+        "figure": "",
+        "options": [
+          "6",
+          "9",
+          "27",
+          "18"
+        ],
+        "answers": [
+          "27"
+        ],
+        "explanation": "Three layers of nine cubes fill the box."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which conclusion is justified by these records?",
+        "figure": "",
+        "options": [
+          "They cover every Moon phase",
+          "Each drawing was made by both pupils",
+          "They prove every night was clear",
+          "They show what was sketched on four evenings"
+        ],
+        "answers": [
+          "They show what was sketched on four evenings"
+        ],
+        "explanation": "The evidence covers only the four observations."
+      }
+    ]
+  },
+  {
+    "id": "reading-6-a-v1",
+    "school": "reading",
+    "year": 6,
+    "title": "Adventure practice · The rescue bell",
+    "minutes": 11,
+    "context": "At the old harbour a guide displays a log and a bell. The log records a warning at 14:42 and the ferry’s return at 15:08. “That bell stitched the two banks together,” the guide says. A map uses 1 cm for 400 m.",
+    "items": [
+      {
+        "skill": "ENG",
+        "prompt": "What does the guide’s image suggest?",
+        "figure": "",
+        "options": [
+          "The bell allowed people on opposite banks to share a warning",
+          "The ferry carried needles",
+          "The banks were sewn with wire",
+          "The river was filled in"
+        ],
+        "answers": [
+          "The bell allowed people on opposite banks to share a warning"
+        ],
+        "explanation": "Stitching suggests connecting separated places."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "How long elapsed between the two log entries?",
+        "figure": "",
+        "options": [
+          "24 min",
+          "34 min",
+          "26 min",
+          "66 min"
+        ],
+        "answers": [
+          "26 min"
+        ],
+        "explanation": "Eighteen minutes to 15:00 plus eight more gives 26."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "What could a dated log best establish?",
+        "figure": "",
+        "options": [
+          "When someone recorded a warning",
+          "How every passenger felt",
+          "What every listener thought",
+          "Whether the guide likes sewing"
+        ],
+        "answers": [
+          "When someone recorded a warning"
+        ],
+        "explanation": "A log can give a contemporaneous time record."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "Two landing places lie 3.5 cm apart on the map. What distance does that represent?",
+        "figure": "",
+        "options": [
+          "140 m",
+          "1,400 m",
+          "1,600 m",
+          "1,200 m"
+        ],
+        "answers": [
+          "1,400 m"
+        ],
+        "explanation": "Three centimetres represent 1,200 m and half a centimetre adds 200 m."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "Which chain best describes how a bell is heard?",
+        "figure": "",
+        "options": [
+          "Light carries the bell to the ear",
+          "Bell vibrates, air vibrates, ear detects sound",
+          "Air stops moving, sound begins",
+          "Ear vibrates, bell makes light"
+        ],
+        "answers": [
+          "Bell vibrates, air vibrates, ear detects sound"
+        ],
+        "explanation": "The vibrating source produces vibrations that travel through the air."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which word would make a claim about all listeners too strong?",
+        "figure": "",
+        "options": [
+          "Every",
+          "Some",
+          "Several",
+          "Possibly"
+        ],
+        "answers": [
+          "Every"
+        ],
+        "explanation": "Every requires evidence about all listeners."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A ferry trip uses 0.75 L of fuel in this model. What is needed for six trips?",
+        "figure": "",
+        "options": [
+          "4.5 L",
+          "45 L",
+          "5.25 L",
+          "3.75 L"
+        ],
+        "answers": [
+          "4.5 L"
+        ],
+        "explanation": "Six groups of three quarters make four and a half."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "A second map lacks a date. What weakens a comparison about change over time?",
+        "figure": "",
+        "options": [
+          "It has a scale",
+          "Its north arrow points up",
+          "Its position in the sequence is uncertain",
+          "It includes the harbour"
+        ],
+        "answers": [
+          "Its position in the sequence is uncertain"
+        ],
+        "explanation": "Change depends on knowing which source came first."
+      }
+    ]
+  },
+  {
+    "id": "reading-6-b-v1",
+    "school": "reading",
+    "year": 6,
+    "title": "Beacon practice · The design trial",
+    "minutes": 10,
+    "context": "Two model towers use equal amounts of card. Tower A holds 18 identical washers and B holds 24. Each washer weighs 5 g. A display reads “Each triangular brace supports the upper shelf.”",
+    "items": [
+      {
+        "skill": "MAT",
+        "prompt": "How many more grams does B support than A?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "30"
+        ],
+        "explanation": "Six extra washers at 5 g each add 30 g."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "Copy the word that gives the brace’s shape.",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "triangular"
+        ],
+        "explanation": "Triangular describes the brace’s shape."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "Write A’s washer count as a fraction of B’s, in simplest form.",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "3/4",
+          "¾",
+          "three quarters",
+          "three-quarters"
+        ],
+        "explanation": "18/24 reduces by six to 3/4."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Write the singular noun that is the subject of “Each triangular brace supports the upper shelf.”",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "brace"
+        ],
+        "explanation": "Brace is the head noun of the subject."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "A program displays 3, then doubles twice. What is its last displayed value?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "12"
+        ],
+        "explanation": "Doubling 3 gives 6, then 12."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "B’s base measures 12 cm by 8 cm. What is its area in square centimetres?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "96"
+        ],
+        "explanation": "12 multiplied by 8 gives 96."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A later model supports 150 g. How many of the same washers is that?",
+        "figure": "",
+        "options": [],
+        "answers": [
+          "30"
+        ],
+        "explanation": "150 divided by 5 is 30 washers."
+      }
+    ]
+  },
+  {
+    "id": "reading-6-c-v1",
+    "school": "reading",
+    "year": 6,
+    "title": "Compass practice · The travelling exhibition",
+    "minutes": 11,
+    "context": "A display was packed in 6 equal crates. Its journey log lists 12 km by road, then 18 km by rail. One gallery caption says, “The clay remembers the potter’s thumb.”",
+    "items": [
+      {
+        "skill": "ENG",
+        "prompt": "Which reading of the caption is strongest?",
+        "figure": "",
+        "options": [
+          "The pot dates itself",
+          "Clay has a memory like a person",
+          "The gallery knew the potter",
+          "A thumb mark survives in the clay"
+        ],
+        "answers": [
+          "A thumb mark survives in the clay"
+        ],
+        "explanation": "The image conveys a physical trace left by the maker."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "What fraction of the journey distance was by rail?",
+        "figure": "",
+        "options": [
+          "3/2",
+          "2/3",
+          "2/5",
+          "3/5"
+        ],
+        "answers": [
+          "3/5"
+        ],
+        "explanation": "Rail accounts for 18 of 30 km, which reduces to 3/5."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "What is most directly supported by a visible thumb mark?",
+        "figure": "",
+        "options": [
+          "A hand contacted the clay while it could take an impression",
+          "The price paid for the pot",
+          "The exact identity of the maker",
+          "The name of the town"
+        ],
+        "answers": [
+          "A hand contacted the clay while it could take an impression"
+        ],
+        "explanation": "A physical impression supports contact, while identity needs more evidence."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "All six crates together weigh 45 kg. What is each crate’s mass?",
+        "figure": "",
+        "options": [
+          "8.5 kg",
+          "6.5 kg",
+          "7.5 kg",
+          "9 kg"
+        ],
+        "answers": [
+          "7.5 kg"
+        ],
+        "explanation": "45 divided by 6 is 7.5."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "Which packing measure directly reduces movement inside a crate?",
+        "figure": "",
+        "options": [
+          "Increase the gap",
+          "Fit padding around the object",
+          "Place a map on the lid",
+          "Change the crate’s label colour"
+        ],
+        "answers": [
+          "Fit padding around the object"
+        ],
+        "explanation": "Padding supports the object and limits movement."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which edit keeps the meaning and makes the sentence more concise: “The pot was carried by six porters working together as a group”?",
+        "figure": "",
+        "options": [
+          "Six pots carried a porter.",
+          "No porters carried the pot.",
+          "The pot carried six porters.",
+          "Six porters carried the pot together."
+        ],
+        "answers": [
+          "Six porters carried the pot together."
+        ],
+        "explanation": "The shorter sentence keeps both the agents and action."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A route takes 45 minutes for 30 km. In the same model, how long does 10 km take at the same speed?",
+        "figure": "",
+        "options": [
+          "15 min",
+          "10 min",
+          "30 min",
+          "20 min"
+        ],
+        "answers": [
+          "15 min"
+        ],
+        "explanation": "A third of the distance takes a third of the time."
+      },
+      {
+        "skill": "WORLD",
+        "prompt": "A display message plays 2 high notes then 3 low notes, repeating four times. How many low notes play?",
+        "figure": "",
+        "options": [
+          "20",
+          "8",
+          "12",
+          "5"
+        ],
+        "answers": [
+          "12"
+        ],
+        "explanation": "There are three low notes in each of four repeats."
+      }
+    ]
+  },
+  {
+    "id": "reading-3-d-v1",
+    "school": "reading",
+    "year": 3,
+    "title": "Discovery practice · Creative response",
+    "minutes": 8,
+    "context": "Plan briefly, develop your idea and leave time to reread. Your writing is saved for discussion with a parent.",
+    "items": [
+      {
+        "skill": "WRITE",
+        "prompt": "A small key falls out of a library book. Tell the story of the first thing the finder chooses to do.",
+        "figure": "",
+        "options": [],
+        "answers": [],
+        "explanation": "Does the key lead to a decision? Look for an understandable sequence, one specific detail and clear sentence endings."
+      }
+    ]
+  },
+  {
+    "id": "reading-4-d-v1",
+    "school": "reading",
+    "year": 4,
+    "title": "Discovery practice · Creative response",
+    "minutes": 10,
+    "context": "Plan briefly, develop your idea and leave time to reread. Your writing is saved for discussion with a parent.",
+    "items": [
+      {
+        "skill": "WRITE",
+        "prompt": "A sign at the bus stop changes one word each morning. Write the scene in which someone first understands a message.",
+        "figure": "",
+        "options": [],
+        "answers": [],
+        "explanation": "Look for a clue planted before the discovery, a clear viewpoint and an ending connected to the sign."
+      }
+    ]
+  },
+  {
+    "id": "reading-5-d-v1",
+    "school": "reading",
+    "year": 5,
+    "title": "Discovery practice · Creative response",
+    "minutes": 14,
+    "context": "Plan briefly, develop your idea and leave time to reread. Your writing is saved for discussion with a parent.",
+    "items": [
+      {
+        "skill": "WRITE",
+        "prompt": "An inventor can lend people one extra minute, but only if they give it away. Write a response in which that rule changes someone’s choice.",
+        "figure": "",
+        "options": [],
+        "answers": [],
+        "explanation": "Discuss how the rule shapes the action, what makes the choice original and whether the ending follows from it. Choose one line to refine."
+      }
+    ]
+  },
+  {
+    "id": "reading-6-d-v1",
+    "school": "reading",
+    "year": 6,
+    "title": "Discovery practice · Creative response",
+    "minutes": 16,
+    "context": "Plan briefly, develop your idea and leave time to reread. Your writing is saved for discussion with a parent.",
+    "items": [
+      {
+        "skill": "WRITE",
+        "prompt": "The town archive receives an empty envelope dated tomorrow. Respond in a form you choose. Give the emptiness a meaning that changes by the end.",
+        "figure": "",
+        "options": [],
+        "answers": [],
+        "explanation": "Review the chosen form and voice, how the meaning changes, which details make the idea convincing and how accurately sentences are controlled."
+      }
+    ]
+  },
+  {
+    "id": "salisbury-3-words-v1",
+    "school": "salisbury",
+    "year": 3,
+    "title": "Paper 1 practice · English and verbal reasoning",
+    "minutes": 8,
+    "context": "At the allotment, Leo found a green ribbon tied to the shortest bean cane. “That one is mine,” said Bea. Leo moved his watering can carefully around it. By sunset, tiny drops hung from every leaf.",
+    "items": [
+      {
+        "skill": "ENG",
+        "prompt": "Which cane has the ribbon?",
+        "figure": "",
+        "options": [
+          "The newest",
+          "The tallest",
+          "The blue one",
+          "The shortest",
+          "The bent one"
+        ],
+        "answers": [
+          "The shortest"
+        ],
+        "explanation": "The first sentence places it on the shortest cane."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "What does Leo move?",
+        "figure": "",
+        "options": [
+          "A cane",
+          "A watering can",
+          "A ribbon",
+          "A bean",
+          "A leaf"
+        ],
+        "answers": [
+          "A watering can"
+        ],
+        "explanation": "The watering can is the object he moves around the plant."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which word describes how Leo moves the can?",
+        "figure": "",
+        "options": [
+          "Carefully",
+          "Sunset",
+          "Shortest",
+          "Green",
+          "Tiny"
+        ],
+        "answers": [
+          "Carefully"
+        ],
+        "explanation": "Carefully describes the manner of the movement."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "What does the ribbon help Bea do?",
+        "figure": "",
+        "options": [
+          "Measure the sunset",
+          "Fill the can",
+          "Catch the drops",
+          "Identify her plant",
+          "Grow a ribbon"
+        ],
+        "answers": [
+          "Identify her plant"
+        ],
+        "explanation": "Bea recognises the marked cane as her own."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Kitten is to cat as lamb is to which animal?",
+        "figure": "",
+        "options": [
+          "Calf",
+          "Sheep",
+          "Hen",
+          "Horse",
+          "Goat"
+        ],
+        "answers": [
+          "Sheep"
+        ],
+        "explanation": "The pair goes from young animal to adult."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which word belongs with oak, birch and willow?",
+        "figure": "",
+        "options": [
+          "Rose",
+          "Elm",
+          "Fern",
+          "Bean",
+          "Daisy"
+        ],
+        "answers": [
+          "Elm"
+        ],
+        "explanation": "Elm is another tree."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which word is opposite in meaning to shallow when describing a pool?",
+        "figure": "",
+        "options": [
+          "Clear",
+          "Still",
+          "Narrow",
+          "Deep",
+          "Wet"
+        ],
+        "answers": [
+          "Deep"
+        ],
+        "explanation": "Deep and shallow describe opposite depths."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Move the first letter of TEAM to the end. Which string results?",
+        "figure": "",
+        "options": [
+          "TAEM",
+          "EAMT",
+          "ETAM",
+          "MEAT",
+          "MTEA"
+        ],
+        "answers": [
+          "EAMT"
+        ],
+        "explanation": "Moving T after EAM produces EAMT."
+      }
+    ]
+  },
+  {
+    "id": "salisbury-3-shapes-v1",
+    "school": "salisbury",
+    "year": 3,
+    "title": "Paper 2 practice · Maths and non-verbal reasoning",
+    "minutes": 8,
+    "context": "For picture questions, read each row from left to right. A shape’s outline, fill or direction can matter.",
+    "items": [
+      {
+        "skill": "MAT",
+        "prompt": "A box has four compartments with three beads in each. How many beads?",
+        "figure": "",
+        "options": [
+          "9",
+          "10",
+          "16",
+          "12",
+          "7"
+        ],
+        "answers": [
+          "12"
+        ],
+        "explanation": "Four groups of three make twelve."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "I have 60p and spend 27p. How much remains?",
+        "figure": "",
+        "options": [
+          "87p",
+          "43p",
+          "23p",
+          "37p",
+          "33p"
+        ],
+        "answers": [
+          "33p"
+        ],
+        "explanation": "Count up from 27 to 30, then to 60, giving 33p."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "How many minutes pass from 2:10 to 2:35?",
+        "figure": "",
+        "options": [
+          "15",
+          "35",
+          "45",
+          "25",
+          "20"
+        ],
+        "answers": [
+          "25"
+        ],
+        "explanation": "35 minus 10 equals 25 minutes."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "Half of a 14 cm strip is shaded. How many cm are shaded?",
+        "figure": "",
+        "options": [
+          "28",
+          "7",
+          "12",
+          "6",
+          "8"
+        ],
+        "answers": [
+          "7"
+        ],
+        "explanation": "Fourteen divided by two gives seven."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Choose the next tile.",
+        "figure": "△  ○  ○  △  ○  ○  ?",
+        "options": [
+          "△",
+          "●",
+          "▲",
+          "○",
+          "□"
+        ],
+        "answers": [
+          "△"
+        ],
+        "explanation": "The three-tile unit is outline triangle, circle, circle."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Each arrow turns a quarter turn clockwise. What comes next?",
+        "figure": "→   ↓   ←   ?",
+        "options": [
+          "↓",
+          "→",
+          "↑",
+          "←",
+          "↗"
+        ],
+        "answers": [
+          "↑"
+        ],
+        "explanation": "An arrow pointing left points up after a clockwise quarter turn."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Choose the group with a different number of shapes.",
+        "figure": "A: □□   B: ○○   C: △△△   D: ◇◇   E: ●●",
+        "options": [
+          "A",
+          "C",
+          "B",
+          "D",
+          "E"
+        ],
+        "answers": [
+          "C"
+        ],
+        "explanation": "C contains three shapes. Each other group has two."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Which tile comes next if the fill alternates but the shape stays the same?",
+        "figure": "□  ■  □  ■  ?",
+        "options": [
+          "□",
+          "●",
+          "○",
+          "■",
+          "△"
+        ],
+        "answers": [
+          "□"
+        ],
+        "explanation": "The next square must be unfilled."
+      }
+    ]
+  },
+  {
+    "id": "salisbury-4-words-v1",
+    "school": "salisbury",
+    "year": 4,
+    "title": "Paper 1 practice · English and verbal reasoning",
+    "minutes": 10,
+    "context": "The station clock had stopped at noon. When the evening train whistled, Nell still looked up at it. Her father held out his watch without a word. Nell grinned and tucked the timetable back into her coat.",
+    "items": [
+      {
+        "skill": "ENG",
+        "prompt": "What makes Nell look up?",
+        "figure": "",
+        "options": [
+          "Her father speaking",
+          "A gust of wind",
+          "A falling watch",
+          "The train’s whistle",
+          "A bell at noon"
+        ],
+        "answers": [
+          "The train’s whistle"
+        ],
+        "explanation": "The evening train whistles before she looks up."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Why is the station clock unhelpful?",
+        "figure": "",
+        "options": [
+          "It belongs to Nell",
+          "It is too high",
+          "It has stopped",
+          "It is in a coat",
+          "It runs fast by a minute"
+        ],
+        "answers": [
+          "It has stopped"
+        ],
+        "explanation": "The clock has stayed at noon."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which word most closely matches “tucked” here?",
+        "figure": "",
+        "options": [
+          "Tore",
+          "Polished",
+          "Slipped",
+          "Shouted",
+          "Measured"
+        ],
+        "answers": [
+          "Slipped"
+        ],
+        "explanation": "She slips the timetable into her coat."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which action suggests Nell understands the gesture?",
+        "figure": "",
+        "options": [
+          "Noon passes",
+          "Her father holds a watch",
+          "She grins",
+          "The clock stops",
+          "A train whistles"
+        ],
+        "answers": [
+          "She grins"
+        ],
+        "explanation": "Her grin comes as a response to the offered watch."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which plural is correctly formed?",
+        "figure": "",
+        "options": [
+          "Watchen",
+          "Watchs",
+          "Watch’es",
+          "Watchies",
+          "Watches"
+        ],
+        "answers": [
+          "Watches"
+        ],
+        "explanation": "Words ending in this ch sound normally take -es."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Page is to book as petal is to what?",
+        "figure": "",
+        "options": [
+          "Seed packet",
+          "Water",
+          "Garden",
+          "Flower",
+          "Bee"
+        ],
+        "answers": [
+          "Flower"
+        ],
+        "explanation": "A petal is part of a flower, as a page is part of a book."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which word can follow RAIN and precede TIE to form two familiar expressions?",
+        "figure": "",
+        "options": [
+          "Shoe",
+          "Drop",
+          "Sun",
+          "Bow",
+          "Light"
+        ],
+        "answers": [
+          "Bow"
+        ],
+        "explanation": "Rainbow and bow tie both use bow."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which pair has the same relationship as “begin to finish”?",
+        "figure": "",
+        "options": [
+          "Hurry to rush",
+          "Enter to leave",
+          "Ask to enquire",
+          "Build to make",
+          "Climb to rise"
+        ],
+        "answers": [
+          "Enter to leave"
+        ],
+        "explanation": "The pair gives opposing actions."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Continue the alphabet pattern: B, D, F, H, …",
+        "figure": "",
+        "options": [
+          "J",
+          "L",
+          "G",
+          "K",
+          "I"
+        ],
+        "answers": [
+          "J"
+        ],
+        "explanation": "Move forward two letters each time."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Replace the middle letter of CAT to make a small bed. Which word results?",
+        "figure": "",
+        "options": [
+          "Cap",
+          "Cut",
+          "Mat",
+          "Can",
+          "Cot"
+        ],
+        "answers": [
+          "Cot"
+        ],
+        "explanation": "Changing A to O gives cot."
+      }
+    ]
+  },
+  {
+    "id": "salisbury-4-shapes-v1",
+    "school": "salisbury",
+    "year": 4,
+    "title": "Paper 2 practice · Maths and non-verbal reasoning",
+    "minutes": 10,
+    "context": "For grids, rows are read from top to bottom. Use the centre of the grid when a rotation is specified.",
+    "items": [
+      {
+        "skill": "MAT",
+        "prompt": "A 24 m rope is cut into 6 equal lengths. How long is each?",
+        "figure": "",
+        "options": [
+          "6 m",
+          "18 m",
+          "30 m",
+          "3 m",
+          "4 m"
+        ],
+        "answers": [
+          "4 m"
+        ],
+        "explanation": "Divide 24 by six."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A rectangle measures 9 cm by 4 cm. What is its perimeter?",
+        "figure": "",
+        "options": [
+          "13 cm",
+          "22 cm",
+          "26 cm",
+          "18 cm",
+          "36 cm"
+        ],
+        "answers": [
+          "26 cm"
+        ],
+        "explanation": "The four sides total 9 + 4 + 9 + 4."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A film starts at 10:45 and lasts 35 minutes. When does it finish?",
+        "figure": "",
+        "options": [
+          "11:30",
+          "11:10",
+          "11:15",
+          "10:80",
+          "11:20"
+        ],
+        "answers": [
+          "11:20"
+        ],
+        "explanation": "Fifteen minutes reaches 11:00 and twenty minutes remain."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "Which amount equals 3/4 of a litre?",
+        "figure": "",
+        "options": [
+          "250 mL",
+          "75 mL",
+          "750 mL",
+          "300 mL",
+          "1,250 mL"
+        ],
+        "answers": [
+          "750 mL"
+        ],
+        "explanation": "Three lots of 250 mL make 750 mL."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "Seven packets each hold eight stickers. Nine stickers are used. How many remain?",
+        "figure": "",
+        "options": [
+          "49",
+          "45",
+          "56",
+          "65",
+          "47"
+        ],
+        "answers": [
+          "47"
+        ],
+        "explanation": "Start with 56 and subtract nine."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Which symbol belongs at the question mark?",
+        "figure": "○  ○○  ○○○\n□  □□  ?",
+        "options": [
+          "○○○",
+          "■",
+          "○○",
+          "□□",
+          "□□□"
+        ],
+        "answers": [
+          "□□□"
+        ],
+        "explanation": "The second row uses outline squares and the last column has three."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Reflect the dot across the vertical centre line. Where does it go?",
+        "figure": "● · ·\n· · ·\n· · ·",
+        "options": [
+          "Top right",
+          "Bottom right",
+          "Top left",
+          "Bottom left",
+          "Centre"
+        ],
+        "answers": [
+          "Top right"
+        ],
+        "explanation": "Vertical reflection swaps left with right but keeps the row."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Choose the next tile in the repeating strip.",
+        "figure": "◇  ◇  ▲  □  ◇  ◇  ▲  ?",
+        "options": [
+          "●",
+          "■",
+          "▲",
+          "□",
+          "◇"
+        ],
+        "answers": [
+          "□"
+        ],
+        "explanation": "The four-tile group ends in an outline square."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Which pair shows a half turn of an arrow?",
+        "figure": "",
+        "options": [
+          "↑ then ↓",
+          "→ then →",
+          "↑ then →",
+          "↓ then ←",
+          "← then ↑"
+        ],
+        "answers": [
+          "↑ then ↓"
+        ],
+        "explanation": "Up and down are opposite directions."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Which shape would replace the question mark using the first pair’s rule?",
+        "figure": "△ → ▲      □ → ?",
+        "options": [
+          "▲",
+          "■",
+          "□",
+          "○",
+          "△"
+        ],
+        "answers": [
+          "■"
+        ],
+        "explanation": "The shape stays the same and its interior becomes filled."
+      }
+    ]
+  },
+  {
+    "id": "salisbury-5-words-v1",
+    "school": "salisbury",
+    "year": 5,
+    "title": "Paper 1 practice · English and verbal reasoning",
+    "minutes": 14,
+    "context": "Before the hall opened, Noor tested the folding chairs. One gave a squeak so sharp that she marked its leg with chalk. At the concert her grandfather chose that very seat. Noor caught his eye and pointed to the chalk; he swapped chairs a moment before the first quiet note began.",
+    "items": [
+      {
+        "skill": "ENG",
+        "prompt": "Why does Noor mark a chair?",
+        "figure": "",
+        "options": [
+          "To recognise the noisy one",
+          "To advertise chalk",
+          "To count the rows",
+          "To mark the oldest seat",
+          "To reserve it for herself"
+        ],
+        "answers": [
+          "To recognise the noisy one"
+        ],
+        "explanation": "The chalk follows the distinctive squeak in the test."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "What does “that very seat” emphasise?",
+        "figure": "",
+        "options": [
+          "The price of the chair",
+          "The chair’s height",
+          "A new design",
+          "The coincidence of his choice",
+          "A seat in another hall"
+        ],
+        "answers": [
+          "The coincidence of his choice"
+        ],
+        "explanation": "He has happened to choose the marked chair."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which word would best replace “sharp” in the description of the squeak?",
+        "figure": "",
+        "options": [
+          "Accurate",
+          "Piercing",
+          "Blunt",
+          "Clever",
+          "Pointed"
+        ],
+        "answers": [
+          "Piercing"
+        ],
+        "explanation": "The word describes a sound, so piercing fits."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which event happens last?",
+        "figure": "",
+        "options": [
+          "Grandfather chooses the chair",
+          "One chair squeaks",
+          "Noor tests the chairs",
+          "The leg is marked",
+          "The first quiet note begins"
+        ],
+        "answers": [
+          "The first quiet note begins"
+        ],
+        "explanation": "The first note begins after he changes seats."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "What can reasonably be inferred about Noor’s gesture?",
+        "figure": "",
+        "options": [
+          "She dislikes the musician",
+          "She wants her grandfather to leave",
+          "She hopes to avoid disrupting the concert",
+          "She wants chalk returned",
+          "She knows the chair will break"
+        ],
+        "answers": [
+          "She hopes to avoid disrupting the concert"
+        ],
+        "explanation": "Her earlier test explains the gesture before the quiet music."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which sentence uses an apostrophe to show that one chair has a leg?",
+        "figure": "",
+        "options": [
+          "The chairs leg was marked.",
+          "The chair’s leg was marked.",
+          "The chairs were leg’s.",
+          "The chair were marked.",
+          "The chairs’ leg’s was marked."
+        ],
+        "answers": [
+          "The chair’s leg was marked."
+        ],
+        "explanation": "The singular possessive is chair’s."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which detail would most weaken the explanation that Noor wants a quiet hall?",
+        "figure": "",
+        "options": [
+          "She deliberately makes the marked chair squeak during the first note",
+          "She arrived early",
+          "She checks every chair",
+          "She listens closely",
+          "She points silently"
+        ],
+        "answers": [
+          "She deliberately makes the marked chair squeak during the first note"
+        ],
+        "explanation": "Deliberately making the noise would conflict with that aim."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which pair increases in intensity like “warm to scorching”?",
+        "figure": "",
+        "options": [
+          "Stone to wall",
+          "Fierce to mild",
+          "Empty to hollow",
+          "East to west",
+          "Concerned to alarmed"
+        ],
+        "answers": [
+          "Concerned to alarmed"
+        ],
+        "explanation": "Alarmed expresses a stronger feeling than concerned."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which word can mean both a river edge and a place to keep money?",
+        "figure": "",
+        "options": [
+          "Store",
+          "Shore",
+          "Vault",
+          "Branch",
+          "Bank"
+        ],
+        "answers": [
+          "Bank"
+        ],
+        "explanation": "Both senses belong to bank."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Move the last two letters of STONE to the front without reversing them. What results?",
+        "figure": "",
+        "options": [
+          "NESTO",
+          "TONES",
+          "ONEST",
+          "STENO",
+          "ENSTO"
+        ],
+        "answers": [
+          "NESTO"
+        ],
+        "explanation": "The final pair NE moves before STO."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Complete the odd-position strand in A, M, C, N, E, O, …",
+        "figure": "",
+        "options": [
+          "G",
+          "H",
+          "Q",
+          "F",
+          "P"
+        ],
+        "answers": [
+          "G"
+        ],
+        "explanation": "Positions one, three and five advance A, C, E, so G follows."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which word is closest to reluctant?",
+        "figure": "",
+        "options": [
+          "Delighted",
+          "Swift",
+          "Certain",
+          "Unwilling",
+          "Forgetful"
+        ],
+        "answers": [
+          "Unwilling"
+        ],
+        "explanation": "Reluctant means hesitant or unwilling to act."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Thread is to loom as clay is to which tool in this making relationship?",
+        "figure": "",
+        "options": [
+          "Chalk",
+          "Tape measure",
+          "Cupboard",
+          "Bookcase",
+          "Potter’s wheel"
+        ],
+        "answers": [
+          "Potter’s wheel"
+        ],
+        "explanation": "The wheel is a tool for shaping the material, like the loom for thread."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which word can follow both FOOT and BASKET to form familiar compounds?",
+        "figure": "",
+        "options": [
+          "Print",
+          "Board",
+          "Step",
+          "Case",
+          "Ball"
+        ],
+        "answers": [
+          "Ball"
+        ],
+        "explanation": "Football and basketball share the ending ball."
+      }
+    ]
+  },
+  {
+    "id": "salisbury-5-shapes-v1",
+    "school": "salisbury",
+    "year": 5,
+    "title": "Paper 2 practice · Maths and non-verbal reasoning",
+    "minutes": 15,
+    "context": "Read the quantities and units carefully. In the picture questions, separate changes in number, position and fill.",
+    "items": [
+      {
+        "skill": "MAT",
+        "prompt": "A club buys 9 tickets at £3.50. What is the total?",
+        "figure": "",
+        "options": [
+          "£30.50",
+          "£27.50",
+          "£31.50",
+          "£35.00",
+          "£32.50"
+        ],
+        "answers": [
+          "£31.50"
+        ],
+        "explanation": "Nine lots of £3.50 equals £31.50."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "What is two fifths of 95?",
+        "figure": "",
+        "options": [
+          "35",
+          "47.5",
+          "19",
+          "57",
+          "38"
+        ],
+        "answers": [
+          "38"
+        ],
+        "explanation": "One fifth is 19 and two fifths is 38."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A rectangle has area 48 cm² and width 6 cm. What is its perimeter?",
+        "figure": "",
+        "options": [
+          "28 cm",
+          "14 cm",
+          "32 cm",
+          "54 cm",
+          "24 cm"
+        ],
+        "answers": [
+          "28 cm"
+        ],
+        "explanation": "The length is 8 cm. Two lengths and two widths total 28."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A bus leaves at 12:56 and arrives at 13:34. How long is the trip?",
+        "figure": "",
+        "options": [
+          "48 min",
+          "32 min",
+          "34 min",
+          "42 min",
+          "38 min"
+        ],
+        "answers": [
+          "38 min"
+        ],
+        "explanation": "Four minutes to 13:00 plus 34 minutes is 38."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A recipe for four uses 180 g flour. How much for six equal portions?",
+        "figure": "",
+        "options": [
+          "240 g",
+          "300 g",
+          "270 g",
+          "360 g",
+          "225 g"
+        ],
+        "answers": [
+          "270 g"
+        ],
+        "explanation": "One portion uses 45 g and six use 270 g."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "Round 7.46 to the nearest tenth.",
+        "figure": "",
+        "options": [
+          "7.4",
+          "7.5",
+          "7.6",
+          "7.46",
+          "7"
+        ],
+        "answers": [
+          "7.5"
+        ],
+        "explanation": "The hundredths digit is 6, so round the tenths digit up."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "Three numbers have a total of 44. Two are 13 and 18. What is the third?",
+        "figure": "",
+        "options": [
+          "15",
+          "11",
+          "14",
+          "12",
+          "13"
+        ],
+        "answers": [
+          "13"
+        ],
+        "explanation": "44 minus 31 leaves 13."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Which tile is missing?",
+        "figure": "▲  △  ▲  △\n■  □  ■  ?",
+        "options": [
+          "■",
+          "○",
+          "△",
+          "□",
+          "▲"
+        ],
+        "answers": [
+          "□"
+        ],
+        "explanation": "Row two uses squares and alternates filled and outline."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Rotate the marker grid clockwise by a quarter turn. Where will the dot be?",
+        "figure": "· · ·\n● · ·\n· · ·",
+        "options": [
+          "Top middle",
+          "Top left",
+          "Middle right",
+          "Bottom middle",
+          "Middle left"
+        ],
+        "answers": [
+          "Top middle"
+        ],
+        "explanation": "The left midpoint moves to the top midpoint."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Two rules operate. What is next?",
+        "figure": "↑•   →••   ↓•••   ?",
+        "options": [
+          "↓••",
+          "←••••",
+          "↑••••",
+          "→••••",
+          "←•••"
+        ],
+        "answers": [
+          "←••••"
+        ],
+        "explanation": "The arrow turns clockwise and the number of dots rises by one."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Which group cannot be obtained by rotating the pair ↑↑ as one rigid unit?",
+        "figure": "",
+        "options": [
+          "←←",
+          "↓↓",
+          "↑↑",
+          "↑↓",
+          "→→"
+        ],
+        "answers": [
+          "↑↓"
+        ],
+        "explanation": "The two arrows remain parallel and point the same way in every rotation."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "A square sheet folds right onto left. A hole passes through both layers near the upper outside corner. Which pattern appears on opening?",
+        "figure": "",
+        "options": [
+          "Two holes near the two upper corners",
+          "One central hole",
+          "Two diagonally opposite holes",
+          "Four central holes",
+          "Two holes near the bottom"
+        ],
+        "answers": [
+          "Two holes near the two upper corners"
+        ],
+        "explanation": "One fold produces left-right partners at the same height."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Which arrow fits the bottom-right cell?",
+        "figure": "↑ → ↓\n→ ↓ ←\n↓ ← ?",
+        "options": [
+          "↗",
+          "↑",
+          "←",
+          "↓",
+          "→"
+        ],
+        "answers": [
+          "↑"
+        ],
+        "explanation": "Each horizontal or vertical step turns a quarter turn clockwise."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "What completes this analogy?",
+        "figure": "●□ → □●      ▲○ → ?",
+        "options": [
+          "○▲",
+          "▲○",
+          "●△",
+          "○△",
+          "△●"
+        ],
+        "answers": [
+          "○▲"
+        ],
+        "explanation": "Swap the positions and preserve each symbol’s fill."
+      }
+    ]
+  },
+  {
+    "id": "salisbury-6-words-v1",
+    "school": "salisbury",
+    "year": 6,
+    "title": "Paper 1 practice · English and verbal reasoning",
+    "minutes": 17,
+    "context": "The new footbridge was open, yet Ada’s map still showed a dotted line across the stream. She rubbed it with her sleeve as though ink might catch up with timber. An elderly walker folded his own map and followed her across. On the far bank, Ada drew one firm stroke over the dots.",
+    "items": [
+      {
+        "skill": "ENG",
+        "prompt": "What is the clearest difference between the map and the path at the start?",
+        "figure": "",
+        "options": [
+          "The walker mapped the wrong town",
+          "The stream has dried up",
+          "There are two new bridges",
+          "The map has no stream",
+          "The map has yet to show the finished bridge as Ada expects"
+        ],
+        "answers": [
+          "The map has yet to show the finished bridge as Ada expects"
+        ],
+        "explanation": "Ada sees a finished crossing but an older dotted representation."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "What does “ink might catch up with timber” suggest?",
+        "figure": "",
+        "options": [
+          "The bridge is painted with ink",
+          "The map lags behind a physical change",
+          "The stream flows onto the map",
+          "Timber decays faster than paper",
+          "The ink is wet"
+        ],
+        "answers": [
+          "The map lags behind a physical change"
+        ],
+        "explanation": "Ink stands for the map and timber stands for the built bridge."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which detail shows that Ada takes responsibility for updating her map?",
+        "figure": "",
+        "options": [
+          "The map is made of paper",
+          "The stream is narrow",
+          "The walker is elderly",
+          "She owns a sleeve",
+          "She draws a firm stroke"
+        ],
+        "answers": [
+          "She draws a firm stroke"
+        ],
+        "explanation": "Her final action changes the map itself."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "What does “yet” do in the opening sentence?",
+        "figure": "",
+        "options": [
+          "Mark a question",
+          "Introduce a contrast",
+          "Add a measurement",
+          "Give a cause",
+          "Show ownership"
+        ],
+        "answers": [
+          "Introduce a contrast"
+        ],
+        "explanation": "It contrasts the open bridge with the map’s older marking."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which is the safest inference about the walker?",
+        "figure": "",
+        "options": [
+          "He cannot read",
+          "He has never seen water",
+          "He is Ada’s grandfather",
+          "He is willing to use the crossing after Ada",
+          "He designed the bridge"
+        ],
+        "answers": [
+          "He is willing to use the crossing after Ada"
+        ],
+        "explanation": "The text shows him following her and supplies no such personal history."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which sequence matches the passage?",
+        "figure": "",
+        "options": [
+          "Cross, rub, draw",
+          "Cross, draw, rub",
+          "Rub, cross, draw",
+          "Draw, rub, cross",
+          "Draw, cross, rub"
+        ],
+        "answers": [
+          "Rub, cross, draw"
+        ],
+        "explanation": "Ada rubs the line before crossing and redraws it on the far bank."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which edit preserves the meaning of “one firm stroke”?",
+        "figure": "",
+        "options": [
+          "A hesitant row of dots",
+          "A hurried swim",
+          "A group of soft smudges",
+          "A single decisive line",
+          "A thick plank of wood"
+        ],
+        "answers": [
+          "A single decisive line"
+        ],
+        "explanation": "Firm suggests a decisive mark and one means single."
+      },
+      {
+        "skill": "ENG",
+        "prompt": "Which question is left unanswered?",
+        "figure": "",
+        "options": [
+          "Which bank is she on when she draws?",
+          "What marks does she cover?",
+          "Who originally made Ada’s map?",
+          "Who follows Ada?",
+          "What crosses the stream?"
+        ],
+        "answers": [
+          "Who originally made Ada’s map?"
+        ],
+        "explanation": "The passage gives no mapmaker’s identity."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Choose the pair matching “scabbard contains sword”.",
+        "figure": "",
+        "options": [
+          "Handle carries hand",
+          "Blade sharpens stone",
+          "Sheath contains knife",
+          "Knife contains sheath",
+          "Metal makes ore"
+        ],
+        "answers": [
+          "Sheath contains knife"
+        ],
+        "explanation": "A holder contains the tool in the same order."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which word means both “fair” in the sense of reasonable and “only” in the sense of merely?",
+        "figure": "",
+        "options": [
+          "Just",
+          "Honest",
+          "Bright",
+          "Equal",
+          "Single"
+        ],
+        "answers": [
+          "Just"
+        ],
+        "explanation": "A just verdict and just one minute use the two senses."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Fill the last two positions in C, W, F, U, I, S, ?, ?",
+        "figure": "",
+        "options": [
+          "K, Q",
+          "L, Q",
+          "L, P",
+          "L, R",
+          "J, Q"
+        ],
+        "answers": [
+          "L, Q"
+        ],
+        "explanation": "Odd terms advance three letters and even terms retreat two."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which word is furthest in meaning from conceal?",
+        "figure": "",
+        "options": [
+          "Disclose",
+          "Withhold",
+          "Hide",
+          "Mask",
+          "Cover"
+        ],
+        "answers": [
+          "Disclose"
+        ],
+        "explanation": "Disclose means reveal, the opposite of conceal."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Move the first two letters of PLANT to the end, then reverse the whole result. What do you get?",
+        "figure": "",
+        "options": [
+          "TNALP",
+          "PLTNA",
+          "LPNTA",
+          "ANTLP",
+          "LPTNA"
+        ],
+        "answers": [
+          "LPTNA"
+        ],
+        "explanation": "Moving PL gives ANTPL. Reversing A-N-T-P-L gives L-P-T-N-A."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which word can follow both DAY and MOON to make familiar words?",
+        "figure": "",
+        "options": [
+          "Light",
+          "Lamp",
+          "Beamlet",
+          "Riseup",
+          "Shade"
+        ],
+        "answers": [
+          "Light"
+        ],
+        "explanation": "Daylight and moonlight share the same ending."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which pair expresses cause followed by a likely effect?",
+        "figure": "",
+        "options": [
+          "Shadow then lamp",
+          "Friction then warmth",
+          "Echo then shout",
+          "Puddle then shower that formed it",
+          "Footprint then step that made it"
+        ],
+        "answers": [
+          "Friction then warmth"
+        ],
+        "explanation": "Rubbing surfaces can transfer energy as heat. The other pairs reverse or miss the cause."
+      },
+      {
+        "skill": "VR",
+        "prompt": "Which word could replace “deliberate” in “She made a deliberate choice”?",
+        "figure": "",
+        "options": [
+          "Unaware",
+          "Slow-moving",
+          "Intentional",
+          "Accidental",
+          "Noisy"
+        ],
+        "answers": [
+          "Intentional"
+        ],
+        "explanation": "Here deliberate describes a choice made on purpose."
+      }
+    ]
+  },
+  {
+    "id": "salisbury-6-shapes-v1",
+    "school": "salisbury",
+    "year": 6,
+    "title": "Paper 2 practice · Maths and non-verbal reasoning",
+    "minutes": 18,
+    "context": "Use the diagram as drawn unless a question specifies a fold or turn. Rows are numbered from the top and columns from the left.",
+    "items": [
+      {
+        "skill": "MAT",
+        "prompt": "A crate of 24 bottles costs £18. What do 10 bottles cost at that rate?",
+        "figure": "",
+        "options": [
+          "£7.20",
+          "£7.50",
+          "£6.75",
+          "£8.00",
+          "£13.33"
+        ],
+        "answers": [
+          "£7.50"
+        ],
+        "explanation": "One bottle costs 75p, so ten cost £7.50."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A tank is three fifths full with 36 L. What is its total capacity?",
+        "figure": "",
+        "options": [
+          "72 L",
+          "60 L",
+          "21.6 L",
+          "45 L",
+          "54 L"
+        ],
+        "answers": [
+          "60 L"
+        ],
+        "explanation": "One fifth is 12 L, so the whole tank holds 60 L."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A square and a rectangle each have a perimeter of 32 cm. The rectangle is 10 cm long. By how much does the square’s area exceed the rectangle’s?",
+        "figure": "",
+        "options": [
+          "2 cm²",
+          "0 cm²",
+          "16 cm²",
+          "8 cm²",
+          "4 cm²"
+        ],
+        "answers": [
+          "4 cm²"
+        ],
+        "explanation": "The square is 8 by 8 and the rectangle 10 by 6, so the areas differ by 4."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A train due at 14:08 arrives 17 minutes late. The walk takes 23 minutes. When do you arrive on foot?",
+        "figure": "",
+        "options": [
+          "14:48",
+          "15:08",
+          "14:58",
+          "14:42",
+          "14:31"
+        ],
+        "answers": [
+          "14:48"
+        ],
+        "explanation": "The train arrives at 14:25 and the walk ends at 14:48."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "Which number lies halfway between 2.6 and 3.14?",
+        "figure": "",
+        "options": [
+          "3.02",
+          "2.77",
+          "2.97",
+          "2.82",
+          "2.87"
+        ],
+        "answers": [
+          "2.87"
+        ],
+        "explanation": "Half the difference of 0.54 is 0.27. Add it to 2.6."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A shop reduces £48 by one quarter, then takes off a further £3. What is the final price?",
+        "figure": "",
+        "options": [
+          "£39",
+          "£36",
+          "£33",
+          "£30",
+          "£45"
+        ],
+        "answers": [
+          "£33"
+        ],
+        "explanation": "One quarter of £48 is £12, leaving £36 before the extra £3 reduction."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A club needs at least 53 badges. They come in packs of 8. How many whole packs are needed?",
+        "figure": "",
+        "options": [
+          "8",
+          "9",
+          "7",
+          "5",
+          "6"
+        ],
+        "answers": [
+          "7"
+        ],
+        "explanation": "Six packs supply 48. Seven supply 56."
+      },
+      {
+        "skill": "MAT",
+        "prompt": "A note pattern lasts 3/4 minute and repeats six times. How many seconds is that?",
+        "figure": "",
+        "options": [
+          "270",
+          "360",
+          "240",
+          "450",
+          "180"
+        ],
+        "answers": [
+          "270"
+        ],
+        "explanation": "Three quarters of a minute is 45 seconds. Six times 45 is 270."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "First reflect the dot in the vertical centre line, then rotate the whole grid clockwise a quarter turn. Where is it?",
+        "figure": "● · ·\n· · ·\n· · ·",
+        "options": [
+          "Bottom right",
+          "Top right",
+          "Bottom left",
+          "Centre",
+          "Top left"
+        ],
+        "answers": [
+          "Bottom right"
+        ],
+        "explanation": "Top-left reflects to top-right, then rotates to bottom-right."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Which group completes both rules?",
+        "figure": "○  ●●  ○○○\n△  ▲▲  ?",
+        "options": [
+          "△△",
+          "△△△",
+          "○○○",
+          "▲△▲",
+          "▲▲▲"
+        ],
+        "answers": [
+          "△△△"
+        ],
+        "explanation": "The last column contains three outline symbols and the row uses triangles."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "A strip turns 90° clockwise then 180° clockwise, repeating those two turns. Which way comes next?",
+        "figure": "↑   →   ←   ↑   ?",
+        "options": [
+          "←",
+          "↓",
+          "↘",
+          "↑",
+          "→"
+        ],
+        "answers": [
+          "↓"
+        ],
+        "explanation": "After the last quarter turn, the next operation is a half turn from up to down."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "A four-by-four sheet folds symmetrically to a two-by-two stack. A punch lies nearest the original sheet centre. What appears when unfolded?",
+        "figure": "",
+        "options": [
+          "Just one central hole",
+          "Four along the top edge",
+          "Four holes in the central four cells",
+          "One in each outer corner",
+          "Only two at the left"
+        ],
+        "answers": [
+          "Four holes in the central four cells"
+        ],
+        "explanation": "Each unfolding mirrors the hole across a central crease."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Which pair follows the example’s change?",
+        "figure": "↑○ → ↓●",
+        "options": [
+          "←□ to →□",
+          "←□ to ↓□",
+          "←□ to →■",
+          "←□ to ↑■",
+          "←□ to ←■"
+        ],
+        "answers": [
+          "←□ to →■"
+        ],
+        "explanation": "The arrow reverses and the accompanying shape changes from outline to filled."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Read the two moving symbols on a five-place strip. Where will they be next?",
+        "figure": "● · · · △\n· ● · △ ·\n· · ●△ · ·",
+        "options": [
+          "△ at 1, ● at 5",
+          "△ at 4, ● at 2",
+          "Both at 4",
+          "Both at 3",
+          "△ at 2, ● at 4"
+        ],
+        "answers": [
+          "△ at 2, ● at 4"
+        ],
+        "explanation": "The dot moves right one and the triangle moves left one at each step, passing each other."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "One tile breaks the rule “exactly one filled shape and two outlines”. Which tile?",
+        "figure": "A: ●△□  B: ○▲□  C: ○△■  D: ●▲□  E: ■○△",
+        "options": [
+          "C",
+          "B",
+          "A",
+          "D",
+          "E"
+        ],
+        "answers": [
+          "D"
+        ],
+        "explanation": "D has two filled shapes."
+      },
+      {
+        "skill": "NVR",
+        "prompt": "Which cell is unchanged by both a horizontal and a vertical reflection of a three-by-three grid?",
+        "figure": "",
+        "options": [
+          "Bottom right",
+          "Centre",
+          "Left middle",
+          "Top middle",
+          "Top left"
+        ],
+        "answers": [
+          "Centre"
+        ],
+        "explanation": "Only the centre lies on both mirror lines."
+      }
+    ]
+  }
+]

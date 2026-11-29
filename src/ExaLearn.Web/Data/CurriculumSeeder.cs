@@ -5,8 +5,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ExaLearn.Web.Data;
 
-public record WorkedStep(string Label, string Detail);
-
 public static class CurriculumSeeder
 {
     public static async Task SeedAsync(ExaLearnDbContext db)
@@ -35,13 +33,9 @@ public static class CurriculumSeeder
 
         var subjectByCode = await db.Subjects.ToDictionaryAsync(s => s.Code);
 
-        // 2. Gather full UK Years 3-11 curriculum specifications
-        var allTopicSpecs = new List<TopicSpec>();
-        allTopicSpecs.AddRange(MathsKs2Curriculum.GetTopics());
-        allTopicSpecs.AddRange(MathsKs3Ks4Curriculum.GetTopics());
-        allTopicSpecs.AddRange(EnglishCurriculum.GetTopics());
-        allTopicSpecs.AddRange(ScienceCurriculum.GetTopics());
-        allTopicSpecs.AddRange(HumanitiesAndComputingCurriculum.GetTopics());
+        // 2. Gather full UK Years 3-11 curriculum specifications: the original topic lists, with each
+        //    full-year course topic (Data/Curriculum/Courses) added or replacing the topic it upgrades.
+        var allTopicSpecs = CourseRegistry.GetAllTopics();
 
         // Load existing topics/lessons/questions once for fast batched upsert
         var existingTopics = await db.Topics
@@ -77,12 +71,18 @@ public static class CurriculumSeeder
                 topic.DisplayOrder = ts.DisplayOrder;
             }
 
-            var lessonLookup = topic.Lessons.ToDictionary(l => l.Code);
+            var lessonLookup = topic.Lessons.Where(l => l.OwnerFamilyId == null).ToDictionary(l => l.Code);
             int order = 1;
 
             foreach (var ls in ts.Lessons)
             {
                 string stepsJson = JsonSerializer.Serialize(ls.Steps);
+                string? summaryKeysJson = ls.SummaryKeyPoints is { Length: > 0 }
+                    ? JsonSerializer.Serialize(ls.SummaryKeyPoints)
+                    : null;
+                string? experimentJson = ls.Experiment is not null
+                    ? JsonSerializer.Serialize(ls.Experiment)
+                    : null;
 
                 if (!lessonLookup.TryGetValue(ls.Code, out var lesson))
                 {
@@ -93,7 +93,7 @@ public static class CurriculumSeeder
                         Title = ls.Title,
                         SpecRef = ls.SpecRef,
                         ConceptSummary = ls.ConceptSummary,
-                        DiagramSvg = ls.DiagramSvg,
+                        DiagramSvg = ls.RenderDiagram(),
                         DiagramCaption = ls.DiagramCaption,
                         KeyRuleLabel = ls.KeyRuleLabel,
                         KeyRuleFormula = ls.KeyRuleFormula,
@@ -101,6 +101,9 @@ public static class CurriculumSeeder
                         ExamplePrompt = ls.ExamplePrompt,
                         ExampleStepsJson = stepsJson,
                         CommonPitfall = ls.CommonPitfall,
+                        StoryPassage = ls.StoryPassage,
+                        SummaryKeyPointsJson = summaryKeysJson,
+                        ExperimentJson = experimentJson,
                         PointsReward = basePoints,
                         DisplayOrder = order++
                     };
@@ -127,7 +130,7 @@ public static class CurriculumSeeder
                     lesson.Title = ls.Title;
                     lesson.SpecRef = ls.SpecRef;
                     lesson.ConceptSummary = ls.ConceptSummary;
-                    lesson.DiagramSvg = ls.DiagramSvg;
+                    lesson.DiagramSvg = ls.RenderDiagram();
                     lesson.DiagramCaption = ls.DiagramCaption;
                     lesson.KeyRuleLabel = ls.KeyRuleLabel;
                     lesson.KeyRuleFormula = ls.KeyRuleFormula;
@@ -135,6 +138,9 @@ public static class CurriculumSeeder
                     lesson.ExamplePrompt = ls.ExamplePrompt;
                     lesson.ExampleStepsJson = stepsJson;
                     lesson.CommonPitfall = ls.CommonPitfall;
+                    lesson.StoryPassage = ls.StoryPassage;
+                    lesson.SummaryKeyPointsJson = summaryKeysJson;
+                    lesson.ExperimentJson = experimentJson;
                     lesson.PointsReward = basePoints;
                     lesson.DisplayOrder = order++;
 

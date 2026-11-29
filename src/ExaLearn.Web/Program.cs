@@ -10,6 +10,34 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Storage;
 
+// `dotnet run -- --check-content [--summary]` validates every lesson, quiz and IQ question, then exits.
+if (args.Contains("--check-content") || args.Contains("--dump-legacy") || args.Contains("--dump-models"))
+{
+    Environment.Exit(ExaLearn.Web.Data.Curriculum.ContentCheckCli.Run(Console.Out, args));
+}
+
+if (args.FirstOrDefault() is "--check-import" or "--check-code-lab")
+{
+    try
+    {
+        if (args.Length != 2) throw new InvalidDataException($"Usage: {args[0]} <file.json>");
+        if (args[0] == "--check-code-lab")
+        {
+            var lab = ExaLearn.Web.Data.Imports.CodeLabPackage.Read(await File.ReadAllTextAsync(args[1]));
+            Console.WriteLine($"Valid Code Lab lesson: {lab.CodeLesson.Title} ({lab.CodeLesson.Exercises.Length} exercises).");
+            return;
+        }
+        var package = ExaLearn.Web.Data.Imports.LessonPackage.Read(await File.ReadAllTextAsync(args[1]));
+        Console.WriteLine(package.Lesson == null ? $"Valid: {package.Sets!.Length} practice set(s)." : $"Valid lesson: {package.Lesson.Title}");
+    }
+    catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or System.Text.Json.JsonException or System.Xml.XmlException)
+    {
+        Console.Error.WriteLine(ex.Message);
+        Environment.ExitCode = 1;
+    }
+    return;
+}
+
 var builder = WebApplication.CreateBuilder(args);
 
 // --- Database (Azure SQL via ConnectionStrings:Learning with Managed Identity, or local SQLite fallback) ---
@@ -42,6 +70,8 @@ var googleClientId = builder.Configuration["Authentication:Google:ClientId"];
 var googleClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
 bool googleEnabled = !string.IsNullOrWhiteSpace(googleClientId) && !string.IsNullOrWhiteSpace(googleClientSecret);
 
+bool allowLocalEmail = !googleEnabled && !useSqlServer && builder.Environment.IsDevelopment();
+
 var authBuilder = builder.Services.AddAuthentication(options =>
 {
     options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
@@ -56,6 +86,12 @@ var authBuilder = builder.Services.AddAuthentication(options =>
     options.Cookie.SameSite = SameSiteMode.Lax;
     options.ExpireTimeSpan = TimeSpan.FromDays(14);
     options.SlidingExpiration = true;
+    options.Events.OnValidatePrincipal = context =>
+    {
+        if (!allowLocalEmail && context.Principal?.FindFirstValue(ClaimTypes.NameIdentifier)?.StartsWith("family:", StringComparison.Ordinal) == true)
+            context.RejectPrincipal();
+        return Task.CompletedTask;
+    };
 });
 
 if (googleEnabled)
@@ -86,6 +122,11 @@ builder.Services.AddSingleton(dbInitState);
 builder.Services.AddScoped<FamilySessionService>();
 builder.Services.AddScoped<LearningService>();
 builder.Services.AddScoped<ParentService>();
+builder.Services.AddScoped<ProjectNotebookService>();
+builder.Services.AddScoped<GrammarExamService>();
+builder.Services.AddScoped<GrammarLibraryService>();
+builder.Services.AddScoped<PracticeService>();
+builder.Services.AddScoped<CodeLabService>();
 
 // --- Blazor Interactive Server ---
 builder.Services.AddRazorComponents()
@@ -128,6 +169,22 @@ _ = Task.Run(async () =>
                     var creator = db.Database.GetService<IRelationalDatabaseCreator>();
                     await creator.CreateTablesAsync();
                 }
+                else
+                {
+                    // Safe non-destructive schema evolution for new interactive columns
+                    await db.Database.ExecuteSqlRawAsync("""
+                        IF COL_LENGTH('[exalearn].[Lessons]', 'StoryPassage') IS NULL
+                            ALTER TABLE [exalearn].[Lessons] ADD [StoryPassage] NVARCHAR(MAX) NULL;
+                        IF COL_LENGTH('[exalearn].[Lessons]', 'SummaryKeyPointsJson') IS NULL
+                            ALTER TABLE [exalearn].[Lessons] ADD [SummaryKeyPointsJson] NVARCHAR(MAX) NULL;
+                        IF COL_LENGTH('[exalearn].[Lessons]', 'ExperimentJson') IS NULL
+                            ALTER TABLE [exalearn].[Lessons] ADD [ExperimentJson] NVARCHAR(MAX) NULL;
+                        IF COL_LENGTH('[exalearn].[LessonProgresses]', 'StorySummaryText') IS NULL
+                            ALTER TABLE [exalearn].[LessonProgresses] ADD [StorySummaryText] NVARCHAR(MAX) NULL;
+                        IF COL_LENGTH('[exalearn].[LessonProgresses]', 'StorySummaryScorePct') IS NULL
+                            ALTER TABLE [exalearn].[LessonProgresses] ADD [StorySummaryScorePct] INT NULL;
+                        """);
+                }
             }
             else
             {
@@ -135,6 +192,10 @@ _ = Task.Run(async () =>
                 await db.Database.EnsureCreatedAsync();
             }
 
+            await ProjectNotebookSchema.EnsureAsync(db);
+            await ExaLearn.Web.Data.Grammar.GrammarSchema.EnsureAsync(db);
+            await PracticeSchema.EnsureAsync(db);
+            await PracticeSchema.EnsureCodeLabAsync(db);
             await CurriculumSeeder.SeedAsync(db);
             var lessonCount = await db.Lessons.CountAsync();
             dbInitState.MarkReady(lessonCount);
@@ -183,6 +244,7 @@ app.MapGet("/auth/google-login", (HttpContext ctx) =>
 
 app.MapPost("/auth/email-login", async (HttpContext ctx) =>
 {
+    if (!allowLocalEmail) return Results.NotFound();
     var form = await ctx.Request.ReadFormAsync();
     var email = form["email"].ToString().Trim().ToLowerInvariant();
     var name = form["name"].ToString().Trim();
@@ -226,8 +288,14 @@ app.MapGet("/health", (DatabaseInitState state) => Results.Ok(new
     database = state.Provider,
     googleAuthConfigured = googleEnabled,
     seededLessons = state.SeededLessons,
+    subjectProjects = ExaLearn.Web.Data.Curriculum.SubjectProjects.Count,
+    grammarLessons = ExaLearn.Web.Data.Grammar.GrammarCatalogue.Courses.Sum(c => c.Lessons.Length),
+    grammarPapers = ExaLearn.Web.Data.Grammar.GrammarCatalogue.Papers.Count,
+    projectLessons = ExaLearn.Web.Data.Curriculum.SubjectProjects.LessonCount,
     error = state.Error
 }));
+
+app.MapProjectNotebooks();
 
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();

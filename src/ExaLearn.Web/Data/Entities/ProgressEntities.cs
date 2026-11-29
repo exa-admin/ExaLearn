@@ -22,6 +22,8 @@ public class LessonProgress
     public bool IqRewardAwarded { get; set; }
 
     public string? LastWorkingNotes { get; set; }
+    public string? StorySummaryText { get; set; }
+    public int? StorySummaryScorePct { get; set; }
 
     public DateTime UpdatedAtUtc { get; set; } = DateTime.UtcNow;
 
@@ -36,6 +38,7 @@ public class IqTestAttempt
     public ChildProfile ChildProfile { get; set; } = null!;
 
     public int? LessonId { get; set; }
+    [System.Text.Json.Serialization.JsonIgnore]
     public Lesson? Lesson { get; set; }
 
     public int YearGroup { get; set; }

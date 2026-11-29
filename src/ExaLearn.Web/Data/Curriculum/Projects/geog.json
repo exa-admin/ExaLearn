@@ -1,0 +1,1172 @@
+[
+  {
+    "id": "walk-to-the-park",
+    "year": 3,
+    "subject": "GEOG",
+    "title": "Map a walk to the park",
+    "outcome": "Draw a map key and write directions another pupil can follow.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model village",
+        "text": "A straight street runs west to east past school, shop and park in that order. The library is directly north of the shop. North is at the top of the map."
+      },
+      {
+        "label": "Route lengths",
+        "text": "School to shop is 100 m, shop to park 80 m, and shop to library 40 m. Streets connect only these neighbours."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Draw a map key",
+        "teaching": "A map uses symbols to show places from above. A key tells readers what each symbol means.",
+        "task": "Draw four different symbols and put a name beside each in a key.",
+        "question": "Which item tells a reader what a symbol means?",
+        "options": [
+          "Page number",
+          "Map key",
+          "Street length"
+        ],
+        "answer": "Map key",
+        "feedback": "The key connects each symbol with the feature it represents."
+      },
+      {
+        "title": "Place the landmarks",
+        "teaching": "A compass direction describes one place relative to another.",
+        "task": "Draw the village from above with a north arrow. Place the four symbols using the village description.",
+        "question": "Which place is directly north of the shop?",
+        "options": [
+          "Library",
+          "Park",
+          "School"
+        ],
+        "answer": "Library",
+        "feedback": "The library sits above the shop on this map."
+      },
+      {
+        "title": "Write walking directions",
+        "teaching": "Good directions identify the starting point, turns and landmarks.",
+        "task": "Write a walk from school to the library via the shop. Mark the turn with an arrow.",
+        "question": "Which direction do you turn towards at the shop for the library?",
+        "options": [
+          "East",
+          "South",
+          "North"
+        ],
+        "answer": "North",
+        "feedback": "The library lies north of the shop."
+      },
+      {
+        "title": "Check a visitor’s route",
+        "teaching": "A detour adds all its outward and return sections to the journey.",
+        "task": "Give a visitor directions from school to park with a library stop. Add up the distances and annotate the detour.",
+        "question": "How long is that whole walk in metres?",
+        "options": [],
+        "answer": "260",
+        "feedback": "The walk covers 100, 40, 40 and 80 metres."
+      }
+    ]
+  },
+  {
+    "id": "land-use-window",
+    "year": 3,
+    "subject": "GEOG",
+    "title": "Make a land-use window display",
+    "outcome": "Use a sketch map to explain how different people use one neighbourhood.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model street map",
+        "text": "North row: houses, playground, allotments. South row: houses, shop, bus stop. Each square represents the same area."
+      },
+      {
+        "label": "Observer notes",
+        "text": "The playground is busiest after school. The shop receives deliveries in the morning. The allotments are small plots where people grow food."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Name the uses",
+        "teaching": "Land use describes what people use an area for. Buildings with different uses can sit side by side.",
+        "task": "Copy the six squares and label one use for each. Make a small colour key.",
+        "question": "Which square is used to grow food?",
+        "options": [
+          "Playground",
+          "Allotments",
+          "Bus stop"
+        ],
+        "answer": "Allotments",
+        "feedback": "The observer describes food growing on the allotments."
+      },
+      {
+        "title": "Count the pattern",
+        "teaching": "Equal map squares let us compare how much of this small map each use covers.",
+        "task": "Shade the housing squares and describe where they are relative to the other uses.",
+        "question": "How many of the six squares show houses?",
+        "options": [],
+        "answer": "2",
+        "feedback": "Both western squares show houses."
+      },
+      {
+        "title": "Add time to the map",
+        "teaching": "The same map can look different to people visiting at different times.",
+        "task": "Make morning and after-school captions for the shop and playground using the observer notes.",
+        "question": "Which place is reported busiest after school?",
+        "options": [
+          "Shop delivery bay",
+          "Allotments",
+          "Playground"
+        ],
+        "answer": "Playground",
+        "feedback": "This timing comes from the playground observation."
+      },
+      {
+        "title": "Plan a second observation",
+        "teaching": "A map cannot show everything about the people who use a place. New observations can answer a focused question.",
+        "task": "Design a two-time count at the bus stop. Explain where you would stand on the map and what the count would tell the display visitor.",
+        "question": "Which pair could answer whether bus-stop use changes during the day?",
+        "options": [
+          "One count at the playground",
+          "Two equal-length counts at different times",
+          "A drawing and a guess"
+        ],
+        "answer": "Two equal-length counts at different times",
+        "feedback": "Comparable counts at the same stop show differences between times."
+      }
+    ]
+  },
+  {
+    "id": "island-grid",
+    "year": 4,
+    "subject": "GEOG",
+    "title": "Guide a visitor across a grid map",
+    "outcome": "Create a letter–number grid guide, then test an alternative route.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model island grid",
+        "text": "Columns A–D run west to east. Rows 1–3 run south to north. Pier A1, bridge B1, mill B2, pond C2, shelter D2."
+      },
+      {
+        "label": "Travel rules",
+        "text": "Each edge between neighbouring squares is 100 m. Move only north, east, south or west. No route may enter the pond square."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Build the grid",
+        "teaching": "A letter and a number identify one square when the axes are clearly labelled.",
+        "task": "Draw the grid with north at the top. Mark the five named places.",
+        "question": "Which feature occupies B2?",
+        "options": [
+          "Pond",
+          "Mill",
+          "Bridge"
+        ],
+        "answer": "Mill",
+        "feedback": "Column B and row 2 intersect at the mill."
+      },
+      {
+        "title": "Give a compass instruction",
+        "teaching": "A compass instruction tells how to move from one square to its neighbour.",
+        "task": "Write directions from the pier to the bridge and then the mill. Check your route against the grid.",
+        "question": "Which direction leads from B1 to B2?",
+        "options": [
+          "North",
+          "East",
+          "West"
+        ],
+        "answer": "North",
+        "feedback": "Increasing row numbers move north on this grid."
+      },
+      {
+        "title": "Find a dry route",
+        "teaching": "A barrier can make the shortest permitted route longer than the straight line on a map.",
+        "task": "From the mill reach D2 without entering C2. Draw a route and count its edges.",
+        "question": "What is the fewest allowed moves from B2 to D2?",
+        "options": [],
+        "answer": "4",
+        "feedback": "A detour through row 1 or row 3 takes four edges."
+      },
+      {
+        "title": "Test the guide",
+        "teaching": "Directions can be checked by following each move and comparing the final square with the intended destination.",
+        "task": "Write two possible dry routes from the mill and translate their lengths to metres. Explain why the direct path is unsuitable.",
+        "question": "How long is a four-edge detour in metres?",
+        "options": [],
+        "answer": "400",
+        "feedback": "Each of four edges represents 100 m."
+      }
+    ]
+  },
+  {
+    "id": "river-tray",
+    "year": 4,
+    "subject": "GEOG",
+    "title": "Build a river change exhibit",
+    "outcome": "Map how a model stream moves and deposits sediment, then plan a repeat observation.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model tray",
+        "text": "Water enters at the high end, crosses a steep reach, then enters a flatter, wider tray. Coloured grains start in the steep reach."
+      },
+      {
+        "label": "Observation log",
+        "text": "Of 20 marked grains, 3 stayed at the start, 12 settled in the flatter reach and 5 reached the collection cup. Nothing was added during the run."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Draw the journey",
+        "teaching": "Water flows downhill. Sediment is material such as sand transported by moving water.",
+        "task": "Make a labelled side-view diagram showing the source, slope, flatter tray and cup.",
+        "question": "Which way does water travel?",
+        "options": [
+          "Equally in both directions",
+          "From high end towards lower tray",
+          "From cup uphill unaided"
+        ],
+        "answer": "From high end towards lower tray",
+        "feedback": "Gravity drives flow towards the lower end."
+      },
+      {
+        "title": "Distinguish moving and settling",
+        "teaching": "Transport happens while grains move. Deposition happens when they settle in a place.",
+        "task": "Add arrows for transport and symbols for grains deposited in the flatter area.",
+        "question": "How many marked grains settled in the flatter reach?",
+        "options": [],
+        "answer": "12",
+        "feedback": "The observation log counts 12 there."
+      },
+      {
+        "title": "Audit the grains",
+        "teaching": "A budget tracks where all the material went and helps spot missed observations.",
+        "task": "Create before-and-after tallies and explain what the five grains in the cup show.",
+        "question": "How many grains left the starting area?",
+        "options": [],
+        "answer": "17",
+        "feedback": "Twenty began there and three remained."
+      },
+      {
+        "title": "Design a repeat map",
+        "teaching": "One tray run cannot establish what happens on every river. Repeat with a single deliberate change.",
+        "task": "Predict how changing the flatter reach’s width might affect settling and plan how to count the three destinations fairly.",
+        "question": "What should remain fixed in a width comparison?",
+        "options": [
+          "Width and slope both changed",
+          "Starting grains and water supply",
+          "Every destination count"
+        ],
+        "answer": "Starting grains and water supply",
+        "feedback": "Fixed starting and flow conditions help isolate the width change."
+      }
+    ]
+  },
+  {
+    "id": "catchment-map",
+    "year": 5,
+    "subject": "GEOG",
+    "title": "Trace a catchment from ridge to outlet",
+    "outcome": "Create a flow map and estimate how a land-cover change alters runoff.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model catchment",
+        "text": "North field and east wood drain into Blue Brook. South field drains away on the far side of a ridge. The brook joins a larger river at the village."
+      },
+      {
+        "label": "Storm cards",
+        "text": "Equal rainfall of 100 model water units falls on each area. North field sends 60 units to the brook, east wood sends 25. After planting, the field is estimated to send 40."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Draw the boundary",
+        "teaching": "A drainage basin is the land draining into one river system. High ground can divide neighbouring basins.",
+        "task": "Sketch the ridge, main river and two tributary routes. Outline the brook’s catchment.",
+        "question": "Which area falls outside the brook’s catchment?",
+        "options": [
+          "East wood",
+          "South field",
+          "North field"
+        ],
+        "answer": "South field",
+        "feedback": "Its water drains away across the ridge."
+      },
+      {
+        "title": "Trace water routes",
+        "teaching": "Runoff moves across or close to the surface. Some rain soaks into the ground or is stored.",
+        "task": "Add arrows from each included area and sketch where the rest of the rain might go.",
+        "question": "How many units enter the brook from the two areas before planting?",
+        "options": [],
+        "answer": "85",
+        "feedback": "Add the field’s 60 units and the wood’s 25."
+      },
+      {
+        "title": "Compare a changed landscape",
+        "teaching": "Land-cover models can estimate the effect of a change while other inputs stay fixed.",
+        "task": "Draw a second map after planting. Annotate the difference at the brook and give one possible reason.",
+        "question": "By how many units does the estimated total drop?",
+        "options": [],
+        "answer": "20",
+        "feedback": "The field contribution falls from 60 to 40."
+      },
+      {
+        "title": "Explain the boundary of the claim",
+        "teaching": "A model catchment accounts for specified inputs. A real flood also depends on rainfall timing, storage and other tributaries.",
+        "task": "Write a village display caption with the before-and-after totals and one additional piece of evidence needed to predict a flood.",
+        "question": "Which evidence would help predict whether the river overtops its banks?",
+        "options": [
+          "The colour used for woodland",
+          "River capacity and timing of inflows",
+          "The village name"
+        ],
+        "answer": "River capacity and timing of inflows",
+        "feedback": "Flooding depends on how flow compares with channel capacity over time."
+      }
+    ]
+  },
+  {
+    "id": "upland-postcards",
+    "year": 5,
+    "subject": "GEOG",
+    "title": "Compare two mountain settlements",
+    "outcome": "Make evidence-based postcards explaining differences in climate, access and daily travel.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model place cards",
+        "text": "Valley is at 250 m and has a bus every hour. Ridge is at 950 m and has two buses a day. Both are in the same mountain region."
+      },
+      {
+        "label": "Seasonal readings",
+        "text": "Average January/July temperatures: Valley 4/18 °C, Ridge −1/13 °C. A ridge path closes during heavy snow. The data describe these two places only."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Locate the contrast",
+        "teaching": "Elevation is height above sea level. A section drawing makes the difference visible.",
+        "task": "Draw a slope profile and label the settlements, heights and road connection.",
+        "question": "How much higher in metres is Ridge than Valley?",
+        "options": [],
+        "answer": "700",
+        "feedback": "Subtract 250 m from 950 m."
+      },
+      {
+        "title": "Compare like seasons",
+        "teaching": "Comparing the same months avoids confusing a seasonal difference with a place difference.",
+        "task": "Make a two-month comparison table and write a sentence about the temperature pattern.",
+        "question": "How many degrees colder is Ridge in January?",
+        "options": [],
+        "answer": "5",
+        "feedback": "From −1 to 4 °C is five degrees."
+      },
+      {
+        "title": "Explain access",
+        "teaching": "Physical conditions and transport provision both affect access to services.",
+        "task": "Write a winter postcard describing a journey from Ridge. Use one climate fact and one timetable fact without inventing a closure date.",
+        "question": "Which fact describes a human influence on access?",
+        "options": [
+          "Elevation above sea level",
+          "Snow on a path",
+          "The two-bus timetable"
+        ],
+        "answer": "The two-bus timetable",
+        "feedback": "Transport schedules are decisions made by people."
+      },
+      {
+        "title": "Test a generalisation",
+        "teaching": "A comparison of two places is a starting point for an explanation rather than a universal rule.",
+        "task": "Write a second postcard from Valley challenging “all high places have two buses”. Suggest a third location and a variable to investigate.",
+        "question": "Which evidence best tests the claim about all high places?",
+        "options": [
+          "Repeating the same postcard",
+          "Timetables from several similar-height settlements",
+          "More July readings from Valley only"
+        ],
+        "answer": "Timetables from several similar-height settlements",
+        "feedback": "A wider sample of high settlements can reveal exceptions."
+      }
+    ]
+  },
+  {
+    "id": "banana-journey",
+    "year": 6,
+    "subject": "GEOG",
+    "title": "Trace a model food supply chain",
+    "outcome": "Map a shipment through four locations and explain a disruption using route evidence.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model supply chain",
+        "text": "Farm to port by lorry 90 km, port to arrival dock by ship 4,200 km, dock to market by rail 180 km. Model costs per crate: £2, £6 and £3."
+      },
+      {
+        "label": "Detour card",
+        "text": "A temporary rail closure replaces the final leg with a 230 km road trip costing £5 per crate. No other leg changes."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Map the links",
+        "teaching": "A supply chain joins production, transport and sale across places.",
+        "task": "Sketch four labelled nodes and annotate each link with its transport mode and distance.",
+        "question": "Which leg crosses the greatest distance?",
+        "options": [
+          "Port to arrival dock",
+          "Farm to port",
+          "Dock to market"
+        ],
+        "answer": "Port to arrival dock",
+        "feedback": "The sea leg covers 4,200 km."
+      },
+      {
+        "title": "Calculate the journey",
+        "teaching": "Route length adds actual legs. It can exceed the direct distance between endpoints.",
+        "task": "Make a distance ledger and calculate each leg’s contribution to the total.",
+        "question": "What is the normal journey length in km?",
+        "options": [],
+        "answer": "4470",
+        "feedback": "90 plus 4,200 plus 180 gives 4,470."
+      },
+      {
+        "title": "Trace a disruption",
+        "teaching": "A change at one link alters the chain without changing its endpoints.",
+        "task": "Overlay the road detour and write a brief to the market comparing cost and distance.",
+        "question": "How many extra kilometres does the detour add?",
+        "options": [],
+        "answer": "50",
+        "feedback": "The replacement leg is 230 km instead of 180 km."
+      },
+      {
+        "title": "Evaluate a transport claim",
+        "teaching": "Distance and money alone cannot determine emissions. Mode, fuel, loads and refrigeration matter.",
+        "task": "Write a buyer’s recommendation with the extra cost and the data needed to compare emissions per crate.",
+        "question": "How many extra pounds per crate does the model detour cost?",
+        "options": [],
+        "answer": "2",
+        "feedback": "The final-leg cost rises from £3 to £5."
+      }
+    ]
+  },
+  {
+    "id": "flood-council",
+    "year": 6,
+    "subject": "GEOG",
+    "title": "Advise a model village about flooding",
+    "outcome": "Rank flood measures against location, cost and the needs of different residents.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model map",
+        "text": "River flows west to east. Homes lie beside the middle reach, a playing field is upstream and a footbridge sits downstream."
+      },
+      {
+        "label": "Measure cards",
+        "text": "Budget 8 tokens. Temporary flood storage on the field costs 5 and reduces peak flow downstream. A wall beside homes costs 6 and protects that frontage. A warning service costs 2 and helps people prepare."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Map exposure",
+        "teaching": "Flood exposure depends on where people and activities lie relative to the water.",
+        "task": "Make a village sketch marking downstream direction and three exposed uses.",
+        "question": "Which site lies upstream of the homes?",
+        "options": [
+          "Playing field",
+          "Footbridge",
+          "Neither site"
+        ],
+        "answer": "Playing field",
+        "feedback": "The field sits above the middle reach in the flow sequence."
+      },
+      {
+        "title": "Compare how measures work",
+        "teaching": "Storage, barriers and warnings act in different ways and at different places.",
+        "task": "Draw one arrow or symbol for each measure and explain its mechanism in a key.",
+        "question": "Which measure can prepare people without reducing peak flow?",
+        "options": [
+          "Upstream storage",
+          "Neither",
+          "Warning service"
+        ],
+        "answer": "Warning service",
+        "feedback": "A warning changes preparedness."
+      },
+      {
+        "title": "Build a budget proposal",
+        "teaching": "A proposal must satisfy its cost limit as well as its purpose.",
+        "task": "Cost two feasible combinations. Select one, name who benefits and identify a use that may be disrupted.",
+        "question": "How many tokens remain after storage and warnings?",
+        "options": [],
+        "answer": "1",
+        "feedback": "The two measures cost 7 of the 8 tokens."
+      },
+      {
+        "title": "Hear a new objection",
+        "teaching": "Different people may reasonably value the same place differently. A decision should respond to an objection with evidence.",
+        "task": "A sports group needs the field on Saturdays. Write the group’s objection, a possible response and a test for how often the field would flood.",
+        "question": "Which record best helps assess lost playing time?",
+        "options": [
+          "Duration and timing of field inundation",
+          "Wall colour",
+          "Total number of village streets"
+        ],
+        "answer": "Duration and timing of field inundation",
+        "feedback": "Access depends on when the field is under water and for how long."
+      }
+    ]
+  },
+  {
+    "id": "climate-stations",
+    "year": 7,
+    "subject": "GEOG",
+    "title": "Compare climate station profiles",
+    "outcome": "Use seasonal averages to distinguish annual contrasts from rainfall distribution.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Four-season teaching model",
+        "text": "Rainfall totals in winter, spring, summer, autumn (mm): West 270, 190, 160, 240. East 100, 120, 160, 120. Equal-length seasons in this model."
+      },
+      {
+        "label": "Mean seasonal temperatures",
+        "text": "West 6, 10, 16, 11 °C. East 3, 10, 19, 10 °C. The station names are fictitious."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Construct paired climate charts",
+        "teaching": "Rainfall totals and mean temperatures need separate, clearly labelled scales.",
+        "task": "Make two seasonal charts with matching scales between stations. Identify one shared feature.",
+        "question": "What is summer rainfall at both stations in mm?",
+        "options": [],
+        "answer": "160",
+        "feedback": "Both summer entries are 160 mm."
+      },
+      {
+        "title": "Measure annual contrast",
+        "teaching": "An annual total can hide how precipitation is distributed across the year.",
+        "task": "Total each station’s rainfall and annotate the largest seasonal difference.",
+        "question": "What is West’s annual total in mm?",
+        "options": [],
+        "answer": "860",
+        "feedback": "Sum 270, 190, 160 and 240."
+      },
+      {
+        "title": "Compare temperature ranges",
+        "teaching": "Range describes the difference between the warmest and coolest mean seasonal values.",
+        "task": "Calculate both ranges and write a comparison using actual values and units.",
+        "question": "What is East’s seasonal temperature range in °C?",
+        "options": [],
+        "answer": "16",
+        "feedback": "Its warmest and coolest seasonal means are 19 and 3."
+      },
+      {
+        "title": "Frame a location hypothesis",
+        "teaching": "A station pattern may suggest an influence such as distance from the sea, but alternatives include elevation and local exposure.",
+        "task": "Propose an explanation for the different ranges and design a station comparison that could challenge it.",
+        "question": "Which extra information best helps test a coastal influence?",
+        "options": [
+          "Length of the station name",
+          "Rainfall from one afternoon",
+          "Distance from coast and elevation of each station"
+        ],
+        "answer": "Distance from coast and elevation of each station",
+        "feedback": "Location and elevation let you check rival geographic explanations."
+      }
+    ]
+  },
+  {
+    "id": "settlement-sites",
+    "year": 7,
+    "subject": "GEOG",
+    "title": "Choose a site for a community centre",
+    "outcome": "Build a weighted map decision and show why different priorities can change the outcome.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model sites",
+        "text": "Scores out of 5, higher is better. Access, flood safety, space: Site A 5, 2, 3. Site B 3, 5, 4. Site C 4, 3, 2."
+      },
+      {
+        "label": "Planning meeting",
+        "text": "Initial weights are access ×2, flood safety ×1 and space ×1. A second panel proposes access ×1, flood safety ×3 and space ×1."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Map the criteria",
+        "teaching": "A mapped score represents a particular geographic judgement. Different layers can favour different sites.",
+        "task": "Draw three simple layers and mark the best site on each. Explain what one score might measure on the ground.",
+        "question": "Which site has the highest flood-safety score?",
+        "options": [
+          "Site C",
+          "Site B",
+          "Site A"
+        ],
+        "answer": "Site B",
+        "feedback": "B scores five for flood safety."
+      },
+      {
+        "title": "Calculate the initial ranking",
+        "teaching": "A weighted total multiplies each score by its weight before addition.",
+        "task": "Calculate all initial totals. Show any tie explicitly and propose a transparent tie-break question.",
+        "question": "What is Site A’s initial total?",
+        "options": [],
+        "answer": "15",
+        "feedback": "Twice five plus two plus three equals 15."
+      },
+      {
+        "title": "Change the priorities",
+        "teaching": "Weights represent values. A ranking can shift even if the mapped evidence stays the same.",
+        "task": "Calculate the second panel’s ranking and annotate which criterion changed influence most.",
+        "question": "What is B’s total under the second panel?",
+        "options": [],
+        "answer": "22",
+        "feedback": "Three plus three times five plus four equals 22."
+      },
+      {
+        "title": "Audit the decision",
+        "teaching": "Potentially serious constraints may need a minimum threshold regardless of a weighted total.",
+        "task": "Introduce a minimum flood-safety score of 3. Write a decision memo distinguishing eligible sites, scores and one field check.",
+        "question": "Which site is excluded by this threshold?",
+        "options": [
+          "Site C",
+          "Site A",
+          "Site B"
+        ],
+        "answer": "Site A",
+        "feedback": "A scores only two for flood safety."
+      }
+    ]
+  },
+  {
+    "id": "coastal-transects",
+    "year": 8,
+    "subject": "GEOG",
+    "title": "Make a coastal change atlas",
+    "outcome": "Use mapped shoreline positions to distinguish measured retreat from uncertain change.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model map records",
+        "text": "Distances inland from a fixed baseline along transects T1/T2/T3 in 2010: 12, 20, 18 m. In 2020: 22, 24, 16 m. Larger numbers mean farther inland."
+      },
+      {
+        "label": "Mapping note",
+        "text": "Each mapped position could be up to 1 m either side of the recorded value. These are comparable shoreline markers taken at similar tides."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Construct transects",
+        "teaching": "A transect measures change along a consistent line. A fixed baseline is essential.",
+        "task": "Draw three parallel transects, mark both shoreline years and state your sign convention.",
+        "question": "Which transect has a shoreline farther seaward in 2020?",
+        "options": [
+          "T3",
+          "T1",
+          "T2"
+        ],
+        "answer": "T3",
+        "feedback": "Its distance inland decreases from 18 to 16 m."
+      },
+      {
+        "title": "Calculate local rates",
+        "teaching": "A mean retreat rate divides net inland movement by the interval in years.",
+        "task": "Calculate signed change and mean annual rate for all three transects.",
+        "question": "What is T2’s mean inland retreat in metres per year?",
+        "options": [],
+        "answer": "0.4",
+        "feedback": "Four metres over ten years gives 0.4 m per year."
+      },
+      {
+        "title": "Test the mapping uncertainty",
+        "teaching": "If two positions can each shift by one metre in opposite directions, their difference can shift by two metres.",
+        "task": "Draw endpoint uncertainty bars for T3. Explain whether zero change is compatible with its readings.",
+        "question": "What is the largest possible error in a difference in metres?",
+        "options": [],
+        "answer": "2",
+        "feedback": "Two endpoint errors of 1 m can act in opposite directions."
+      },
+      {
+        "title": "Advise the map reader",
+        "teaching": "An average over ten years can hide individual storms or quieter intervals.",
+        "task": "Write a map caption comparing T1 with T3 and propose two extra survey dates or records that would test whether retreat was steady.",
+        "question": "Which conclusion is best supported?",
+        "options": [
+          "T1 moved inland over the interval",
+          "T1 retreated exactly 1 m every year",
+          "T3 definitely advanced by exactly 2 m"
+        ],
+        "answer": "T1 moved inland over the interval",
+        "feedback": "The net T1 change exceeds mapping uncertainty. Its timing is unresolved."
+      }
+    ]
+  },
+  {
+    "id": "microclimate-survey",
+    "year": 8,
+    "subject": "GEOG",
+    "title": "Design a school microclimate survey",
+    "outcome": "Separate a temperature pattern from bias introduced by survey timing.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "First model survey",
+        "text": "At 09:00 grass measured 14 °C, at 10:00 paving measured 17 °C and at 11:00 a sheltered wall measured 20 °C. One thermometer was used."
+      },
+      {
+        "label": "Matched survey",
+        "text": "At 12:00 simultaneous shaded thermometers recorded grass 18 °C, paving 20 °C and wall 21 °C. Heights were equal. Only one day was sampled."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Map the sampling points",
+        "teaching": "A site sketch should record features that could influence measurements.",
+        "task": "Plot grass, paving and wall. Add a legend for surface, shelter and reading time.",
+        "question": "Which first-survey site was measured last?",
+        "options": [
+          "Paving",
+          "Sheltered wall",
+          "Grass"
+        ],
+        "answer": "Sheltered wall",
+        "feedback": "Its first reading was taken at 11:00."
+      },
+      {
+        "title": "Find a confounding variable",
+        "teaching": "If sites are visited at different times, the day’s warming can be confused with a site difference.",
+        "task": "Draw a first-survey timeline. Explain why it cannot isolate a surface effect.",
+        "question": "What changed alongside location in the first survey?",
+        "options": [
+          "Time of measurement",
+          "Unit of temperature",
+          "Recorded date between sites"
+        ],
+        "answer": "Time of measurement",
+        "feedback": "Every site was read at a different time."
+      },
+      {
+        "title": "Analyse matched readings",
+        "teaching": "Simultaneous measurements improve comparison, though individual sites may still differ in other ways.",
+        "task": "Make a ranked plot of the matched data. Compare the grass-to-wall difference with the first survey.",
+        "question": "What is the matched wall-minus-grass difference in °C?",
+        "options": [],
+        "answer": "3",
+        "feedback": "21 minus 18 gives a three-degree difference."
+      },
+      {
+        "title": "Design a stronger sample",
+        "teaching": "Repeated sites and times can test whether a pattern generalises beyond one place or day.",
+        "task": "Write a sampling plan with several patches of each surface, fixed instrument heights and repeated days. Name a result that would weaken your claim.",
+        "question": "Which design best separates instrument bias from place?",
+        "options": [
+          "Remove all time labels",
+          "Rotate checked thermometers among fixed sites",
+          "Always leave one untested instrument at the hottest site"
+        ],
+        "answer": "Rotate checked thermometers among fixed sites",
+        "feedback": "Rotation helps identify a consistent instrument offset."
+      }
+    ]
+  },
+  {
+    "id": "population-cells",
+    "year": 9,
+    "subject": "GEOG",
+    "title": "Investigate the scale of population density",
+    "outcome": "Map the same population at two scales and explain what aggregation conceals.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model cells",
+        "text": "Four 1 km² cells in a two-by-two square. NW 900 residents, NE 100, SW 700, SE 300. No land lies outside the cells."
+      },
+      {
+        "label": "Boundary alternatives",
+        "text": "Map H groups the north and south pairs. Map V groups the west and east pairs. Density = residents ÷ area."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Build a fine-scale map",
+        "teaching": "Density divides a population count by its area. Equal cell areas simplify comparisons.",
+        "task": "Draw a four-cell map with a consistent density key. Mark the densest cell.",
+        "question": "What is the SE density in residents per km²?",
+        "options": [],
+        "answer": "300",
+        "feedback": "Its 300 people occupy one square kilometre."
+      },
+      {
+        "title": "Aggregate horizontally",
+        "teaching": "Combining cells requires adding their populations and areas before calculating density.",
+        "task": "Build Map H, calculate both densities, and describe what happened to the original contrast.",
+        "question": "What is the north pair’s density in residents per km²?",
+        "options": [],
+        "answer": "500",
+        "feedback": "One thousand residents share two square kilometres."
+      },
+      {
+        "title": "Redraw the boundaries",
+        "teaching": "Changing boundaries can alter the apparent pattern even when nobody moves.",
+        "task": "Build Map V, keeping the same key. Write a two-sentence comparison with Map H.",
+        "question": "What is the west pair’s density in residents per km²?",
+        "options": [],
+        "answer": "800",
+        "feedback": "The west pair contains 1,600 residents over 2 km²."
+      },
+      {
+        "title": "Advise a service planner",
+        "teaching": "Average density does not locate particular households or describe their needs.",
+        "task": "Use the three maps to critique a proposed single service point. Specify a missing layer such as paths or age profiles.",
+        "question": "Which measure is unchanged across all three complete maps?",
+        "options": [
+          "Every local density",
+          "The number of map units",
+          "Whole-area density"
+        ],
+        "answer": "Whole-area density",
+        "feedback": "The total population and total area are fixed."
+      }
+    ]
+  },
+  {
+    "id": "development-index",
+    "year": 9,
+    "subject": "GEOG",
+    "title": "Audit a development ranking",
+    "outcome": "Calculate a two-indicator index and evaluate how weighting changes the story.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Teaching index",
+        "text": "Scores scaled 0–100, higher is better. Access to services / median income score: Harbour 80/40, Vale 55/70, Hill 45/80."
+      },
+      {
+        "label": "Two models",
+        "text": "Model E gives both indicators equal weight. Model S gives services 75% and income 25%. The scores are fictional and do not describe real populations."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Inspect the indicators",
+        "teaching": "An indicator captures one aspect of a place. An average score leaves many experiences unseen.",
+        "task": "Make three place profiles showing both indicators. Note one aspect of life missing from both.",
+        "question": "Which place has the strongest services score?",
+        "options": [
+          "Vale",
+          "Hill",
+          "Harbour"
+        ],
+        "answer": "Harbour",
+        "feedback": "Harbour’s services score is 80."
+      },
+      {
+        "title": "Build an equal-weight index",
+        "teaching": "With two equally weighted scores, add them and divide by two.",
+        "task": "Calculate Model E for all three places and record ties without forcing a ranking.",
+        "question": "What is Vale’s equal-weight score?",
+        "options": [],
+        "answer": "62.5",
+        "feedback": "The mean of 55 and 70 is 62.5."
+      },
+      {
+        "title": "Test weight sensitivity",
+        "teaching": "A weighted index expresses an assumption about relative importance.",
+        "task": "Calculate Model S and explain one change in ordering compared with Model E.",
+        "question": "What is Harbour’s services-weighted score?",
+        "options": [],
+        "answer": "70",
+        "feedback": "0.75 × 80 plus 0.25 × 40 equals 70."
+      },
+      {
+        "title": "Write a responsible map caption",
+        "teaching": "An index rank depends on indicators, scale and weights. It cannot by itself describe variation within a place.",
+        "task": "Write two captions for the same map explaining the changed rankings and suggesting a source on inequalities within one place.",
+        "question": "Which addition addresses within-place differences?",
+        "options": [
+          "A new colour for the same mean",
+          "Removing the units",
+          "Neighbourhood or household distributions"
+        ],
+        "answer": "Neighbourhood or household distributions",
+        "feedback": "Disaggregated observations show how experiences vary around the average."
+      }
+    ]
+  },
+  {
+    "id": "river-fieldbook",
+    "year": 10,
+    "subject": "GEOG",
+    "title": "Plan and analyse a river fieldwork transect",
+    "outcome": "Use cross sections and velocity estimates to test a downstream hypothesis.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model sites",
+        "text": "Upstream mean depth 0.30 m, width 4 m, mean velocity 0.5 m/s. Downstream mean depth 0.50 m, width 6 m, mean velocity 0.6 m/s."
+      },
+      {
+        "label": "Fieldwork notes",
+        "text": "For this desk study approximate area as width × mean depth, and discharge as area × mean velocity. Upstream and downstream were surveyed on different days."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Specify the hypothesis",
+        "teaching": "A downstream discharge hypothesis needs measurable variables and comparable site choices.",
+        "task": "Draw a basin sketch with two sites. State a directional hypothesis and identify a possible tributary influence.",
+        "question": "Which measurement combines with area to estimate discharge?",
+        "options": [
+          "Map scale alone",
+          "Mean water velocity",
+          "Bank colour"
+        ],
+        "answer": "Mean water velocity",
+        "feedback": "Discharge is volume flowing per unit time."
+      },
+      {
+        "title": "Estimate the sections",
+        "teaching": "Sampling several depths across a channel is usually more representative than measuring only its deepest point.",
+        "task": "Sketch both cross sections and calculate their model areas. Mark a limitation of the rectangular approximation.",
+        "question": "What is the upstream area in m²?",
+        "options": [],
+        "answer": "1.2",
+        "feedback": "Four metres times the mean depth of 0.30 m gives 1.2 m²."
+      },
+      {
+        "title": "Compute and compare discharge",
+        "teaching": "Area times velocity gives a discharge estimate in cubic metres per second.",
+        "task": "Calculate both values and their ratio. Compare the result with your hypothesis.",
+        "question": "What is downstream discharge in m³/s?",
+        "options": [],
+        "answer": "1.8",
+        "feedback": "An area of 3 m² times 0.6 m/s gives 1.8 m³/s."
+      },
+      {
+        "title": "Audit the inference",
+        "teaching": "A difference between two sites can reflect recent rainfall or survey timing as well as downstream position.",
+        "task": "Write a conclusion with values and a redesigned desk-survey plan using synchronised records, repeats and intermediate stations.",
+        "question": "Which limitation most directly affects the between-site comparison here?",
+        "options": [
+          "The use of named stations",
+          "Different survey days",
+          "Identical units"
+        ],
+        "answer": "Different survey days",
+        "feedback": "Flow can vary between days independently of geography."
+      }
+    ]
+  },
+  {
+    "id": "high-street-fieldwork",
+    "year": 10,
+    "subject": "GEOG",
+    "title": "Evaluate a high-street regeneration claim",
+    "outcome": "Compare change at two sites and design fieldwork that can test competing explanations.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model pedestrian counts",
+        "text": "Equal 10-minute counts before/after works: Central 80/120, Comparison 50/60. All counts were on Saturdays at noon."
+      },
+      {
+        "label": "Context log",
+        "text": "Central held a market on the after-date only. The comparison street held no market on either date. Counts cover a single point on each street."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Map the design",
+        "teaching": "A comparison site can reveal change beyond the intervention site. Similar site selection matters.",
+        "task": "Sketch both routes and mark counting points. Define a pedestrian counting rule another observer could repeat.",
+        "question": "Which condition was matched in all four counts?",
+        "options": [
+          "Market activity",
+          "Starting footfall",
+          "Duration and scheduled time"
+        ],
+        "answer": "Duration and scheduled time",
+        "feedback": "Every count lasted ten minutes at noon on Saturday."
+      },
+      {
+        "title": "Compare absolute changes",
+        "teaching": "Subtract each site’s before count from its after count before comparing the two changes.",
+        "task": "Make a before-and-after plot and calculate the difference between the two absolute changes.",
+        "question": "What is Central’s gain minus the comparison gain, in pedestrians per count?",
+        "options": [],
+        "answer": "30",
+        "feedback": "Central gains 40 and the comparison gains 10."
+      },
+      {
+        "title": "Compare relative changes",
+        "teaching": "The same absolute increase can represent very different proportions of a starting count.",
+        "task": "Compute each percentage increase and write how this changes the interpretation.",
+        "question": "What is the comparison street’s percentage increase?",
+        "options": [],
+        "answer": "20",
+        "feedback": "Ten extra compared with a base of 50 is 20%."
+      },
+      {
+        "title": "Challenge causal attribution",
+        "teaching": "A before-and-after increase does not isolate regeneration from a market event or normal variation.",
+        "task": "Write a council evidence note. Give a sampling plan matching market status and add a second outcome beyond footfall.",
+        "question": "Which design best tests the market explanation?",
+        "options": [
+          "Repeat only on Central’s busiest market day",
+          "Count different time windows each visit",
+          "Repeat market and non-market counts on matched dates at both sites"
+        ],
+        "answer": "Repeat market and non-market counts on matched dates at both sites",
+        "feedback": "Matched repeated observations help separate event effects from wider change."
+      }
+    ]
+  },
+  {
+    "id": "hydrograph-hearing",
+    "year": 11,
+    "subject": "GEOG",
+    "title": "Review competing flood explanations",
+    "outcome": "Analyse paired storm hydrographs and decide which causal claims survive a comparison.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model storms",
+        "text": "Rainfall peak at hour 2 in both events. At hours 2, 4, 6, 8, 10, river flow (m³/s) was A: 12, 22, 36, 28, 18 and B: 15, 42, 34, 25, 18."
+      },
+      {
+        "label": "Catchment file",
+        "text": "A predates a housing development, B follows it. Storm totals: A 25 mm, B 40 mm. Soils were drier before A. No continuous record between the two-hour samples is provided."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Extract peak indicators",
+        "teaching": "A storm hydrograph relates time to river discharge. The largest sampled value may miss a peak between readings.",
+        "task": "Plot both flow series and identify their sampled peaks with units and times.",
+        "question": "What is B’s highest sampled discharge in m³/s?",
+        "options": [],
+        "answer": "42",
+        "feedback": "Its largest measured flow occurs at hour 4."
+      },
+      {
+        "title": "Compare lag times",
+        "teaching": "Lag time here runs from the rainfall peak to the sampled discharge peak.",
+        "task": "Mark both lags and calculate how much earlier B’s sampled flow peak followed the rainfall peak.",
+        "question": "What is A’s sampled lag in hours?",
+        "options": [],
+        "answer": "4",
+        "feedback": "The sampled flow peak is hour 6 and rainfall peaks at hour 2."
+      },
+      {
+        "title": "Evaluate rival causes",
+        "teaching": "A shorter lag may fit a change in impermeable cover, while storm magnitude and antecedent wetness also influence runoff.",
+        "task": "Draw three causal pathways and state which comparison data support or confound each. Identify one missing measurement.",
+        "question": "Which factor prevents isolating housing development from these two storms?",
+        "options": [
+          "Storm rainfall and prior soil wetness also differ",
+          "Both events use m³/s",
+          "Both rain peaks occur at hour 2"
+        ],
+        "answer": "Storm rainfall and prior soil wetness also differ",
+        "feedback": "Several plausible causes changed together."
+      },
+      {
+        "title": "Prepare an evidence ruling",
+        "teaching": "An attribution claim strengthens when matched events and controls predict a consistent effect across many observations.",
+        "task": "Write a hearing summary with the peak and lag evidence, a qualified conclusion and a matched-storm or control-catchment study design.",
+        "question": "Which extra set of records most strengthens attribution?",
+        "options": [
+          "Only the largest post-development flood",
+          "A more detailed drawing of storm B alone",
+          "Many comparable storms before and after with rainfall and soil-moisture records"
+        ],
+        "answer": "Many comparable storms before and after with rainfall and soil-moisture records",
+        "feedback": "Repeated matched conditions reduce confounding and capture variability."
+      }
+    ]
+  },
+  {
+    "id": "water-allocation",
+    "year": 11,
+    "subject": "GEOG",
+    "title": "Negotiate a drought allocation plan",
+    "outcome": "Evaluate a regional water budget, distributional effects and uncertainty under a dry-year scenario.",
+    "materials": "Classroom map and field evidence",
+    "evidence": [
+      {
+        "label": "Model water region",
+        "text": "Normal supply 100 units per day, dry-year supply 78. Current demand: homes 42, farms 30, industry 18, total 90. Minimum environmental release is 10 additional units per day."
+      },
+      {
+        "label": "Option cards",
+        "text": "Leak repairs recover 7 supply units, farm efficiency saves 8 demand units, household measures save 5 demand units. In a weaker response, farm savings reach only 5. Assume no double counting."
+      }
+    ],
+    "sources": [],
+    "lessons": [
+      {
+        "title": "Construct the water budget",
+        "teaching": "A usable budget reserves the environmental flow as well as meeting demand. Define a deficit as requirement minus supply.",
+        "task": "Draw a flow account for normal and dry years and identify who shares the shortage.",
+        "question": "What is the dry-year deficit in units per day before action?",
+        "options": [],
+        "answer": "22",
+        "feedback": "Demand plus environmental release is 100 against a supply of 78."
+      },
+      {
+        "title": "Assemble a package",
+        "teaching": "Recovered supply and reduced demand enter different sides of the account. Distinguishing them prevents double counting.",
+        "task": "Apply all three options, keeping the environmental release. Show supply and requirement separately.",
+        "question": "How many units per day are still missing after all three stated options?",
+        "options": [],
+        "answer": "2",
+        "feedback": "Supply rises to 85 and the requirement drops to 87."
+      },
+      {
+        "title": "Stress-test compliance",
+        "teaching": "Efficiency savings can fall short of planned values. Sensitivity analysis shows how a decision copes.",
+        "task": "Replace the farm saving of 8 with 5 and recalculate. Suggest a fair response to the extra shortage, identifying who bears a cost.",
+        "question": "What is the revised shortfall in units per day?",
+        "options": [],
+        "answer": "5",
+        "feedback": "The weaker saving increases the two-unit deficit by three."
+      },
+      {
+        "title": "Negotiate a trigger rule",
+        "teaching": "An adaptive plan specifies an observable threshold for action and names affected groups. Distribution matters alongside the total.",
+        "task": "Write a planning decision including a reserve measure, a measurable trigger, one equity safeguard and an indicator for river conditions.",
+        "question": "Which trigger can be checked against the water budget?",
+        "options": [
+          "Activate reserves when forecast requirement exceeds available supply",
+          "Act when the map looks dry",
+          "Wait until every user reports the same loss"
+        ],
+        "answer": "Activate reserves when forecast requirement exceeds available supply",
+        "feedback": "The forecast balance can be measured and related to the promised reserve."
+      }
+    ]
+  }
+]

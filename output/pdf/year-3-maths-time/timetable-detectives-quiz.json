@@ -1,0 +1,134 @@
+{
+  "formatVersion": 1,
+  "source": {
+    "year": 3,
+    "subject": "Maths",
+    "course": "Measurement, Perimeter & Time",
+    "lessonTitle": "Counting minutes across the hour",
+    "file": "timetable-detectives-quiz.pdf",
+    "questionPages": [
+      1,
+      2
+    ],
+    "answerKeyPage": 3
+  },
+  "sets": [
+    {
+      "kind": "quiz",
+      "name": "Timetable detectives",
+      "refresher": "A trip from 1:54 pm to 2:05 pm takes 6 + 5 = 11 minutes.",
+      "questions": [
+        {
+          "prompt": "Tariq reaches the station at 7:53 am. The train leaves at 8:00 am. How long does he wait?",
+          "options": [
+            "3 minutes",
+            "53 minutes",
+            "13 minutes",
+            "7 minutes"
+          ],
+          "correctIndex": 3,
+          "explanation": "Count from 53 up to 60. The difference is 7, so Tariq waits 7 minutes."
+        },
+        {
+          "prompt": "The ferry leaves at 8:00 am and docks at 8:14 am. How long is the crossing?",
+          "options": [
+            "14 minutes",
+            "8 minutes",
+            "6 minutes",
+            "24 minutes"
+          ],
+          "correctIndex": 0,
+          "explanation": "The crossing starts on the hour. Reaching 14 minutes past the same hour takes 14 minutes."
+        },
+        {
+          "prompt": "A bus leaves at 9:55 am. The ride takes 8 minutes. When does the bus arrive?",
+          "options": [
+            "9:58 am",
+            "10:08 am",
+            "10:03 am",
+            "10:13 am"
+          ],
+          "correctIndex": 2,
+          "explanation": "Use 5 minutes to reach 10:00 am. There are 3 minutes left from the 8-minute ride, so the bus arrives at 10:03 am."
+        },
+        {
+          "prompt": "A tram leaves at 4:43 pm and arrives at 5:09 pm. How many minutes is the journey?",
+          "options": [
+            "34 minutes",
+            "26 minutes",
+            "17 minutes",
+            "9 minutes"
+          ],
+          "correctIndex": 1,
+          "explanation": "From 4:43 pm to 5:00 pm is 17 minutes. Adding the last 9 minutes gives 26 minutes."
+        },
+        {
+          "prompt": "A train leaves at 11:58 am and arrives at 12:23 pm. How long does the journey take?",
+          "options": [
+            "21 minutes",
+            "23 minutes",
+            "35 minutes",
+            "25 minutes"
+          ],
+          "correctIndex": 3,
+          "explanation": "It takes 2 minutes to reach midday and another 23 minutes to arrive. That makes 25 minutes altogether."
+        },
+        {
+          "prompt": "A coach is due at 11:12 am. It arrives 5 minutes early. What time does it arrive?",
+          "options": [
+            "11:17 am",
+            "11:07 am",
+            "11:05 am",
+            "10:57 am"
+          ],
+          "correctIndex": 1,
+          "explanation": "Count back 5 minutes from 12 minutes past eleven. The coach arrives at 7 minutes past eleven."
+        },
+        {
+          "prompt": "All four trips start in the morning. Which train trip takes exactly 30 minutes?",
+          "options": [
+            "8:42 to 9:12",
+            "8:52 to 9:12",
+            "8:42 to 9:02",
+            "8:42 to 9:22"
+          ],
+          "correctIndex": 0,
+          "explanation": "From 8:42 to 9:00 is 18 minutes. Only the trip with 12 more minutes makes 18 + 12 = 30."
+        },
+        {
+          "prompt": "Ivy rides a tram from 2:46 pm to 3:04 pm, waits 6 minutes, then rides a bus for 12 minutes. How long is it from the start to the end, including the wait?",
+          "options": [
+            "30 minutes",
+            "24 minutes",
+            "36 minutes",
+            "18 minutes"
+          ],
+          "correctIndex": 2,
+          "explanation": "The tram ride takes 14 + 4 = 18 minutes. Include the wait and the bus ride to get 18 + 6 + 12 = 36 minutes."
+        },
+        {
+          "prompt": "A train arrives at 6:12 pm after a 30-minute trip. When did it leave?",
+          "options": [
+            "5:52 pm",
+            "5:42 pm",
+            "6:42 pm",
+            "5:30 pm"
+          ],
+          "correctIndex": 1,
+          "explanation": "Work backwards. Go back 12 minutes to 6:00 pm, then back the remaining 18 minutes to 5:42 pm."
+        },
+        {
+          "prompt": "Maya sets off at 3:41 pm. She cycles for 17 minutes and walks for 9 minutes to a bus stop. Which is the earliest bus she can catch?",
+          "options": [
+            "4:00 pm",
+            "4:05 pm",
+            "4:10 pm",
+            "4:15 pm"
+          ],
+          "correctIndex": 2,
+          "explanation": "Maya finishes cycling at 3:58 pm and reaches the stop at 4:07 pm. The first bus after she arrives is at 4:10 pm."
+        }
+      ]
+    }
+  ]
+}

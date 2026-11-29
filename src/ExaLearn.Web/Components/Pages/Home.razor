@@ -1,6 +1,7 @@
 @page "/"
 @attribute [AllowAnonymous]
 @inject FamilySessionService Session
+@inject ProjectNotebookService Books
 @inject LearningService Learning
 @inject NavigationManager Nav
 
@@ -12,17 +13,17 @@ else if (!_isAuthenticated)
 {
     <!-- Public Professional Academic Home / Landing Page -->
     <div class="page-shell stack-lg">
-        <div class="card card-pad" style="padding: 36px 32px;">
+        <div class="page-banner welcome-banner">
             <div class="grid-12" style="align-items: center;">
-                <div class="col-7 stack-md">
+                <div class="col-7 stack-md banner-copy">
                     <div class="row-gap">
                         <span class="badge badge-primary">UK National Curriculum · Years 3–11</span>
                         <span class="badge badge-neutral">KS2 · KS3 · GCSE</span>
                     </div>
-                    <h1 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2;">
+                    <h1 class="page-title">
                         Structured academic mastery for UK students — from Year 3 to Year 11.
                     </h1>
-                    <p style="margin: 0; font-size: 14.5px; color: var(--text-muted); line-height: 1.65;">
+                    <p class="page-subtitle">
                         Year-by-year courses across Maths, English, Science, Geography, History, and Computing. Every lesson pairs
                         annotated visual diagrams and worked examples with structured quizzes, CAT4-style IQ tests, and parent-managed
                         <strong>1 point = 1 pence</strong> targets.
@@ -86,7 +87,7 @@ else if (_snap is not null)
 
     <div class="page-shell stack-lg">
         <!-- Context Header (automatically defaulted to child's RegisteredYear) -->
-        <div class="page-header" style="margin-bottom: 0;">
+        <div class="page-banner page-header">
             <div>
                 <div class="row-gap">
                     <span class="badge badge-primary">@child.KeyStageLabel</span>
@@ -104,9 +105,21 @@ else if (_snap is not null)
                 {
                     <a href="/courses" class="btn btn-primary">Explore Year @child.RegisteredYear courses →</a>
                 }
+                @if (child.RegisteredYear <= 6) { <a href="/grammar-schools" class="btn btn-secondary">Grammar School Prep</a> }
                 <a href="/iq-test" class="btn btn-secondary">Take IQ test</a>
             </div>
         </div>
+
+        @if (_resume is { } resume)
+        {
+            <section class="card card-pad row-between notebook-resume">
+                <div>
+                    <h2 class="card-title">Continue your project</h2>
+                    <p class="card-sub">@resume.Project.Title · Lesson @resume.ResumeStage of @resume.Project.Lessons.Length · @resume.Project.Lessons[resume.ResumeStage - 1].Title</p>
+                </div>
+                <a class="btn btn-primary" href="/project/@resume.Project.Id/@resume.ResumeStage">Continue project →</a>
+            </section>
+        }
 
         <!-- 4 Academic KPI Cards -->
         <div class="grid-4">
@@ -266,8 +279,34 @@ else if (_snap is not null)
                 </div>
             </div>
 
-            <!-- Right Column: 4-Step Loop & IQ vs Exam Visual -->
+            <!-- Right Column: Interactive Labs & IQ vs Exam Visual -->
             <div class="col-4 stack-md">
+                <div class="card card-pad stack-sm">
+                    <h2 class="card-title">Interactive Labs</h2>
+                    <p class="card-sub" style="margin: 0;">Hands-on practice earning 1 pt = 1p.</p>
+                    <a href="/globe" class="step-box row-between" style="background: var(--success-soft); border-color: #A7F3D0;">
+                        <div>
+                            <div style="font-weight: 700; font-size: 13px; color: #065F46;">World Globe &amp; Map Quiz</div>
+                            <div class="text-xs muted">Continents, countries, The Alps &amp; seas</div>
+                        </div>
+                        <span class="badge badge-success">+50p</span>
+                    </a>
+                    <a href="/experiments" class="step-box row-between" style="background: var(--primary-soft); border-color: #BFDBFE;">
+                        <div>
+                            <div style="font-weight: 700; font-size: 13px; color: var(--primary);">Science Experiments Lab</div>
+                            <div class="text-xs muted">Biology, Chemistry &amp; Physics practicals</div>
+                        </div>
+                        <span class="badge badge-primary">+40p</span>
+                    </a>
+                    <a href="/courses?year=@child.RegisteredYear&subject=ENGLISH" class="step-box row-between" style="background: var(--warning-soft); border-color: #FDE68A;">
+                        <div>
+                            <div style="font-weight: 700; font-size: 13px; color: #92400E;">Stories &amp; Write in Short</div>
+                            <div class="text-xs muted">Read stories, vocab &amp; summary check</div>
+                        </div>
+                        <span class="badge badge-warning">+25p</span>
+                    </a>
+                </div>
+
                 <div class="card card-pad">
                     <h2 class="card-title" style="margin-bottom: 4px;">How every lesson works</h2>
                     <p class="card-sub" style="margin-bottom: 14px;">Structured mastery loop for UK Years 3–11.</p>
@@ -334,6 +373,7 @@ else if (_snap is not null)
     private bool _loading = true;
     private bool _isAuthenticated;
     private DashboardSnapshot? _snap;
+    private SavedProject? _resume;
 
     protected override async Task OnInitializedAsync()
     {
@@ -354,6 +394,7 @@ else if (_snap is not null)
         }
 
         _snap = await Learning.GetDashboardAsync(child.Id, child.RegisteredYear);
+        _resume = (await Books.ProgressAsync(child.Id)).FirstOrDefault(p => p.Completed < p.Project.Lessons.Length);
         _loading = false;
     }
 

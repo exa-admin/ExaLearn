@@ -6,11 +6,13 @@
 
 <div class="center-wrap">
     <div class="auth-card" style="max-width: 540px;">
-        <span class="badge badge-primary" style="margin-bottom: 10px;">Student Registration</span>
-        <h1 style="margin: 0 0 6px; font-size: 21px; font-weight: 700;">Register your child’s school year</h1>
-        <p class="text-sm muted" style="margin: 0 0 20px;">
-            Home and weekly lessons will automatically default to the UK school year you choose here.
-        </p>
+        <header class="page-banner auth-heading">
+            <span class="badge badge-primary">Student Registration</span>
+            <h1 class="page-title">Register your child’s school year</h1>
+            <p class="page-subtitle">
+                Home and weekly lessons will automatically default to the UK school year you choose here.
+            </p>
+        </header>
 
         @if (!string.IsNullOrEmpty(_error))
         {
