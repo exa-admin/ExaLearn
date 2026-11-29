@@ -15,10 +15,10 @@ public static class EnglishCurriculum
                 [new("Step 1 · Find the doing word", "'darted' is what the fox does, so it is the verb."), new("Step 2 · Find the naming words", "'fox' names an animal and 'gate' names a thing, so they are nouns."), new("Step 3 · Look for a describing word", "'wooden' tells you more about the gate, so it is an adjective."), new("Step 4 · Ask how it is done", "'swiftly' tells you how the fox darted, so it is an adverb."), new("Step 5 · Ask where", "'beneath' tells you where the fox went, so it is a preposition.")],
                 "Watch out: -ly does not always mean adverb. 'Friendly' describes a person, so it is an adjective. 'Fast' can be an adverb with no -ly at all!",
                 [
-                    new("Which word is the ADVERB in 'She spoke quietly in the hall'?", ["quietly", "spoke", "hall", "in"], 0, "'Quietly' tells you how she spoke. A word that tells you how something is done is an adverb."),
-                    new("Which word is the PREPOSITION in 'The keys are inside the drawer'?", ["inside", "keys", "drawer", "are"], 0, "'Inside' tells you where the keys are. That is the job of a preposition."),
+                    QuestionSpec.Spelling("Turn quiet into an adverb to complete ‘She spoke ___ in the hall.’", "quietly", "Add -ly to quiet. Keep the letters i and e in that order."),
+                    QuestionSpec.Spelling("Write the six-letter preposition starting with in. The keys are ___ the drawer.", "inside", "Inside tells you where the keys are. Join in and side into one word."),
                     new("Which word is the ADJECTIVE in 'The old bridge creaked loudly'?", ["old", "bridge", "creaked", "loudly"], 0, "'Old' describes the bridge. A word that describes a noun is an adjective."),
-                    new("Which word is the VERB in 'A tiny mouse nibbled the cheese'?", ["nibbled", "tiny", "mouse", "cheese"], 0, "'Nibbled' is what the mouse does. A doing word is a verb."),
+                    QuestionSpec.Spelling("Use nibble in the past tense. The tiny mouse ___ the cheese.", "nibbled", "Nibble already ends in e. Keep the two b letters and add d."),
                     new("Which word is a NOUN in 'The happy dog jumped over the puddle'?", ["puddle", "happy", "jumped", "over"], 0, "A puddle is a thing, so 'puddle' is a noun. 'Dog' is a noun too."),
                     new("Choose the right words: 'I ate ___ apple and ___ banana.'", ["an … a", "a … an", "an … an", "a … a"], 0, "Use 'an' when the next word starts with a vowel sound (a, e, i, o, u), like apple. Use 'a' before other sounds, like the b in banana.")
                 ]),
@@ -32,9 +32,9 @@ public static class EnglishCurriculum
                 [
                     new("Which sentence has the speech marks in the right place?", ["\"Watch out!\" shouted Leo.", "\"Watch out\"! shouted Leo.", "\"Watch out! shouted Leo.\"", "Watch out! \"shouted Leo.\""], 0, "Leo only says 'Watch out!'. The marks hug those words, with the exclamation mark inside."),
                     new("\"Time for tea,\" said Dad.  Which words did Dad say out loud?", ["Time for tea", "said Dad", "Time for tea, said Dad", "Dad"], 0, "The words inside the inverted commas are the spoken words. 'said Dad' tells you the speaker."),
-                    new("Pick the best joining word: 'I put on my wellies ___ it was muddy.'", ["because", "although", "so", "or"], 0, "The mud is the reason for the wellies. 'Because' gives a reason."),
+                    QuestionSpec.Spelling("Use the joining word beginning with bec. I put on my wellies ___ it was muddy.", "because", "Because gives the reason. Check the chunks be and cause."),
                     new("Pick the best joining word: 'Ravi was tired, ___ he went to bed.'", ["so", "because", "although", "if"], 0, "Going to bed came next, after being tired. 'So' tells you what happens next."),
-                    new("Pick the best joining word: 'Ella still went out to play ___ it was pouring with rain.'", ["although", "so", "or", "if"], 0, "Playing out in pouring rain is a surprise. 'Although' joins on a surprise. It means 'even though'."),
+                    QuestionSpec.Spelling("Use the joining word beginning with alth. Ella went out ___ it was pouring with rain.", "although", "Although links two ideas that seem surprising together. Keep ough at the end."),
                     new("A new person starts to speak in your story. What should you do?", ["Start a new line", "Leave out the speech marks", "Write in capital letters", "Put a full stop before the name"], 0, "A new speaker gets a new line. It helps your reader follow the conversation."),
                     new("Which word is a conjunction (a joining word)?", ["although", "table", "quickly", "bright"], 0, "'Although' joins two ideas. 'Table' is a noun, 'quickly' is an adverb and 'bright' is an adjective.")
                 ])
@@ -49,9 +49,9 @@ public static class EnglishCurriculum
                 [new("Step 1 · Check the words", "The text never says 'it is raining'. You cannot just find the answer, so you must work it out."), new("Step 2 · Spot the clues", "'umbrella' and 'squelched' are clues the writer left for you."), new("Step 3 · Add the things you know", "You use an umbrella in the rain, and shoes squelch on wet ground."), new("Step 4 · Give your answer with proof", "It is raining. I know because Sam has an umbrella and his trainers squelched.")],
                 "Watch out: don't just guess from your own ideas. If you cannot point to a clue in the text, look again.",
                 [
-                    new("'Maya's hands shook as she stepped onto the stage.' How is Maya feeling?", ["Maya is nervous", "Maya is angry", "Maya is sleepy", "Maya is hungry"], 0, "Hands often shake when a person is nervous. The text does not say it, so you work it out from the clue."),
+                    QuestionSpec.Spelling("Maya’s hands shook as she stepped on stage. Finish the feeling word and write it in full. Maya felt nerv___.", "nervous", "Shaking hands suggest worry. Nervous ends in the letters ous."),
                     new("'Tom put his red lunchbox in his bag.' Which question can you answer just by finding the words?", ["What colour is the lunchbox?", "How is Tom feeling?", "What food is in the lunchbox?", "Where is Tom going?"], 0, "The text says the lunchbox is red, so you can find that answer. The sentence does not tell you the other things."),
-                    new("'His trainers squelched along the path.' What is the ground like?", ["It is wet and muddy", "It is dry and dusty", "It is icy", "It is covered in carpet"], 0, "Shoes squelch on wet, muddy ground. 'Squelched' is the clue."),
+                    QuestionSpec.Spelling("Use squelch in the past tense. His trainers ___ along the muddy path.", "squelched", "Squelched describes the wet sound. Keep the ch when you add -ed."),
                     new("'Dad yawned and rubbed his eyes.' What can you work out?", ["Dad is tired", "Dad is cross", "Dad is cold", "Dad is hungry"], 0, "People yawn and rub their eyes when they are tired. The clues tell you, even though the text does not say it."),
                     new("'Lily zipped up her coat and pulled her hat over her ears.' What can you work out?", ["It is cold", "It is hot", "It is bedtime", "It is her birthday"], 0, "People zip up coats and cover their ears to keep warm, so it must be cold."),
                     new("Which two things does a good inference need?", ["A clue from the text and the things you already know", "A lucky guess and a long answer", "Only your own ideas", "The longest sentence in the text"], 0, "Inference = a clue in the text + the things you know. Without a clue, it is only a guess.")
@@ -70,8 +70,8 @@ public static class EnglishCurriculum
                 "Forgetting the comma after a fronted adverbial is the #1 Year 4 grammar slip.",
                 [
                     new("Which sentence punctuates a fronted adverbial correctly?", ["Without warning, the alarm rang.", "Without warning the alarm, rang.", "Without, warning the alarm rang.", "Without warning the alarm rang."], 0, "Place a comma directly after the fronted adverbial 'Without warning'."),
-                    new("Which phrase is a fronted adverbial of TIME?", ["Before sunrise,", "Cautiously,", "Beneath the floorboards,", "With great courage,"], 0, "'Before sunrise' tells us WHEN."),
-                    new("Identify the expanded noun phrase:", ["the ferocious stone dragon on the roof", "ran very quickly", "although it rained", "suddenly shouted"], 0, "Determiner + adjectives + noun + prepositional phrase."),
+                    QuestionSpec.Spelling("Add -ly to sudden to start the sentence. ‘___, the lights went out.’", "suddenly", "Keep both d letters in sudden. Adding -ly gives the adverb suddenly."),
+                    QuestionSpec.Spelling("Finish the adjective in this noun phrase by adding -y to rust. ‘The ___ iron lantern beside the door’.", "rusty", "Adding y to rust makes rusty, an adjective that describes the lantern."),
                     new("Which sentence uses plural possessive apostrophe correctly?", ["The girls' football boots were muddy.", "The girl's football boots were muddy (3 girls).", "The girls football's boots were muddy.", "The girls's football boots were muddy."], 0, "For regular plurals ending in s, place the apostrophe AFTER the s (girls').")
                 ]),
             new("1.2", "Reading Comprehension: Summarising & Vocabulary in Context", "UK NC Y4-R1",
@@ -82,8 +82,8 @@ public static class EnglishCurriculum
                 [new("Step 1 · Spot contrast word", "'Although' signals contrast with cheering"), new("Step 2 · Action clue", "'stepped slowly back'"), new("Step 3 · Meaning", "Hesitant or unwilling")],
                 "Always check your substituted synonym fits the grammar of the original sentence.",
                 [
-                    new("In 'The arid desert had not seen rain for three years', 'arid' means:", ["Extremely dry", "Freezing cold", "Crowded", "Fertile"], 0, "'not seen rain for three years' defines arid as very dry."),
-                    new("Which word is an ANTONYM of 'scarce'?", ["Abundant", "Rare", "Limited", "Tiny"], 0, "Scarce means in short supply; abundant means plentiful."),
+                    QuestionSpec.Spelling("Write the four-letter word beginning with ar that means very dry. The ___ desert had seen no rain for years.", "arid", "Arid means very dry. It has one r and ends in id."),
+                    QuestionSpec.Spelling("Write the opposite of scarce beginning with abun. Rain filled the tank, so water was now ___.", "abundant", "Abundant means plentiful. Check the ending ant after abund."),
                     new("A strong summary of a story should:", ["State key turning points briefly in your own words", "Copy every dialogue line", "Focus only on one minor description", "Rewrite the ending"], 0, "Summaries distil core ideas concisely."),
                     new("What does the prefix 'sub-' mean in 'submarine' and 'submerge'?", ["Under / beneath", "Above", "Fast", "Opposite"], 0, "Latin prefix sub- means under or below.")
                 ])
@@ -102,8 +102,8 @@ public static class EnglishCurriculum
                 [
                     new("Which sentence uses a relative clause correctly?", ["The castle, which stood on the cliff, was built in 1180.", "The castle, who stood on the cliff, was built in 1180.", "The castle which stood on the cliff, was built.", "The castle, where stood on the cliff, was old."], 0, "'which' refers to a thing and is enclosed by a matching pair of commas."),
                     new("Which sentence uses parenthesis punctuation correctly?", ["My cousin — a champion swimmer — won gold.", "My cousin — a champion swimmer, won gold.", "My cousin (a champion swimmer — won gold.", "My cousin, a champion swimmer) won gold."], 0, "Parenthesis requires a matching pair (two dashes, two brackets, or two commas)."),
-                    new("Which modal verb expresses the HIGHEST certainty?", ["must", "might", "could", "may"], 0, "'must' expresses certainty/obligation; 'might/could' express possibility."),
-                    new("Which relative pronoun shows possession?", ["whose", "which", "where", "that"], 0, "'whose' shows ownership (e.g. 'the girl whose violin won').")
+                    QuestionSpec.Spelling("Write the four-letter modal verb beginning with m that shows obligation. ‘You ___ wear a helmet.’", "must", "Must shows obligation here. The last two letters are st."),
+                    QuestionSpec.Spelling("The girl ___ violin was missing looked worried. Write the relative pronoun that shows ownership.", "whose", "Whose ends in ose. The pronoun for ownership has no apostrophe.")
                 ]),
             new("1.2", "Figurative Language: Metaphor, Simile, Personification & Imagery", "UK NC Y5-R2",
                 "Writers paint vivid mental pictures using figurative devices: Similes compare with 'like' or 'as'; Metaphors state one thing IS another; Personification gives human qualities to non-human objects.",
@@ -113,8 +113,8 @@ public static class EnglishCurriculum
                 [new("Step 1 · Name technique", "Personification ('angry', 'swallowed')"), new("Step 2 · Explain effect", "Makes the ocean sound like a hungry monster, emphasising danger and helplessness.")],
                 "Do not call a sentence a simile just because it contains the word 'like' ('I like apples' is NOT a simile!).",
                 [
-                    new("'Her voice was velvet in the quiet hall.' This is a:", ["Metaphor", "Simile", "Onomatopoeia", "Hyperbole"], 0, "Directly calls her voice velvet without using 'like' or 'as'."),
-                    new("'The ancient floorboards groaned under his footsteps.' This is:", ["Personification", "Simile", "Alliteration", "Rhetorical question"], 0, "Gives the human sound of groaning to wooden floorboards."),
+                    QuestionSpec.Spelling("‘Her voice was velvet.’ Name the technique beginning with met that describes one thing as another.", "metaphor", "A metaphor makes a direct comparison. Use ph for the f sound."),
+                    QuestionSpec.Spelling("‘The floorboards groaned.’ Write the technique beginning with person that gives an object human qualities.", "personification", "Personification starts with person and ends in fication."),
                     new("Which sentence contains a SIMILE?", ["The comet blazed like a silver spear.", "The comet was a silver spear.", "The comet danced across space.", "The comet raced silently."], 0, "Explicit comparison using 'like'."),
                     new("What effect does sibilance ('softly slithering shadows') often create?", ["A hushed, sinister or eerie atmosphere", "A loud explosion", "Humour", "Factual objectivity"], 0, "Repeated 's' sounds create a whispering, ominous tone.")
                 ])

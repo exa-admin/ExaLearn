@@ -1,6 +1,8 @@
 @page "/lesson/{LessonId:int}"
 @attribute [Authorize]
 @inject FamilySessionService Session
+@using ExaLearn.Web.Data.Curriculum
+@inject IJSRuntime JS
 @inject PracticeService Practice
 @inject LearningService Learning
 @inject NavigationManager Nav
@@ -263,55 +265,83 @@ else
                     </div>
 
                     <PracticePicker Session="_practice!" Choices="_choices" History="_history" OnSelect="SelectSet" Busy="_saving" />
+                    @if (HasSpellings && _quizResult is null)
+                    {
+                        <p class="text-sm">Type each spelling. Each correct answer earns one mark. Your best score earns up to @(_lesson.PointsReward / 2) wallet points.</p>
+                    }
                     @if (_quizResult is not null)
                     {
-                        <div class="alert @(_quizResult.Passed ? "alert-success" : "alert-warning")">
-                            <strong>Score: @_quizResult.ScorePct% (@_quizResult.CorrectCount / @_quizResult.TotalCount)</strong> —
-                            @if (_quizResult.Passed)
+                        <div @ref="_resultSummary" tabindex="-1" role="status" class="alert @(_quizResult.Passed ? "alert-success" : "alert-warning")">
+                            <strong>@_quizResult.CorrectCount / @_quizResult.TotalCount marks (@_quizResult.ScorePct%)</strong>
+                            <span> · @_quizResult.PointsAwarded wallet points added.</span>
+                            @if (_quizResult.WeeklyBonusAwarded)
                             {
-                                <span>Well done! @(_quizResult.PointsAwarded > 0 ? $"+{_quizResult.PointsAwarded} pts ({PinHasher.FormatPounds(_quizResult.PointsAwarded)}) added to your wallet." : "Mastery recorded.")</span>
-                                @if (_quizResult.WeeklyBonusAwarded)
-                                {
-                                    <span> 🎉 Weekly plan bonus unlocked (+@_quizResult.WeeklyBonusPoints pts / @PinHasher.FormatPounds(_quizResult.WeeklyBonusPoints))!</span>
-                                }
+                                <span>Weekly plan bonus +@_quizResult.WeeklyBonusPoints pts.</span>
                             }
-                            else
+                            @if (!_quizResult.Passed || (HasSpellings && _quizResult.ScorePct < 100))
                             {
-                                <span>Review the worked explanations below and try again to unlock points.</span>
+                                <span>Review your answers below and try again.</span>
                             }
                         </div>
                     }
 
                     @foreach (var (q, qIndex) in Questions.Select((q, i) => (q, i)))
                     {
-                        var opts = q.Options;
-                        _selectedAnswers.TryGetValue(qIndex, out int chosen);
-                        bool hasChosen = _selectedAnswers.ContainsKey(qIndex);
-                        var shown = DisplayOrder(qIndex, opts.Length);
-
-                        <div class="step-box stack-sm" style="background: var(--surface);">
-                            <div style="font-weight: 700; font-size: 13.5px;">Q@(qIndex + 1). @q.Prompt</div>
-                            <div class="grid-2" style="gap: 8px;">
-                                @for (int oi = 0; oi < shown.Length; oi++)
+                        <div class="step-box stack-sm" style="background: var(--surface);" @key="(_practice!.AttemptId, qIndex)">
+                            @if (q.IsSpelling)
+                            {
+                                <div id="clue-@qIndex" class="spelling-prompt">Q@(qIndex + 1). @q.Prompt</div>
+                                @if (_quizResult?.Spellings?.GetValueOrDefault(qIndex) is { } mark)
                                 {
-                                    var letter = (char)('A' + oi);
-                                    var optIdx = shown[oi];
-                                    string cls = "option-card";
-                                    if (_quizResult is not null)
-                                    {
-                                        if (optIdx == q.CorrectIndex) cls += " correct";
-                                        else if (hasChosen && chosen == optIdx) cls += " wrong";
-                                    }
-                                    else if (hasChosen && chosen == optIdx)
-                                    {
-                                        cls += " selected";
-                                    }
-
-                                    <button type="button" class="@cls" disabled="@(_saving || _quizResult != null)" @onclick="() => SelectAnswer(qIndex, optIdx)">
-                                        <span class="font-mono muted" style="margin-right: 6px;">@letter.</span>@opts[optIdx]
-                                    </button>
+                                    <div class="spelling-review">
+                                        <strong class="badge @(mark.Correct ? "badge-success" : "badge-warning")">@(mark.Correct ? "1 / 1 · Correct" : "0 / 1 · Try this word again")</strong>
+                                        <span>Your spelling <strong>@mark.Answer</strong></span>
+                                        @if (!mark.Correct) { <span>Correct spelling <strong>@q.Options[0]</strong></span> }
+                                    </div>
                                 }
-                            </div>
+                                else
+                                {
+                                    <div class="row-gap">
+                                        <input class="input spelling-input" aria-labelledby="clue-@qIndex" type="text" spellcheck="false" autocomplete="off"
+                                               autocorrect="off" autocapitalize="none" maxlength="@Spelling.MaxLength" disabled="@_saving"
+                                               @bind:get="_writtenAnswers.GetValueOrDefault(qIndex)" @bind:set="value => _writtenAnswers[qIndex] = value ?? string.Empty" @bind:event="oninput" />
+                                        <button type="button" class="btn btn-secondary btn-sm" aria-label="Hear word for question @(qIndex + 1)"
+                                                @onclick="() => HearWordAsync(qIndex)">Hear word</button>
+                                    </div>
+                                    @if (_audioUnavailableAt == qIndex)
+                                    {
+                                        <span class="text-xs muted" role="status">Audio is unavailable. Use the written clue.</span>
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                var opts = q.Options;
+                                bool hasChosen = _selectedAnswers.TryGetValue(qIndex, out int chosen);
+                                var shown = DisplayOrder(qIndex, opts.Length);
+                                <div style="font-weight: 700; font-size: 13.5px;">Q@(qIndex + 1). @q.Prompt</div>
+                                <div class="grid-2" style="gap: 8px;">
+                                    @for (int oi = 0; oi < shown.Length; oi++)
+                                    {
+                                        var letter = (char)('A' + oi);
+                                        var optIdx = shown[oi];
+                                        string cls = "option-card";
+                                        if (_quizResult is not null)
+                                        {
+                                            if (optIdx == q.CorrectIndex) cls += " correct";
+                                            else if (hasChosen && chosen == optIdx) cls += " wrong";
+                                        }
+                                        else if (hasChosen && chosen == optIdx)
+                                        {
+                                            cls += " selected";
+                                        }
+
+                                        <button type="button" class="@cls" disabled="@(_saving || _quizResult != null)" @onclick="() => SelectAnswer(qIndex, optIdx)">
+                                            <span class="font-mono muted" style="margin-right: 6px;">@letter.</span>@opts[optIdx]
+                                        </button>
+                                    }
+                                </div>
+                            }
                             @if (_quizResult is not null)
                             {
                                 <div class="text-xs muted" style="padding-top: 4px;">
@@ -324,7 +354,7 @@ else
                     <div class="row-between" style="padding-top: 6px;">
                         <button type="button" class="btn btn-secondary" @onclick='() => _tab = "explain"'>← Review Diagram</button>
                         <div class="row-gap">
-                            <button type="button" class="btn btn-primary" disabled="@(_saving || _quizResult != null || _selectedAnswers.Count < Questions.Length)" @onclick="SubmitQuizAsync">
+                            <button type="button" class="btn btn-primary" disabled="@(_saving || _quizResult != null || AnsweredCount < Questions.Length)" @onclick="SubmitQuizAsync">
                                 Submit Quiz
                             </button>
                             @if (_quizResult != null) { <button class="btn btn-secondary" @onclick="() => SelectSet(_practice!.Choice.SetKey)">Try again</button> }
@@ -339,9 +369,9 @@ else
                 <!-- Working Pad -->
                 <div class="col-4 card card-pad stack-sm">
                     <h3 class="card-title">Working Pad</h3>
-                    <p class="text-xs muted" style="margin: 0;">Jot down formula steps and checks before selecting your answer.</p>
+                    <p class="text-xs muted" style="margin: 0;">@(HasSpellings ? "Practise tricky word parts here before typing your answers." : "Jot down steps and checks before answering.")</p>
                     <textarea class="textarea font-mono" rows="8" @bind="_workingNotes"
-                              placeholder="@WorkingPadHint"></textarea>
+                              placeholder="@(HasSpellings ? "Practise a word here…" : WorkingPadHint)"></textarea>
                     <div class="row-between text-xs muted" style="padding-top: 6px; border-top: 1px solid var(--border);">
                         <span>Quiz reward</span>
                         <strong style="color: var(--success);">+@(_lesson.PointsReward / 2) pts (@PinHasher.FormatPounds(_lesson.PointsReward / 2))</strong>
@@ -357,6 +387,7 @@ else
 }
 
 @code {
+    [SupplyParameterFromQuery(Name = "set")] public string? RequestedSet { get; set; }
     [Parameter] public int LessonId { get; set; }
 
     private const string WorkingPadHint = "Step 1: Write formula...\nStep 2: Substitute numbers...\nStep 3: Check units...";
@@ -373,6 +404,12 @@ else
 
     private string _tab = "explain";
     private readonly Dictionary<int, int> _selectedAnswers = [];
+    private readonly Dictionary<int, string> _writtenAnswers = [];
+    private bool HasSpellings => Questions.Any(q => q.IsSpelling);
+    private int AnsweredCount => _selectedAnswers.Count + _writtenAnswers.Values.Count(a => !string.IsNullOrWhiteSpace(a));
+    private int? _audioUnavailableAt;
+    private ElementReference _resultSummary;
+    private bool _focusResult;
     private string? _workingNotes;
     private QuizSubmissionResult? _quizResult;
     private string _summaryDraft = "";
@@ -404,7 +441,9 @@ else
         {
             _choices = await Practice.ChoicesAsync(_child.FamilyAccountId, LessonId);
             _history = await Practice.HistoryAsync(_child.Id, LessonId);
-            await SelectSet(PracticeService.Original);
+            var requested = _choices.Find(c => c.Kind == "quiz" && c.SetKey == RequestedSet);
+            await SelectSet(requested?.SetKey ?? PracticeService.Original);
+            if (requested is not null) _tab = "quiz";
         }
         _loading = false;
     }
@@ -414,6 +453,8 @@ else
         if (_saving || _child == null) return;
         _practice = await Practice.OpenAsync(_child.FamilyAccountId, LessonId, _child.RegisteredYear, "quiz", key);
         _selectedAnswers.Clear();
+        _writtenAnswers.Clear();
+        _audioUnavailableAt = null;
         _optionOrder.Clear();
         _quizResult = null;
         _loading = false;
@@ -447,6 +488,22 @@ else
         _selectedAnswers[questionId] = optionIndex;
     }
 
+    private async Task HearWordAsync(int index)
+    {
+        var practice = _practice!;
+        var played = await JS.InvokeAsync<bool>("exalearnSpelling.speak", practice.Content.Questions[index].Options[0]);
+        if (practice == _practice) _audioUnavailableAt = played ? null : index;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusResult && _tab == "quiz" && _quizResult != null)
+        {
+            _focusResult = false;
+            await _resultSummary.FocusAsync();
+        }
+    }
+
     private async Task SubmitQuizAsync()
     {
         if (_child is null || _lesson is null) return;
@@ -454,7 +511,8 @@ else
         _saving = true;
         try
         {
-            _quizResult = await Learning.SubmitQuizAsync(_child.Id, _practice, new(_selectedAnswers), _workingNotes);
+            _quizResult = await Learning.SubmitQuizAsync(_child.Id, _practice, new(_selectedAnswers), _workingNotes, new(_writtenAnswers));
+            _focusResult = true;
             _history = await Practice.HistoryAsync(_child.Id, LessonId);
         }
         finally { _saving = false; }

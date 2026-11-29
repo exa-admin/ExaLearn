@@ -4,53 +4,78 @@
 <section aria-labelledby="plan-heading">
     <header class="parent-section-heading">
         <h2 id="plan-heading">Weekly plan</h2>
-        <p>Choose Year @Snapshot.Child.RegisteredYear lessons for @Snapshot.Child.Name and set a reward for finishing the plan.</p>
+        <p>Choose lessons, topics and activities for @Snapshot.Child.Name and set a reward for finishing the plan.</p>
     </header>
     <div class="parent-plan-layout">
         <section class="card parent-catalogue" aria-labelledby="lesson-heading">
             <div class="parent-panel-heading">
-                <h3 id="lesson-heading">Lesson catalogue</h3>
-                <input class="input" type="search" aria-label="Search lessons" placeholder="Search by lesson, topic or subject" @bind="_search" @bind:event="oninput" />
+                <h3 id="lesson-heading">Course catalogue</h3>
+                <label for="plan-year">School year</label>
+                <select id="plan-year" class="select" @bind="_year">
+                    @for (int year = 3; year <= 11; year++) { <option value="@year">Year @year</option> }
+                </select>
+                <input class="input" type="search" aria-label="Search courses and topics" placeholder="Search courses, topics or activities" @bind="_search" @bind:event="oninput" />
             </div>
-            @{ var groups = _lessons.Where(MatchesSearch).GroupBy(l => l.Topic.SubjectId).ToList(); }
+            @{ var groups = YearCatalogue.GroupBy(r => r.Group).Where(g => g.Any(MatchesSearch)).ToList(); }
             @if (groups.Count == 0)
             {
-                <p class="parent-inset muted">@(_loadedSnapshot is null ? "Loading lessons…" : _lessons.Count == 0 ? "No lessons are available for this year." : "No lessons match your search.")</p>
+                <p class="parent-inset muted">@(_loadedSnapshot is null ? "Loading courses…" : "No activities match your search.")</p>
             }
             @foreach (var group in groups)
             {
-                var subject = group.First().Topic.Subject;
-                <details class="parent-lesson-group" @key="group.Key" open="@(!string.IsNullOrWhiteSpace(_search))">
+                <details class="parent-lesson-group" @key="(_year, group.Key)" open="@(!string.IsNullOrWhiteSpace(_search))">
                     <summary>
-                        <span class="parent-group-name"><i style="--subject-colour: @subject.AccentHex" aria-hidden="true"></i>@subject.Name</span>
-                        <span class="parent-group-count">@group.Count() @(group.Count() == 1 ? "lesson" : "lessons")</span>
+                        <span class="parent-group-name"><i style="--subject-colour: @group.First().Colour" aria-hidden="true"></i>@group.Key</span>
+                        <span class="parent-group-count">@group.Count(MatchesSearch) @(group.Count(MatchesSearch) == 1 ? "activity" : "activities")</span>
                     </summary>
-                    @foreach (var lesson in group)
+                    @foreach (var topic in group.GroupBy(r => r.Topic).Where(t => t.Any(MatchesSearch)))
                     {
-                        <label class="parent-lesson" @key="lesson.Id">
-                            <input type="checkbox" checked="@_selected.Contains(lesson.Id)" disabled="@_saving" @onchange="() => Toggle(lesson.Id)" />
-                            <span><strong>@lesson.Title</strong><small>@lesson.Topic.Title</small></span>
-                            <span class="parent-points">@lesson.PointsReward pts</span>
-                        </label>
+                        var topicItems = topic.ToList();
+                        <div class="parent-plan-topic">
+                            <strong>@topic.Key</strong>
+                            @if (topicItems.Count > 1)
+                            {
+                                <button type="button" class="btn btn-secondary btn-sm" disabled="@(_saving || topicItems.All(r => _selected.Contains(r.Key)))"
+                                        aria-label="Add topic @topic.Key" @onclick="() => AddTopic(topicItems)">Add topic</button>
+                            }
+                        </div>
+                        @foreach (var item in topic.Where(MatchesSearch))
+                        {
+                            <label class="parent-lesson" @key="item.Key">
+                                <input type="checkbox" checked="@_selected.Contains(item.Key)" disabled="@_saving" @onchange="() => Toggle(item.Key)" />
+                                <span><strong>@item.Title</strong></span>
+                                @if (item.Points > 0) { <span class="parent-points">@item.Points pts</span> }
+                            </label>
+                        }
                     }
                 </details>
             }
         </section>
         <aside class="card parent-plan-summary" aria-labelledby="selection-heading">
-            <div class="parent-panel-heading"><div><h3 id="selection-heading">Selected lessons</h3>
-                <p>@_selected.Count @(_selected.Count == 1 ? "lesson" : "lessons") · @SelectedPoints pts (@PinHasher.FormatPounds(SelectedPoints))</p></div></div>
+            <div class="parent-panel-heading"><div><h3 id="selection-heading">Selected activities</h3>
+                <p>@_selected.Count @(_selected.Count == 1 ? "activity" : "activities") · @SelectedPoints pts (@PinHasher.FormatPounds(SelectedPoints))</p></div></div>
             @if (_selected.Count == 0)
             {
-                <p class="parent-inset muted">Select a lesson to add it to the plan.</p>
+                <p class="parent-inset muted">Select an activity or add a whole topic.</p>
             }
             else
             {
                 <ul class="parent-selection">
-                    @foreach (var lesson in SelectedLessons)
+                    @foreach (var lesson in SelectedActivities)
                     {
-                        <li @key="lesson.Id">
-                            <div><small>@lesson.Topic.Subject.Name · Year @lesson.Topic.YearGroup</small><strong>@lesson.Title</strong></div>
-                            <button type="button" class="parent-remove" aria-label="@($"Remove {lesson.Title}")" disabled="@_saving" @onclick="() => Toggle(lesson.Id)">×</button>
+                        <li @key="lesson.Key">
+                            <div><small>@lesson.Group · @lesson.Topic · @lesson.Years</small><strong>@lesson.Title</strong>
+                                @if (lesson.Key.StartsWith("code:") && Snapshot.PlanItems.Find(p => p.Resource.Key == lesson.Key) is { } coding)
+                                {
+                                    @if (coding.IsCompleted) { <small>Completed</small> }
+                                    else
+                                    {
+                                        <small>Check the exercises on your child’s device.</small>
+                                        <button type="button" class="btn btn-secondary btn-sm" disabled="@_saving" @onclick="() => ConfirmCodeAsync(lesson.Key)">Mark coding lesson complete</button>
+                                    }
+                                }
+                            </div>
+                            <button type="button" class="parent-remove" aria-label="@($"Remove {lesson.Title}")" disabled="@_saving" @onclick="() => Toggle(lesson.Key)">×</button>
                         </li>
                     }
                 </ul>
@@ -74,47 +99,61 @@
     [Parameter, EditorRequired] public DashboardSnapshot Snapshot { get; set; } = default!;
     [Parameter] public EventCallback OnSaved { get; set; }
 
-    private List<int> _selected = [];
-    private Dictionary<int, Lesson> _byId = [];
-    private List<Lesson> _lessons = [];
+    private List<string> _selected = [];
+    private Dictionary<string, PlanResource> _byId = [];
+    private List<PlanResource> _catalogue = [];
     private DashboardSnapshot? _loadedSnapshot;
-    private int? _planId;
-    private bool _initialised, _saving;
-    private int _bonus;
+    private bool _saving;
+    private int _year, _bonus;
     private string _search = "";
     private string? _message;
-    private IEnumerable<Lesson> SelectedLessons => _selected.Select(id => _byId[id]);
-    private int SelectedPoints => SelectedLessons.Sum(l => l.PointsReward);
+    private IEnumerable<PlanResource> YearCatalogue => _catalogue.Where(r => r.FirstYear <= _year && r.LastYear >= _year);
+    private IEnumerable<PlanResource> SelectedActivities => _selected.Select(key => _byId[key]);
+    private int SelectedPoints => SelectedActivities.Sum(r => r.Points);
 
     protected override async Task OnParametersSetAsync()
     {
         var snapshot = Snapshot;
         if (ReferenceEquals(_loadedSnapshot, snapshot)) return;
-        var lessons = await ParentSvc.GetAvailableLessonsForYearAsync(snapshot.Child.RegisteredYear, snapshot.Child.FamilyAccountId);
+        var catalogue = await ParentSvc.GetPlanCatalogueAsync(snapshot.Child.FamilyAccountId);
         if (!ReferenceEquals(snapshot, Snapshot)) return;
+        _catalogue = catalogue;
+        _byId = catalogue.Concat(snapshot.PlanItems.Select(p => p.Resource)).DistinctBy(r => r.Key).ToDictionary(r => r.Key);
+        if (_loadedSnapshot is null) _year = snapshot.Child.RegisteredYear;
+        if (_loadedSnapshot is null || _loadedSnapshot.ActivePlan?.Id != snapshot.ActivePlan?.Id || _saving)
+        {
+            _selected = snapshot.PlanItems.Select(p => p.Resource.Key).ToList();
+            _bonus = snapshot.ActivePlan?.CompletionBonusPoints ?? 150;
+        }
         _loadedSnapshot = snapshot;
-        _lessons = lessons;
-        _byId = lessons.Concat(Snapshot.PlanItems.Select(p => p.Item.Lesson)).DistinctBy(l => l.Id).ToDictionary(l => l.Id);
-        if (_initialised && _planId == Snapshot.ActivePlan?.Id) return;
-        _initialised = true;
-        _planId = Snapshot.ActivePlan?.Id;
-        _selected = Snapshot.PlanItems.OrderBy(p => p.Item.OrderIndex).Select(p => p.Item.LessonId).ToList();
-        _bonus = Snapshot.ActivePlan?.CompletionBonusPoints ?? 150;
     }
 
-    private bool MatchesSearch(Lesson lesson)
+    private bool MatchesSearch(PlanResource resource)
     {
-        var term = _search.Trim();
-        return lesson.Title.Contains(term, StringComparison.OrdinalIgnoreCase)
-            || lesson.Topic.Title.Contains(term, StringComparison.OrdinalIgnoreCase)
-            || lesson.Topic.Subject.Name.Contains(term, StringComparison.OrdinalIgnoreCase);
+        var text = $"{resource.Group} {resource.Topic} {resource.Title}";
+        if (resource.Group.StartsWith("Grammar School Prep")) text += " Grammar School Club";
+        return _search.Split(' ', StringSplitOptions.RemoveEmptyEntries).All(word => text.Contains(word, StringComparison.OrdinalIgnoreCase));
     }
 
     private void ClearMessage() => _message = null;
-    private void Toggle(int id)
+    private void Toggle(string key)
     {
         ClearMessage();
-        if (!_selected.Remove(id)) _selected.Add(id);
+        if (!_selected.Remove(key)) _selected.Add(key);
+    }
+    private void AddTopic(List<PlanResource> items)
+    {
+        ClearMessage();
+        _selected.AddRange(items.Select(r => r.Key).Except(_selected).ToList());
+    }
+
+    private async Task ConfirmCodeAsync(string key)
+    {
+        if (_saving || Snapshot.ActivePlan is null) return;
+        await ParentSvc.ConfirmCodeLessonAsync(Snapshot.Child.Id, Snapshot.ActivePlan.Id, key);
+        await OnSaved.InvokeAsync();
+        _message = "Coding lesson marked complete.";
+        Session.NotifyStateChanged();
     }
 
     private async Task SaveAsync()
@@ -123,11 +162,12 @@
         _saving = true;
         try
         {
-            await ParentSvc.SaveWeeklyPlanAsync(Snapshot.Child.Id, _selected.ToList(), _bonus);
+            await ParentSvc.SavePlanSelectionAsync(Snapshot.Child.Id, _selected.ToList(), _bonus);
             await OnSaved.InvokeAsync();
             _message = "Weekly plan saved.";
             Session.NotifyStateChanged();
         }
+        catch (InvalidDataException ex) { _message = ex.Message; }
         finally { _saving = false; }
     }
 }

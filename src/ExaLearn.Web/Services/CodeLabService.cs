@@ -20,6 +20,11 @@ public sealed class CodeLabService(IDbContextFactory<ExaLearnDbContext> factory)
     public async Task<List<CodeLesson>> CourseAsync(int familyId)
     {
         await using var db = await factory.CreateDbContextAsync();
+        return await CourseAsync(db, familyId);
+    }
+
+    internal static async Task<List<CodeLesson>> CourseAsync(ExaLearnDbContext db, int familyId)
+    {
         var uploads = await db.CodeLabUploads.AsNoTracking().Where(row => row.FamilyAccountId == familyId)
             .OrderBy(row => row.Id).ToListAsync();
         var course = BuiltIns.ToList();
@@ -31,6 +36,13 @@ public sealed class CodeLabService(IDbContextFactory<ExaLearnDbContext> factory)
             var inserted = lesson with { Id = id, Exercises = lesson.Exercises.Select(e => e with { Id = $"{id}/{e.Id}" }).ToArray() };
             int position = course.FindIndex(l => l.Id == row.BeforeLesson);
             course.Insert(position < 0 ? course.Count : position, inserted);
+        }
+        // A yearless upload follows its next lesson, or the last teaching year at the end of the course.
+        int year = course.Last(l => l.Year.HasValue).Year!.Value;
+        for (int i = course.Count - 1; i >= 0; i--)
+        {
+            year = course[i].Year ?? year;
+            if (course[i].Year is null) course[i] = course[i] with { Year = year };
         }
         return course;
     }

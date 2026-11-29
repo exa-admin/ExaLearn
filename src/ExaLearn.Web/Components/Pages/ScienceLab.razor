@@ -241,6 +241,7 @@
 </div>
 
 @code {
+    [SupplyParameterFromQuery(Name = "experiment")] public string? ExperimentId { get; set; }
     private ChildProfile? _child;
     private readonly List<ScienceExperimentItem> _all = ScienceExperimentsCatalog.GetAll();
     private string _discipline = "All";
@@ -269,6 +270,16 @@
         }
         _ksFilter = _child.RegisteredYear <= 6 ? "KS2" : (_child.RegisteredYear <= 9 ? "KS3" : "GCSE");
         _selected = FilteredExperiments.FirstOrDefault() ?? _all.FirstOrDefault();
+    }
+
+    protected override void OnParametersSet()
+    {
+        if (_all.Find(e => e.Id == ExperimentId) is { } requested)
+        {
+            _ksFilter = requested.KeyStage;
+            _discipline = "All";
+            SelectExperiment(requested);
+        }
     }
 
     private void SelectDiscipline(string d)
@@ -311,7 +322,7 @@
             await Learning.AwardActivityPointsAsync(
                 _child.Id,
                 $"Science Experiment · {_selected.Title}",
-                40);
+                40, $"experiment:{_selected.Id}");
             Session.NotifyStateChanged();
         }
     }

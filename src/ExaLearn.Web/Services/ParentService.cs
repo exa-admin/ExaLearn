@@ -113,48 +113,65 @@ public class ParentService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         await db.SaveChangesAsync();
     }
 
-    public async Task<List<Lesson>> GetAvailableLessonsForYearAsync(int yearGroup, int familyId)
+    public async Task<List<PlanResource>> GetPlanCatalogueAsync(int familyId)
     {
         await using var db = await dbFactory.CreateDbContextAsync();
-        return await db.LessonsForFamily(familyId)
-            .Include(l => l.Topic).ThenInclude(t => t.Subject)
-            .Where(l => l.Topic.YearGroup == yearGroup)
-            .OrderBy(l => l.Topic.Subject.DisplayOrder)
-            .ThenBy(l => l.Topic.DisplayOrder)
-            .ThenBy(l => l.DisplayOrder)
-            .ToListAsync();
+        return await WeeklyPlanCatalogue.ReadAsync(db, familyId);
     }
 
-    public async Task SaveWeeklyPlanAsync(int childId, List<int> selectedLessonIds, int bonusPoints)
-    {
-        await using var db = await dbFactory.CreateDbContextAsync();
-        var existing = await db.WeeklyPlans
-            .Where(w => w.ChildProfileId == childId && w.IsActive)
-            .ToListAsync();
-
-        foreach (var w in existing)
+    // Code Lab checks run on the learner's device. The PIN-unlocked planner records the parent's completion check.
+    public Task ConfirmCodeLessonAsync(int childId, int planId, string codeKey) =>
+        PracticeService.AtomicAsync(dbFactory, async db =>
         {
-            w.IsActive = false;
-        }
+            if (!codeKey.StartsWith("code:", StringComparison.Ordinal)
+                || !await db.WeeklyPlans.AnyAsync(p => p.Id == planId && p.IsActive && p.ChildProfileId == childId))
+                throw new InvalidDataException("Reopen the active weekly plan to confirm this coding lesson.");
+            return await WeeklyPlanProgress.CheckAsync(db, childId, codeKey, onlyIfAssigned: true);
+        });
 
-        var plan = new WeeklyPlan
+    public Task SaveWeeklyPlanAsync(int childId, List<int> selectedLessonIds, int bonusPoints) =>
+        SavePlanSelectionAsync(childId, selectedLessonIds.Select(id => $"lesson:{id}").ToList(), bonusPoints);
+
+    public Task SavePlanSelectionAsync(int childId, List<string> selectedKeys, int bonusPoints) =>
+        PracticeService.AtomicAsync(dbFactory, async db =>
         {
-            ChildProfileId = childId,
-            Title = "This week's plan",
-            WeekStartDate = DateOnly.FromDateTime(DateTime.UtcNow),
-            CompletionBonusPoints = bonusPoints,
-            IsActive = true
-        };
+            var familyId = await db.ChildProfiles.Where(c => c.Id == childId).Select(c => c.FamilyAccountId).SingleAsync();
+            var catalogue = (await WeeklyPlanCatalogue.ReadAsync(db, familyId)).ToDictionary(r => r.Key);
+            var keys = selectedKeys.Distinct().ToList();
+            if (keys.Any(k => !catalogue.ContainsKey(k)))
+                throw new InvalidDataException("One of the selected activities is no longer available. Remove it and save again.");
 
-        int order = 1;
-        foreach (var id in selectedLessonIds.Distinct())
-        {
-            plan.Items.Add(new WeeklyPlanItem { LessonId = id, OrderIndex = order++ });
-        }
-
-        db.WeeklyPlans.Add(plan);
-        await db.SaveChangesAsync();
-    }
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
+            var monday = today.AddDays(-((int)today.DayOfWeek + 6) % 7);
+            var active = await db.WeeklyPlans.Include(p => p.Items).Where(p => p.ChildProfileId == childId && p.IsActive)
+                .OrderByDescending(p => p.CreatedAtUtc).ToListAsync();
+            var plan = active.FirstOrDefault(p => p.WeekStartDate >= monday);
+            foreach (var other in active.Where(p => p != plan)) other.IsActive = false;
+            if (plan is null)
+            {
+                plan = new WeeklyPlan { ChildProfileId = childId, WeekStartDate = monday };
+                db.WeeklyPlans.Add(plan);
+            }
+            plan.CompletionBonusPoints = bonusPoints;
+            var previous = WeeklyPlanCatalogue.Activities(plan).ToDictionary(a => a.Resource.Key);
+            var activities = new List<PlannedActivity>();
+            var lessons = plan.Items.ToDictionary(i => i.LessonId);
+            foreach (var (key, index) in keys.Select((key, index) => (key, index)))
+            {
+                var resource = catalogue[key];
+                if (resource.LessonId is int id)
+                {
+                    if (lessons.Remove(id, out var item)) item.OrderIndex = index + 1;
+                    else plan.Items.Add(new WeeklyPlanItem { LessonId = id, OrderIndex = index + 1 });
+                }
+                else activities.Add(new(resource, index + 1, previous.GetValueOrDefault(key)?.Complete ?? false));
+            }
+            db.WeeklyPlanItems.RemoveRange(lessons.Values);
+            plan.ActivitiesJson = activities.Count == 0 ? null : System.Text.Json.JsonSerializer.Serialize(activities);
+            await db.SaveChangesAsync();
+            await WeeklyPlanProgress.CheckAsync(db, childId);
+            return plan.Id;
+        });
 
     public async Task<List<PointLedgerEntry>> GetLedgerAsync(int childId)
     {
@@ -219,13 +236,20 @@ public class ParentService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         var practiceAttempts = await db.PracticeAttempts.Where(a => a.ChildId == childId && a.LessonId.HasValue && resetLessons.Contains(a.LessonId.Value)).ToListAsync();
         db.PracticeAttempts.RemoveRange(practiceAttempts);
 
+        var resetActivityKeys = completedPages.Select(n => PlanResource.StageKey(n.ProjectId, n.Stage))
+            .Concat(practiceAttempts.Select(a => PlanResource.PracticeKey(a.Kind, a.LessonId!.Value, a.SetKey))).ToHashSet();
         if (!subjectId.HasValue)
         {
             var quest = await db.BrainQuests.FindAsync(childId, yearGroup);
-            if (quest is not null) db.BrainQuests.Remove(quest);
+            if (quest is not null)
+            {
+                resetActivityKeys.Add("brain");
+                db.BrainQuests.Remove(quest);
+            }
             var iqAttempts = await db.IqTestAttempts
                 .Where(a => a.ChildProfileId == childId && a.YearGroup == yearGroup)
                 .ToListAsync();
+            if (iqAttempts.Any(a => a.LessonId == null)) resetActivityKeys.Add("iq");
             db.IqTestAttempts.RemoveRange(iqAttempts);
         }
 
@@ -238,12 +262,18 @@ public class ParentService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         }
 
         // Also re-open weekly plan bonus eligibility if plan lessons were reset
-        var activePlan = await db.WeeklyPlans
+        var activePlan = await db.WeeklyPlans.Include(p => p.Items)
             .Where(w => w.ChildProfileId == childId && w.IsActive)
             .FirstOrDefaultAsync();
         if (activePlan is not null)
         {
-            activePlan.BonusAwarded = false;
+            var activities = WeeklyPlanCatalogue.Activities(activePlan);
+            var affected = activities.Any(a => resetActivityKeys.Contains(a.Resource.Key));
+            if (affected)
+                activePlan.ActivitiesJson = System.Text.Json.JsonSerializer.Serialize(activities.Select(a =>
+                    resetActivityKeys.Contains(a.Resource.Key) ? a with { Complete = false } : a));
+            if (affected || activePlan.Items.Any(i => rows.Any(p => p.LessonId == i.LessonId)))
+                activePlan.BonusAwarded = false;
         }
 
         db.ProgressResetLogs.Add(new ProgressResetLog

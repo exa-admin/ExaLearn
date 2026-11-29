@@ -6,7 +6,8 @@
             <li class="step-box">
                 <strong>@q.Prompt</strong>
                 @if (q.DiagramSvg != null) { <img class="practice-diagram" src="@ImportedDiagram.ImageUrl(ImportedDiagram.SafeSvg(q.DiagramSvg))" alt="Reasoning puzzle" /> }
-                <ol type="A">@foreach (var option in q.Options) { <li>@option</li> }</ol>
+                @if (q.IsSpelling) { <span class="badge badge-neutral">Typed spelling</span> }
+                else { <ol type="A">@foreach (var option in q.Options) { <li>@option</li> }</ol> }
                 <p>Answer · @q.Options[q.CorrectIndex]<br/>@q.Explanation</p>
             </li>
         }

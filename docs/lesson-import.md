@@ -18,14 +18,22 @@ The [worked example](../output/pdf/lesson-import-example/matching-fractions.json
 - `keyRule` with `label`, `formula`, `note`
 - `workedExample` with `prompt` and 3–6 `steps`, each with `label` and `detail`
 - `diagram` with `kind`, `caption`, `altText`. Use `fractionBars` with `equalWholeLengths: true` and bars with label, equalParts, shadedParts. For other subjects use `kind: "svg"` plus an `svg` string containing a static, self-contained labelled drawing and viewBox. Use primitive shapes, paths, text and groups with presentation attributes.
-- `questions` with exactly ten self-contained multiple-choice questions.
+- `questions` with exactly ten self-contained questions. A quiz can mix typed spellings and multiple-choice questions.
 - Optional `storyPassage` and `summaryKeyPoints` together, or `experiment` with aim, apparatus, independentVar, dependentVar, controlVars, methodSteps, expectedObservation and scientificConclusion.
 
 ## Practice sets
 
 Use an envelope with `formatVersion: 1` and a `sets` array containing one quiz, one IQ set, or one of each. Each set has `kind` (quiz or iq), `name`, `questions` and optionally a short plain-text `refresher`. A new quiz contains ten questions. An IQ set can contain 1–48 puzzles, including a single reasoning type. Set names are editable on upload. An optional `source` object can record source pages or items generated from scratch.
 
-Every question has prompt, four distinct options, a zero-based correctIndex, and explanation. IQ questions also have a battery (Verbal, Quantitative, NonVerbal or Spatial). Include diagramSvg for NonVerbal and Spatial questions. IQ answer options retain their order, so visual answer tiles can be labelled A–D. The website shuffles lesson quiz options.
+Every question has `prompt`, `options`, `correctIndex` and `explanation`. For typed spelling, put the target word alone in `options` and use `correctIndex: 0`. For example:
+
+```json
+{"prompt":"Add -ing to swim. The duck is ___ across the pond.","options":["swimming"],"correctIndex":0,"explanation":"Double the m after the short vowel before adding -ing."}
+```
+
+The learner gets a text box and a button to hear the word. Give a written clue that works without sound. Marking ignores capitalisation, surrounding spaces and the difference between straight and curly apostrophes. Each correct answer earns one mark. A quiz containing spelling earns a proportion of the lesson’s quiz points, rounded down to whole points. Later attempts can earn the rest.
+
+Choice questions use four distinct options and a zero-based correctIndex. IQ questions always use four choices and also have a battery (Verbal, Quantitative, NonVerbal or Spatial). Include diagramSvg for NonVerbal and Spatial questions. IQ answer options retain their order, so visual answer tiles can be labelled A–D. The website shuffles lesson quiz choices.
 
 A complete IQ-only file looks like this:
 

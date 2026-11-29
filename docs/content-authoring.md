@@ -215,7 +215,7 @@ activities against the actual lesson diagrams and settings.
 
 ## Quizzes
 
-Exactly 10 questions per lesson, each `new(prompt, [four options], correctIndex, explanation)`.
+Exactly 10 questions per lesson. Use `new(prompt, [four options], correctIndex, explanation)` for multiple choice. Use `QuestionSpec.Spelling(prompt, word, explanation)` for a word the learner types. A spelling prompt should identify the word from a sentence and a sound, letter or root-word clue. Teach the tricky letters in the explanation.
 
 - **Build up:** questions 1–3 check the idea, 4–7 apply it, 8–10 are multi-step, worded problems or exam-style.
 - **Self-contained:** the quiz page does not show the lesson's diagram, so put everything needed in the question.

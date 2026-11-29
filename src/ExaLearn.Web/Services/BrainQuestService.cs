@@ -59,6 +59,7 @@ public sealed class BrainQuestService(IDbContextFactory<ExaLearnDbContext> facto
         row.Revision++;
         try { await db.SaveChangesAsync(); }
         catch (DbUpdateConcurrencyException) { return await ReadAsync(child); }
+        if (row.Finished) await WeeklyPlanProgress.RecordAsync(factory, child.Id, "brain");
         return row;
     }
 }

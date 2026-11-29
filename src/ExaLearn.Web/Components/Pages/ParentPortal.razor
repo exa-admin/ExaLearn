@@ -99,7 +99,7 @@
                 </header>
                 <div class="parent-library">
                     <PracticeManager @key="child.Id" Child="child" OnSaved="RefreshAsync" />
-                    <CodeLabManager FamilyId="_family.Id" />
+                    <CodeLabManager OnSaved="RefreshAsync" FamilyId="_family.Id" />
                     <GrammarPdfManager @key="(child.Id, child.RegisteredYear)" Child="child" />
                 </div>
             </section>

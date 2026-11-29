@@ -233,3 +233,6 @@
   .parent-subject-grid { grid-template-columns: minmax(0,1fr); }
   .parent-subject:nth-child(even) { border-left: 0; }
 }
+
+.parent-plan-topic { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 20px; background:#f4f5fa; font-size:.85rem; }
+.parent-plan-topic button { flex-shrink:0; }

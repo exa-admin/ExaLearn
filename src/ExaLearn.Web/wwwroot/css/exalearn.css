@@ -988,3 +988,6 @@ a { color: inherit; text-decoration: none; }
 .studio-hint summary { cursor:pointer; font-weight:650; color:var(--primary); }
 .studio-mix { border:0; background:transparent; color:var(--primary); padding:.35rem 0; text-decoration:underline; text-underline-offset:.16rem; font:inherit; font-weight:650; cursor:pointer; }
 .studio-coaching { padding:.75rem; background:#e5f3ee; color:#174f46; border-radius:.5rem; }
+.spelling-prompt { font-weight: 700; font-size: .9rem; }
+.spelling-input.input { max-width: 20rem; min-width: 0; font-size: 1rem; }
+.spelling-review { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; overflow-wrap: anywhere; }

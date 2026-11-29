@@ -197,6 +197,8 @@ _ = Task.Run(async () =>
             await ExaLearn.Web.Data.BrainQuest.QuestProgress.EnsureSchemaAsync(db);
             await ExaLearn.Web.Data.Grammar.GrammarSchema.EnsureAsync(db);
             await PracticeSchema.EnsureAsync(db);
+            await PracticeSchema.EnsureQuizPointsAsync(db);
+            await PracticeSchema.EnsureWeeklyPlanActivitiesAsync(db);
             await PracticeSchema.EnsureCodeLabAsync(db);
             await CurriculumSeeder.SeedAsync(db);
             var lessonCount = await db.Lessons.CountAsync();

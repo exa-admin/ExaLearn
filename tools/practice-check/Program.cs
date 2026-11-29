@@ -26,9 +26,13 @@ try
         db.PointLedgerEntries.Add(new PointLedgerEntry { ChildProfileId = 2, Description = "Earlier payout", Points = 30, IsPaidOut = true });
         await db.SaveChangesAsync();
         // Exercise upgrade of a populated installation before any of the new tables/columns existed.
-        await db.Database.ExecuteSqlRawAsync("DROP TABLE PracticeAttempts; DROP TABLE PracticeRevisions; DROP INDEX IX_Lessons_OwnerFamilyId_TopicId_Code; ALTER TABLE Lessons DROP COLUMN OwnerFamilyId;");
+        await db.Database.ExecuteSqlRawAsync("DROP TABLE PracticeAttempts; DROP TABLE PracticeRevisions; DROP INDEX IX_Lessons_OwnerFamilyId_TopicId_Code; ALTER TABLE Lessons DROP COLUMN OwnerFamilyId; ALTER TABLE LessonProgresses DROP COLUMN QuizPointsEarned; ALTER TABLE WeeklyPlans DROP COLUMN ActivitiesJson;");
         await PracticeSchema.EnsureAsync(db);
         await PracticeSchema.EnsureAsync(db);
+        await PracticeSchema.EnsureQuizPointsAsync(db);
+        await PracticeSchema.EnsureQuizPointsAsync(db);
+        await PracticeSchema.EnsureWeeklyPlanActivitiesAsync(db);
+        await PracticeSchema.EnsureWeeklyPlanActivitiesAsync(db);
         Check(await db.LessonProgresses.AnyAsync(p => p.ChildProfileId == 2 && p.BestQuizScorePct == 80 && p.QuizRewardAwarded)
               && await db.PointLedgerEntries.AnyAsync(e => e.ChildProfileId == 2 && e.IsPaidOut && e.Points == 30), "pre-upgrade scores and wallet");
     }
@@ -89,8 +93,10 @@ try
     var concurrent = await Task.WhenAll(new[] { raceOne, raceTwo }.Select(session =>
         Task.Run(() => learning.SubmitQuizAsync(1, session, Answers(session), null))));
     Check(concurrent.Sum(r => r.PointsAwarded) == 30, "two simultaneous submissions earn one lesson reward");
+    await SpellingChecks.RunAsync(factory, full);
     await BrainQuestChecks.RunAsync(factory);
     await CheckProjectNotebooks(factory);
+    await WeeklyPlanChecks.RunAsync(factory);
     Console.WriteLine("Passed: populated SQLite upgrade, full lesson, combined upload, append, overwrite, exact export, in-flight marking, replay, family isolation, mastery and paid ledger.");
 }
 finally { SqliteConnection.ClearAllPools(); File.Delete(path); }

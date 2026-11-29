@@ -35,8 +35,8 @@ public static class DeepEnrichmentCurriculum
                 ],
                 "Watch out: do not copy whole sentences from the story. Look away, think of the main events, and write them in your own words.",
                 [
-                    new("Why did the lighthouse beam stop turning?", ["The biggest brass gear snapped", "Thomas forgot to wind it up", "The lamp ran out of oil", "A wave put the light out"], 0, "The storm shook the tower and the biggest gear snapped in two. Without it, the clockwork could not turn the lamp."),
-                    new("The story says the rocks were 'treacherous'. What does that word mean?", ["Dangerous, with hidden risks", "Shiny and pretty", "Very far away", "Soft and smooth"], 0, "Treacherous means full of hidden danger. In the dark, a boat could crash on rocks it could not see."),
+                    QuestionSpec.Spelling("Finish the missing word from the lighthouse story. The storm snapped the biggest brass g__r.", "gear", "The gear turned the light. Write ea between the g and the r."),
+                    QuestionSpec.Spelling("The rocks could wreck a boat. Write the word meaning dangerous that begins with treach and ends in ous.", "treacherous", "Treacherous describes a hidden danger. Look for er between treach and ous."),
                     new("How did Thomas solve the problem?", ["He fitted a spare cog he had made", "He rowed out to the fishing boat", "He waited until the morning", "He shouted from the cliff"], 0, "Thomas is a clockmaker, so he knows about gears. He bolted in a spare cog and the beam turned again."),
                     new("What kind of person is Thomas? How do you know?", ["Calm and clever, because he did not panic and he mended the light", "Lazy, because he stayed in bed", "Scared, because he ran away from the tower", "Grumpy, because he shouted at the boat"], 0, "The story says Thomas did not panic. He went straight to his workbench and fixed the gear."),
                     new("Which of these is a small detail you can LEAVE OUT of a summary?", ["It was a night in November", "A storm snapped the gear", "Thomas mended the light", "The boat got home safely"], 0, "The month does not change what happens. The other three are main events, so a summary needs them."),
@@ -64,11 +64,11 @@ public static class DeepEnrichmentCurriculum
                 "Watch out: keep every letter, even when the same letter comes twice. Misspell has two s's: one from mis- and one from spell.",
                 [
                     new("What does the prefix re- mean in 'rebuild' and 'rewrite'?", ["Again", "Not", "Wrongly", "Before"], 0, "Re- means again. If you rebuild a sandcastle, you build it again."),
-                    new("Which word means 'not happy'?", ["unhappy", "mishappy", "rehappy", "dishappy"], 0, "Un- means not, so unhappy means not happy. The other three are not real words."),
+                    QuestionSpec.Spelling("Use a prefix to write one word meaning ‘not happy’.", "unhappy", "Join un to happy. Keep the two p letters and the final y."),
                     new("What does 'misbehave' mean?", ["To behave badly", "To behave again", "To behave well", "To stop moving"], 0, "Mis- means wrongly or badly. A puppy that chews your shoes is misbehaving!"),
-                    new("Which spelling is correct?", ["disappear", "dissappear", "disapear", "dissapear"], 0, "dis + appear = disappear. Dis- has one s and appear has two p's. No letter is added or dropped."),
-                    new("You are home from holiday. Mum says, \"Please ___ your bag.\" Which word fits?", ["unpack", "repack", "mispack", "dispack"], 0, "Unpack means take the things out. Repack means pack again, which you do not need at home."),
-                    new("Which spelling is correct?", ["misspell", "mispell", "mispel", "missspell"], 0, "mis + spell = misspell. Keep the s from mis- and the s from spell, so there are two.")
+                    QuestionSpec.Spelling("Add dis- to appear. The magician made the coin ___.", "disappear", "Dis has one s and appear has two p letters. Keep both parts whole."),
+                    QuestionSpec.Spelling("You are home from holiday. Add a prefix to pack to say what you do when you empty your bag.", "unpack", "Un reverses an action. Join un to pack and keep the ck."),
+                    QuestionSpec.Spelling("Use mis- and spell to write one word meaning ‘spell wrongly’.", "misspell", "The final s of mis meets the first s of spell. The result has ss and ll.")
                 ])
         ]),
 
@@ -83,8 +83,8 @@ public static class DeepEnrichmentCurriculum
                 [new("Discovery", "Priya dug up a tarnished bronze disc under an old apple tree"), new("Clue", "Cleaning revealed a crowned emperor and Latin letters"), new("Outcome", "The local museum confirmed it was a 1,800-year-old Roman coin.")],
                 "Do not add facts that were NOT in the story!",
                 [
-                    new("Where did Priya find the tarnished bronze disc?", ["Among the roots of an old apple tree in her grandfather's orchard", "On a sandy beach", "Inside a library book", "At the bottom of a swimming pool"], 0, "She spotted it glinting in the damp soil beneath the apple tree."),
-                    new("What does 'tarnished' mean?", ["Dulled or discoloured on the surface with age", "Brand new and polished", "Made of plastic", "Broken in half"], 0, "Metal tarnishes over centuries buried in soil."),
+                    QuestionSpec.Spelling("Priya dug up a coin among apple trees. Write the place beginning with orch where fruit trees grow.", "orchard", "An orchard is a place where fruit trees grow. Keep ch and finish with ard."),
+                    QuestionSpec.Spelling("A coin had lost its shine. Put tarnish into the past tense to describe it.", "tarnished", "Tarnished means the surface has become dull. Add -ed to tarnish."),
                     new("What clues proved the coin was Roman?", ["An emperor's profile and worn Latin lettering", "A modern date stamp", "A plastic barcode", "Viking runes"], 0, "Latin inscriptions and an emperor portrait identified it as Roman."),
                     new("What did Priya decide to do with the coin at the end?", ["Loan it to the town museum so everyone could learn from it", "Throw it back in the mud", "Spend it at a sweet shop", "Hide it forever"], 0, "She donated/loaned it to the local museum display.")
                 ],
@@ -104,10 +104,10 @@ public static class DeepEnrichmentCurriculum
                 [new("Slot 1", "'They are' works → They're"), new("Slot 2", "Possession (belongs to them) → their"), new("Slot 3", "Location → there")],
                 "'Could of' is ALWAYS wrong — write 'could have' (or 'could've')!",
                 [
-                    new("Choose the correct sentence:", ["They're parking their bicycles over there.", "Their parking they're bicycles over there.", "There parking their bicycles over they're.", "They're parking there bicycles over their."], 0, "They're = they are; their = possession; there = place."),
-                    new("Which suffix turns the noun 'courage' into an adjective?", ["-ous (courageous)", "-tion", "-ment", "-ness"], 0, "courage + -ous = courageous (keeps the 'e' to keep the soft 'g' sound!)."),
-                    new("Choose the right homophone: 'Everyone arrived on time ___ Oliver.'", ["except", "accept", "expect", "aspect"], 0, "'except' means excluding; 'accept' means to receive/agree."),
-                    new("Which sentence uses 'weather / whether' correctly?", ["We checked whether the weather would stay dry.", "We checked weather the whether would stay dry.", "Whether is sunny today.", "I don't know weather to go."], 0, "'whether' introduces a choice/if; 'weather' means climate/rain/sun.")
+                    QuestionSpec.Spelling("The coats belong to the cyclists. Fill the gap with the word that sounds like there. ‘They hung up ___ coats.’", "their", "Their shows the coats belong to them. The word ends with eir."),
+                    QuestionSpec.Spelling("Turn courage into an adjective ending in -ous. The ___ swimmer helped her friend.", "courageous", "Keep the e from courage before you add -ous to write courageous."),
+                    QuestionSpec.Spelling("Everyone arrived on time ___ Oliver. Use the word beginning with ex that means leaving someone out.", "except", "Except means excluding. It starts with ex and finishes with cept."),
+                    QuestionSpec.Spelling("We checked ___ the sky would stay clear. Use the word that sounds like weather and introduces a choice.", "whether", "Whether introduces the two possibilities. Keep wh at the start.")
                 ])
         ]),
 
@@ -122,8 +122,8 @@ public static class DeepEnrichmentCurriculum
                 [new("Setting", "Hannah and her father hiking along a ridge in Snowdonia"), new("Crisis", "Sudden thick mist erased the footpath"), new("Resolution", "Hannah used her OS map and compass bearing to guide them safely to the mountain hut.")],
                 "Avoid retelling every single sentence — compress paragraphs into clean overarching actions!",
                 [
-                    new("What sudden hazard trapped Hannah and her father on the ridge?", ["Thick freezing mist engulfed the footpath and cut visibility", "A forest fire", "An avalanche of sand", "A broken bicycle"], 0, "Dense Welsh mountain mist rapidly swallowed the trail."),
-                    new("What does 'engulfed' suggest about the mist?", ["It completely surrounded and swallowed everything", "It drifted far away", "It was light and patchy", "It warmed the hillside"], 0, "'Engulfed' conveys total, sudden envelopment."),
+                    QuestionSpec.Spelling("Hannah felt drops of water in a thick mi__. Write the whole four-letter word for the cloud around her.", "mist", "Mist is made of tiny water droplets. Write st after mi."),
+                    QuestionSpec.Spelling("Use engulf in the past tense. The fog ___ the hikers and hid the ridge.", "engulfed", "Engulfed means completely surrounded. Keep the f when you add -ed."),
                     new("How did Hannah find the right direction down?", ["She aligned her OS map with her compass bearing to locate the stone shelter", "She ran randomly downhill", "She followed sheep", "She waited for nightfall"], 0, "Careful compass navigation kept them safely on track."),
                     new("Which character trait best describes Hannah?", ["Calm and resourceful", "Careless and hasty", "Selfish", "Indifferent"], 0, "Staying composed and applying map skills demonstrates resourcefulness.")
                 ],
@@ -143,8 +143,8 @@ public static class DeepEnrichmentCurriculum
                 [new("chron + logical", "chron (time) → arranged in exact time order"), new("bene + volent", "bene (good) + volent (wishing) → kind and generous")],
                 "Don't take idioms literally in comprehension questions — explain their figurative meaning!",
                 [
-                    new("What does 'chronological order' mean?", ["Arranged in the exact time order events occurred", "Arranged alphabetically", "Arranged by size", "Arranged backwards only"], 0, "Greek root 'chron' means time (chronometer, chronicle)."),
-                    new("Based on the root 'bene-' (good), a 'benevolent' ruler is:", ["Kind, generous, and caring", "Cruel and greedy", "Frightened", "Forgetful"], 0, "bene- means good/well (benefit, benefactor)."),
+                    QuestionSpec.Spelling("Events in time order are in ___ order. Write the word beginning with chron and ending with logical.", "chronological", "Chronological links to time. Keep the o between chron and logical."),
+                    QuestionSpec.Spelling("Use the word beginning with benev that means kind. A ___ ruler looked after the village.", "benevolent", "Benevolent means wishing others well. It ends in olent after benev."),
                     new("What does the idiom 'burning the midnight oil' mean?", ["Working or studying late into the night", "Cooking dinner", "Wasting petrol", "Lighting a bonfire"], 0, "Figuratively refers to staying up late studying by lamp light."),
                     new("What does the root 'aqu-' mean in 'aqueduct' and 'aquatic'?", ["Water", "Fire", "Air", "Stone"], 0, "Latin 'aqua' means water.")
                 ])

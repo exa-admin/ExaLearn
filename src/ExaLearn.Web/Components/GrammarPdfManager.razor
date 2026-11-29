@@ -48,6 +48,7 @@
 
 @code {
     [Parameter, EditorRequired] public ChildProfile Child { get; set; } = default!;
+    [Parameter] public EventCallback OnSaved { get; set; }
     private string _school="reading", _title="", _status="";
     private string? _latest;
     private int _year, _inputVersion;
@@ -135,7 +136,7 @@
     {
         if(_busy) return;
         _busy=true; _latest=null;
-        try { _latest=await operation(); _sources=await Library.SourcesAsync(Child.FamilyAccountId); _status="Your new quiz is saved."; }
+        try { _latest=await operation(); _sources=await Library.SourcesAsync(Child.FamilyAccountId); _status="Your new quiz is saved."; await OnSaved.InvokeAsync(); }
         catch (InvalidDataException ex) { _status=ex.Message; }
         catch (Exception ex) { Log.LogError(ex,"Could not create family grammar quiz"); _status="Could not save the quiz. Refresh the paper list and try again."; }
         finally { _busy=false; }

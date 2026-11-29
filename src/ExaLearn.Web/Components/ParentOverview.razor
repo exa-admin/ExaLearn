@@ -5,12 +5,12 @@
             @if (Snapshot.PlanItems.Count > 0)
             {
                 <p class="parent-figure">@Snapshot.PlanItems.Count(i => i.IsCompleted)<span> of </span>@Snapshot.PlanItems.Count</p>
-                <p class="parent-caption">lessons completed</p>
+                <p class="parent-caption">activities completed</p>
             }
             else
             {
-                <p class="parent-empty-plan">No lessons planned yet</p>
-                <p class="parent-caption">Choose lessons for @Snapshot.Child.Name.</p>
+                <p class="parent-empty-plan">No activities planned yet</p>
+                <p class="parent-caption">Choose activities for @Snapshot.Child.Name.</p>
             }
             <a class="btn btn-primary" href="/parent?section=plan">@(Snapshot.PlanItems.Count > 0 ? "Edit weekly plan" : "Build weekly plan") <span aria-hidden="true">→</span></a>
         </div>

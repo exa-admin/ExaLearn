@@ -1,5 +1,6 @@
 using System.Text.Json;
 using ExaLearn.Web.Data;
+using ExaLearn.Web.Data.Curriculum;
 using ExaLearn.Web.Data.Entities;
 using ExaLearn.Web.Data.Imports;
 using Microsoft.EntityFrameworkCore;
@@ -15,7 +16,8 @@ public record SubjectProgressSummary(
     int? LatestSas);
 
 public record PlanItemStatus(
-    WeeklyPlanItem Item,
+    PlanResource Resource,
+    int OrderIndex,
     LessonProgress? Progress,
     bool IsCompleted);
 
@@ -37,7 +39,10 @@ public record QuizSubmissionResult(
     bool Passed,
     int PointsAwarded,
     bool WeeklyBonusAwarded,
-    int WeeklyBonusPoints);
+    int WeeklyBonusPoints,
+    Dictionary<int, SpellingMark>? Spellings = null);
+
+public record SpellingMark(string Answer, bool Correct);
 
 public record IqSubmissionResult(
     IqTestAttempt Attempt,
@@ -129,8 +134,15 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
             {
                 progresses.TryGetValue(item.LessonId, out var prog);
                 bool completed = prog is not null && prog.QuizPassed && prog.IqPassed;
-                planItems.Add(new PlanItemStatus(item, prog, completed));
+                var l = item.Lesson;
+                var resource = PlanResource.Curriculum(l.Id, l.Title, l.Topic.Subject.Name, l.Topic.Title, l.Topic.YearGroup,
+                    l.PointsReward, l.Topic.Subject.AccentHex);
+                planItems.Add(new(resource, item.OrderIndex, prog, completed));
             }
+            var activities = WeeklyPlanCatalogue.Activities(activePlan);
+            var completedActivities = await WeeklyPlanProgress.CompletedAsync(db, childId, activities);
+            planItems.AddRange(activities.Select(a => new PlanItemStatus(a.Resource, a.OrderIndex, null, completedActivities.Contains(a.Resource.Key))));
+            planItems.Sort((a, b) => a.OrderIndex.CompareTo(b.OrderIndex));
         }
 
         var allQuizScores = progresses.Values
@@ -215,13 +227,41 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         return (lesson, progress);
     }
 
-    public Task<QuizSubmissionResult> SubmitQuizAsync(int childId, PracticeSession session, Dictionary<int, int> answers, string? workingNotes) =>
-        SubmitPracticeAsync(childId, session, "quiz", answers,
-            (db, correct) => RecordQuizAsync(db, childId, session.LessonId!.Value, session.Content.Questions.Length, correct, workingNotes),
-            result => result.ScorePct);
+    public Task<QuizSubmissionResult> SubmitQuizAsync(int childId, PracticeSession session, Dictionary<int, int> answers,
+        string? workingNotes, Dictionary<int, string>? writtenAnswers = null) =>
+        SubmitPracticeAsync(childId, session, "quiz", db =>
+        {
+            var questions = session.Content.Questions;
+            var marks = new Dictionary<int, SpellingMark>();
+            int correct = 0;
+            for (int i = 0; i < questions.Length; i++)
+            {
+                var q = questions[i];
+                if (q.IsSpelling)
+                {
+                    if (writtenAnswers == null || !writtenAnswers.TryGetValue(i, out var answer) ||
+                        string.IsNullOrWhiteSpace(answer) || answer.Length > Spelling.MaxLength)
+                        throw new InvalidDataException("Write a word for each spelling before submitting.");
+                    bool matches = Spelling.Matches(answer, q.Options[0]);
+                    marks.Add(i, new(answer.Trim(), matches));
+                    if (matches) correct++;
+                }
+                else if (MarkChoice(q, answers, i)) correct++;
+            }
+            if (answers.Count != questions.Length - marks.Count || (writtenAnswers?.Count ?? 0) != marks.Count)
+                throw new InvalidDataException("The answers do not match this quiz.");
+            return RecordQuizAsync(db, childId, session.LessonId!.Value, questions.Length, correct, workingNotes, marks, session.Choice.SetKey);
+        }, result => result.ScorePct);
+
+    private static bool MarkChoice(PracticeQuestion q, Dictionary<int, int> answers, int index)
+    {
+        if (!answers.TryGetValue(index, out var answer) || answer < 0 || answer >= q.Options.Length)
+            throw new InvalidDataException("Answer each question before submitting.");
+        return q.CorrectIndex == answer;
+    }
 
     private static async Task<QuizSubmissionResult> RecordQuizAsync(ExaLearnDbContext db, int childId, int lessonId,
-        int total, int correct, string? workingNotes)
+        int total, int correct, string? workingNotes, Dictionary<int, SpellingMark> marks, string setKey)
     {
         var lesson = await db.Lessons.Include(l => l.Topic).ThenInclude(t => t.Subject).SingleAsync(l => l.Id == lessonId);
         int scorePct = total > 0 ? (int)Math.Round(correct * 100.0 / total) : 0;
@@ -241,11 +281,14 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         progress.LastWorkingNotes = workingNotes;
         progress.UpdatedAtUtc = DateTime.UtcNow;
 
-        int awarded = 0;
-        if (passed && !progress.QuizRewardAwarded)
+        int maxPoints = lesson.PointsReward / 2;
+        int earned = marks.Count > 0 ? maxPoints * correct / total : passed ? maxPoints : 0;
+        // Older attempts recorded only the flag for a fully paid reward.
+        int awarded = progress.QuizRewardAwarded ? 0 : Math.Max(0, earned - progress.QuizPointsEarned);
+        if (awarded > 0)
         {
-            awarded = lesson.PointsReward / 2; // Half for Quiz, half for IQ test
-            progress.QuizRewardAwarded = true;
+            progress.QuizPointsEarned += awarded;
+            progress.QuizRewardAwarded = progress.QuizPointsEarned >= maxPoints;
             db.PointLedgerEntries.Add(new PointLedgerEntry
             {
                 ChildProfileId = childId,
@@ -256,8 +299,8 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
 
         await db.SaveChangesAsync();
 
-        var (bonusAwarded, bonusPts) = await CheckAndAwardWeeklyPlanBonusAsync(db, childId);
-        return new QuizSubmissionResult(scorePct, correct, total, passed, awarded, bonusAwarded, bonusPts);
+        var (bonusAwarded, bonusPts) = await WeeklyPlanProgress.CheckAsync(db, childId, passed ? PlanResource.PracticeKey("quiz", lessonId, setKey) : null);
+        return new QuizSubmissionResult(scorePct, correct, total, passed, awarded, bonusAwarded, bonusPts, marks.Count > 0 ? marks : null);
     }
 
     /// <summary>Questions from each reasoning type in one IQ test.</summary>
@@ -281,21 +324,18 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
             .ToList();
     }
 
-    private Task<T> SubmitPracticeAsync<T>(int childId, PracticeSession session, string kind, Dictionary<int, int> answers,
-        Func<ExaLearnDbContext, int, Task<T>> record, Func<T, int> score)
+    private Task<T> SubmitPracticeAsync<T>(int childId, PracticeSession session, string kind,
+        Func<ExaLearnDbContext, Task<T>> record, Func<T, int> score)
     {
-        var questions = session.Content.Questions;
-        if (session.Content.Kind != kind || questions.Length == 0 || answers.Count != questions.Length ||
-            !Enumerable.Range(0, questions.Length).All(i => answers.TryGetValue(i, out int answer) && answer >= 0 && answer < questions[i].Options.Length))
-            throw new InvalidDataException("Answer each question before submitting.");
+        if (session.Content.Kind != kind || session.Content.Questions.Length == 0)
+            throw new InvalidDataException("This practice set is unavailable.");
         return PracticeService.AtomicAsync(dbFactory, async db =>
         {
             if (!await db.ChildProfiles.AnyAsync(c => c.Id == childId && c.FamilyAccountId == session.FamilyId))
                 throw new InvalidDataException("This practice belongs to another family.");
             var previous = await db.PracticeAttempts.FindAsync(session.AttemptId);
             if (previous != null && previous.ChildId == childId) return JsonSerializer.Deserialize<T>(previous.ResultJson)!;
-            int correct = questions.Where((q, i) => q.CorrectIndex == answers[i]).Count();
-            var result = await record(db, correct);
+            var result = await record(db);
             db.PracticeAttempts.Add(new PracticeAttempt
             {
                 Id = session.AttemptId, ChildId = childId, LessonId = session.LessonId, SetKey = session.Choice.SetKey,
@@ -308,8 +348,13 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
     }
 
     public Task<IqSubmissionResult> SubmitIqTestAsync(int childId, PracticeSession session, Dictionary<int, int> answers) =>
-        SubmitPracticeAsync(childId, session, "iq", answers, (db, correct) => RecordIqAsync(db, childId, session, answers, correct),
-            result => result.Attempt.ScorePct);
+        SubmitPracticeAsync(childId, session, "iq", db =>
+        {
+            var questions = session.Content.Questions;
+            if (answers.Count != questions.Length) throw new InvalidDataException("Answer each question before submitting.");
+            int correct = questions.Where((q, i) => MarkChoice(q, answers, i)).Count();
+            return RecordIqAsync(db, childId, session, answers, correct);
+        }, result => result.Attempt.ScorePct);
 
     private static async Task<IqSubmissionResult> RecordIqAsync(ExaLearnDbContext db, int childId, PracticeSession session,
         Dictionary<int, int> answers, int correct)
@@ -390,42 +435,9 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
 
         await db.SaveChangesAsync();
 
-        var (bonusAwarded, bonusPts) = await CheckAndAwardWeeklyPlanBonusAsync(db, childId);
+        var (bonusAwarded, bonusPts) = await WeeklyPlanProgress.CheckAsync(db, childId,
+            lessonId is int id ? PlanResource.PracticeKey("iq", id, session.Choice.SetKey) : "iq");
         return new IqSubmissionResult(attempt, pointsAwarded, bonusAwarded, bonusPts);
-    }
-
-    private static async Task<(bool Awarded, int Points)> CheckAndAwardWeeklyPlanBonusAsync(
-        ExaLearnDbContext db, int childId)
-    {
-        var plan = await db.WeeklyPlans
-            .Include(w => w.Items)
-            .Where(w => w.ChildProfileId == childId && w.IsActive && !w.BonusAwarded)
-            .OrderByDescending(w => w.CreatedAtUtc)
-            .FirstOrDefaultAsync();
-
-        if (plan is null || plan.Items.Count == 0) return (false, 0);
-
-        var requiredIds = plan.Items.Select(i => i.LessonId).ToList();
-        var completedCount = await db.LessonProgresses
-            .CountAsync(p => p.ChildProfileId == childId
-                             && requiredIds.Contains(p.LessonId)
-                             && p.QuizPassed
-                             && p.IqPassed);
-
-        if (completedCount >= requiredIds.Count)
-        {
-            plan.BonusAwarded = true;
-            db.PointLedgerEntries.Add(new PointLedgerEntry
-            {
-                ChildProfileId = childId,
-                Description = $"This week's plan completed ({requiredIds.Count}/{requiredIds.Count} lessons bonus)",
-                Points = plan.CompletionBonusPoints
-            });
-            await db.SaveChangesAsync();
-            return (true, plan.CompletionBonusPoints);
-        }
-
-        return (false, 0);
     }
 
     public async Task<SummaryEvaluationResult> SubmitStorySummaryAsync(
@@ -491,19 +503,14 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         return new SummaryEvaluationResult(scorePct, wordCount, isConcise, matched, missing, awarded);
     }
 
-    public async Task<int> AwardActivityPointsAsync(int childId, string description, int points)
-    {
-        if (points <= 0) return 0;
-        await using var db = await dbFactory.CreateDbContextAsync();
-        db.PointLedgerEntries.Add(new PointLedgerEntry
+    public Task<int> AwardActivityPointsAsync(int childId, string description, int points, string? planKey = null) =>
+        PracticeService.AtomicAsync(dbFactory, async db =>
         {
-            ChildProfileId = childId,
-            Description = description,
-            Points = points
+            if (points <= 0) return 0;
+            db.PointLedgerEntries.Add(new PointLedgerEntry { ChildProfileId = childId, Description = description, Points = points });
+            if (planKey != null) await WeeklyPlanProgress.CheckAsync(db, childId, planKey, onlyIfAssigned: true);
+            return points;
         });
-        await db.SaveChangesAsync();
-        return points;
-    }
 
     public static List<WorkedStep> ParseSteps(string json) =>
         JsonSerializer.Deserialize<List<WorkedStep>>(json) ?? [];

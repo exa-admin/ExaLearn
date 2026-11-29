@@ -108,19 +108,6 @@ public static class CurriculumSeeder
                         DisplayOrder = order++
                     };
 
-                    int qOrder = 1;
-                    foreach (var q in ls.Questions)
-                    {
-                        lesson.QuizQuestions.Add(new QuizQuestion
-                        {
-                            Prompt = q.Prompt,
-                            OptionsJson = JsonSerializer.Serialize(q.Options),
-                            CorrectIndex = q.CorrectIndex,
-                            Explanation = q.Explanation,
-                            OrderIndex = qOrder++
-                        });
-                    }
-
                     topic.Lessons.Add(lesson);
                     lessonLookup[ls.Code] = lesson;
                 }
@@ -143,27 +130,21 @@ public static class CurriculumSeeder
                     lesson.ExperimentJson = experimentJson;
                     lesson.PointsReward = basePoints;
                     lesson.DisplayOrder = order++;
+                }
 
-                    // Sync quiz questions if count/content upgraded
-                    var existingPrompts = lesson.QuizQuestions.Select(q => q.Prompt).ToHashSet();
-                    if (lesson.QuizQuestions.Count != ls.Questions.Length || ls.Questions.Any(q => !existingPrompts.Contains(q.Prompt)))
-                    {
-                        db.QuizQuestions.RemoveRange(lesson.QuizQuestions);
-                        lesson.QuizQuestions.Clear();
-                        int qOrder = 1;
-                        foreach (var q in ls.Questions)
-                        {
-                            lesson.QuizQuestions.Add(new QuizQuestion
-                            {
-                                Lesson = lesson,
-                                Prompt = q.Prompt,
-                                OptionsJson = JsonSerializer.Serialize(q.Options),
-                                CorrectIndex = q.CorrectIndex,
-                                Explanation = q.Explanation,
-                                OrderIndex = qOrder++
-                            });
-                        }
-                    }
+                // Update by position so revised prompts, spelling keys and explanations all reach existing lessons.
+                var previousQuestions = lesson.QuizQuestions.OrderBy(q => q.OrderIndex).ToList();
+                db.QuizQuestions.RemoveRange(previousQuestions.Skip(ls.Questions.Length));
+                for (int i = 0; i < ls.Questions.Length; i++)
+                {
+                    var spec = ls.Questions[i];
+                    var question = i < previousQuestions.Count ? previousQuestions[i] : new QuizQuestion();
+                    question.OrderIndex = i + 1;
+                    question.Prompt = spec.Prompt;
+                    question.OptionsJson = JsonSerializer.Serialize(spec.Options);
+                    question.CorrectIndex = spec.CorrectIndex;
+                    question.Explanation = spec.Explanation;
+                    if (i >= previousQuestions.Count) lesson.QuizQuestions.Add(question);
                 }
             }
         }

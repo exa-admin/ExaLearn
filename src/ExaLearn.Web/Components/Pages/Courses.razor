@@ -56,7 +56,17 @@
     }
 
     <!-- Subject practice labs -->
-    @if (_selectedSubject == "GEOG")
+    @if (_selectedSubject == "ENGLISH" && _topics.Find(t => t.Title == "Spelling workshop") is { } spellingTopic)
+    {
+        <section class="card card-pad row-between subject-theme course-lab" aria-label="Spelling workshop">
+            <div>
+                <strong>@spellingTopic.Title</strong>
+                <div class="text-xs muted">Practise ten words in each lesson and check your spellings for marks and points.</div>
+            </div>
+            <a href="@(Nav.Uri.Split('#', 2)[0])#topic-@spellingTopic.Id" class="btn btn-sm course-action">See spelling lessons</a>
+        </section>
+    }
+    else if (_selectedSubject == "GEOG")
     {
         <div class="card card-pad row-between subject-theme course-lab">
             <div>

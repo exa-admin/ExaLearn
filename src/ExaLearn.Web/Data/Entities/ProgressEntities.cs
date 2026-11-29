@@ -16,6 +16,7 @@ public class LessonProgress
     public int? BestQuizScorePct { get; set; }
     public bool QuizPassed { get; set; }
     public bool QuizRewardAwarded { get; set; }
+    public int QuizPointsEarned { get; set; }
 
     public int? BestIqSas { get; set; }
     public bool IqPassed { get; set; }
@@ -77,6 +78,8 @@ public class WeeklyPlan
     public bool BonusAwarded { get; set; }
     public bool IsActive { get; set; } = true;
     public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+
+    public string? ActivitiesJson { get; set; }
 
     public List<WeeklyPlanItem> Items { get; set; } = [];
 }

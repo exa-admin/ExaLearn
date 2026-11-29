@@ -55,6 +55,7 @@
 
 @code {
     [Parameter, EditorRequired] public int FamilyId { get; set; }
+    [Parameter] public EventCallback OnSaved { get; set; }
     private List<CodeLesson> _course = [];
     private CodeLabPackage? _package;
     private string _before = "";
@@ -95,6 +96,7 @@
             _fileKey++;
             _message = $"Added {title} to your family's Code Lab.";
             _course = await Lab.CourseAsync(FamilyId);
+            await OnSaved.InvokeAsync();
         }
         catch (InvalidDataException ex) { _message = ex.Message; }
         catch (Exception ex)

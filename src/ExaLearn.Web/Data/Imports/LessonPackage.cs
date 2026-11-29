@@ -99,9 +99,12 @@ public sealed record PracticeSet(string Kind, string Name, PracticeQuestion[] Qu
         {
             LessonPackage.Text(q?.Prompt, 4000, "Question");
             LessonPackage.Require(prompts.Add(q!.Prompt.Trim()), "Duplicate question prompt.");
-            LessonPackage.Require(q.Options is { Length: 4 } && q.Options.All(o => !string.IsNullOrWhiteSpace(o)) &&
-                q.Options.Select(o => o.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 4 &&
-                q.CorrectIndex is >= 0 and < 4, "Each question needs four distinct options and a correctIndex from 0 to 3.");
+            if (Kind == "quiz" && q.IsSpelling)
+                LessonPackage.Require(q.CorrectIndex == 0 && Spelling.IsWord(q.Options[0]), "A spelling question needs one word and correctIndex 0.");
+            else
+                LessonPackage.Require(q.Options is { Length: 4 } && q.Options.All(o => !string.IsNullOrWhiteSpace(o)) &&
+                    q.Options.Select(o => o.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 4 &&
+                    q.CorrectIndex is >= 0 and < 4, "A choice question needs four distinct options and a correctIndex from 0 to 3.");
             LessonPackage.Text(q.Explanation, 4000, "Answer explanation");
             if (Kind == "iq")
             {
@@ -117,6 +120,7 @@ public sealed record PracticeSet(string Kind, string Name, PracticeQuestion[] Qu
 public sealed record PracticeQuestion(string Prompt, string[] Options, [property: JsonRequired] int CorrectIndex, string Explanation,
     string? Battery = null, string? DiagramSvg = null)
 {
+    [JsonIgnore] public bool IsSpelling => Options is { Length: 1 };
     public PracticeQuestion PrepareForImport() => DiagramSvg == null ? this : this with { DiagramSvg = ImportedDiagram.SafeSvg(DiagramSvg) };
 }
 

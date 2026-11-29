@@ -14,6 +14,7 @@ public static class SubjectProjects
     private static readonly ILookup<(int, string), SubjectProject> ByCourse = Catalogue.ToLookup(p => (p.Year, p.Subject));
     private static readonly Dictionary<string, SubjectProject> ById = Catalogue.ToDictionary(p => p.Id);
 
+    public static IReadOnlyList<SubjectProject> All => Catalogue;
     public static int Count => Catalogue.Length;
     public static int LessonCount { get; } = Catalogue.Sum(p => p.Lessons.Length);
 

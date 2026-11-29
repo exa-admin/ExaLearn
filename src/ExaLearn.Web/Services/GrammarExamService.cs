@@ -50,7 +50,12 @@ public sealed class GrammarExamService(IDbContextFactory<ExaLearnDbContext> fact
         {
             await using var db = await factory.CreateDbContextAsync();
             var attempt = await db.GrammarAttempts.SingleOrDefaultAsync(a => a.ChildProfileId == childId && a.Id == id);
-            if (attempt is null || attempt.FinishedUtc.HasValue) return new(attempt);
+            if (attempt is null) return new(null);
+            if (attempt.FinishedUtc.HasValue)
+            {
+                if (finish) await WeeklyPlanProgress.RecordAsync(factory, childId, PlanResource.PaperKey(attempt.PaperId));
+                return new(attempt);
+            }
 
             var now = DateTime.UtcNow;
             bool expired = attempt.DeadlineUtc <= now;
@@ -82,7 +87,11 @@ public sealed class GrammarExamService(IDbContextFactory<ExaLearnDbContext> fact
             try
             {
                 await db.SaveChangesAsync();
-                if (attempt.FinishedUtc.HasValue) await library.FollowUpAsync(childId,attempt.PaperId);
+                if (attempt.FinishedUtc.HasValue)
+                {
+                    await WeeklyPlanProgress.RecordAsync(factory, childId, PlanResource.PaperKey(attempt.PaperId));
+                    await library.FollowUpAsync(childId,attempt.PaperId);
+                }
                 return new(attempt);
             }
             catch (DbUpdateConcurrencyException) when (retry < 4) { }

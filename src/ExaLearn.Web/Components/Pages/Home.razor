@@ -81,9 +81,9 @@ else if (_snap is not null)
     var planTotal = _snap.PlanItems.Count;
     var planDone = _snap.PlanItems.Count(p => p.IsCompleted);
     var planPct = planTotal > 0 ? (int)Math.Round(planDone * 100.0 / planTotal) : 0;
-    var nextLesson = _snap.PlanItems.FirstOrDefault(p => !p.IsCompleted)?.Item.Lesson
-                     ?? _snap.PlanItems.FirstOrDefault()?.Item.Lesson;
-    var planPointsValue = _snap.PlanItems.Sum(i => i.Item.Lesson.PointsReward) + (_snap.ActivePlan?.CompletionBonusPoints ?? 0);
+    var nextLesson = _snap.PlanItems.FirstOrDefault(p => !p.IsCompleted)?.Resource
+                     ?? _snap.PlanItems.FirstOrDefault()?.Resource;
+    var planPointsValue = _snap.PlanItems.Sum(i => i.Resource.Points) + (_snap.ActivePlan?.CompletionBonusPoints ?? 0);
 
     <div class="page-shell stack-lg">
         <!-- Context Header (automatically defaulted to child's RegisteredYear) -->
@@ -99,7 +99,7 @@ else if (_snap is not null)
             <div class="row-gap">
                 @if (nextLesson is not null)
                 {
-                    <a href="/lesson/@nextLesson.Id" class="btn btn-primary">Start next lesson →</a>
+                    <a href="@nextLesson.Href" class="btn btn-primary">Open next activity →</a>
                 }
                 else
                 {
@@ -199,7 +199,7 @@ else if (_snap is not null)
                     <div class="card-header">
                         <div>
                             <h2 class="card-title">This week's plan</h2>
-                            <p class="card-sub">Finish Explain → Quiz → IQ test on each lesson to unlock the @PinHasher.FormatPounds(_snap.ActivePlan?.CompletionBonusPoints ?? 150) completion bonus.</p>
+                            <p class="card-sub">Complete every activity in your plan to earn the @PinHasher.FormatPounds(_snap.ActivePlan?.CompletionBonusPoints ?? 150) completion bonus.</p>
                         </div>
                         <span class="badge badge-neutral tabular">
                             Worth <strong style="color: var(--success);">@PinHasher.FormatPounds(planPointsValue)</strong> (@planPointsValue pts)
@@ -209,35 +209,42 @@ else if (_snap is not null)
                     @if (_snap.PlanItems.Count == 0)
                     {
                         <div class="card-pad text-sm muted">
-                            No lessons selected yet. Ask a parent to pick lessons in the <a href="/parent" style="color: var(--primary); font-weight: 600;">Parent Portal</a>.
+                            No activities selected yet. Ask a parent to choose activities in the <a href="/parent" style="color: var(--primary); font-weight: 600;">Parent Portal</a>.
                         </div>
                     }
                     else
                     {
                         @foreach (var pi in _snap.PlanItems)
                         {
-                            var l = pi.Item.Lesson;
-                            var subj = l.Topic.Subject;
+                            var l = pi.Resource;
                             var prog = pi.Progress;
                             <div class="list-row">
                                 <div style="display: flex; gap: 12px; align-items: flex-start;">
-                                    <span style="margin-top: 6px; width: 10px; height: 10px; border-radius: 50%; background: @subj.AccentHex; flex-shrink: 0;"></span>
+                                    <span style="margin-top: 6px; width: 10px; height: 10px; border-radius: 50%; background: @l.Colour; flex-shrink: 0;"></span>
                                     <div>
                                         <div class="text-sm" style="font-weight: 600;">
-                                            @subj.Name <span class="muted">·</span> @l.Title
+                                            @l.Group <span class="muted">·</span> @l.Title
                                         </div>
                                         <div class="row-gap" style="margin-top: 6px;">
+                                            @if (l.LessonId.HasValue)
+                                            {
                                             <span class="badge @(prog?.ExplanationRead == true ? "badge-success" : "badge-neutral")">1. Explain @(prog?.ExplanationRead == true ? "✓" : "")</span>
                                             <span class="badge @(prog?.QuizPassed == true ? "badge-success" : "badge-neutral")">2. Quiz @(prog?.BestQuizScorePct.HasValue == true ? $"{prog.BestQuizScorePct}%" : "Pending")</span>
                                             <span class="badge @(prog?.IqPassed == true ? "badge-violet" : "badge-neutral")">3. IQ @(prog?.BestIqSas.HasValue == true ? $"SAS {prog.BestIqSas}" : "Pending")</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge @(pi.IsCompleted ? "badge-success" : "badge-neutral")">@(pi.IsCompleted ? "Completed" : "Planned")</span>
+                                                <span class="text-xs muted">@(l.Key.StartsWith("code:") && !pi.IsCompleted ? "Show your completed exercises to a parent." : l.Topic)</span>
+                                            }
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row-gap">
                                     <span class="text-xs tabular" style="font-weight: 700; color: @(pi.IsCompleted ? "var(--success)" : "var(--text-muted)");">
-                                        +@l.PointsReward pts (@PinHasher.FormatPounds(l.PointsReward))
+                                        @(l.Points > 0 ? $"+{l.Points} pts ({PinHasher.FormatPounds(l.Points)})" : "")
                                     </span>
-                                    <a href="/lesson/@l.Id" class="btn btn-secondary btn-sm">
+                                    <a href="@l.Href" class="btn btn-secondary btn-sm">
                                         @(pi.IsCompleted ? "Review" : "Open →")
                                     </a>
                                 </div>

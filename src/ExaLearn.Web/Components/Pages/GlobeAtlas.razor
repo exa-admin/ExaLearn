@@ -393,7 +393,7 @@
             _quizPointsAwarded = await Learning.AwardActivityPointsAsync(
                 _child.Id,
                 $"Geography Vector Globe Quiz ({_viewMode} · {QuizScorePct}%)",
-                50);
+                50, "globe");
             Session.NotifyStateChanged();
         }
     }

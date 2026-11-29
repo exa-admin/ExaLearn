@@ -165,7 +165,11 @@ public static partial class ContentValidator
                 string qw = $"Q{i + 1}";
                 if (string.IsNullOrWhiteSpace(q.Prompt)) Err($"{qw} has no question text.");
                 else if (!prompts.Add(q.Prompt.Trim())) Err($"{qw} repeats an earlier question.");
-                CheckOptions(issues, $"{lw} {qw}", q.Options, q.CorrectIndex);
+                if (q.Options is { Length: 1 })
+                {
+                    if (q.CorrectIndex != 0 || !Spelling.IsWord(q.Options[0])) Err($"{qw} needs one spelling word and correct index zero.");
+                }
+                else CheckOptions(issues, $"{lw} {qw}", q.Options, q.CorrectIndex);
                 if (string.IsNullOrWhiteSpace(q.Explanation) || q.Explanation.Trim().Length < 30)
                     Err($"{qw} needs an explanation of at least 30 characters that shows why the answer is right.");
             }

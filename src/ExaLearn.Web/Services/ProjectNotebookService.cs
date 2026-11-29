@@ -56,7 +56,11 @@ public sealed class ProjectNotebookService(IDbContextFactory<ExaLearnDbContext> 
         var row = await db.ProjectNotebooks.FindAsync(childId, project.Id, stage);
         bool Same(ProjectNotebook page) => page.Notes == edit.Notes && page.Answer == answer && page.Complete == complete;
         NotebookPage View(ProjectNotebook page) => new(stage, page.Notes, page.Answer, page.Complete, page.Revision);
-        if (row is not null && Same(row)) return (false, View(row));
+        if (row is not null && Same(row))
+        {
+            if (complete) await WeeklyPlanProgress.RecordAsync(factory, childId, PlanResource.StageKey(project.Id, stage));
+            return (false, View(row));
+        }
         if ((row?.Revision ?? 0) != edit.Revision)
             return (true, row is null ? new(stage, "", "", false, 0) : View(row));
         if (row is null)
@@ -73,7 +77,6 @@ public sealed class ProjectNotebookService(IDbContextFactory<ExaLearnDbContext> 
         try
         {
             await db.SaveChangesAsync();
-            return (false, View(row));
         }
         catch (DbUpdateException ex) when (ex is DbUpdateConcurrencyException
             || ex.InnerException is SqlException { Number: 2601 or 2627 }
@@ -84,6 +87,8 @@ public sealed class ProjectNotebookService(IDbContextFactory<ExaLearnDbContext> 
                 n.ChildProfileId == childId && n.ProjectId == project.Id && n.Stage == stage);
             return (!Same(latest), View(latest));
         }
+        if (complete) await WeeklyPlanProgress.RecordAsync(factory, childId, PlanResource.StageKey(project.Id, stage));
+        return (false, View(row));
     }
 
     private static bool Correct(ProjectLesson lesson, string answer)

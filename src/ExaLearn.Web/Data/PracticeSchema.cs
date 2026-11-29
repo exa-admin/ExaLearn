@@ -10,6 +10,28 @@ namespace ExaLearn.Web.Data;
 // model used for fresh installs, including SQLite and SQL Server indexes and column types.
 public static class PracticeSchema
 {
+    public static async Task EnsureWeeklyPlanActivitiesAsync(ExaLearnDbContext db)
+    {
+        if (db.Database.IsSqlServer())
+            await db.Database.ExecuteSqlRawAsync("""
+                IF COL_LENGTH('exalearn.WeeklyPlans','ActivitiesJson') IS NULL
+                    ALTER TABLE exalearn.WeeklyPlans ADD ActivitiesJson nvarchar(max) NULL;
+                """);
+        else if (await db.Database.SqlQueryRaw<int>("SELECT count(*) AS Value FROM pragma_table_info('WeeklyPlans') WHERE name='ActivitiesJson'").SingleAsync() == 0)
+            await db.Database.ExecuteSqlRawAsync("ALTER TABLE WeeklyPlans ADD COLUMN ActivitiesJson TEXT NULL");
+    }
+
+    public static async Task EnsureQuizPointsAsync(ExaLearnDbContext db)
+    {
+        if (db.Database.IsSqlServer())
+            await db.Database.ExecuteSqlRawAsync("""
+                IF COL_LENGTH('exalearn.LessonProgresses','QuizPointsEarned') IS NULL
+                    ALTER TABLE exalearn.LessonProgresses ADD QuizPointsEarned int NOT NULL DEFAULT 0;
+                """);
+        else if (await db.Database.SqlQueryRaw<int>("SELECT count(*) AS Value FROM pragma_table_info('LessonProgresses') WHERE name='QuizPointsEarned'").SingleAsync() == 0)
+            await db.Database.ExecuteSqlRawAsync("ALTER TABLE LessonProgresses ADD COLUMN QuizPointsEarned INTEGER NOT NULL DEFAULT 0");
+    }
+
     public static Task EnsureCodeLabAsync(ExaLearnDbContext db) => db.Database.ExecuteSqlRawAsync(db.Database.IsSqlServer()
         ? """
           IF OBJECT_ID(N'exalearn.CodeLabUploads', N'U') IS NULL

@@ -160,6 +160,7 @@
 </div>
 
 @code {
+    [SupplyParameterFromQuery(Name = "set")] public string? RequestedSet { get; set; }
     [SupplyParameterFromQuery] public int? LessonId { get; set; }
 
     private ChildProfile? _child;
@@ -188,7 +189,7 @@
         {
             _choices = LessonId is int id ? await Practice.ChoicesAsync(_child.FamilyAccountId, id) : [];
             _history = await Practice.HistoryAsync(_child.Id, LessonId);
-            await SelectSet(PracticeService.Original);
+            await SelectSet(_choices.Find(c => c.Kind == "iq" && c.SetKey == RequestedSet)?.SetKey ?? PracticeService.Original);
         }
         catch (InvalidDataException ex) { _error = ex.Message; _loading = false; return; }
         var snap = await Learning.GetDashboardAsync(_child.Id);
