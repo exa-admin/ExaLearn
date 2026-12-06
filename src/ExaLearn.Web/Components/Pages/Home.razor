@@ -218,23 +218,31 @@ else if (_snap is not null)
                         {
                             var l = pi.Resource;
                             var prog = pi.Progress;
-                            <div class="list-row">
+                            var explainDone = prog?.ExplanationRead == true;
+                            var quizDone = prog?.QuizPassed == true;
+                            var iqDone = prog?.IqPassed == true;
+                            var started = explainDone || prog?.BestQuizScorePct.HasValue == true || prog?.BestIqSas.HasValue == true;
+                            var state = pi.IsCompleted ? "done" : started ? "progress" : "todo";
+                            // In a started module the first unfinished step is the one to pick up next.
+                            var nextStep = state != "progress" ? 0 : !explainDone ? 1 : !quizDone ? 2 : 3;
+                            <div class="list-row plan-row plan-@state">
                                 <div style="display: flex; gap: 12px; align-items: flex-start;">
-                                    <span style="margin-top: 6px; width: 10px; height: 10px; border-radius: 50%; background: @l.Colour; flex-shrink: 0;"></span>
+                                    <span class="plan-mark" aria-hidden="true">@(state == "done" ? "✓" : "")</span>
                                     <div>
                                         <div class="text-sm" style="font-weight: 600;">
                                             @l.Group <span class="muted">·</span> @l.Title
+                                            <span class="plan-status">@(state == "done" ? "Finished" : state == "progress" ? "In progress" : "Not started")</span>
                                         </div>
                                         <div class="row-gap" style="margin-top: 6px;">
                                             @if (l.LessonId.HasValue)
                                             {
-                                            <span class="badge @(prog?.ExplanationRead == true ? "badge-success" : "badge-neutral")">1. Explain @(prog?.ExplanationRead == true ? "✓" : "")</span>
-                                            <span class="badge @(prog?.QuizPassed == true ? "badge-success" : "badge-neutral")">2. Quiz @(prog?.BestQuizScorePct.HasValue == true ? $"{prog.BestQuizScorePct}%" : "Pending")</span>
-                                            <span class="badge @(prog?.IqPassed == true ? "badge-violet" : "badge-neutral")">3. IQ @(prog?.BestIqSas.HasValue == true ? $"SAS {prog.BestIqSas}" : "Pending")</span>
+                                            <span class="badge @StepBadge(explainDone, nextStep == 1)">1. Explain @(explainDone ? "✓" : "")</span>
+                                            <span class="badge @StepBadge(quizDone, nextStep == 2)">2. Quiz @(prog?.BestQuizScorePct.HasValue == true ? $"{prog.BestQuizScorePct}%" : nextStep == 2 ? "· Next" : "Pending") @(quizDone ? "✓" : "")</span>
+                                            <span class="badge @StepBadge(iqDone, nextStep == 3)">3. IQ @(prog?.BestIqSas.HasValue == true ? $"SAS {prog.BestIqSas}" : nextStep == 3 ? "· Next" : "Pending") @(iqDone ? "✓" : "")</span>
                                             }
                                             else
                                             {
-                                                <span class="badge @(pi.IsCompleted ? "badge-success" : "badge-neutral")">@(pi.IsCompleted ? "Completed" : "Planned")</span>
+                                                <span class="badge @(pi.IsCompleted ? "badge-success" : "badge-neutral")">@(pi.IsCompleted ? "Completed ✓" : "Planned")</span>
                                                 <span class="text-xs muted">@(l.Key.StartsWith("code:") && !pi.IsCompleted ? "Show your completed exercises to a parent." : l.Topic)</span>
                                             }
                                         </div>
@@ -409,6 +417,9 @@ else if (_snap is not null)
         _resume = (await Books.ProgressAsync(child.Id)).FirstOrDefault(p => p.Completed < p.Project.Lessons.Length);
         _loading = false;
     }
+
+    private static string StepBadge(bool done, bool next) =>
+        done ? "badge-success" : next ? "badge-warning" : "badge-neutral";
 
     private static string GetSasBand(int sas) => sas switch
     {

@@ -333,6 +333,32 @@ a { color: inherit; text-decoration: none; }
 .list-row:last-child { border-bottom: none; }
 .list-row:hover { background: #FAFCFF; }
 
+/* Weekly plan status: green = finished, orange = in progress, grey = not started */
+.plan-row { border-left: 4px solid transparent; }
+.plan-row.plan-done, .plan-row.plan-done:hover { border-left-color: var(--success); background: var(--success-soft); }
+.plan-row.plan-progress, .plan-row.plan-progress:hover { border-left-color: var(--warning); background: var(--warning-soft); }
+.plan-mark {
+  margin-top: 1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+.plan-done .plan-mark { background: var(--success); border-color: var(--success); }
+.plan-progress .plan-mark { border-color: var(--warning); background: linear-gradient(90deg, var(--warning) 50%, transparent 50%); }
+.plan-status { margin-left: 8px; font-size: 12px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+.plan-done .plan-status { color: #047857; }
+.plan-progress .plan-status { color: #B45309; }
+.plan-row .badge-success { background: #fff; color: #047857; border: 1px solid #A7F3D0; }
+.plan-row .badge-warning { background: #fff; color: #B45309; border: 1px solid #FCD34D; }
+
 /* Year & Filter Chips */
 .pill-bar {
   display: flex;
