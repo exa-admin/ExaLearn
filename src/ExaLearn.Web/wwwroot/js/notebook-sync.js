@@ -125,7 +125,7 @@ export function flushOne(draft, leaving = false) {
     return task;
 }
 export async function flush(child) {
-    if (!document.querySelector('[data-sync-child="' + child + '"]')) return;
+    if (!document.querySelector('[data-sync-child="' + child + '"], [data-project][data-child="' + child + '"]')) return;
     for (const draft of pending(child)) await flushOne(draft);
     notice(child);
 }

@@ -145,7 +145,7 @@
                                 {
                                     cls += " selected";
                                 }
-                                <button type="button" class="@cls" @onclick="() => _selectedHypothesis = idx">
+                                <button type="button" class="@cls" disabled="@_experimentRun" @onclick="() => _selectedHypothesis = idx">
                                     @e.HypothesisOptions[idx]
                                 </button>
                             }
@@ -190,10 +190,6 @@
                                 </table>
                             </div>
 
-                            <div class="alert alert-info">
-                                <strong>Scientific Explanation:</strong> @e.ScientificExplanation
-                            </div>
-
                             <!-- Stage 3: Lab Analysis Question for Points -->
                             <div class="step-box stack-sm" style="background: var(--surface);">
                                 <div class="text-xs" style="font-weight: 800; text-transform: uppercase; color: var(--success);">Step C · Lab Analysis Check (+40 pts / £0.40)</div>
@@ -212,7 +208,7 @@
                                         {
                                             cls += " selected";
                                         }
-                                        <button type="button" class="@cls" @onclick="() => _selectedAnalysis = aIdx">
+                                        <button type="button" class="@cls" disabled="@_analysisSubmitted" @onclick="() => _selectedAnalysis = aIdx">
                                             @e.AnalysisOptions[aIdx]
                                         </button>
                                     }
@@ -227,9 +223,49 @@
                                 else
                                 {
                                     <div class="alert @(_analysisCorrect ? "alert-success" : "alert-warning")">
-                                        <strong>@(_analysisCorrect ? "✓ Correct! +40 pts (£0.40) added to your wallet." : "Review the scientific explanation:")</strong>
-                                        @e.AnalysisAnswerNote
+                                        @if (_analysisCorrect)
+                                        {
+                                            <strong>@(_lastPointsAwarded > 0 ? $"✓ Correct! +{_lastPointsAwarded} pts ({PinHasher.FormatPounds(_lastPointsAwarded)}) added to your wallet." : "✓ Correct! You have completed this experiment.")</strong>
+                                        }
+                                        else
+                                        {
+                                            <strong>Not quite right — check the scientific explanation below and try again:</strong>
+                                        }
+                                        <div>@e.AnalysisAnswerNote</div>
                                     </div>
+
+                                    <div class="alert alert-info">
+                                        <strong>Scientific Explanation:</strong> @e.ScientificExplanation
+                                    </div>
+
+                                    @if (!_analysisCorrect)
+                                    {
+                                        <button type="button" class="btn btn-secondary btn-sm" style="width: fit-content;" @onclick="RetryAnalysis">
+                                            Try analysis question again
+                                        </button>
+                                    }
+                                    else if (NextExperiment is { } nextExp)
+                                    {
+                                        <div class="next-step-card">
+                                            <div>
+                                                <div class="text-xs muted">Experiment complete! Ready for the next practical?</div>
+                                                <strong>Next: @nextExp.Title</strong>
+                                            </div>
+                                            <button type="button" class="btn btn-success btn-sm" @onclick="() => SelectExperiment(nextExp)">
+                                                Next experiment →
+                                            </button>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="next-step-card">
+                                            <div>
+                                                <strong>All experiments in this filter completed!</strong>
+                                                <div class="text-xs muted">Great scientific work — explore your Science courses or try another Key Stage.</div>
+                                            </div>
+                                            <a class="btn btn-success btn-sm" href="/courses?subject=SCIENCE">Back to Science Courses →</a>
+                                        </div>
+                                    }
                                 }
                             </div>
                         </div>
@@ -253,12 +289,17 @@
     private int? _selectedAnalysis;
     private bool _analysisSubmitted;
     private bool _analysisCorrect;
+    private int _lastPointsAwarded;
     private readonly HashSet<string> _completedIds = [];
 
     private List<ScienceExperimentItem> FilteredExperiments =>
         _all.Where(e => (_discipline == "All" || e.Discipline == _discipline)
                      && (_ksFilter == "All" || e.KeyStage == _ksFilter))
             .ToList();
+
+    private ScienceExperimentItem? NextExperiment =>
+        FilteredExperiments.FirstOrDefault(e => e.Id != _selected?.Id && !_completedIds.Contains(e.Id))
+        ?? FilteredExperiments.SkipWhile(e => e.Id != _selected?.Id).Skip(1).FirstOrDefault();
 
     protected override async Task OnInitializedAsync()
     {
@@ -268,8 +309,14 @@
             Nav.NavigateTo("/register-child");
             return;
         }
+        var saved = await Learning.GetActivityCompletionsAsync(_child.Id, "experiment:");
+        foreach (var item in saved)
+            _completedIds.Add(item.ActivityKey["experiment:".Length..]);
+
         _ksFilter = _child.RegisteredYear <= 6 ? "KS2" : (_child.RegisteredYear <= 9 ? "KS3" : "GCSE");
-        _selected = FilteredExperiments.FirstOrDefault() ?? _all.FirstOrDefault();
+        _selected = FilteredExperiments.FirstOrDefault(e => !_completedIds.Contains(e.Id))
+                    ?? FilteredExperiments.FirstOrDefault()
+                    ?? _all.FirstOrDefault();
     }
 
     protected override void OnParametersSet()
@@ -309,6 +356,14 @@
         _selectedAnalysis = null;
         _analysisSubmitted = false;
         _analysisCorrect = false;
+        _lastPointsAwarded = 0;
+    }
+
+    private void RetryAnalysis()
+    {
+        _selectedAnalysis = null;
+        _analysisSubmitted = false;
+        _analysisCorrect = false;
     }
 
     private async Task SubmitAnalysisAsync()
@@ -317,13 +372,19 @@
         _analysisSubmitted = true;
         _analysisCorrect = _selectedAnalysis == _selected.CorrectAnalysisIndex;
 
-        if (_analysisCorrect && _completedIds.Add(_selected.Id))
+        if (_analysisCorrect)
         {
-            await Learning.AwardActivityPointsAsync(
+            var (awarded, _) = await Learning.RecordUniqueActivityAsync(
                 _child.Id,
-                $"Science Experiment · {_selected.Title}",
-                40, $"experiment:{_selected.Id}");
-            Session.NotifyStateChanged();
+                $"experiment:{_selected.Id}",
+                "Science Lab",
+                _selected.Title,
+                100,
+                40,
+                $"experiment:{_selected.Id}");
+            _lastPointsAwarded = awarded;
+            _completedIds.Add(_selected.Id);
+            if (awarded > 0) Session.NotifyStateChanged();
         }
     }
 }

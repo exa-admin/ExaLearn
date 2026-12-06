@@ -251,6 +251,11 @@ public class ParentService(IDbContextFactory<ExaLearnDbContext> dbFactory)
                 .ToListAsync();
             if (iqAttempts.Any(a => a.LessonId == null)) resetActivityKeys.Add("iq");
             db.IqTestAttempts.RemoveRange(iqAttempts);
+
+            var activities = await db.ActivityCompletions
+                .Where(a => a.ChildProfileId == childId)
+                .ToListAsync();
+            db.ActivityCompletions.RemoveRange(activities);
         }
 
         if (clearUnpaidPoints)

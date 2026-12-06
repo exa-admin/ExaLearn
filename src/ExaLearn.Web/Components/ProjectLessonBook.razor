@@ -1,6 +1,8 @@
 @using ExaLearn.Web.Data.Curriculum
+@using System.Text.RegularExpressions
 @implements IAsyncDisposable
 @inject IJSRuntime JS
+@inject FamilySessionService Session
 @{
     var lesson = Project.Lessons[Stage - 1];
     bool prep = Project.Subject.StartsWith("PREP-");
@@ -9,21 +11,33 @@
     var quizTopic = prepTopic ?? (prep ? GrammarStudio.For(track).FirstOrDefault(t => t.Subject==Project.Subject) : null);
     var suffix = prep ? $"?school={track}" : "";
     var courseUrl = prep ? GrammarCatalogue.Hub(track, Project.Year) : $"/courses?year={Project.Year}&subject={Project.Subject}";
+    var nextProject = SubjectProjects.ForCourse(Project.Year, Project.Subject).SkipWhile(p => p.Id != Project.Id).Skip(1).FirstOrDefault();
+    var taskAndEvidence = lesson.Task + " " + lesson.Question + " " + string.Join(" ", Project.Evidence.Select(e => e.Text));
+    bool showCoinTray = Regex.IsMatch(taskAndEvidence, @"\b(coins?|pence|change|receipt|price board|£1|50p|18p|25p|12p)\b", RegexOptions.IgnoreCase);
+    bool showSketchPad = Regex.IsMatch(lesson.Task, @"\b(draw|drawing|sketch|colour|shade|panels?|plan|bars?|line|arrow|symbols?|map|underline|ring|boxes|grid|board)\b", RegexOptions.IgnoreCase);
 }
 <PageTitle>@lesson.Title · @Project.Title · ExaLearn</PageTitle>
-<div class="page-shell stack-md project-book" @ref="_book" data-child="@Child.Id" data-name="@Child.Name" data-project="@Project.Id" data-stage="@Stage">
-    <header class="page-banner">
+<div class="page-shell stack-md project-book" @ref="_book" data-child="@Child.Id" data-name="@Child.Name" data-project="@Project.Id" data-stage="@Stage" data-total="@Project.Lessons.Length">
+    <header class="page-banner project-banner">
         <div>
             <a class="project-back" href="@courseUrl">← Year @Project.Year · @SubjectProjects.SubjectName(Project.Subject)</a>
             <h1 class="page-title">@Project.Title</h1>
             <p class="page-subtitle">@Project.Outcome</p>
+        </div>
+        <div class="project-banner-meta">
+            <span class="badge badge-success tabular">+@ProjectNotebookService.StageRewardPoints pts (@PinHasher.FormatPounds(ProjectNotebookService.StageRewardPoints)) per lesson</span>
+            <div class="project-progress-chip">
+                <span data-project-progress>Loading progress…</span>
+                <div class="project-progress-track"><div class="project-progress-fill" data-project-progress-bar style="width:0%"></div></div>
+            </div>
         </div>
     </header>
     <nav class="project-steps" aria-label="Project lessons">
         @for (var i = 0; i < Project.Lessons.Length; i++)
         {
             <a href="@($"/project/{Project.Id}/{i + 1}{suffix}")" aria-current="@(i + 1 == Stage ? "step" : null)" data-step="@(i + 1)">
-                <span class="project-number">@(i+1)</span>@Project.Lessons[i].Title
+                <span class="project-number">@(i+1)</span>
+                <span class="project-step-title">@Project.Lessons[i].Title</span>
             </a>
         }
     </nav>
@@ -49,10 +63,63 @@
             }
         </section>
         <section class="card card-pad project-work">
-            <p class="lab-kicker">Lesson @Stage of @Project.Lessons.Length</p>
+            <div class="row-between project-work-head">
+                <p class="lab-kicker" style="margin:0;">Lesson @Stage of @Project.Lessons.Length</p>
+                <span class="badge badge-neutral project-status-pill" data-lesson-status>Not started</span>
+            </div>
             <h2>@lesson.Title</h2>
             <p>@lesson.Teaching</p>
             <div class="project-brief"><h3>Your task</h3><p>@lesson.Task</p></div>
+
+            @if (showCoinTray)
+            {
+                <div class="project-tool coin-tray" data-coin-tray>
+                    <div class="row-between">
+                        <h3>UK Coin Builder</h3>
+                        <strong class="coin-total tabular" data-coin-total>Total: 0p</strong>
+                    </div>
+                    <p class="text-xs muted" style="margin:0 0 8px;">Tap coins to count out an amount or make change, then copy your coins into your notebook.</p>
+                    <div class="coin-palette" role="group" aria-label="Add UK coins">
+                        <button type="button" class="uk-coin coin-bronze" data-add-coin="1">1p</button>
+                        <button type="button" class="uk-coin coin-bronze" data-add-coin="2">2p</button>
+                        <button type="button" class="uk-coin coin-silver" data-add-coin="5">5p</button>
+                        <button type="button" class="uk-coin coin-silver" data-add-coin="10">10p</button>
+                        <button type="button" class="uk-coin coin-silver coin-hept" data-add-coin="20">20p</button>
+                        <button type="button" class="uk-coin coin-silver coin-hept" data-add-coin="50">50p</button>
+                        <button type="button" class="uk-coin coin-gold" data-add-coin="100">£1</button>
+                    </div>
+                    <div class="coin-picked" data-coin-picked aria-live="polite"><span class="text-xs muted">No coins added yet.</span></div>
+                    <div class="row-gap" style="margin-top:8px;">
+                        <button type="button" class="btn btn-secondary btn-sm" data-coin-undo>Undo</button>
+                        <button type="button" class="btn btn-secondary btn-sm" data-coin-clear>Clear</button>
+                        <button type="button" class="btn btn-primary btn-sm" data-coin-copy>Copy to notebook</button>
+                    </div>
+                </div>
+            }
+
+            @if (showSketchPad)
+            {
+                <details class="project-tool sketch-pad" data-sketch-pad open="@(!showCoinTray)">
+                    <summary>Drawing &amp; sketch pad (optional — draw right here!)</summary>
+                    <div class="sketch-toolbar">
+                        <div class="sketch-colours" role="group" aria-label="Pen colour">
+                            <button type="button" class="swatch active" data-colour="#1e293b" style="background:#1e293b" aria-label="Black"></button>
+                            <button type="button" class="swatch" data-colour="#2563eb" style="background:#2563eb" aria-label="Blue"></button>
+                            <button type="button" class="swatch" data-colour="#dc2626" style="background:#dc2626" aria-label="Red"></button>
+                            <button type="button" class="swatch" data-colour="#059669" style="background:#059669" aria-label="Green"></button>
+                            <button type="button" class="swatch" data-colour="#d97706" style="background:#d97706" aria-label="Amber"></button>
+                            <button type="button" class="swatch" data-colour="#7c3aed" style="background:#7c3aed" aria-label="Purple"></button>
+                        </div>
+                        <div class="row-gap">
+                            <button type="button" class="btn btn-secondary btn-sm" data-sketch-grid aria-pressed="true">Grid on</button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-sketch-eraser aria-pressed="false">Eraser</button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-sketch-clear>Clear</button>
+                        </div>
+                    </div>
+                    <canvas class="sketch-canvas show-grid" data-sketch-canvas width="560" height="220" aria-label="Drawing canvas for your project work"></canvas>
+                </details>
+            }
+
             @if (Stage > 1)
             {
                 <details><summary>Your earlier work</summary>
@@ -63,8 +130,8 @@
                 </details>
             }
             @if(prep){<h3>Your working</h3>}
-            <label class="label" for="project-notes">@(prep ? "Lesson notebook" : "Project notebook")</label>
-            <textarea id="project-notes" class="project-notes" data-notes rows="5" maxlength="16000" disabled></textarea>
+            <label class="label" for="project-notes">@(prep ? "Lesson notebook" : "Project notebook") <span class="text-xs muted" style="font-weight:400;">(optional — jot down your working or ideas)</span></label>
+            <textarea id="project-notes" class="project-notes" data-notes rows="4" maxlength="16000" disabled placeholder="Write your working, receipt, or ideas here (or use paper / the tools above)…"></textarea>
             <p class="text-xs muted" data-save-note role="status">Loading @Child.Name’s notebook…</p>
             <button class="btn btn-secondary btn-sm" data-retry type="button" hidden>Retry sync</button>
             <section class="project-brief" data-conflict hidden>
@@ -78,7 +145,7 @@
                 </div>
             </section>
             <fieldset data-checkpoint disabled>
-                <legend>Checkpoint</legend><p>@lesson.Question</p>
+                <legend>Checkpoint — Check to finish this lesson</legend><p>@lesson.Question</p>
                 @if (lesson.Options.Length > 0)
                 {
                     @foreach (var option in lesson.Options)
@@ -88,32 +155,64 @@
                 }
                 else
                 {
-                    <label class="label" for="project-answer">Numerical answer</label>
-                    <input class="project-answer" id="project-answer" data-number maxlength="512" type="text" inputmode="decimal" autocomplete="off" />
+                    <label class="label" for="project-answer">Your answer <span class="text-xs muted" style="font-weight:400;">(numbers like 39 or with units like 39p / 14 cm both work)</span></label>
+                    <input class="project-answer" id="project-answer" data-number maxlength="512" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 39 or 39p" />
                 }
-                <button type="button" data-check class="btn btn-primary">Check this lesson</button>
+                <button type="button" data-check class="btn btn-primary">Check my answer</button>
             </fieldset>
-            <p class="project-feedback" role="status" data-feedback></p>
+            <div class="project-feedback" role="status" aria-live="polite" data-feedback></div>
+            <details class="project-hint-box" data-hint-box hidden>
+                <summary>Need a hint?</summary>
+                <p data-hint-text></p>
+            </details>
+
+            <div class="project-complete-cta" data-complete-cta hidden>
+                <div class="project-complete-copy">
+                    <strong data-complete-heading>Great work! Lesson @Stage is finished.</strong>
+                    <p class="text-xs muted" data-complete-sub style="margin:2px 0 0;">Ready for the next step?</p>
+                </div>
+                <div class="row-gap">
+                    @if (Stage < Project.Lessons.Length)
+                    {
+                        <a class="btn btn-success" href="@($"/project/{Project.Id}/{Stage + 1}{suffix}")">Next lesson: @Project.Lessons[Stage].Title →</a>
+                    }
+                    else if (nextProject is not null)
+                    {
+                        <a class="btn btn-success" href="/project/@nextProject.Id/1">Next project: @nextProject.Title →</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-success" href="@courseUrl">Back to Year @Project.Year @SubjectProjects.SubjectName(Project.Subject) →</a>
+                    }
+                </div>
+            </div>
+
             @if(quizTopic is not null){
                 <div class="studio-exit"><h3>Test this skill</h3><p>@quizTopic.Title · 10 questions with explanations</p>
                 <a class="btn btn-primary btn-sm" href="/grammar-schools/paper/@GrammarStudio.QuizId(track,Project.Year,quizTopic.Key,1)">Open topic quiz →</a></div>
             }
-            @if (Stage < Project.Lessons.Length)
-            {
-                <a class="btn btn-secondary" href="@($"/project/{Project.Id}/{Stage + 1}{suffix}")">Next lesson →</a>
-            }
-            else
-            {
-                var next = SubjectProjects.ForCourse(Project.Year, Project.Subject).SkipWhile(p => p.Id != Project.Id).Skip(1).FirstOrDefault();
-                @if (next is not null)
+            <div class="row-between project-footer-nav">
+                @if (Stage > 1)
                 {
-                    <a class="btn btn-primary" href="/project/@next.Id/1">Next project · @next.Title →</a>
+                    <a class="btn btn-secondary btn-sm" href="@($"/project/{Project.Id}/{Stage - 1}{suffix}")">← Previous lesson</a>
                 }
                 else
                 {
-                    <a class="btn btn-secondary" href="@courseUrl">Return to @(prep ? "Grammar School Prep" : SubjectProjects.SubjectName(Project.Subject)) →</a>
+                    <a class="btn btn-secondary btn-sm" href="@courseUrl">← All Year @Project.Year @SubjectProjects.SubjectName(Project.Subject)</a>
                 }
-            }
+                @if (Stage < Project.Lessons.Length)
+                {
+                    <a class="btn btn-secondary btn-sm" href="@($"/project/{Project.Id}/{Stage + 1}{suffix}")">Skip to lesson @(Stage + 1) →</a>
+                }
+                else if (nextProject is not null)
+                {
+                    <a class="btn btn-secondary btn-sm" href="/project/@nextProject.Id/1">Next project · @nextProject.Title →</a>
+                }
+                else
+                {
+                    <a class="btn btn-secondary btn-sm" href="@courseUrl">Return to @(prep ? "Grammar School Prep" : SubjectProjects.SubjectName(Project.Subject)) →</a>
+                }
+            </div>
         </section>
     </div>
 </div>
@@ -125,19 +224,26 @@
     [Parameter, EditorRequired] public ChildProfile Child { get; set; } = default!;
     private ElementReference _book;
     private IJSObjectReference? _module;
+    private DotNetObjectReference<ProjectLessonBook>? _dotNetRef;
+
+    [JSInvokable]
+    public void NotifyWalletChanged() => Session.NotifyStateChanged();
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (!firstRender) return;
         try
         {
+            _dotNetRef = DotNetObjectReference.Create(this);
             _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/project-book.js");
             var lesson = Project.Lessons[Stage - 1];
-            await _module.InvokeVoidAsync("mount", _book, lesson.Feedback);
+            await _module.InvokeVoidAsync("mount", _book, lesson.Feedback, _dotNetRef);
         }
         catch (JSDisconnectedException) { }
     }
     public async ValueTask DisposeAsync()
     {
+        _dotNetRef?.Dispose();
         if (_module is not null)
         {
             try

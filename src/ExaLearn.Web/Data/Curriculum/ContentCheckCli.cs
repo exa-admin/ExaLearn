@@ -56,7 +56,7 @@ public static class ContentCheckCli
         }
 
         var issues = ContentValidator.ValidateCourseTopics(courses, legacy);
-        issues.AddRange(ContentValidator.ValidateIq(iq, IqBankCurriculum.GetLegacyQuestions()));
+        issues.AddRange(ContentValidator.ValidateIq(iq, []));
 
         output.WriteLine($"Course topics: {courses.Count} ({courses.Sum(t => t.Lessons.Length)} lessons, {courses.Sum(t => t.Lessons.Sum(l => l.Questions.Length))} quiz questions)");
         foreach (var t in courses)

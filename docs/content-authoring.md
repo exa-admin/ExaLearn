@@ -283,4 +283,37 @@ public static class Ks3NonVerbal
   `"Tile A"`…`"Tile D"` (or similar) as the options. IQ options are shown in the order written.
 - Each prompt is unique within its key stage. Pitch difficulty to the key stage: KS2 Years 3–6, KS3 Years 7–9,
   KS4 Years 10–11.
-- The test shows 3 random questions per battery, so every question must stand on its own.
+- The test shows 3 questions per battery, so every question must stand on its own. A child is given questions
+  they have not met in their last 12 tests first, so each battery needs at least 12 questions per key stage to
+  give four tests with no repeats.
+- IQ options are not shuffled, so spread the right answer evenly over A, B, C and D within a file.
+- The table in the database follows these files: a question whose prompt is edited or deleted here is replaced or
+  removed the next time the app starts. Past attempts keep their own copy.
+
+### Drawing puzzle pictures with `IqDraw`
+
+Write `using static ExaLearn.Web.Data.Curriculum.IqDraw;` and build the picture instead of typing SVG:
+
+```csharp
+private const string Hook = "##./#../#..";   // rows split by /; # black, + grey, . white
+
+IqItem.Q("KS2", "Spatial", "Turning shapes 3: the top grid makes a quarter turn clockwise. Which tile shows it now?",
+    Study("A 3 by 3 grid with four black squares making an L shape, and four answer grids A to D",
+        [Grid(Hook)], [Grid(Ccw(Hook)), Grid(FlipH(Hook)), Grid(Half(Hook)), Grid(Cw(Hook))]),
+    Tiles, 3, "In a quarter turn clockwise the top row becomes the right-hand column…"),
+```
+
+- **Glyphs** go inside a tile and are joined with `+`: `Circle`, `Square`, `Box`, `Triangle`, `Polygon`, `Diamond`,
+  `Arrow`, `Dot`, `Line`, `Letter`, `Spread` (1–6 copies), `Grid` (a pattern drawn as cells) and `Net` (only the
+  filled cells, optionally lettered, for cube nets and jigsaw pieces). `Turn`, `Mirror`, `FlipUp` and `Scale` move
+  a glyph.
+- **Pattern maths** works out the answer for you: `Cw`, `Ccw`, `Half`, `FlipH`, `FlipV`, `Invert`, `Or`, `And`,
+  `Xor`. Use them for the right answer *and* the wrong ones, so the distractors are real mistakes (turned the wrong
+  way, flipped instead of turned, one step missed).
+- **Layouts**: `Series`, `Matrix` (8 tiles for 3×3, 3 for 2×2), `Analogy`, `Reflection`, `Study` (tiles to look at,
+  answers below), `Choices` (just the four tiles, for odd one out) and `Figure` (one large drawing when the options
+  are words). The first argument is the aria-label: describe the picture without giving the answer away.
+- A layout refuses to build if two answer tiles are identical, which usually means the pattern has a symmetry.
+  Choose shapes with none (an L of four squares, the letters F, G, J, P, R) for turning and mirror puzzles.
+- Odd-one-out questions need exactly one feature that splits the tiles three against one. Check that colour,
+  shape and direction are split two against two, or are all different.

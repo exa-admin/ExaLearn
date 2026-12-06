@@ -59,7 +59,7 @@ public static class ScienceExperimentsCatalog
               <circle cx="300" cy="104" r="32" fill="#DCFCE7" stroke="#059669" stroke-width="1.8"/>
               <circle cx="286" cy="116" r="4" fill="#1D4ED8"/><circle cx="300" cy="122" r="4" fill="#1D4ED8"/>
               <circle cx="314" cy="116" r="4" fill="#1D4ED8"/><circle cx="300" cy="88" r="4" fill="#1D4ED8"/>
-              <text x="300" y="150" text-anchor="middle" fill="#1D4ED8" font-size="9.5" font-weight="700">Blue dots = Xylem vessels</text>
+              <text x="300" y="150" text-anchor="middle" fill="#1D4ED8" font-size="9.5" font-weight="700">Stem cross-section view</text>
             </svg>
             """,
             "What will happen when you slice the celery stem across after 6 hours?",

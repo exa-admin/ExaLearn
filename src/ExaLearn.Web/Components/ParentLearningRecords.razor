@@ -1,12 +1,142 @@
 @inject BrainQuestService Quests
+@inject LearningService Learning
 
 <section aria-labelledby="records-heading">
     <header class="parent-section-heading">
         <h2 id="records-heading">Learning records</h2>
-        <p>Review @Child.Name’s saved work and practice results.</p>
+        <p>Review @Child.Name’s saved work, quiz scores, IQ tests, projects, and interactive lab completions.</p>
     </header>
     <div class="parent-stack">
+        <!-- Structured Curriculum Lesson Progress -->
+        <section class="card card-pad stack-sm" aria-label="Lesson quiz progress">
+            <div class="row-between">
+                <div>
+                    <h3 class="card-title">Structured lessons &amp; quizzes (Year @Child.RegisteredYear)</h3>
+                    <p class="card-sub">@(_records?.LessonProgresses.Count(p => p.QuizPassed) ?? 0) passed · @(_records?.LessonProgresses.Count ?? 0) started</p>
+                </div>
+            </div>
+            @if (_records is null || _records.LessonProgresses.Count == 0)
+            {
+                <p class="text-sm muted" style="margin: 0;">Lesson quiz scores will appear here as @Child.Name completes Year @Child.RegisteredYear lessons.</p>
+            }
+            else
+            {
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid var(--border); text-align: left; color: var(--text-muted);">
+                                <th style="padding: 8px 10px;">Subject</th>
+                                <th style="padding: 8px 10px;">Lesson</th>
+                                <th style="padding: 8px 10px;">Status</th>
+                                <th style="padding: 8px 10px;">Best Quiz</th>
+                                <th style="padding: 8px 10px;">Best IQ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var lp in _records.LessonProgresses)
+                            {
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 8px 10px;">@lp.Lesson.Topic.Subject.Name</td>
+                                    <td style="padding: 8px 10px; font-weight: 600;">@lp.Lesson.Code · @lp.Lesson.Title</td>
+                                    <td style="padding: 8px 10px;">
+                                        @if (lp.IsFullyMastered)
+                                        {
+                                            <span class="badge badge-success">★ Mastered</span>
+                                        }
+                                        else if (lp.QuizPassed)
+                                        {
+                                            <span class="badge badge-success">✓ Quiz Passed</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-warning">In Progress</span>
+                                        }
+                                    </td>
+                                    <td style="padding: 8px 10px;" class="tabular">@(lp.BestQuizScorePct.HasValue ? $"{lp.BestQuizScorePct}%" : "—")</td>
+                                    <td style="padding: 8px 10px;" class="tabular">@(lp.BestIqSas.HasValue ? $"SAS {lp.BestIqSas}" : "—")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+
         <ParentProjectProgress Child="Child" />
+
+        <!-- Interactive Labs: Science Lab, World Globe, Python Code Lab -->
+        <section class="card card-pad stack-sm" aria-label="Interactive lab records">
+            @{
+                var labItems = _records?.Activities.Where(a => a.Category is "Science Lab" or "World Globe" or "Code Lab").ToList() ?? [];
+                var sciCount = labItems.Count(a => a.Category == "Science Lab");
+                var globeCount = labItems.Count(a => a.Category == "World Globe");
+                var codeCount = labItems.Count(a => a.Category == "Code Lab");
+            }
+            <div>
+                <h3 class="card-title">Interactive Labs (Science Lab, World Globe &amp; Code Lab)</h3>
+                <p class="card-sub">@sciCount Science experiments · @globeCount Globe quizzes · @codeCount Code Lab exercises completed</p>
+            </div>
+            @if (labItems.Count == 0)
+            {
+                <p class="text-sm muted" style="margin: 0;">Completed Science experiments, World Globe quizzes, and Python Code Lab exercises will appear here.</p>
+            }
+            else
+            {
+                <div class="stack-sm">
+                    @foreach (var act in labItems.Take(25))
+                    {
+                        <div class="row-between" style="padding: 6px 0; border-top: 1px solid var(--border); gap: 8px; flex-wrap: wrap;">
+                            <div class="row-gap">
+                                <span class="badge @(act.Category == "Science Lab" ? "badge-primary" : act.Category == "World Globe" ? "badge-success" : "badge-violet")">@act.Category</span>
+                                <span class="text-sm" style="font-weight: 600;">@act.Title</span>
+                            </div>
+                            <div class="row-gap text-xs muted tabular">
+                                <span>Score: <strong>@act.BestScorePct%</strong></span>
+                                <span style="color: var(--success); font-weight: 700;">+@act.PointsAwarded pts</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+
+        <!-- IQ Test History -->
+        <section class="card card-pad stack-sm" aria-label="IQ test history">
+            <h3 class="card-title">IQ Test history</h3>
+            @if (_records is null || _records.IqAttempts.Count == 0)
+            {
+                <p class="text-sm muted" style="margin: 0;">IQ test scores and reasoning breakdowns will appear after @Child.Name completes an IQ test.</p>
+            }
+            else
+            {
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid var(--border); text-align: left; color: var(--text-muted);">
+                                <th style="padding: 8px 10px;">Test</th>
+                                <th style="padding: 8px 10px;">Raw</th>
+                                <th style="padding: 8px 10px;">Overall SAS</th>
+                                <th style="padding: 8px 10px;">V / Q / NV / S</th>
+                                <th style="padding: 8px 10px;">Exam Pred.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var iq in _records.IqAttempts)
+                            {
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <td style="padding: 8px 10px; font-weight: 600;">@(iq.Lesson is not null ? iq.Lesson.Title : $"Year {iq.YearGroup} Full IQ Test")</td>
+                                    <td style="padding: 8px 10px;" class="tabular">@iq.RawCorrect/@iq.TotalQuestions (@iq.ScorePct%)</td>
+                                    <td style="padding: 8px 10px; font-weight: 700;" class="tabular">@iq.SasScore</td>
+                                    <td style="padding: 8px 10px;" class="text-xs muted tabular">@iq.VerbalSas / @iq.QuantitativeSas / @iq.NonVerbalSas / @iq.SpatialSas</td>
+                                    <td style="padding: 8px 10px;" class="tabular">@iq.PredictedExamPct%</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+
         <ParentGrammarPapers Child="Child" />
         <section class="card card-pad" aria-label="Brain Quest progress">
             <h3 class="card-title">Brain Quest</h3>
@@ -36,5 +166,14 @@
 @code {
     [Parameter, EditorRequired] public ChildProfile Child { get; set; } = default!;
     private ExaLearn.Web.Data.BrainQuest.QuestProgress? _quest;
-    protected override async Task OnInitializedAsync() => _quest = await Quests.ReadAsync(Child);
+    private ParentRecordsSummary? _records;
+    private int _loadedChildId;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Child.Id == _loadedChildId) return;
+        _loadedChildId = Child.Id;
+        _quest = await Quests.ReadAsync(Child);
+        _records = await Learning.GetParentRecordsAsync(Child.Id, Child.RegisteredYear);
+    }
 }

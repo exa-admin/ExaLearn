@@ -1,3 +1,7 @@
+@using ExaLearn.Web.Data.Curriculum
+@inject ProjectNotebookService Books
+@inject LearningService Learning
+
 <div class="parent-highlights">
     <section class="parent-highlight parent-plan-highlight" aria-labelledby="weekly-heading">
         <div class="parent-highlight-body">
@@ -26,6 +30,44 @@
     </section>
 </div>
 
+<section class="card card-pad" style="margin-bottom: 18px;" aria-labelledby="readiness-heading">
+    @{
+        var lessonsDone = Snapshot.Subjects.Sum(s => s.MasteredLessons);
+        var lessonsTotal = Snapshot.Subjects.Sum(s => s.TotalLessons);
+        var yearDone = lessonsDone + _projectLessonsDone;
+        var yearTotal = lessonsTotal + _projectLessonsTotal;
+        var yearPct = yearTotal > 0 ? (int)Math.Round(yearDone * 100.0 / yearTotal) : 0;
+    }
+    <div class="row-between" style="flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+        <div>
+            <h2 id="readiness-heading" class="card-title">Year @Snapshot.Child.RegisteredYear overall journey</h2>
+            <p class="card-sub">@Snapshot.Child.Name has completed <strong>@yearDone of @yearTotal</strong> curriculum lessons &amp; project stages (@yearPct%).</p>
+        </div>
+        <a class="parent-text-link" href="/parent?section=records">View all learning records <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="progress-track" style="margin-bottom: 12px;">
+        <div class="progress-fill" style="width: @(yearPct)%; background: var(--success);"></div>
+    </div>
+    <div class="grid-4" style="gap: 10px;">
+        <div class="step-box">
+            <div class="text-xs muted">Structured lessons</div>
+            <strong class="tabular" style="font-size: 16px;">@lessonsDone / @lessonsTotal</strong>
+        </div>
+        <div class="step-box">
+            <div class="text-xs muted">Project lessons</div>
+            <strong class="tabular" style="font-size: 16px;">@_projectLessonsDone / @_projectLessonsTotal</strong>
+        </div>
+        <div class="step-box">
+            <div class="text-xs muted">Interactive labs done</div>
+            <strong class="tabular" style="font-size: 16px;">@_labCount</strong>
+        </div>
+        <div class="step-box">
+            <div class="text-xs muted">Latest IQ SAS</div>
+            <strong class="tabular" style="font-size: 16px;">@(Snapshot.LatestSas?.ToString() ?? "—")</strong>
+        </div>
+    </div>
+</section>
+
 <section class="parent-subjects" aria-labelledby="subjects-heading">
     <div class="parent-panel-heading">
         <div><h2 id="subjects-heading">Subject progress</h2>
@@ -47,4 +89,25 @@
 
 @code {
     [Parameter, EditorRequired] public DashboardSnapshot Snapshot { get; set; } = default!;
+
+    private int _loadedChildId;
+    private int _loadedYear;
+    private int _projectLessonsDone;
+    private int _projectLessonsTotal;
+    private int _labCount;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Snapshot.Child.Id == _loadedChildId && Snapshot.Child.RegisteredYear == _loadedYear) return;
+        _loadedChildId = Snapshot.Child.Id;
+        _loadedYear = Snapshot.Child.RegisteredYear;
+
+        var yearProjects = SubjectProjects.All.Where(p => p.Year == Snapshot.Child.RegisteredYear).ToList();
+        var savedMap = (await Books.ProgressAsync(Snapshot.Child.Id)).ToDictionary(p => p.Project.Id);
+        _projectLessonsTotal = yearProjects.Sum(p => p.Lessons.Length);
+        _projectLessonsDone = yearProjects.Sum(p => savedMap.GetValueOrDefault(p.Id)?.Completed ?? 0);
+
+        var activities = await Learning.GetActivityCompletionsAsync(Snapshot.Child.Id);
+        _labCount = activities.Count(a => a.Category is "Science Lab" or "World Globe" or "Code Lab");
+    }
 }

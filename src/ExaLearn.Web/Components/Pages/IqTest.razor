@@ -15,10 +15,17 @@
                     <span class="text-xs muted">Year @_child.RegisteredYear (@_child.KeyStageLabel)</span>
                 }
             </div>
-            <h1 class="page-title">IQ Test &amp; Exam Score Prediction</h1>
-            <p class="page-subtitle">Measures Verbal, Quantitative, Non-Verbal, and Spatial reasoning to estimate your UK exam score.</p>
+            <h1 class="page-title">@(_lessonTitle is not null ? $"IQ Challenge · {_lessonTitle}" : "IQ Test & Exam Score Prediction")</h1>
+            <p class="page-subtitle">Measures Verbal, Quantitative, Non-Verbal, and Spatial reasoning to estimate your UK exam score (score 50%+ to pass).</p>
         </div>
-        @if (LessonId == null) { <span class="badge badge-success tabular">+40 pts (£0.40) on a qualifying attempt</span> }
+        @if (LessonId == null)
+        {
+            <span class="badge badge-success tabular">+40 pts (£0.40) on 50%+ pass</span>
+        }
+        else if (_lessonPoints > 0)
+        {
+            <span class="badge badge-success tabular">+@_lessonPoints pts (@PinHasher.FormatPounds(_lessonPoints)) on 50%+ pass</span>
+        }
     </div>
 
     @if (_loading)
@@ -37,8 +44,10 @@
             <div class="col-7 stack-md">
                 @if (_result is not null)
                 {
-                    <div class="alert alert-success">
-                        <strong>IQ Test Complete!</strong> Score: @_result.Attempt.RawCorrect / @_result.Attempt.TotalQuestions (@_result.Attempt.ScorePct%) ·
+                    bool passed = _result.Attempt.ScorePct >= 50;
+                    <div class="alert @(passed ? "alert-success" : "alert-warning")">
+                        <strong>@(passed ? "✓ IQ Test Passed!" : "Keep practising — aim for 50% or higher to pass.")</strong>
+                        Score: @_result.Attempt.RawCorrect / @_result.Attempt.TotalQuestions (@_result.Attempt.ScorePct%) ·
                         <strong>SAS @_result.Attempt.SasScore</strong> · Predicted Exam Score: <strong>@_result.Attempt.PredictedExamPct%</strong>.
                         @if (_result.PointsAwarded > 0)
                         {
@@ -49,6 +58,24 @@
                             <span> 🎉 This week's plan bonus unlocked (+@_result.WeeklyBonusPoints pts / @PinHasher.FormatPounds(_result.WeeklyBonusPoints))!</span>
                         }
                     </div>
+                    @if (passed && _nav is not null)
+                    {
+                        <div class="next-step-card">
+                            <div>
+                                <strong>🎉 Lesson complete! Ready for the next step?</strong>
+                                <div class="text-xs muted" style="margin-top:2px;">
+                                    @if (_nav.Next is { } nl) { <span>Up next: <strong>@nl.Code @nl.Title</strong></span> }
+                                    else if (_nav.NextProject is { } np) { <span>Try the hands-on project: <strong>@np.Title</strong></span> }
+                                    else { <span>You completed this subject track!</span> }
+                                </div>
+                            </div>
+                            <div class="row-gap">
+                                @if (_nav.Next is { } nlBtn) { <a href="/lesson/@nlBtn.Id" class="btn btn-success">Next lesson: @nlBtn.Title →</a> }
+                                else if (_nav.NextProject is { } npBtn) { <a href="/project/@npBtn.Id/1" class="btn btn-success">Start project: @npBtn.Title →</a> }
+                                else { <a href="/courses" class="btn btn-success">Back to Courses →</a> }
+                            </div>
+                        </div>
+                    }
                 }
 
                 @foreach (var (q, idx) in _questions.Select((q, i) => (q, i)))
@@ -103,12 +130,28 @@
                     </div>
                 }
 
-                <div class="row-between">
-                    <a href="/" class="btn btn-secondary">← Back to Home</a>
-                    @if (_result != null) { <button class="btn btn-secondary" @onclick="() => SelectSet(_practice!.Choice.SetKey)">Try again</button> }
-                    <button type="button" class="btn btn-primary" disabled="@(_saving || _result != null || _answers.Count < _questions.Length || _questions.Length == 0)" @onclick="SubmitAsync">
-                        Submit IQ Test &amp; Calculate Exam Score
-                    </button>
+                <div class="row-between" style="flex-wrap:wrap; gap:8px;">
+                    @if (LessonId.HasValue)
+                    {
+                        <a href="/lesson/@LessonId.Value" class="btn btn-secondary">← Back to Lesson</a>
+                    }
+                    else
+                    {
+                        <a href="/" class="btn btn-secondary">← Back to Home</a>
+                    }
+                    <div class="row-gap">
+                        @if (_result != null) { <button class="btn btn-secondary" @onclick="() => SelectSet(_practice!.Choice.SetKey)">Try again</button> }
+                        @if (_result != null && _nav?.Next is { } nextBottom)
+                        {
+                            <a href="/lesson/@nextBottom.Id" class="btn btn-success">Next lesson: @nextBottom.Title →</a>
+                        }
+                        else if (_result == null)
+                        {
+                            <button type="button" class="btn btn-primary" disabled="@(_saving || _result != null || _answers.Count < _questions.Length || _questions.Length == 0)" @onclick="SubmitAsync">
+                                Submit IQ Test &amp; Calculate Exam Score (@_answers.Count / @_questions.Length)
+                            </button>
+                        }
+                    </div>
                 </div>
             </div>
 
@@ -164,6 +207,9 @@
     [SupplyParameterFromQuery] public int? LessonId { get; set; }
 
     private ChildProfile? _child;
+    private string? _lessonTitle;
+    private int _lessonPoints;
+    private LessonNavigation? _nav;
     private PracticeQuestion[] _questions => _practice?.Content.Questions ?? [];
     private PracticeSession? _practice;
     private List<SetChoice> _choices = [];
@@ -187,6 +233,16 @@
 
         try
         {
+            _lessonTitle = null;
+            _lessonPoints = 0;
+            _nav = null;
+            if (LessonId is int lid)
+            {
+                var (lesson, _) = await Learning.GetLessonAsync(_child.Id, lid);
+                _lessonTitle = lesson?.Title;
+                _lessonPoints = lesson is not null ? lesson.PointsReward - (lesson.PointsReward / 2) : 0;
+                _nav = await Learning.GetLessonNavigationAsync(_child.Id, lid);
+            }
             _choices = LessonId is int id ? await Practice.ChoicesAsync(_child.FamilyAccountId, id) : [];
             _history = await Practice.HistoryAsync(_child.Id, LessonId);
             await SelectSet(_choices.Find(c => c.Kind == "iq" && c.SetKey == RequestedSet)?.SetKey ?? PracticeService.Original);
@@ -200,7 +256,7 @@
     private async Task SelectSet(string key)
     {
         if (_saving || _child == null) return;
-        _practice = await Practice.OpenAsync(_child.FamilyAccountId, LessonId, _child.RegisteredYear, "iq", key);
+        _practice = await Practice.OpenAsync(_child.FamilyAccountId, LessonId, _child.RegisteredYear, "iq", key, _child.Id);
         _answers.Clear(); _result = null; _displayAttempt = null;
     }
 

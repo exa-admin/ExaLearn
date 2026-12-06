@@ -149,19 +149,38 @@ public static class CurriculumSeeder
             }
         }
 
-        // 3. Upsert CAT4 IQ question bank cleanly
-        var existingIqKeys = await db.IqQuestions
-            .Select(q => q.KeyStage + "::" + q.Prompt)
-            .ToListAsync();
-        var iqKeySet = existingIqKeys.ToHashSet();
+        // Save curriculum topics, lessons and quizzes before seeding IQ questions
+        // so any IQ bank issue can never prevent curriculum lessons from being seeded.
+        await db.SaveChangesAsync();
 
-        foreach (var iq in IqBankCurriculum.GetQuestions())
+        // 3. Keep the IQ question table in step with the bank: add new questions, refresh edited ones and
+        //    retire any that are no longer in the bank. Past attempts keep their own copy of the questions.
+        static string IqKey(IqQuestion q) => q.KeyStage + "::" + q.Prompt;
+        var bank = IqBankCurriculum.GetQuestions();
+        if (bank.Count == 0) return;
+
+        var stored = await db.IqQuestions.ToListAsync();
+        var storedByKey = stored.GroupBy(IqKey).ToDictionary(g => g.Key, g => g.First());
+        var bankKeys = new HashSet<string>();
+
+        foreach (var iq in bank)
         {
-            if (iqKeySet.Add(iq.KeyStage + "::" + iq.Prompt))
+            if (!bankKeys.Add(IqKey(iq))) continue;
+            if (storedByKey.TryGetValue(IqKey(iq), out var row))
+            {
+                row.Battery = iq.Battery;
+                row.DiagramSvg = iq.DiagramSvg;
+                row.OptionsJson = iq.OptionsJson;
+                row.CorrectIndex = iq.CorrectIndex;
+                row.Explanation = iq.Explanation;
+            }
+            else
             {
                 db.IqQuestions.Add(iq);
             }
         }
+
+        db.IqQuestions.RemoveRange(stored.Where(q => !bankKeys.Contains(IqKey(q)) || storedByKey[IqKey(q)] != q));
 
         await db.SaveChangesAsync();
     }

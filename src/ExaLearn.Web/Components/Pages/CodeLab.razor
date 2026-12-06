@@ -113,6 +113,7 @@
     private List<CodeLesson> _course = [];
     private ElementReference _root;
     private IJSObjectReference? _module;
+    private DotNetObjectReference<CodeLab>? _dotNetRef;
     private bool _loadError;
 
     protected override async Task OnInitializedAsync()
@@ -127,8 +128,9 @@
         if (_course.Count == 0 || _module is not null || _loadError) return;
         try
         {
+            _dotNetRef = DotNetObjectReference.Create(this);
             _module = await JS.InvokeAsync<IJSObjectReference>("import", "./code-lab/lab.js");
-            await _module.InvokeVoidAsync("mount", _root, _course);
+            await _module.InvokeVoidAsync("mount", _root, _course, _dotNetRef);
         }
         catch (JSDisconnectedException) { }
         catch (JSException)
@@ -138,8 +140,12 @@
         }
     }
 
+    [JSInvokable]
+    public void NotifyWalletChanged() => Session.NotifyStateChanged();
+
     public async ValueTask DisposeAsync()
     {
+        _dotNetRef?.Dispose();
         if (_module is null) return;
         try { await _module.DisposeAsync(); }
         catch (JSDisconnectedException) { }

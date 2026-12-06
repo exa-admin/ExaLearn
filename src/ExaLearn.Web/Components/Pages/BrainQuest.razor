@@ -21,7 +21,7 @@
                 <div class="quest-orbit" aria-hidden="true"><i></i><b></b><em></em></div>
                 <p class="quest-kicker">Puzzle challenge · Year @_child.RegisteredYear · Ages @(_child.RegisteredYear + 4)–@(_child.RegisteredYear + 5)</p>
                 <h1>Brain <span>Quest</span></h1>
-                <p class="quest-lede">Try ten untimed puzzles. Each new quest mixes different puzzle types and adjusts the challenge in each category as you improve.</p>
+                <p class="quest-lede">Try ten untimed puzzles. Each new quest mixes different puzzle types and adjusts the challenge in each category as you improve. Earn up to +25 pts (£0.25) per quest for your first 5 quests each year!</p>
                 <ul class="quest-chips" aria-label="Puzzle categories">
                     @foreach (var category in QuestPuzzles.Categories) { <li>@category</li> }
                 </ul>
@@ -33,6 +33,10 @@
                 {
                     <button class="quest-link" @onclick="() => _screen = Screen.Result">View last result · @_row.LastScore / 10</button>
                 }
+                <div class="row-gap" style="margin-top: 10px;">
+                    <a class="btn btn-secondary btn-sm" href="/">← Back to Home</a>
+                    <a class="btn btn-secondary btn-sm" href="/courses?year=@_child.RegisteredYear">Explore Year @_child.RegisteredYear Courses</a>
+                </div>
             </section>
         }
         else if (_screen == Screen.Puzzle && _row != null)
@@ -78,6 +82,13 @@
                 <div class="quest-inner">
                     <h1 tabindex="-1" @ref="_heading">Quest complete, @_child.Name!</h1>
                     <p class="quest-total"><strong>@_row.LastScore</strong> / @QuestPuzzles.Count correct</p>
+                    @if (_row.Completed <= 5)
+                    {
+                        var rewardPts = _row.LastScore >= 6 ? 25 : 10;
+                        <div class="alert alert-success" style="margin-bottom: 10px;">
+                            <strong>Quest #@_row.Completed finished!</strong> +@rewardPts pts (@PinHasher.FormatPounds(rewardPts)) added to your wallet.
+                        </div>
+                    }
                     <p>Get both puzzles in a category right in two quests in a row to move up a level, up to level 3.</p>
                     <ul class="quest-scores">
                         @foreach (var category in QuestPuzzles.Categories)
@@ -87,7 +98,11 @@
                             <li><span>@category · Next level @next.Level</span><strong>@group.Count(q => q.p.CorrectIndex == _row.Answers[q.i] - '0') / @group.Length</strong></li>
                         }
                     </ul>
-                    <button class="quest-button" disabled="@_busy" @onclick="StartAsync">Start a new quest →</button>
+                    <div class="row-gap" style="margin-top: 12px; flex-wrap: wrap;">
+                        <button class="quest-button" disabled="@_busy" @onclick="StartAsync">Start a new quest →</button>
+                        <a class="btn btn-secondary" href="/">← Back to Home</a>
+                        <a class="btn btn-secondary" href="/courses?year=@_child.RegisteredYear">Explore Year @_child.RegisteredYear Courses</a>
+                    </div>
                 </div>
             </section>
         }
@@ -143,8 +158,10 @@
         try
         {
             var round = _row.RoundId;
+            var wasFinished = _row.Finished;
             SetRow(await Quests.AnswerAsync(_child, round, index, option));
             if (_row == null || _row.RoundId != round) _screen = Screen.Intro;
+            else if (!wasFinished && _row.Finished) Session.NotifyStateChanged();
         }
         catch (Exception ex) { ShowSaveError(ex); }
         finally { _busy = false; }

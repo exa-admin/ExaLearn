@@ -41,8 +41,8 @@ window.ExaLearnGlobe = (() => {
         }
         if (state.mode === "europe") {
             return d3.geoMercator()
-                .center([10, 50.5])
-                .scale(560 * state.scaleFactor)
+                .center([8, 49.5])
+                .scale(510 * state.scaleFactor)
                 .translate([w / 2, h / 2]);
         }
         // Flat Natural Earth cartographic projection
@@ -203,16 +203,43 @@ window.ExaLearnGlobe = (() => {
         }
 
         // Interactive Feature Markers (Mountains, Seas, Continents, Countries)
+        // Render highlighted features last (on top) and avoid overlapping labels.
         const markersGroup = svg.append("g");
+        const isPriority = f =>
+            state.selectedId === f.id
+            || (state.quizActive && state.awaitingNext && (state.targetId === f.id || state.lastClickedId === f.id));
+
+        const visibleMarkers = [];
         state.features.forEach(f => {
             if (!isPointVisible(f.lon, f.lat)) return;
             const projected = state.projection([f.lon, f.lat]);
             if (!projected || Number.isNaN(projected[0]) || Number.isNaN(projected[1])) return;
             const [x, y] = projected;
             if (x < 6 || x > state.width - 6 || y < 6 || y > state.height - 6) return;
+            visibleMarkers.push({ f, x, y, priority: isPriority(f) });
+        });
 
+        // Claim label rectangles priority-first so selected/target labels always display clearly
+        const placedBoxes = [];
+        const labelVisible = new Set();
+        const overlap = (a, b) => !(a.x2 < b.x1 || a.x1 > b.x2 || a.y2 < b.y1 || a.y1 > b.y2);
+        const labelOrder = [...visibleMarkers].sort((a, b) => Number(b.priority) - Number(a.priority));
+        labelOrder.forEach(({ f, x, y, priority }) => {
+            const wantLabel = !state.quizActive || (state.awaitingNext && (state.targetId === f.id || state.lastClickedId === f.id));
+            if (!wantLabel) return;
+            const halfW = (f.name.length * 6.4 + 12) / 2;
+            const box = { x1: x - halfW, y1: y - 26, x2: x + halfW, y2: y - 10 };
+            if (priority || !placedBoxes.some(b => overlap(box, b))) {
+                placedBoxes.push(box);
+                labelVisible.add(f.id);
+            }
+        });
+
+        // Draw non-priority markers first, priority markers on top
+        const drawOrder = [...visibleMarkers].sort((a, b) => Number(a.priority) - Number(b.priority));
+        drawOrder.forEach(({ f, x, y }) => {
             const fill = getPinColor(f);
-            const showLabel = !state.quizActive || (state.awaitingNext && (state.targetId === f.id || state.lastClickedId === f.id));
+            const showLabel = labelVisible.has(f.id);
             const isHighlighted = state.selectedId === f.id || (state.quizActive && state.awaitingNext && state.targetId === f.id);
 
             const g = markersGroup.append("g")
@@ -224,6 +251,8 @@ window.ExaLearnGlobe = (() => {
                         state.dotNetRef.invokeMethodAsync("OnFeatureSelectedFromJs", f.id);
                     }
                 });
+
+            g.append("title").text(`${f.name} (${f.category})`);
 
             if (isHighlighted) {
                 g.append("circle").attr("r", 15).attr("fill", fill).attr("fill-opacity", 0.30);

@@ -29,11 +29,18 @@
                     @for (int i = 0; i < project.Lessons.Length; i++)
                     {
                         var page = _pages.Find(n => n.Stage == i + 1);
+                        var hasDraft = page is not null && (page.Notes != "" || page.Answer != "");
                         <li>
                             <strong>@project.Lessons[i].Title</strong>
-                            <span class="badge @(page?.Complete == true ? "badge-success" : "badge-primary")">@(page?.Complete == true ? "Completed" : page is not null && (page.Notes != "" || page.Answer != "") ? "Draft" : "Not started")</span>
+                            <span class="badge @(page?.Complete == true ? "badge-success" : hasDraft ? "badge-warning" : "badge-neutral")">@(page?.Complete == true ? "✓ Completed" : hasDraft ? "Draft" : "Not started")</span>
                             @if (!string.IsNullOrEmpty(page?.Notes)) { <p class="project-previous">@(page.Notes)</p> }
-                            @if (!string.IsNullOrEmpty(page?.Answer)) { <p class="text-xs muted">Checkpoint answer · @(page.Answer)</p> }
+                            <p class="text-xs muted">
+                                @if (!string.IsNullOrEmpty(page?.Answer))
+                                {
+                                    <span>Child's answer: <strong>@(page.Answer)</strong> · </span>
+                                }
+                                <span>Expected: <strong>@project.Lessons[i].Answer</strong></span>
+                            </p>
                         </li>
                     }
                 </ol>

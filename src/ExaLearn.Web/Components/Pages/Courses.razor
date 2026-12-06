@@ -104,30 +104,68 @@
         <section class="course-projects subject-theme" aria-labelledby="course-projects-title">
             <div class="project-section-head">
                 <h2 id="course-projects-title">Hands-on projects</h2>
-                <span>@projects.Sum(p => p.Lessons.Length) project lessons</span>
+                <span>@projects.Sum(p => p.Lessons.Length) project lessons · +15 pts (£0.15) each</span>
             </div>
             <div class="course-project-grid">
                 @for (int index = 0; index < projects.Length; index++)
                 {
                     var project = projects[index];
                     var progress = _projectProgress.GetValueOrDefault(project.Id);
+                    var doneCount = progress?.Completed ?? 0;
+                    var totalCount = project.Lessons.Length;
+                    var pct = totalCount > 0 ? (int)Math.Round(doneCount * 100.0 / totalCount) : 0;
+                    var allDone = doneCount >= totalCount && totalCount > 0;
+                    var resumeStage = progress?.ResumeStage ?? 1;
                     <article class="course-project-card">
-                        <p class="project-phase">@(index == 0 ? "Guided project" : "Further challenge")</p>
-                        <h3><a href="/project/@project.Id/@(progress?.ResumeStage ?? 1)">@project.Title</a></h3>
+                        <div class="row-between" style="gap: 8px; flex-wrap: wrap;">
+                            <p class="project-phase" style="margin: 0;">@(index == 0 ? "Guided project" : "Further challenge")</p>
+                            @if (allDone)
+                            {
+                                <span class="badge badge-success">✓ Project Completed</span>
+                            }
+                            else if (doneCount > 0)
+                            {
+                                <span class="badge badge-warning">@doneCount / @totalCount completed</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-neutral">Not started</span>
+                            }
+                        </div>
+                        <h3><a href="/project/@project.Id/@resumeStage">@project.Title</a></h3>
                         <p>@project.Outcome</p>
-                        @if (progress is not null)
-                        {
-                            <p class="text-xs"><strong>@progress.Completed / @project.Lessons.Length lessons completed</strong></p>
-                        }
+                        <div class="course-project-progress">
+                            <div class="row-between text-xs muted tabular" style="margin-bottom: 4px;">
+                                <span>@doneCount of @totalCount lessons finished</span>
+                                <strong>@pct%</strong>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" style="width: @(pct)%; background: @(allDone ? "var(--success)" : "var(--subject-accent)");"></div>
+                            </div>
+                        </div>
                         <ol>
                             @for (int n = 0; n < project.Lessons.Length; n++)
                             {
                                 var saved = progress?.Stages.Find(s => s.Stage == n + 1);
-                                <li><a href="/project/@project.Id/@(n + 1)">@project.Lessons[n].Title</a>
-                                    @if (saved is not null) { <span class="text-xs muted"> · @(saved.Complete ? "Completed" : "Draft")</span> }
+                                <li>
+                                    <a href="/project/@project.Id/@(n + 1)">@project.Lessons[n].Title</a>
+                                    @if (saved?.Complete == true)
+                                    {
+                                        <span class="badge badge-success course-status-pill" style="margin-left: 6px;">✓ Completed</span>
+                                    }
+                                    else if (saved is not null)
+                                    {
+                                        <span class="badge badge-warning course-status-pill" style="margin-left: 6px;">Draft</span>
+                                    }
                                 </li>
                             }
                         </ol>
+                        <div class="course-project-cta">
+                            <span class="text-xs muted tabular">+@(totalCount * 15) pts total</span>
+                            <a href="/project/@project.Id/@resumeStage" class="btn btn-sm @(allDone ? "btn-success" : "course-action")">
+                                @(allDone ? "Review completed ✓" : doneCount > 0 ? $"Continue Lesson {resumeStage} →" : "Start project →")
+                            </a>
+                        </div>
                     </article>
                 }
             </div>
@@ -168,13 +206,24 @@
             {
                 _progressMap.TryGetValue(lesson.Id, out var prog);
                 int quizPct = prog?.BestQuizScorePct ?? 0;
-                string statusColor = prog?.IsFullyMastered == true
+                bool mastered = prog?.IsFullyMastered == true;
+                bool quizPassed = prog?.QuizPassed == true;
+                bool started = prog?.ExplanationRead == true || prog?.BestQuizScorePct.HasValue == true || prog?.BestIqSas.HasValue == true;
+                string statusColor = (mastered || quizPassed)
                     ? "var(--success)"
-                    : (quizPct > 0 ? "var(--warning)" : "var(--border-strong)");
+                    : (started ? "var(--warning)" : "var(--border-strong)");
+                string statusClass = mastered ? "badge-success"
+                    : quizPassed ? "badge-success"
+                    : started ? "badge-warning"
+                    : "badge-neutral";
+                string statusText = mastered ? "★ Mastered"
+                    : quizPassed ? "✓ Completed"
+                    : started ? "In Progress"
+                    : "Not Started";
 
                 <div class="list-row">
                     <div class="course-lesson">
-                        <span style="width: 10px; height: 10px; border-radius: 50%; background: @statusColor; flex-shrink: 0;"></span>
+                        <span class="badge @statusClass course-status-pill">@statusText</span>
                         <span class="font-mono text-xs muted">@lesson.Code</span>
                         <div>
                             <div class="row-gap" style="gap: 6px;">
@@ -211,7 +260,7 @@
                             +@lesson.PointsReward pts (@PinHasher.FormatPounds(lesson.PointsReward))
                         </div>
 
-                        <a href="/lesson/@lesson.Id" class="btn btn-sm course-action" aria-label="Open @lesson.Title">Open →</a>
+                        <a href="/lesson/@lesson.Id" class="btn btn-sm course-action" aria-label="Open @lesson.Title">@(quizPassed ? "Review →" : started ? "Continue →" : "Start →")</a>
                     </div>
                 </div>
             }
@@ -269,9 +318,9 @@
         if (_child is null) return;
         var year = Year is >= 3 and <= 11 ? Year.Value : _child.RegisteredYear;
         var subject = _subjects.FirstOrDefault(s => string.Equals(s.Code, Subject, StringComparison.OrdinalIgnoreCase))?.Code ?? "MATHS";
-        if (_topics.Count > 0 && year == _selectedYear && subject == _selectedSubject) return;
         _selectedYear = year;
         _selectedSubject = subject;
+        _projectProgress = (await Books.ProgressAsync(_child.Id)).ToDictionary(p => p.Project.Id);
         var (topics, prog) = await Learning.GetCoursesForYearAndSubjectAsync(_child.Id, year, subject);
         if (year != _selectedYear || subject != _selectedSubject) return;
         _topics = topics;

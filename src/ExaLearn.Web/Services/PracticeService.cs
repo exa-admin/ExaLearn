@@ -55,7 +55,8 @@ public class PracticeService(IDbContextFactory<ExaLearnDbContext> factory, Learn
         return await ChoicesAsync(db, familyId, lessonId);
     }
 
-    public async Task<PracticeSession> OpenAsync(int familyId, int? lessonId, int year, string kind, string key = Original)
+    /// <param name="childId">The child taking the practice, so an IQ test can avoid questions they have already had.</param>
+    public async Task<PracticeSession> OpenAsync(int familyId, int? lessonId, int year, string kind, string key = Original, int? childId = null)
     {
         await using var db = await factory.CreateDbContextAsync();
         Lesson? lesson = null;
@@ -75,7 +76,7 @@ public class PracticeService(IDbContextFactory<ExaLearnDbContext> factory, Learn
         {
             "quiz" when lesson != null => new PracticeSet(kind, "Lesson quiz", lesson.QuizQuestions.OrderBy(q => q.OrderIndex)
                 .Select(q => new PracticeQuestion(q.Prompt, [.. LearningService.ParseOptions(q.OptionsJson)], q.CorrectIndex, q.Explanation)).ToArray()),
-            "iq" => new PracticeSet(kind, "IQ practice", (await learning.GetIqQuestionsForYearAsync(year))
+            "iq" => new PracticeSet(kind, "IQ practice", (await learning.GetIqQuestionsForYearAsync(year, childId))
                 .Select(q => new PracticeQuestion(q.Prompt, [.. LearningService.ParseOptions(q.OptionsJson)], q.CorrectIndex, q.Explanation, q.Battery, q.DiagramSvg)).ToArray()),
             _ => throw new InvalidDataException("Choose a lesson quiz or IQ set.")
         };

@@ -1,5 +1,6 @@
 @page "/"
 @attribute [AllowAnonymous]
+@using ExaLearn.Web.Data.Curriculum
 @inject FamilySessionService Session
 @inject ProjectNotebookService Books
 @inject LearningService Learning
@@ -81,8 +82,8 @@ else if (_snap is not null)
     var planTotal = _snap.PlanItems.Count;
     var planDone = _snap.PlanItems.Count(p => p.IsCompleted);
     var planPct = planTotal > 0 ? (int)Math.Round(planDone * 100.0 / planTotal) : 0;
-    var nextLesson = _snap.PlanItems.FirstOrDefault(p => !p.IsCompleted)?.Resource
-                     ?? _snap.PlanItems.FirstOrDefault()?.Resource;
+    var nextLesson = _snap.PlanItems.FirstOrDefault(p => !p.IsCompleted)
+                     ?? _snap.PlanItems.FirstOrDefault();
     var planPointsValue = _snap.PlanItems.Sum(i => i.Resource.Points) + (_snap.ActivePlan?.CompletionBonusPoints ?? 0);
 
     <div class="page-shell stack-lg">
@@ -97,9 +98,13 @@ else if (_snap is not null)
                 <p class="page-subtitle">Structured UK curriculum lessons with visual diagrams, practice quizzes, and IQ tests.</p>
             </div>
             <div class="row-gap">
-                @if (nextLesson is not null)
+                @if (nextLesson is not null && !nextLesson.IsCompleted)
                 {
-                    <a href="@nextLesson.Href" class="btn btn-primary">Open next activity →</a>
+                    <a href="@nextLesson.NextHref" class="btn btn-primary">Continue weekly plan →</a>
+                }
+                else if (_nextSuggestion is not null)
+                {
+                    <a href="@_nextSuggestion.Href" class="btn btn-primary">@_nextSuggestion.ActionLabel</a>
                 }
                 else
                 {
@@ -110,12 +115,35 @@ else if (_snap is not null)
             </div>
         </div>
 
+        @if (_nextSuggestion is not null)
+        {
+            var lessonsDone = _snap.Subjects.Sum(s => s.MasteredLessons);
+            var lessonsTotal = _snap.Subjects.Sum(s => s.TotalLessons);
+            var journeyDone = lessonsDone + _projectLessonsDone;
+            var journeyTotal = lessonsTotal + _projectLessonsTotal;
+            var journeyPct = journeyTotal > 0 ? (int)Math.Round(journeyDone * 100.0 / journeyTotal) : 0;
+            <section class="next-step-card" aria-label="Year @child.RegisteredYear learning journey">
+                <div style="flex: 1 1 320px;">
+                    <div class="row-gap" style="margin-bottom: 4px;">
+                        <span class="badge badge-success">@_nextSuggestion.Badge</span>
+                        <span class="text-xs muted tabular">Year @child.RegisteredYear progress: <strong>@journeyDone / @journeyTotal</strong> (@journeyPct%) · @lessonsDone/@lessonsTotal lessons · @_projectLessonsDone/@_projectLessonsTotal project stages</span>
+                    </div>
+                    <strong>Next up: @_nextSuggestion.Title</strong>
+                    <div class="text-xs muted">@_nextSuggestion.Subtitle</div>
+                </div>
+                <div class="row-gap">
+                    <a class="btn btn-success" href="@_nextSuggestion.Href">@_nextSuggestion.ActionLabel</a>
+                    <a class="btn btn-secondary btn-sm" href="/courses?year=@child.RegisteredYear">All subjects</a>
+                </div>
+            </section>
+        }
+
         @if (_resume is { } resume)
         {
             <section class="card card-pad row-between notebook-resume">
                 <div>
                     <h2 class="card-title">Continue your project</h2>
-                    <p class="card-sub">@resume.Project.Title · Lesson @resume.ResumeStage of @resume.Project.Lessons.Length · @resume.Project.Lessons[resume.ResumeStage - 1].Title</p>
+                    <p class="card-sub">@resume.Project.Title · Lesson @resume.ResumeStage of @resume.Project.Lessons.Length · @resume.Project.Lessons[resume.ResumeStage - 1].Title (@resume.Completed/@resume.Project.Lessons.Length done)</p>
                 </div>
                 <a class="btn btn-primary" href="/project/@resume.Project.Id/@resume.ResumeStage">Continue project →</a>
             </section>
@@ -224,7 +252,7 @@ else if (_snap is not null)
                             var started = explainDone || prog?.BestQuizScorePct.HasValue == true || prog?.BestIqSas.HasValue == true;
                             var state = pi.IsCompleted ? "done" : started ? "progress" : "todo";
                             // In a started module the first unfinished step is the one to pick up next.
-                            var nextStep = state != "progress" ? 0 : !explainDone ? 1 : !quizDone ? 2 : 3;
+                            var nextStep = state == "progress" ? pi.NextStep : 0;
                             <div class="list-row plan-row plan-@state">
                                 <div style="display: flex; gap: 12px; align-items: flex-start;">
                                     <span class="plan-mark" aria-hidden="true">@(state == "done" ? "✓" : "")</span>
@@ -243,7 +271,7 @@ else if (_snap is not null)
                                             else
                                             {
                                                 <span class="badge @(pi.IsCompleted ? "badge-success" : "badge-neutral")">@(pi.IsCompleted ? "Completed ✓" : "Planned")</span>
-                                                <span class="text-xs muted">@(l.Key.StartsWith("code:") && !pi.IsCompleted ? "Show your completed exercises to a parent." : l.Topic)</span>
+                                                <span class="text-xs muted">@(l.Key.StartsWith("code:") && !pi.IsCompleted ? "Complete the exercises in Code Lab to mark finished automatically." : l.Topic)</span>
                                             }
                                         </div>
                                     </div>
@@ -252,8 +280,8 @@ else if (_snap is not null)
                                     <span class="text-xs tabular" style="font-weight: 700; color: @(pi.IsCompleted ? "var(--success)" : "var(--text-muted)");">
                                         @(l.Points > 0 ? $"+{l.Points} pts ({PinHasher.FormatPounds(l.Points)})" : "")
                                     </span>
-                                    <a href="@l.Href" class="btn btn-secondary btn-sm">
-                                        @(pi.IsCompleted ? "Review" : "Open →")
+                                    <a href="@pi.NextHref" class="btn btn-secondary btn-sm">
+                                        @pi.NextLabel
                                     </a>
                                 </div>
                             </div>
@@ -317,6 +345,13 @@ else if (_snap is not null)
                             <div class="text-xs muted">Biology, Chemistry &amp; Physics practicals</div>
                         </div>
                         <span class="badge badge-primary">+40p</span>
+                    </a>
+                    <a href="/code-lab?year=@child.RegisteredYear" class="step-box row-between" style="background: #F5F3FF; border-color: #DDD6FE;">
+                        <div>
+                            <div style="font-weight: 700; font-size: 13px; color: #5B21B6;">Python Code Lab</div>
+                            <div class="text-xs muted">Year @child.RegisteredYear coding challenges &amp; projects</div>
+                        </div>
+                        <span class="badge badge-violet">+10p/ex</span>
                     </a>
                     <a href="/courses?year=@child.RegisteredYear&subject=ENGLISH" class="step-box row-between" style="background: var(--warning-soft); border-color: #FDE68A;">
                         <div>
@@ -394,6 +429,9 @@ else if (_snap is not null)
     private bool _isAuthenticated;
     private DashboardSnapshot? _snap;
     private SavedProject? _resume;
+    private NextActivitySuggestion? _nextSuggestion;
+    private int _projectLessonsDone;
+    private int _projectLessonsTotal;
 
     protected override async Task OnInitializedAsync()
     {
@@ -414,7 +452,14 @@ else if (_snap is not null)
         }
 
         _snap = await Learning.GetDashboardAsync(child.Id, child.RegisteredYear);
-        _resume = (await Books.ProgressAsync(child.Id)).FirstOrDefault(p => p.Completed < p.Project.Lessons.Length);
+        _nextSuggestion = await Learning.GetNextRecommendedActivityAsync(child.Id, child.RegisteredYear);
+        var savedProjects = await Books.ProgressAsync(child.Id);
+        var savedMap = savedProjects.ToDictionary(p => p.Project.Id);
+        var yearProjects = SubjectProjects.All.Where(p => p.Year == child.RegisteredYear).ToList();
+        _projectLessonsTotal = yearProjects.Sum(p => p.Lessons.Length);
+        _projectLessonsDone = yearProjects.Sum(p => savedMap.GetValueOrDefault(p.Id)?.Completed ?? 0);
+        _resume = savedProjects.FirstOrDefault(p => p.Project.Year == child.RegisteredYear && !p.IsComplete)
+                  ?? savedProjects.FirstOrDefault(p => !p.IsComplete);
         _loading = false;
     }
 

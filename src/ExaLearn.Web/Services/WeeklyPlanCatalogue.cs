@@ -50,7 +50,7 @@ public static class WeeklyPlanCatalogue
         {
             int year = lesson.Year!.Value;
             result.Add(new($"code:{lesson.Id}", lesson.Title, "Python Code Lab", lesson.Project ?? "Core lessons",
-                $"/code-lab?year={year}&lesson={Uri.EscapeDataString(lesson.Id)}", year, year));
+                $"/code-lab?year={year}&lesson={Uri.EscapeDataString(lesson.Id)}", year, year, lesson.Exercises.Length * 10));
         }
         foreach (var lab in ScienceExperimentsCatalog.GetAll())
         {
@@ -78,7 +78,7 @@ public static class WeeklyPlanCatalogue
     {
         for (int i = 0; i < p.Lessons.Length; i++)
             result.Add(new(PlanResource.StageKey(p.Id, i+1), p.Lessons[i].Title, group, topic,
-                $"/project/{p.Id}/{i+1}{query}", p.Year, p.Year));
+                $"/project/{p.Id}/{i+1}{query}", p.Year, p.Year, ProjectNotebookService.StageRewardPoints));
     }
 
     private static void AddPaper(List<PlanResource> result, string id, string title, int year, string school)

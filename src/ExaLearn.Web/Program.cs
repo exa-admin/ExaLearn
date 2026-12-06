@@ -200,6 +200,7 @@ _ = Task.Run(async () =>
             await PracticeSchema.EnsureQuizPointsAsync(db);
             await PracticeSchema.EnsureWeeklyPlanActivitiesAsync(db);
             await PracticeSchema.EnsureCodeLabAsync(db);
+            await PracticeSchema.EnsureActivityCompletionsAsync(db);
             await CurriculumSeeder.SeedAsync(db);
             var lessonCount = await db.Lessons.CountAsync();
             dbInitState.MarkReady(lessonCount);

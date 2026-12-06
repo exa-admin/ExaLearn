@@ -19,12 +19,12 @@
 
         <div class="row-gap">
             <div class="pill-bar">
-                <button type="button" class="pill-btn @(_viewMode == "globe" ? "active" : "")" @onclick='() => SetViewModeAsync("globe")'>3D Globe</button>
-                <button type="button" class="pill-btn @(_viewMode == "flat" ? "active" : "")" @onclick='() => SetViewModeAsync("flat")'>Flat World</button>
-                <button type="button" class="pill-btn @(_viewMode == "europe" ? "active" : "")" @onclick='() => SetViewModeAsync("europe")'>Europe &amp; UK</button>
+                <button type="button" class="pill-btn @(_viewMode == "globe" ? "active" : "")" @onclick='() => SetViewModeAsync("globe")'>3D Globe @(_completedModes.Contains("globe") ? "✓" : "")</button>
+                <button type="button" class="pill-btn @(_viewMode == "flat" ? "active" : "")" @onclick='() => SetViewModeAsync("flat")'>Flat World @(_completedModes.Contains("flat") ? "✓" : "")</button>
+                <button type="button" class="pill-btn @(_viewMode == "europe" ? "active" : "")" @onclick='() => SetViewModeAsync("europe")'>Europe &amp; UK @(_completedModes.Contains("europe") ? "✓" : "")</button>
             </div>
             <button type="button" class="btn @(_quizActive ? "btn-secondary" : "btn-primary") btn-sm" @onclick="ToggleQuizModeAsync">
-                @(_quizActive ? "Exit Quiz Mode" : "Start Map Quiz (+50p)")
+                @(_quizActive ? "Exit Quiz Mode" : _completedModes.Contains(_viewMode) ? "Replay Map Quiz" : "Start Map Quiz (+50p)")
             </button>
         </div>
     </div>
@@ -61,7 +61,7 @@
         <div class="card card-pad" style="border-color: var(--primary); background: var(--primary-soft);">
             @if (_quizFinished)
             {
-                <div class="row-between">
+                <div class="row-between" style="flex-wrap: wrap; gap: 10px;">
                     <div>
                         <div style="font-weight: 800; font-size: 16px; color: var(--primary);">
                             Globe Quiz Complete! Score: @_quizCorrect / @_quizQueue.Count (@QuizScorePct%)
@@ -71,18 +71,33 @@
                             {
                                 <strong style="color: var(--success);">+@_quizPointsAwarded pts (@PinHasher.FormatPounds(_quizPointsAwarded)) added to your wallet!</strong>
                             }
+                            else if (QuizScorePct >= 75)
+                            {
+                                <strong style="color: var(--success);">✓ Great score! You already claimed the +50p reward for @ViewLabel(_viewMode) — try another map view!</strong>
+                            }
                             else
                             {
                                 <span>Score 75% or higher to earn +50 pts (£0.50). Try again!</span>
                             }
                         </div>
                     </div>
-                    <button type="button" class="btn btn-primary btn-sm" @onclick="StartQuizAsync">Play New Round →</button>
+                    <div class="row-gap">
+                        <button type="button" class="btn btn-primary btn-sm" @onclick="StartQuizAsync">Play New Round</button>
+                        @if (NextIncompleteMode is { } nextMode)
+                        {
+                            <button type="button" class="btn btn-success btn-sm" @onclick="() => SetViewModeAsync(nextMode)">Try @ViewLabel(nextMode) →</button>
+                        }
+                        else
+                        {
+                            <a href="/courses?subject=GEOG" class="btn btn-success btn-sm">Geography Courses →</a>
+                        }
+                    </div>
                 </div>
             }
             else if (CurrentTarget is not null)
             {
-                <div class="row-between">
+                var answeredSoFar = _awaitingNext ? _quizIndex + 1 : _quizIndex;
+                <div class="row-between" style="flex-wrap: wrap; gap: 10px;">
                     <div>
                         <span class="badge badge-primary">Question @(_quizIndex + 1) of @_quizQueue.Count · @CurrentTarget.Category</span>
                         <div style="font-size: 17px; font-weight: 800; margin-top: 6px; color: var(--text);">
@@ -96,10 +111,12 @@
                         }
                     </div>
                     <div class="row-gap">
-                        <span class="badge badge-success tabular">Score: @_quizCorrect / @_quizIndex</span>
+                        <span class="badge badge-success tabular">Score: @_quizCorrect / @answeredSoFar</span>
                         @if (_awaitingNext)
                         {
-                            <button type="button" class="btn btn-primary btn-sm" @onclick="NextQuizQuestionAsync">Next Location →</button>
+                            <button type="button" class="btn btn-primary btn-sm" @onclick="NextQuizQuestionAsync">
+                                @(_quizIndex == _quizQueue.Count - 1 ? "See Final Score →" : "Next Location →")
+                            </button>
                         }
                     </div>
                 </div>
@@ -119,7 +136,7 @@
                 </div>
             </div>
 
-            <div id="exalearn-globe-canvas" style="width: 100%; min-height: 430px; border-radius: 12px; overflow: hidden; background: #071830;"></div>
+            <div id="exalearn-globe-canvas" style="width: 100%; aspect-ratio: 820 / 500; border-radius: 12px; overflow: hidden; background: #071830;"></div>
 
             <div class="row-between text-xs muted" style="padding-top: 2px;">
                 <div class="row-gap" style="gap: 14px;">
@@ -145,7 +162,7 @@
                     <div class="text-xs" style="font-weight: 700; color: var(--primary);">@_selectedFeature.RegionLabel</div>
                     <p class="text-sm" style="margin: 4px 0 0; line-height: 1.6;">@_selectedFeature.KeyFact</p>
                     <div class="alert alert-info" style="margin-top: 6px;">
-                        <strong>UK Geography Exam Link:</strong> @_selectedFeature.UkExamNote
+                        <strong>@(_child?.RegisteredYear <= 6 ? "Geography Explorer Tip:" : "UK Geography Exam Link:")</strong> @GetNoteForYear(_selectedFeature)
                     </div>
                 }
                 else
@@ -200,6 +217,35 @@
     private int _quizIndex;
     private int _quizCorrect;
     private int _quizPointsAwarded;
+    private readonly HashSet<string> _completedModes = [];
+
+    private string? NextIncompleteMode =>
+        new[] { "globe", "flat", "europe" }.FirstOrDefault(m => m != _viewMode && !_completedModes.Contains(m));
+
+    private static string ViewLabel(string mode) => mode switch
+    {
+        "flat" => "Flat World",
+        "europe" => "Europe & UK",
+        _ => "3D Globe"
+    };
+
+    private string GetNoteForYear(AtlasFeature f)
+    {
+        if (_child is null || _child.RegisteredYear > 6) return f.UkExamNote;
+        return f.Id switch
+        {
+            "mtn-alps" => "The Alps are Europe's highest mountain range — snow stays on the highest peaks all year round, and meltwater feeds major European rivers.",
+            "cont-sa" => "South America holds the Amazon Rainforest, the world's largest tropical rainforest, home to millions of plant and animal species.",
+            "ctry-usa" => "The United States stretches right across North America from the Atlantic Ocean in the east to the Pacific Ocean in the west.",
+            "ctry-br" => "Brazil is the largest country in South America and is famous for the Amazon River and Amazon Rainforest.",
+            "ctry-jp" => "Japan is made of islands in the Pacific Ocean and has many mountains and volcanoes, including Mount Fuji.",
+            "mtn-him" => "The Himalayas contain Mount Everest — the tallest mountain above sea level on Earth!",
+            "mtn-and" => "The Andes run all the way down the western side of South America, making them the longest mountain range on land.",
+            "cont-af" => "Africa crosses the Equator and includes both the huge Sahara Desert in the north and lush rainforests in the middle.",
+            "cont-na" => "North America reaches from the icy Arctic in northern Canada down to warm tropical beaches in Mexico.",
+            _ => f.UkExamNote
+        };
+    }
 
     private List<AtlasFeature> ScopeFeatures =>
         _viewMode == "europe"
@@ -226,6 +272,9 @@
             return;
         }
         _selectedFeature = _allFeatures.FirstOrDefault(f => f.Id == "mtn-alps");
+        var saved = await Learning.GetActivityCompletionsAsync(_child.Id, "globe:");
+        foreach (var item in saved)
+            _completedModes.Add(item.ActivityKey["globe:".Length..]);
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -294,11 +343,6 @@
         {
             _lastCorrect = false;
             _quizFeedback = $"You clicked {clicked.Name}. {CurrentTarget.Name} is now highlighted in green on the globe!";
-        }
-
-        if (_quizIndex == _quizQueue.Count - 1)
-        {
-            await FinishQuizAsync();
         }
 
         await RenderGlobeAsync(focusLon: _viewMode == "globe" ? CurrentTarget.Lon : null,
@@ -390,11 +434,17 @@
         _quizFinished = true;
         if (_child is not null && QuizScorePct >= 75)
         {
-            _quizPointsAwarded = await Learning.AwardActivityPointsAsync(
+            var (awarded, _) = await Learning.RecordUniqueActivityAsync(
                 _child.Id,
-                $"Geography Vector Globe Quiz ({_viewMode} · {QuizScorePct}%)",
-                50, "globe");
-            Session.NotifyStateChanged();
+                $"globe:{_viewMode}",
+                "World Globe",
+                $"Map Quiz ({ViewLabel(_viewMode)})",
+                QuizScorePct,
+                50,
+                "globe");
+            _quizPointsAwarded = awarded;
+            _completedModes.Add(_viewMode);
+            if (awarded > 0) Session.NotifyStateChanged();
         }
     }
 

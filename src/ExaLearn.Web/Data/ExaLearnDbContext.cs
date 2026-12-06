@@ -27,6 +27,7 @@ public class ExaLearnDbContext(DbContextOptions<ExaLearnDbContext> options) : Db
     public DbSet<CodeLabUpload> CodeLabUploads => Set<CodeLabUpload>();
     public DbSet<PracticeRevision> PracticeRevisions => Set<PracticeRevision>();
     public DbSet<PracticeAttempt> PracticeAttempts => Set<PracticeAttempt>();
+    public DbSet<ActivityCompletion> ActivityCompletions => Set<ActivityCompletion>();
 
     // A newly shipped curriculum lesson may later take a number already chosen by a family.
     // Keep that family's lesson and its stable progress ID at the selected number.

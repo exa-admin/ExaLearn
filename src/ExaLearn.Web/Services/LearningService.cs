@@ -19,7 +19,29 @@ public record PlanItemStatus(
     PlanResource Resource,
     int OrderIndex,
     LessonProgress? Progress,
-    bool IsCompleted);
+    bool IsCompleted)
+{
+    /// <summary>The lesson step to do next: 1 explanation, 2 quiz, 3 IQ test; 0 when finished or not a lesson.</summary>
+    public int NextStep => Resource.LessonId is null || IsCompleted ? 0
+        : Progress?.QuizPassed == true ? 3
+        : Progress?.ExplanationRead == true || Progress?.BestQuizScorePct.HasValue == true ? 2
+        : 1;
+
+    /// <summary>Opens the activity at the step the child has reached, not back at the start.</summary>
+    public string NextHref => NextStep switch
+    {
+        3 => $"/iq-test?lessonId={Resource.LessonId}",
+        2 => $"{Resource.Href}?tab=quiz",
+        _ => Resource.Href
+    };
+
+    public string NextLabel => IsCompleted ? "Review" : NextStep switch
+    {
+        3 => "Take IQ test →",
+        2 => "Take quiz →",
+        _ => "Open →"
+    };
+}
 
 public record DashboardSnapshot(
     ChildProfile Child,
@@ -57,6 +79,35 @@ public record SummaryEvaluationResult(
     List<string> MatchedPoints,
     List<string> MissingPoints,
     int PointsAwarded);
+
+public record LessonLink(
+    int Id,
+    string Code,
+    string Title,
+    string TopicTitle,
+    string SubjectCode,
+    string SubjectName,
+    int YearGroup);
+
+public record LessonNavigation(
+    LessonLink? Previous,
+    LessonLink? Next,
+    SubjectProject? NextProject,
+    bool InActiveWeeklyPlan,
+    int SubjectCompleted,
+    int SubjectTotal);
+
+public record NextActivitySuggestion(
+    string Title,
+    string Subtitle,
+    string Href,
+    string ActionLabel,
+    string Badge);
+
+public record ParentRecordsSummary(
+    List<LessonProgress> LessonProgresses,
+    List<IqTestAttempt> IqAttempts,
+    List<ActivityCompletion> Activities);
 
 public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
 {
@@ -308,19 +359,46 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
 
     private static readonly string[] IqBatteryOrder = ["Verbal", "Quantitative", "NonVerbal", "Spatial"];
 
+    /// <summary>How many of the child's most recent IQ tests are checked so their questions are not repeated.</summary>
+    private const int IqAttemptsRemembered = 12;
+
     /// <summary>
-    /// A fresh IQ test for the child's key stage: up to <see cref="IqQuestionsPerBattery"/> questions picked at
-    /// random from each reasoning type, so repeating the test after another lesson gives new puzzles.
+    /// A fresh IQ test for the child's key stage: up to <see cref="IqQuestionsPerBattery"/> questions from each
+    /// reasoning type. Questions the child has not met in their recent tests come first, so the test taken after
+    /// one lesson is different from the test taken after the next. Once a reasoning type runs out of new
+    /// questions, the ones seen longest ago come round again.
     /// </summary>
-    public async Task<List<IqQuestion>> GetIqQuestionsForYearAsync(int yearGroup)
+    public async Task<List<IqQuestion>> GetIqQuestionsForYearAsync(int yearGroup, int? childId = null)
     {
         string ks = yearGroup <= 6 ? "KS2" : (yearGroup <= 9 ? "KS3" : "KS4");
         await using var db = await dbFactory.CreateDbContextAsync();
         var bank = await db.IqQuestions.Where(q => q.KeyStage == ks).ToListAsync();
+
+        // Prompt → how many tests ago the child last saw it (0 = the most recent test).
+        var lastSeen = new Dictionary<string, int>();
+        if (childId is int child)
+        {
+            var recent = await db.PracticeAttempts
+                .Where(a => a.ChildId == child && a.Kind == "iq" && a.SetKey == PracticeService.Original)
+                .OrderByDescending(a => a.FinishedUtc).Select(a => a.ContentJson).Take(IqAttemptsRemembered).ToListAsync();
+            for (int testsAgo = 0; testsAgo < recent.Count; testsAgo++)
+            {
+                try
+                {
+                    foreach (var q in JsonSerializer.Deserialize<PracticeSet>(recent[testsAgo], LessonPackage.Json)?.Questions ?? [])
+                        lastSeen.TryAdd(q.Prompt, testsAgo);
+                }
+                catch (JsonException) { /* an unreadable old attempt simply does not count as seen */ }
+            }
+        }
+
         return bank
             .GroupBy(q => q.Battery)
             .OrderBy(g => Array.IndexOf(IqBatteryOrder, g.Key) is var i and >= 0 ? i : int.MaxValue)
-            .SelectMany(g => g.OrderBy(_ => Random.Shared.Next()).Take(IqQuestionsPerBattery))
+            .SelectMany(g => g
+                .OrderBy(q => lastSeen.TryGetValue(q.Prompt, out int testsAgo) ? -testsAgo : int.MinValue)
+                .ThenBy(_ => Random.Shared.Next())
+                .Take(IqQuestionsPerBattery))
             .ToList();
     }
 
@@ -363,12 +441,13 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
         int? lessonId = session.LessonId;
         var questions = session.Content.Questions;
         var batterySas = questions.Select((q, i) => (q, i)).GroupBy(item => item.q.Battery!)
-            .ToDictionary(g => g.Key, g => (int)Math.Round(94 + 30.0 * g.Count(item => item.q.CorrectIndex == answers[item.i]) / g.Count()));
+            .ToDictionary(g => g.Key, g => (int)Math.Round(70 + 60.0 * g.Count(item => item.q.CorrectIndex == answers[item.i]) / g.Count()));
         int BatterySas(string battery) => batterySas.TryGetValue(battery, out var s) ? s : 100;
         int verbal = BatterySas("Verbal"), quant = BatterySas("Quantitative"), nvr = BatterySas("NonVerbal"), spatial = BatterySas("Spatial");
 
         int total = questions.Length;
-        int scorePct = (int)Math.Round(correct * 100.0 / total);
+        int scorePct = total > 0 ? (int)Math.Round(correct * 100.0 / total) : 0;
+        bool passed = scorePct >= 50;
         int sas = batterySas.Count > 0 ? (int)Math.Round(batterySas.Values.Average()) : 100;
 
         // Correlate IQ SAS + student's recent curriculum quiz mastery into Predicted Exam Score (%)
@@ -376,7 +455,7 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
             .Where(p => p.ChildProfileId == childId && p.BestQuizScorePct != null)
             .AverageAsync(p => (double?)p.BestQuizScorePct) ?? scorePct;
 
-        int predictedExam = Math.Clamp((int)Math.Round(((sas - 70) / 65.0 * 50.0) + (avgQuiz * 0.50)), 42, 99);
+        int predictedExam = Math.Clamp((int)Math.Round(((sas - 70) / 60.0 * 50.0) + (avgQuiz * 0.50)), 25, 99);
 
         var attempt = new IqTestAttempt
         {
@@ -407,10 +486,10 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
                 db.LessonProgresses.Add(prog);
             }
             prog.BestIqSas = Math.Max(prog.BestIqSas ?? 0, sas);
-            prog.IqPassed = true;
+            prog.IqPassed = prog.IqPassed || passed;
             prog.UpdatedAtUtc = DateTime.UtcNow;
 
-            if (!prog.IqRewardAwarded && lesson is not null)
+            if (passed && !prog.IqRewardAwarded && lesson is not null)
             {
                 pointsAwarded = lesson.PointsReward - (lesson.PointsReward / 2);
                 prog.IqRewardAwarded = true;
@@ -422,7 +501,7 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
                 });
             }
         }
-        else if (scorePct >= 50)
+        else if (passed)
         {
             pointsAwarded = 40;
             db.PointLedgerEntries.Add(new PointLedgerEntry
@@ -435,8 +514,9 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
 
         await db.SaveChangesAsync();
 
-        var (bonusAwarded, bonusPts) = await WeeklyPlanProgress.CheckAsync(db, childId,
-            lessonId is int id ? PlanResource.PracticeKey("iq", id, session.Choice.SetKey) : "iq");
+        var (bonusAwarded, bonusPts) = passed
+            ? await WeeklyPlanProgress.CheckAsync(db, childId, lessonId is int id ? PlanResource.PracticeKey("iq", id, session.Choice.SetKey) : "iq")
+            : (false, 0);
         return new IqSubmissionResult(attempt, pointsAwarded, bonusAwarded, bonusPts);
     }
 
@@ -511,6 +591,186 @@ public class LearningService(IDbContextFactory<ExaLearnDbContext> dbFactory)
             if (planKey != null) await WeeklyPlanProgress.CheckAsync(db, childId, planKey, onlyIfAssigned: true);
             return points;
         });
+
+    public Task<(int PointsAwarded, bool NewlyCompleted)> RecordUniqueActivityAsync(
+        int childId, string activityKey, string category, string title, int scorePct, int rewardPoints, string? planKey = null) =>
+        PracticeService.AtomicAsync(dbFactory, async db =>
+        {
+            var existing = await db.ActivityCompletions.FindAsync(childId, activityKey);
+            int awarded = 0;
+            bool newlyCompleted = false;
+            if (existing is null)
+            {
+                newlyCompleted = true;
+                awarded = Math.Max(0, rewardPoints);
+                db.ActivityCompletions.Add(new ActivityCompletion
+                {
+                    ChildProfileId = childId,
+                    ActivityKey = activityKey,
+                    Category = category,
+                    Title = title,
+                    BestScorePct = scorePct,
+                    PointsAwarded = awarded,
+                    CompletedUtc = DateTime.UtcNow,
+                    UpdatedUtc = DateTime.UtcNow
+                });
+                if (awarded > 0)
+                {
+                    db.PointLedgerEntries.Add(new PointLedgerEntry
+                    {
+                        ChildProfileId = childId,
+                        Description = $"{category} · {title}",
+                        Points = awarded
+                    });
+                }
+            }
+            else
+            {
+                existing.BestScorePct = Math.Max(existing.BestScorePct, scorePct);
+                existing.UpdatedUtc = DateTime.UtcNow;
+            }
+
+            if (planKey != null)
+                await WeeklyPlanProgress.CheckAsync(db, childId, planKey, onlyIfAssigned: true);
+
+            return (awarded, newlyCompleted);
+        });
+
+    public async Task<List<ActivityCompletion>> GetActivityCompletionsAsync(int childId, string? keyPrefix = null)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        var query = db.ActivityCompletions.AsNoTracking().Where(a => a.ChildProfileId == childId);
+        if (!string.IsNullOrEmpty(keyPrefix))
+            query = query.Where(a => a.ActivityKey.StartsWith(keyPrefix));
+        return await query.OrderByDescending(a => a.UpdatedUtc).ToListAsync();
+    }
+
+    public async Task<LessonNavigation> GetLessonNavigationAsync(int childId, int lessonId)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        var familyId = await db.ChildProfiles.AsNoTracking()
+            .Where(c => c.Id == childId).Select(c => c.FamilyAccountId).SingleAsync();
+        var current = await db.Lessons.AsNoTracking()
+            .Include(l => l.Topic).ThenInclude(t => t.Subject)
+            .FirstOrDefaultAsync(l => l.Id == lessonId);
+        if (current is null) return new(null, null, null, false, 0, 0);
+
+        var subjectLessons = await db.LessonsForFamily(familyId).AsNoTracking()
+            .Include(l => l.Topic).ThenInclude(t => t.Subject)
+            .Where(l => l.Topic.YearGroup == current.Topic.YearGroup && l.Topic.SubjectId == current.Topic.SubjectId)
+            .OrderBy(l => l.Topic.DisplayOrder).ThenBy(l => l.DisplayOrder)
+            .Select(l => new LessonLink(l.Id, l.Code, l.Title, l.Topic.Title, l.Topic.Subject.Code, l.Topic.Subject.Name, l.Topic.YearGroup))
+            .ToListAsync();
+
+        var index = subjectLessons.FindIndex(l => l.Id == lessonId);
+        var prev = index > 0 ? subjectLessons[index - 1] : null;
+        var next = index >= 0 && index + 1 < subjectLessons.Count ? subjectLessons[index + 1] : null;
+
+        var ids = subjectLessons.Select(l => l.Id).ToList();
+        var completedCount = await db.LessonProgresses.AsNoTracking()
+            .CountAsync(p => p.ChildProfileId == childId && ids.Contains(p.LessonId) && p.QuizPassed);
+
+        SubjectProject? nextProject = null;
+        if (next is null)
+        {
+            var completedStages = await db.ProjectNotebooks.AsNoTracking()
+                .Where(n => n.ChildProfileId == childId && n.Complete)
+                .Select(n => new { n.ProjectId, n.Stage })
+                .ToListAsync();
+            var doneByProject = completedStages.GroupBy(s => s.ProjectId).ToDictionary(g => g.Key, g => g.Count());
+            var projects = SubjectProjects.ForCourse(current.Topic.YearGroup, current.Topic.Subject.Code).ToList();
+            nextProject = projects.FirstOrDefault(p => doneByProject.GetValueOrDefault(p.Id) < p.Lessons.Length)
+                          ?? projects.FirstOrDefault();
+        }
+
+        var inPlan = await db.WeeklyPlans.AsNoTracking()
+            .Where(w => w.ChildProfileId == childId && w.IsActive)
+            .OrderByDescending(w => w.CreatedAtUtc)
+            .Take(1)
+            .AnyAsync(w => w.Items.Any(i => i.LessonId == lessonId));
+
+        return new(prev, next, nextProject, inPlan, completedCount, subjectLessons.Count);
+    }
+
+    public async Task<NextActivitySuggestion?> GetNextRecommendedActivityAsync(int childId, int yearGroup)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        var familyId = await db.ChildProfiles.AsNoTracking()
+            .Where(c => c.Id == childId).Select(c => c.FamilyAccountId).SingleAsync();
+
+        var lessons = await db.LessonsForFamily(familyId).AsNoTracking()
+            .Include(l => l.Topic).ThenInclude(t => t.Subject)
+            .Where(l => l.Topic.YearGroup == yearGroup)
+            .OrderBy(l => l.Topic.Subject.DisplayOrder).ThenBy(l => l.Topic.DisplayOrder).ThenBy(l => l.DisplayOrder)
+            .Select(l => new { l.Id, l.Code, l.Title, Subject = l.Topic.Subject.Name, Topic = l.Topic.Title })
+            .ToListAsync();
+
+        var passedIds = (await db.LessonProgresses.AsNoTracking()
+            .Where(p => p.ChildProfileId == childId && p.QuizPassed)
+            .Select(p => p.LessonId)
+            .ToListAsync()).ToHashSet();
+
+        var nextLesson = lessons.FirstOrDefault(l => !passedIds.Contains(l.Id));
+        if (nextLesson is not null)
+        {
+            return new(
+                $"{nextLesson.Subject} · {nextLesson.Title}",
+                $"{nextLesson.Topic} (Lesson {nextLesson.Code})",
+                $"/lesson/{nextLesson.Id}",
+                "Continue lesson →",
+                $"Year {yearGroup} Next Step");
+        }
+
+        var completedStages = (await db.ProjectNotebooks.AsNoTracking()
+            .Where(n => n.ChildProfileId == childId && n.Complete)
+            .Select(n => new { n.ProjectId, n.Stage })
+            .ToListAsync())
+            .GroupBy(x => x.ProjectId)
+            .ToDictionary(g => g.Key, g => g.Select(x => x.Stage).ToHashSet());
+
+        foreach (var project in SubjectProjects.All.Where(p => p.Year == yearGroup))
+        {
+            var done = completedStages.GetValueOrDefault(project.Id) ?? [];
+            for (int stage = 1; stage <= project.Lessons.Length; stage++)
+            {
+                if (!done.Contains(stage))
+                {
+                    return new(
+                        $"{SubjectProjects.SubjectName(project.Subject)} Project · {project.Title}",
+                        $"Lesson {stage} of {project.Lessons.Length}: {project.Lessons[stage - 1].Title}",
+                        $"/project/{project.Id}/{stage}",
+                        "Continue project →",
+                        "Hands-on Project");
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public async Task<ParentRecordsSummary> GetParentRecordsAsync(int childId, int yearGroup)
+    {
+        await using var db = await dbFactory.CreateDbContextAsync();
+        var lessons = await db.LessonProgresses.AsNoTracking()
+            .Include(p => p.Lesson).ThenInclude(l => l.Topic).ThenInclude(t => t.Subject)
+            .Where(p => p.ChildProfileId == childId && p.Lesson.Topic.YearGroup == yearGroup)
+            .OrderByDescending(p => p.UpdatedAtUtc)
+            .ToListAsync();
+
+        var iqs = await db.IqTestAttempts.AsNoTracking()
+            .Include(a => a.Lesson)
+            .Where(a => a.ChildProfileId == childId)
+            .OrderByDescending(a => a.CompletedAtUtc)
+            .Take(20)
+            .ToListAsync();
+
+        var activities = await db.ActivityCompletions.AsNoTracking()
+            .Where(a => a.ChildProfileId == childId)
+            .OrderByDescending(a => a.UpdatedUtc)
+            .ToListAsync();
+
+        return new(lessons, iqs, activities);
+    }
 
     public static List<WorkedStep> ParseSteps(string json) =>
         JsonSerializer.Deserialize<List<WorkedStep>>(json) ?? [];

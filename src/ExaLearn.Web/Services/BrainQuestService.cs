@@ -59,7 +59,36 @@ public sealed class BrainQuestService(IDbContextFactory<ExaLearnDbContext> facto
         row.Revision++;
         try { await db.SaveChangesAsync(); }
         catch (DbUpdateConcurrencyException) { return await ReadAsync(child); }
-        if (row.Finished) await WeeklyPlanProgress.RecordAsync(factory, child.Id, "brain");
+        if (row.Finished)
+        {
+            await WeeklyPlanProgress.RecordAsync(factory, child.Id, "brain");
+            await PracticeService.AtomicAsync(factory, async awardDb =>
+            {
+                var key = $"brain:y{child.RegisteredYear}:r{row.Completed}";
+                if (row.Completed <= 5 && await awardDb.ActivityCompletions.FindAsync(child.Id, key) is null)
+                {
+                    int pts = row.LastScore >= 6 ? 25 : 10;
+                    awardDb.ActivityCompletions.Add(new ActivityCompletion
+                    {
+                        ChildProfileId = child.Id,
+                        ActivityKey = key,
+                        Category = "Brain Quest",
+                        Title = $"Year {child.RegisteredYear} Brain Quest #{row.Completed} ({row.LastScore}/10)",
+                        BestScorePct = row.LastScore * 10,
+                        PointsAwarded = pts,
+                        CompletedUtc = DateTime.UtcNow,
+                        UpdatedUtc = DateTime.UtcNow
+                    });
+                    awardDb.PointLedgerEntries.Add(new PointLedgerEntry
+                    {
+                        ChildProfileId = child.Id,
+                        Description = $"Brain Quest · Year {child.RegisteredYear} Round #{row.Completed} ({row.LastScore}/10)",
+                        Points = pts
+                    });
+                }
+                return 0;
+            });
+        }
         return row;
     }
 }

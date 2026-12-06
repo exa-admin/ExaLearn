@@ -6,6 +6,7 @@
 @inject PracticeService Practice
 @inject LearningService Learning
 @inject NavigationManager Nav
+@inject ILogger<LessonView> Logger
 
 @if (_loading)
 {
@@ -40,34 +41,56 @@ else
                     <span>Lesson @_lesson.Code</span>
                 </div>
                 <h1 class="page-title">@_lesson.Title</h1>
+                @if (_nav is { SubjectTotal: > 0 })
+                {
+                    <p class="page-subtitle">Year @_lesson.Topic.YearGroup @_lesson.Topic.Subject.Name progress: @_nav.SubjectCompleted of @_nav.SubjectTotal lessons passed</p>
+                }
             </div>
-            <span class="badge badge-success tabular">Reward: +@_lesson.PointsReward pts (@PinHasher.FormatPounds(_lesson.PointsReward))</span>
+            <div class="row-gap" style="flex-wrap:wrap; justify-content:flex-end;">
+                @if (_progress?.IsFullyMastered == true)
+                {
+                    <span class="badge badge-success">★ Fully Mastered</span>
+                }
+                else if (_progress?.QuizPassed == true)
+                {
+                    <span class="badge badge-success">✓ Quiz Passed (@_progress.BestQuizScorePct%)</span>
+                }
+                else if (_progress?.BestQuizScorePct.HasValue == true)
+                {
+                    <span class="badge badge-warning">In Progress · Best @_progress.BestQuizScorePct%</span>
+                }
+                else
+                {
+                    <span class="badge badge-primary">Step 1 · Learn &amp; Practise</span>
+                }
+                <span class="badge badge-success tabular">Reward: +@_lesson.PointsReward pts (@PinHasher.FormatPounds(_lesson.PointsReward))</span>
+            </div>
         </div>
 
         <!-- 3-Step Lesson Stepper -->
         <div class="card card-pad" style="padding: 12px 16px;">
-            <div class="row-between">
-                <div class="row-gap">
+            <div class="row-between" style="flex-wrap:wrap; gap:10px;">
+                <div class="row-gap" style="flex-wrap:wrap;">
                     <button type="button" class="pill-btn @(_tab == "explain" ? "active" : "")" @onclick='() => _tab = "explain"'>
                         1. Explanation &amp; Diagram
                     </button>
                     <span class="muted">→</span>
                     <button type="button" class="pill-btn @(_tab == "quiz" ? "active" : "")" @onclick='() => _tab = "quiz"'>
-                        2. Practice Quiz (@Questions.Length Qs)
+                        2. Practice Quiz (@Questions.Length Qs) @(_progress?.QuizPassed == true ? "✓" : "")
                     </button>
                     <span class="muted">→</span>
                     <a href="/iq-test?lessonId=@_lesson.Id" class="pill-btn">
-                        3. Take IQ test
+                        3. @(_nav?.InActiveWeeklyPlan == true ? "IQ Test" : "Bonus IQ") (+@(_lesson.PointsReward - (_lesson.PointsReward / 2))p) @(_progress?.IqPassed == true ? "✓" : "")
                     </a>
                 </div>
                 <div class="row-gap text-xs">
-                    @if (_progress?.QuizPassed == true)
+                    @if (_nav?.Next is { } nextLink)
                     {
-                        <span class="badge badge-success">Quiz @_progress.BestQuizScorePct% ✓</span>
+                        <a href="/lesson/@nextLink.Id" class="btn btn-secondary btn-sm">Next: @nextLink.Code →</a>
                     }
-                    @if (_progress?.IqPassed == true)
+                    else if (_nav?.NextProject is { } nextProj)
                     {
-                        <span class="badge badge-success">IQ SAS @_progress.BestIqSas ✓</span>
+                        <a href="/project/@nextProj.Id/1" class="btn btn-secondary btn-sm">Project: @nextProj.Title →</a>
                     }
                 </div>
             </div>
@@ -271,7 +294,7 @@ else
                     }
                     @if (_quizResult is not null)
                     {
-                        <div @ref="_resultSummary" tabindex="-1" role="status" class="alert @(_quizResult.Passed ? "alert-success" : "alert-warning")">
+                        <div @ref="_resultSummary" tabindex="-1" class="alert @(_quizResult.Passed ? "alert-success" : "alert-warning")">
                             <strong>@_quizResult.CorrectCount / @_quizResult.TotalCount marks (@_quizResult.ScorePct%)</strong>
                             <span> · @_quizResult.PointsAwarded wallet points added.</span>
                             @if (_quizResult.WeeklyBonusAwarded)
@@ -355,7 +378,7 @@ else
                         <button type="button" class="btn btn-secondary" @onclick='() => _tab = "explain"'>← Review Diagram</button>
                         <div class="row-gap">
                             <button type="button" class="btn btn-primary" disabled="@(_saving || _quizResult != null || AnsweredCount < Questions.Length)" @onclick="SubmitQuizAsync">
-                                Submit Quiz
+                                @(_saving ? "Submitting…" : _quizResult != null ? "Submitted ✓" : "Submit Quiz")
                             </button>
                             @if (_quizResult != null) { <button class="btn btn-secondary" @onclick="() => SelectSet(_practice!.Choice.SetKey)">Try again</button> }
                             @if (_quizResult is not null || _progress?.QuizPassed == true)
@@ -364,6 +387,82 @@ else
                             }
                         </div>
                     </div>
+
+                    @* Always rendered so screen readers announce the change when the quiz is submitted. *@
+                    <div @ref="_submitStatus" tabindex="-1" role="status" aria-live="polite" class="quiz-submit-status">
+                        @if (_saving)
+                        {
+                            <p class="text-sm muted">Submitting your quiz…</p>
+                        }
+                        else if (_submitError is not null)
+                        {
+                            <div class="alert alert-danger">
+                                <strong>Your quiz was not submitted.</strong> @_submitError
+                            </div>
+                        }
+                        else if (_quizResult is not null)
+                        {
+                            <div class="alert @(_quizResult.Passed ? "alert-success" : "alert-warning") row-between">
+                                <span>
+                                    <strong>✓ Quiz submitted.</strong>
+                                    You scored @_quizResult.CorrectCount / @_quizResult.TotalCount (@_quizResult.ScorePct%)
+                                    @(_quizResult.Passed ? "— passed! Your progress is saved." : "— your answers are saved, but you need 67% to pass. Review them and try again.")
+                                </span>
+                                <button type="button" class="btn btn-secondary btn-sm" @onclick="ReviewAnswersAsync">Review answers ↑</button>
+                            </div>
+                        }
+                        else if (AnsweredCount < Questions.Length)
+                        {
+                            <p class="text-xs muted">Answer every question to submit — @AnsweredCount of @Questions.Length answered.</p>
+                        }
+                        else
+                        {
+                            <p class="text-xs muted">All @Questions.Length questions answered — press Submit Quiz when you are ready.</p>
+                        }
+                    </div>
+
+                    @if (_quizResult?.Passed == true || _progress?.QuizPassed == true)
+                    {
+                        <div class="next-step-card">
+                            <div>
+                                <strong>🎉 Great job! Ready for your next step?</strong>
+                                <div class="text-xs muted" style="margin-top:2px;">
+                                    @if (_nav?.Next is { } nextL)
+                                    {
+                                        <span>Up next in @_lesson.Topic.Subject.Name: <strong>@nextL.Code @nextL.Title</strong> (@nextL.TopicTitle)</span>
+                                    }
+                                    else if (_nav?.NextProject is { } proj)
+                                    {
+                                        <span>You reached the end of Year @_lesson.Topic.YearGroup @_lesson.Topic.Subject.Name lessons! Try the hands-on project: <strong>@proj.Title</strong>.</span>
+                                    }
+                                    else
+                                    {
+                                        <span>You finished all structured lessons in Year @_lesson.Topic.YearGroup @_lesson.Topic.Subject.Name!</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="row-gap" style="flex-wrap:wrap;">
+                                @if (_nav?.Next is { } nextBtn)
+                                {
+                                    <a href="/lesson/@nextBtn.Id" class="btn btn-success">Next lesson: @nextBtn.Title →</a>
+                                }
+                                else if (_nav?.NextProject is { } projBtn)
+                                {
+                                    <a href="/project/@projBtn.Id/1" class="btn btn-success">Start project: @projBtn.Title →</a>
+                                }
+                                else
+                                {
+                                    <a href="/courses?year=@_lesson.Topic.YearGroup&subject=@_lesson.Topic.Subject.Code" class="btn btn-success">Back to Year @_lesson.Topic.YearGroup Courses →</a>
+                                }
+                                @if (_progress?.IqPassed != true)
+                                {
+                                    <a href="/iq-test?lessonId=@_lesson.Id" class="btn btn-secondary">
+                                        @(_nav?.InActiveWeeklyPlan == true ? "Complete Weekly Plan IQ Test" : "Bonus IQ Challenge") (+@(_lesson.PointsReward - (_lesson.PointsReward / 2))p) →
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    }
                 </div>
 
                 <!-- Working Pad -->
@@ -381,13 +480,38 @@ else
                         <strong style="color: var(--success);">+@(_lesson.PointsReward - (_lesson.PointsReward / 2)) pts (@PinHasher.FormatPounds(_lesson.PointsReward - (_lesson.PointsReward / 2)))</strong>
                     </div>
                 </div>
+                <!-- Footer Chapter Navigation -->
             </div>
         }
+
+        <div class="card card-pad row-between" style="padding: 12px 16px; flex-wrap:wrap; gap:10px;">
+            @if (_nav?.Previous is { } prevLesson)
+            {
+                <a href="/lesson/@prevLesson.Id" class="btn btn-secondary btn-sm">← Previous: @prevLesson.Code @prevLesson.Title</a>
+            }
+            else
+            {
+                <a href="/courses?year=@_lesson.Topic.YearGroup&subject=@_lesson.Topic.Subject.Code" class="btn btn-secondary btn-sm">← All Year @_lesson.Topic.YearGroup @_lesson.Topic.Subject.Name</a>
+            }
+            @if (_nav?.Next is { } nextFooter)
+            {
+                <a href="/lesson/@nextFooter.Id" class="btn btn-primary btn-sm">Next lesson: @nextFooter.Code @nextFooter.Title →</a>
+            }
+            else if (_nav?.NextProject is { } projFooter)
+            {
+                <a href="/project/@projFooter.Id/1" class="btn btn-primary btn-sm">Next: Project · @projFooter.Title →</a>
+            }
+            else
+            {
+                <a href="/courses?year=@_lesson.Topic.YearGroup&subject=@_lesson.Topic.Subject.Code" class="btn btn-primary btn-sm">Back to Courses →</a>
+            }
+        </div>
     </div>
 }
 
 @code {
     [SupplyParameterFromQuery(Name = "set")] public string? RequestedSet { get; set; }
+    [SupplyParameterFromQuery] public string? Tab { get; set; }
     [Parameter] public int LessonId { get; set; }
 
     private const string WorkingPadHint = "Step 1: Write formula...\nStep 2: Substitute numbers...\nStep 3: Check units...";
@@ -395,6 +519,7 @@ else
     private ChildProfile? _child;
     private Lesson? _lesson;
     private LessonProgress? _progress;
+    private LessonNavigation? _nav;
     private bool _loading = true;
     private bool _saving;
     private PracticeSession? _practice;
@@ -409,7 +534,9 @@ else
     private int AnsweredCount => _selectedAnswers.Count + _writtenAnswers.Values.Count(a => !string.IsNullOrWhiteSpace(a));
     private int? _audioUnavailableAt;
     private ElementReference _resultSummary;
-    private bool _focusResult;
+    private ElementReference _submitStatus;
+    private bool _showSubmitStatus;
+    private string? _submitError;
     private string? _workingNotes;
     private QuizSubmissionResult? _quizResult;
     private string _summaryDraft = "";
@@ -439,11 +566,12 @@ else
         _tab = "explain";
         if (lesson != null)
         {
+            _nav = await Learning.GetLessonNavigationAsync(_child.Id, LessonId);
             _choices = await Practice.ChoicesAsync(_child.FamilyAccountId, LessonId);
             _history = await Practice.HistoryAsync(_child.Id, LessonId);
             var requested = _choices.Find(c => c.Kind == "quiz" && c.SetKey == RequestedSet);
             await SelectSet(requested?.SetKey ?? PracticeService.Original);
-            if (requested is not null) _tab = "quiz";
+            if (requested is not null || Tab == "quiz") _tab = "quiz";
         }
         _loading = false;
     }
@@ -457,6 +585,7 @@ else
         _audioUnavailableAt = null;
         _optionOrder.Clear();
         _quizResult = null;
+        _submitError = null;
         _loading = false;
     }
 
@@ -497,27 +626,44 @@ else
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (_focusResult && _tab == "quiz" && _quizResult != null)
+        // Marking adds an explanation under every question, which pushes the Submit button and its
+        // confirmation down the page. Bring the confirmation back into view once it has rendered.
+        if (_showSubmitStatus && _tab == "quiz" && !_saving)
         {
-            _focusResult = false;
-            await _resultSummary.FocusAsync();
+            _showSubmitStatus = false;
+            await _submitStatus.FocusAsync();
         }
     }
+
+    // Moves to the marked result at the top of the quiz so the answers can be read from the first question.
+    private async Task ReviewAnswersAsync() => await _resultSummary.FocusAsync();
 
     private async Task SubmitQuizAsync()
     {
         if (_child is null || _lesson is null) return;
         if (_saving || _quizResult != null || _practice == null) return;
         _saving = true;
+        _submitError = null;
         try
         {
             _quizResult = await Learning.SubmitQuizAsync(_child.Id, _practice, new(_selectedAnswers), _workingNotes, new(_writtenAnswers));
-            _focusResult = true;
-            _history = await Practice.HistoryAsync(_child.Id, LessonId);
         }
-        finally { _saving = false; }
+        catch (Exception ex)
+        {
+            // Keep the answers on screen so the quiz can be submitted again.
+            Logger.LogError(ex, "Quiz submission failed for lesson {LessonId}", LessonId);
+            _submitError = "Something went wrong while saving. Your answers are still here — please press Submit Quiz again.";
+            return;
+        }
+        finally
+        {
+            _saving = false;
+            _showSubmitStatus = true;
+        }
+        _history = await Practice.HistoryAsync(_child.Id, LessonId);
         var (_, updated) = await Learning.GetLessonAsync(_child.Id, _lesson.Id);
         _progress = updated;
+        _nav = await Learning.GetLessonNavigationAsync(_child.Id, _lesson.Id);
         Session.NotifyStateChanged();
     }
 }

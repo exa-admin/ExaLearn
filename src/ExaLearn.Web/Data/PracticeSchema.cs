@@ -32,6 +32,23 @@ public static class PracticeSchema
             await db.Database.ExecuteSqlRawAsync("ALTER TABLE LessonProgresses ADD COLUMN QuizPointsEarned INTEGER NOT NULL DEFAULT 0");
     }
 
+    public static Task EnsureActivityCompletionsAsync(ExaLearnDbContext db) => db.Database.ExecuteSqlRawAsync(db.Database.IsSqlServer()
+        ? """
+          IF OBJECT_ID(N'exalearn.ActivityCompletions', N'U') IS NULL
+              CREATE TABLE [exalearn].[ActivityCompletions] (
+                  [ChildProfileId] int NOT NULL REFERENCES [exalearn].[ChildProfiles]([Id]) ON DELETE CASCADE,
+                  [ActivityKey] nvarchar(140) NOT NULL, [Category] nvarchar(48) NOT NULL, [Title] nvarchar(200) NOT NULL,
+                  [BestScorePct] int NOT NULL, [PointsAwarded] int NOT NULL, [CompletedUtc] datetime2 NOT NULL, [UpdatedUtc] datetime2 NOT NULL,
+                  PRIMARY KEY ([ChildProfileId], [ActivityKey]));
+          """
+        : """
+          CREATE TABLE IF NOT EXISTS ActivityCompletions (
+              ChildProfileId INTEGER NOT NULL REFERENCES ChildProfiles(Id) ON DELETE CASCADE,
+              ActivityKey TEXT NOT NULL, Category TEXT NOT NULL, Title TEXT NOT NULL,
+              BestScorePct INTEGER NOT NULL, PointsAwarded INTEGER NOT NULL, CompletedUtc TEXT NOT NULL, UpdatedUtc TEXT NOT NULL,
+              PRIMARY KEY (ChildProfileId, ActivityKey));
+          """);
+
     public static Task EnsureCodeLabAsync(ExaLearnDbContext db) => db.Database.ExecuteSqlRawAsync(db.Database.IsSqlServer()
         ? """
           IF OBJECT_ID(N'exalearn.CodeLabUploads', N'U') IS NULL

@@ -48,12 +48,27 @@
                     var saved=_progress.GetValueOrDefault(course.Id);
                     <article class="studio-tile" data-strand="@course.Subject">
                         <div class="row-between"><span class="studio-subject">@SubjectProjects.SubjectName(course.Subject)</span>
-                            @if(_view=="lessons" && saved is not null){<small>@saved.Completed / @course.Lessons.Length complete</small>}</div>
+                            @if (_view == "lessons")
+                            {
+                                @if (saved?.IsComplete == true)
+                                {
+                                    <span class="badge badge-success">✓ Completed</span>
+                                }
+                                else if (saved is not null && saved.Completed > 0)
+                                {
+                                    <span class="badge badge-warning">@saved.Completed / @course.Lessons.Length done</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-neutral">Not started</span>
+                                }
+                            }
+                        </div>
                         <h3>@course.Title</h3><p>@course.Outcome</p>
                         @if(_view=="lessons")
                         {
-                            <div class="studio-actions"><a class="btn btn-secondary btn-sm" href="/project/@course.Id/@(saved?.ResumeStage ?? 1)?school=@_school">@(saved is null?"Start topic":"Open topic") →</a>
-                                <details><summary>@course.Lessons.Length lessons</summary><ol>@for(int i=0;i<course.Lessons.Length;i++){<li><a href="/project/@course.Id/@(i+1)?school=@_school">@course.Lessons[i].Title</a></li>}</ol></details></div>
+                            <div class="studio-actions"><a class="btn btn-secondary btn-sm" href="/project/@course.Id/@(saved?.ResumeStage ?? 1)?school=@_school">@(saved?.IsComplete == true ? "Review topic ✓" : saved is null ? "Start topic" : $"Continue lesson {saved.ResumeStage}") →</a>
+                                <details><summary>@course.Lessons.Length lessons (+15p each)</summary><ol>@for(int i=0;i<course.Lessons.Length;i++){var stageDone = saved?.Stages.Any(s => s.Stage == i + 1 && s.Complete) == true;<li><a href="/project/@course.Id/@(i+1)?school=@_school">@course.Lessons[i].Title @(stageDone ? "✓" : "")</a></li>}</ol></details></div>
                         }
                         else if(topic is not null)
                         {
