@@ -282,8 +282,8 @@
         "id": "puppet-scene-build",
         "title": "Print the opening scene",
         "task": "Read two names, A then B. Print three lines exactly as in the sample: [Curtain up], A: Hello, B! and B: Hello, A! Replace A and B with the two names.",
-        "starter": "first = input()\nsecond = input()",
-        "hint": "The second speaker greets the first. Keep the comma and exclamation mark.",
+        "starter": "first = input()\nsecond = input()\n# Line 1: print \"[Curtain up]\"\n# Line 2: print first + \": Hello, \" + second + \"!\"\n# Line 3: now let second greet first!\n",
+        "hint": "Use three print() calls. On line 2 join first, \": Hello, \", second, and \"!\". On line 3 swap first and second!",
         "cases": [
           {
             "input": "Owl\nPip",
@@ -315,8 +315,8 @@
         "id": "postcard-strip-build",
         "title": "Make a border strip",
         "task": "Read a pattern, then a whole number from 0 to 8. Print that many copies of the entire pattern on one line.",
-        "starter": "pattern = input()\ncopies = int(input())",
-        "hint": "Multiply the whole string by copies. Zero copies produce an empty line.",
+        "starter": "pattern = input()\ncopies = int(input())\n# Print pattern repeated copies times using *\n",
+        "hint": "Write print(pattern * copies). When copies is 0, Python prints a blank line automatically!",
         "cases": [
           {
             "input": "xo\n3",
@@ -348,8 +348,8 @@
         "id": "postcard-border-build",
         "title": "Underline a greeting",
         "task": "Read one non-empty greeting. Print it unchanged and then print one = character per character in the greeting on a second line.",
-        "starter": "greeting = input()",
-        "hint": "Spaces count too, so use the length of the complete greeting.",
+        "starter": "greeting = input()\n# Step 1: print greeting\n# Step 2: print \"=\" repeated len(greeting) times\n",
+        "hint": "Write print(greeting) on the first line, then print(\"=\" * len(greeting)) underneath. len() counts spaces too!",
         "cases": [
           {
             "input": "Hi Jo",
@@ -381,8 +381,8 @@
         "id": "postcard-frame-build",
         "title": "Build a three-line frame",
         "task": "Read one non-empty word or message. Print a row of # characters, then |message|, then the same row of #. Each line must have the same width.",
-        "starter": "message = input()\nmiddle = \"|\" + message + \"|\"",
-        "hint": "Measure middle after adding both bars.",
+        "starter": "message = input()\nmiddle = \"|\" + message + \"|\"\n# Step 1: make border = \"#\" * len(middle)\n# Step 2: print border, then middle, then border again\n",
+        "hint": "Set border = \"#\" * len(middle), then call print(border), print(middle), and print(border).",
         "cases": [
           {
             "input": "Hi",
@@ -414,8 +414,8 @@
         "id": "postcard-send-build",
         "title": "Print the postcard",
         "task": "Read a recipient, a sender and one decoration character on separate lines. Print a border, then Hi RECIPIENT!, the same border again, and From SENDER. Make the borders as wide as the greeting.",
-        "starter": "recipient = input()\nsender = input()\nmark = input()",
-        "hint": "Measure the finished greeting, including the space and exclamation mark.",
+        "starter": "recipient = input()\nsender = input()\nmark = input()\n# Step 1: greeting = \"Hi \" + recipient + \"!\"\n# Step 2: border = mark * len(greeting)\n# Step 3: print border, greeting, border, and \"From \" + sender\n",
+        "hint": "Build greeting = \"Hi \" + recipient + \"!\" and border = mark * len(greeting), then print border, greeting, border, and \"From \" + sender.",
         "cases": [
           {
             "input": "Jo\nMay\n*",

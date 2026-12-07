@@ -4,7 +4,7 @@ import { execute } from "./run-python.js";
 const clean = output => output.replace(/\r\n?/g, "\n").replace(/\n$/, "");
 const format = output => output || "(no output)";
 
-export async function mount(root, lessons) {
+export async function mount(root, lessons, dotNetRef) {
     if (root.dataset.ready) return;
     lessons ??= (await import("./lessons.js")).lessons;
     const paths = new Map();
@@ -28,6 +28,19 @@ export async function mount(root, lessons) {
     for (const { exercise } of allExercises) {
         try { drafts[exercise.id] = JSON.parse(stored("draft." + exercise.id)); } catch { }
         if (stored("done." + exercise.id) === "1") passed.add(exercise.id);
+    }
+    // Sync server-saved Code Lab completions so progress persists across devices/sessions
+    if (root.dataset.childId) {
+        try {
+            const resp = await fetch(`/api/code-lab-progress/${root.dataset.childId}`, { credentials: "same-origin", cache: "no-store" });
+            if (resp.ok) {
+                const serverDone = await resp.json();
+                for (const id of serverDone) {
+                    passed.add(id);
+                    try { localStorage.setItem(storageKey + ".done." + id, "1"); } catch { }
+                }
+            }
+        } catch { }
     }
     let sequence = [];
     let path = [];
@@ -140,6 +153,7 @@ export async function mount(root, lessons) {
         get("input-panel").open = Boolean(input.value || /\binput\s*\(/.test(editor.value));
         refreshEditor();
         idleOutput();
+        put("save", passed.has(exercise.id) ? "Completed & saved to your profile ✓" : "Drafts saved on this device");
         get("example-result").hidden = true;
         navigation();
         store("current", exercise.id);
@@ -205,8 +219,34 @@ export async function mount(root, lessons) {
             store("done." + exercise.id, "1");
             save();
             navigation();
-            result("Exercise complete", `All ${cases.length} ${cases.length === 1 ? "check passed" : "checks passed"}.`);
-            if (sequence.every(item => passed.has(item.exercise.id))) put("status", `You completed every exercise in Year ${activeYear}. Choose another learning year to continue.`);
+            let bonusText = "";
+            if (root.dataset.childId) {
+                try {
+                    const syncResp = await fetch(`/api/code-lab-progress/${root.dataset.childId}`, {
+                        method: "POST",
+                        credentials: "same-origin",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            lessonId: lesson.id,
+                            lessonTitle: lesson.title,
+                            exerciseId: exercise.id,
+                            exerciseTitle: exercise.title
+                        })
+                    });
+                    if (syncResp.ok) {
+                        put("save", "Completed & saved to your profile ✓");
+                        const payload = await syncResp.json();
+                        const pts = payload?.pointsAwarded ?? payload?.PointsAwarded ?? 0;
+                        if (pts > 0) {
+                            bonusText = ` +${pts} pts (£${(pts / 100).toFixed(2)}) added to your wallet!`;
+                            if (dotNetRef) dotNetRef.invokeMethodAsync("NotifyWalletChanged").catch(() => {});
+                        }
+                    }
+                } catch { }
+            }
+            const baseMsg = `All ${cases.length} ${cases.length === 1 ? "check passed" : "checks passed"}.${bonusText}`;
+            result("Exercise complete", baseMsg);
+            if (sequence.every(item => passed.has(item.exercise.id))) put("status", `You completed every exercise in Year ${activeYear}!${bonusText} Choose another learning year to continue.`);
             else get("next").hidden = false;
         } catch (error) {
             if (!controller.signal.aborted) report("Run interrupted", error.message || "Please try again.");
